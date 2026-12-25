@@ -90,14 +90,19 @@ const active = norm(currentPath);
 
     <footer class="site-footer">
       <div class="container footer-row">
-        <div>
-          <strong style="color: var(--text-strong);">NSUEEE</strong> — Unofficial student resource hub for North South University EEE. Always confirm advising and official policy with NSU.
+        <div class="footer-meta">
+          <div>
+            <strong class="footer-brand">NSUEEE</strong> · For the NSUers by an NSUEr.
+          </div>
+          <div class="footer-credit">
+            Vibe Coders - <a href="https://www.facebook.com/mahathirjneloy" target="_blank" rel="noopener noreferrer">Mahathir Neloy</a>, <a href="https://www.facebook.com/anamul.munshi.311" target="_blank" rel="noopener noreferrer">Enamul Munshi</a>
+          </div>
         </div>
         <div class="footer-links">
           <a href="/courses">Course Map</a>
           <a href="/courses#calculator">CGPA Calculator</a>
           <a href="/events">Events</a>
-          <a href="/notices">Notices & Rules</a>
+          <a href="/notices">Notices &amp; Rules</a>
           {siteConfig.forms.reportOutdatedUrl && (
             <a href={siteConfig.forms.reportOutdatedUrl} target="_blank" rel="noopener noreferrer">Report outdated info</a>
           )}

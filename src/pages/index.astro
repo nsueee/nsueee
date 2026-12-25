@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import courses from '../data/courses.json';
 import conduct from '../data/code-of-conduct.json';
-import grading from '../data/grading-policy.json';
 import siteConfig from '../data/site-config.json';
 
 const events = await getCollection('events');
@@ -33,19 +32,20 @@ const searchIndex = courses.map((c) => ({
   description="Student-built hub for North South University EEE: interactive 12-semester prerequisite flowchart, CGPA & retake calculator, IEEE/ACM chapter events, and NSU policies."
   currentPath="/"
 >
-  <section class="hero">
+  <section class="hero hero-left">
     <div class="container">
-      <p class="eyebrow">North South University · BS-EEE 130-Credit Curriculum</p>
-      <h1>Everything an NSU EEE student needs in one fast place.</h1>
+      <p class="eyebrow hero-label">NSU · BS in EEE</p>
+      <h1>NSU EEE without the confusion</h1>
       <p class="lead">
-        Interactive prerequisite flowchart, browser-side completion tracker, CGPA &amp; retake calculator, IEEE/ACM chapter events, and searchable NSU academic rules — zero logins, zero ads.
+        See which courses unlock what, track what you've finished, and check your CGPA. No login needed.
       </p>
 
       <div class="hero-search">
-        <input id="homeSearch" class="input" type="search" placeholder="Search course code or title (e.g., EEE 141, Signals, ETE 111)..." autocomplete="off" />
-        <a href="/courses" class="btn btn-primary">Open Map</a>
+        <label for="homeSearch" class="visually-hidden">Search courses</label>
+        <input id="homeSearch" class="input" type="search" placeholder="Search a course, like EEE 141 or Signals" autocomplete="off" />
+        <a href="/courses" class="btn btn-primary">View course map</a>
       </div>
-      <div id="homeSearchResults" class="quick-results" hidden></div>
+      <div id="homeSearchResults" class="quick-results" role="region" aria-label="Course search suggestions" aria-live="polite" hidden></div>
     </div>
   </section>
 
@@ -53,44 +53,41 @@ const searchIndex = courses.map((c) => ({
     <div class="stat-strip">
       <div class="stat-card">
         <strong>130 cr</strong>
-        <span>BS-EEE target degree credits</span>
+        <span>credits to graduate</span>
       </div>
       <div class="stat-card">
         <strong>{coreCount}</strong>
-        <span>Core, GED, capstone &amp; lab entries</span>
+        <span>core, GED, lab and capstone courses</span>
       </div>
       <div class="stat-card">
         <strong>{electiveCount}</strong>
-        <span>Major electives across 5 trails</span>
+        <span>major electives in 5 trails</span>
       </div>
       <div class="stat-card">
         <strong>{conductCount}</strong>
-        <span>Searchable NSU conduct rules</span>
+        <span>conduct rules you can search</span>
       </div>
     </div>
 
-    <div class="grid-3" style="margin-bottom: 2rem;">
-      <a href="/courses" class="card" style="text-decoration: none;">
-        <p class="eyebrow">Feature 01</p>
-        <h2 style="font-size: 1.2rem; margin-bottom: 0.4rem;">Course Map &amp; Planner</h2>
-        <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted);">
-          Left-to-right Semester 1–12 prerequisite flowchart, combined choice groups, credit milestones, drop-impact checker, and PDF/PNG export.
+    <div class="home-features" style="margin-bottom: 2rem;">
+      <a href="/courses" class="card feature-main" style="text-decoration: none;">
+        <h2>Course map</h2>
+        <p>
+          All 12 semesters and their prerequisites. Check what gets delayed if you drop a course, or save your plan as a PDF or image.
         </p>
       </a>
 
-      <a href="/courses#calculator" class="card" style="text-decoration: none;">
-        <p class="eyebrow">Calculator</p>
-        <h2 style="font-size: 1.2rem; margin-bottom: 0.4rem;">CGPA &amp; Retake Tool</h2>
-        <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted);">
-          Semester GPA, overall CGPA, best-grade retake simulator, probation check (&lt; {grading.probationThreshold.toFixed(2)}), target GPA planner, and marks checker.
+      <a href="/courses#calculator" class="card feature-sub" style="text-decoration: none;">
+        <h2>CGPA calculator</h2>
+        <p>
+          Work out your GPA, see how a retake would change it, and find what you need to reach your target.
         </p>
       </a>
 
-      <a href="/notices" class="card" style="text-decoration: none;">
-        <p class="eyebrow">Policies &amp; Notices</p>
-        <h2 style="font-size: 1.2rem; margin-bottom: 0.4rem;">Notices &amp; NSU Rules</h2>
-        <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted);">
-          Official NSU notices feed alongside searchable 2026 grading/retake/drop policies and the NSU Code of Conduct penalty finder.
+      <a href="/notices" class="card feature-sub" style="text-decoration: none;">
+        <h2>Notices and rules</h2>
+        <p>
+          NSU notices, plus the rules on grading, retakes, drops and conduct.
         </p>
       </a>
     </div>
@@ -189,6 +186,19 @@ const searchIndex = courses.map((c) => ({
         }
       }
       box.hidden = false;
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && box && !box.hidden) {
+        box.hidden = true;
+        input?.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!box || box.hidden) return;
+      if (e.target !== input && !box.contains(e.target as Node)) {
+        box.hidden = true;
+      }
     });
   </script>
 </BaseLayout>

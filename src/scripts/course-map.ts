@@ -174,7 +174,7 @@ if (payloadEl) {
     const rawV2 = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || 'null');
     if (rawV2 && typeof rawV2 === 'object' && !Array.isArray(rawV2)) {
       for (const [id, sem] of Object.entries(rawV2)) {
-        if (nodeById.has(id) && typeof sem === 'number' && Number.isInteger(sem) && sem >= 1 && sem <= 12) {
+        if (nodeById.has(id) && typeof sem === 'number' && Number.isInteger(sem) && sem >= 0 && sem <= 12) {
           customSemOf[id] = sem;
         }
       }
@@ -235,15 +235,16 @@ if (payloadEl) {
     }
 
     // Ensure prerequisite order stays strictly valid (parent.semester < child.semester)
+    // Skip unscheduled courses (semester === 0)
     for (let pass = 0; pass < 14; pass++) {
       let changed = false;
       for (const [toId, pIds] of parentsOf) {
         const child = nodeById.get(toId);
-        if (!child || isNodeHidden(child)) continue;
+        if (!child || isNodeHidden(child) || child.semester === 0) continue;
         let maxParentSem = 0;
         for (const pid of pIds) {
           const parent = nodeById.get(pid);
-          if (!parent || isNodeHidden(parent)) continue;
+          if (!parent || isNodeHidden(parent) || parent.semester === 0) continue;
           if (parent.semester > maxParentSem) maxParentSem = parent.semester;
         }
         if (maxParentSem > 0 && child.semester <= maxParentSem) {
@@ -259,7 +260,7 @@ if (payloadEl) {
 
     for (let s = 1; s <= 12; s++) nodesBySem.set(s, []);
     for (const n of nodeById.values()) {
-      if (isNodeHidden(n)) continue;
+      if (isNodeHidden(n) || n.semester === 0) continue;
       nodesBySem.get(n.semester)?.push(n);
     }
     for (let s = 1; s <= 12; s++) {
@@ -285,9 +286,47 @@ if (payloadEl) {
     return Math.round(total * 10) / 10;
   }
 
+  // Longest downstream chain depth from a node (prevents placing parent & child in Sem 12 simultaneously)
+  const downstreamDepthMemo = new Map<string, number>();
+  function longestDownstreamDepth(nodeId: string, visiting = new Set<string>()): number {
+    if (downstreamDepthMemo.has(nodeId)) return downstreamDepthMemo.get(nodeId)!;
+    if (visiting.has(nodeId)) return 0;
+    visiting.add(nodeId);
+    let maxChild = 0;
+    for (const cid of childrenOf.get(nodeId) || []) {
+      const child = nodeById.get(cid);
+      if (!child || isNodeHidden(child)) continue;
+      maxChild = Math.max(maxChild, 1 + longestDownstreamDepth(cid, visiting));
+    }
+    visiting.delete(nodeId);
+    downstreamDepthMemo.set(nodeId, maxChild);
+    return maxChild;
+  }
+
   function checkPlacement(node: RenderNode, targetSem: number): { ok: boolean; reason?: string; type?: 'prereq' | 'credit' | 'cap' } {
     if (isNodeHidden(node)) return { ok: false, reason: 'ENG 102 is waived', type: 'prereq' };
+    if (targetSem === 0) return { ok: true }; // Always allowed to unschedule / take later
     if (node.semester === targetSem) return { ok: true };
+
+    // Keep senior major elective slots (ELECT1-3) in later semesters (Sem 7-12)
+    if (node.categoryKey === 'elective' && targetSem < 7) {
+      return {
+        ok: false,
+        reason: 'Major elective slot (recommended Sem 11–12 after core courses)',
+        type: 'prereq'
+      };
+    }
+
+    // Ensure room remains after targetSem for downstream dependents (prevents EEE 499A + EEE 499B both in Sem 12)
+    downstreamDepthMemo.clear();
+    const maxSem = 12 - longestDownstreamDepth(node.id);
+    if (targetSem > maxSem) {
+      return {
+        ok: false,
+        reason: `Needs room for dependent course(s) after it (latest: Sem ${maxSem})`,
+        type: 'prereq'
+      };
+    }
 
     // 1. Prerequisite check: each prerequisite group must be waived/done OR scheduled strictly before targetSem
     for (const grp of node.prereqs) {
@@ -298,13 +337,17 @@ if (payloadEl) {
         if (!pid) return isCourseDone(req);
         const parent = nodeById.get(pid);
         if (!parent || isNodeHidden(parent)) return true;
+        if (parent.semester === 0) return isNodeCompleted(parent);
         return parent.semester < targetSem;
       });
       if (!satisfied) {
         const label = grp.length > 1 ? grp.join(' or ') : grp[0];
+        const firstPid = codeToNodeId.get(canon(grp[0]));
+        const firstParent = firstPid ? nodeById.get(firstPid) : null;
+        const extra = firstParent?.semester === 0 ? ' (currently removed)' : ' in an earlier semester';
         return {
           ok: false,
-          reason: `Needs ${label} in an earlier semester`,
+          reason: `Needs ${label}${extra}`,
           type: 'prereq'
         };
       }
@@ -335,9 +378,27 @@ if (payloadEl) {
     return { ok: true };
   }
 
+  function unscheduleNode(nodeId: string): boolean {
+    const node = nodeById.get(nodeId);
+    if (!node || node.semester === 0) return false;
+    const prevSem = node.semester;
+    customSemOf[nodeId] = 0;
+    savePlan();
+    recomputeEffectiveSemesters();
+    const depCount = [...(childrenOf.get(nodeId) || [])].filter((id) => {
+      const n = nodeById.get(id);
+      return n && !isNodeHidden(n) && n.semester > 0;
+    }).length;
+    const depNote = depCount > 0 ? ` — re-add before its ${depCount} dependent course(s)` : '';
+    showToast(`Removed ${node.labelCode} from Sem ${prevSem}${depNote}`, depCount > 0 ? 'warn' : 'ok');
+    renderMap();
+    return true;
+  }
+
   function moveNodeToSemester(nodeId: string, targetSem: number): boolean {
     const node = nodeById.get(nodeId);
-    if (!node || targetSem < 1 || targetSem > 12) return false;
+    if (!node || targetSem < 0 || targetSem > 12) return false;
+    if (targetSem === 0) return unscheduleNode(nodeId);
     if (node.semester === targetSem) return true;
 
     const check = checkPlacement(node, targetSem);
@@ -347,17 +408,15 @@ if (payloadEl) {
     }
 
     const prevSem = node.semester;
-    // Snapshot prior semesters to detect cascaded downstream moves
     const before = new Map<string, number>();
     for (const n of nodeById.values()) before.set(n.id, n.semester);
 
     customSemOf[nodeId] = targetSem;
     recomputeEffectiveSemesters();
 
-    // Persist any cascaded dependent shifts so the visual layout stays consistent
     let cascaded = 0;
     for (const n of nodeById.values()) {
-      if (n.id === nodeId || isNodeHidden(n)) continue;
+      if (n.id === nodeId || isNodeHidden(n) || n.semester === 0) continue;
       if (n.semester !== before.get(n.id)) {
         customSemOf[n.id] = n.semester;
         cascaded++;
@@ -365,35 +424,44 @@ if (payloadEl) {
     }
     savePlan();
 
-    // Soft corequisite note (advisory only — doesn't block open-credit moves)
     let coreqNote = '';
     if (node.primary.corequisites?.length) {
       for (const crq of node.primary.corequisites) {
         const cid = codeToNodeId.get(canon(crq));
         const cn = cid ? nodeById.get(cid) : null;
-        if (cn && cn.semester !== node.semester) {
+        if (cn && cn.semester !== 0 && cn.semester !== node.semester) {
           coreqNote = ` (Note: coreq ${crq} is in Sem ${cn.semester})`;
           break;
         }
       }
     }
 
-    const extra = cascaded > 0 ? ` · shifted ${cascaded} dependent course${cascaded === 1 ? '' : 's'} forward` : '';
-    showToast(`Moved ${node.labelCode}: Sem ${prevSem} → Sem ${targetSem} (${semCredits(targetSem)}/${MAX_CREDITS_PER_SEM} cr)${extra}${coreqNote}`, coreqNote ? 'warn' : 'ok');
+    const overCapSems: number[] = [];
+    for (let s = 1; s <= 12; s++) {
+      if (semCredits(s) > MAX_CREDITS_PER_SEM + 1e-6) overCapSems.push(s);
+    }
 
-    if (!drawer.hidden && selectedNodeId === nodeId && !node.isChoice) {
+    const extra = cascaded > 0 ? ` · shifted ${cascaded} dependent course${cascaded === 1 ? '' : 's'} forward` : '';
+    const capWarn = overCapSems.length ? ` (check ${overCapSems.map((s) => `S${s}`).join(', ')} >14 cr)` : '';
+    const fromLabel = prevSem === 0 ? 'Removed' : `Sem ${prevSem}`;
+    showToast(`Moved ${node.labelCode}: ${fromLabel} → Sem ${targetSem} (${semCredits(targetSem)}/${MAX_CREDITS_PER_SEM} cr)${extra}${coreqNote}${capWarn}`, (coreqNote || capWarn) ? 'warn' : 'ok');
+
+    // Refresh open drawer for BOTH single courses and choice groups
+    if (!drawer.hidden && selectedNodeId === nodeId) {
       renderMap();
-      openCourseDetail(node.primary, node.id);
+      if (node.isChoice) openDrawer(node);
+      else openCourseDetail(node.primary, node.id);
     } else {
       renderMap();
     }
     return true;
   }
 
-  function earnedCredits(): number {
+  function earnedCredits(excludeCode?: string): number {
     let total = 0;
     const countedGroups = new Set<string>();
     for (const code of completed) {
+      if (excludeCode && code === excludeCode) continue;
       const c = byCode.get(code);
       if (!c) continue;
       if (c.choiceGroup) {
@@ -405,6 +473,108 @@ if (payloadEl) {
       }
     }
     return Math.round(total * 10) / 10;
+  }
+
+  function getMissingRequirements(c: Course): { ok: boolean; missing: string[]; summary: string } {
+    const missing: string[] = [];
+    if (eng102Waived && c.code === 'ENG 102') {
+      return { ok: false, missing: ['Waived via admission test'], summary: 'Waived via admission test' };
+    }
+    for (const grp of c.prerequisites || []) {
+      if (!grp.some((req) => isCourseDone(req))) {
+        missing.push(grp.length > 1 ? `one of ${grp.join(' or ')}` : grp[0]);
+      }
+    }
+    if (c.creditsRequired) {
+      const crWithoutSelf = earnedCredits(c.code);
+      if (crWithoutSelf < c.creditsRequired) {
+        missing.push(`${c.creditsRequired}+ completed credits (have ${crWithoutSelf} cr)`);
+      }
+    }
+    return {
+      ok: missing.length === 0,
+      missing,
+      summary: missing.join(' and ')
+    };
+  }
+
+  // Ensures no impossible completion state can ever persist (single selection per choiceGroup + prereqs + credit milestones)
+  function pruneInvalidCompletions(): string[] {
+    const removed: string[] = [];
+
+    // 1. Keep at most one course per choiceGroup
+    const seenGroup = new Set<string>();
+    for (const code of [...completed]) {
+      const c = byCode.get(code);
+      if (!c || (eng102Waived && c.code === 'ENG 102')) {
+        completed.delete(code);
+        removed.push(code);
+        continue;
+      }
+      if (c.choiceGroup) {
+        if (seenGroup.has(c.choiceGroup)) {
+          completed.delete(code);
+          removed.push(code);
+        } else {
+          seenGroup.add(c.choiceGroup);
+        }
+      }
+    }
+
+    // 2. Repeatedly remove any completed course missing prerequisites or credit milestones
+    for (let pass = 0; pass < 20; pass++) {
+      let changed = false;
+      for (const code of [...completed]) {
+        const c = byCode.get(code);
+        if (!c) continue;
+        if (!getMissingRequirements(c).ok) {
+          completed.delete(code);
+          removed.push(code);
+          changed = true;
+        }
+      }
+      if (!changed) break;
+    }
+
+    if (removed.length) saveCompleted();
+    return removed;
+  }
+
+  function tryMarkCourseComplete(c: Course, quiet = false): boolean {
+    if (completed.has(c.code)) return true;
+    const req = getMissingRequirements(c);
+    if (!req.ok) {
+      if (!quiet) showToast(`Cannot complete ${c.code} yet — need ${req.summary} first.`, 'warn');
+      return false;
+    }
+    // Enforce single option per choiceGroup
+    if (c.choiceGroup) {
+      for (const other of [...completed]) {
+        const oc = byCode.get(other);
+        if (oc?.choiceGroup === c.choiceGroup && other !== c.code) {
+          completed.delete(other);
+        }
+      }
+    }
+    completed.add(c.code);
+    saveCompleted();
+    if (!quiet) showToast(`✓ ${c.code} marked completed!`, 'ok');
+    return true;
+  }
+
+  function unmarkCourseWithCascade(c: Course, quiet = false): string[] {
+    if (!completed.has(c.code)) return [];
+    completed.delete(c.code);
+    const cascaded = pruneInvalidCompletions();
+    saveCompleted();
+    if (!quiet) {
+      if (cascaded.length) {
+        showToast(`Unmarked ${c.code} (also unmarked ${cascaded.join(', ')} because prerequisites/credits no longer met)`, 'warn');
+      } else {
+        showToast(`${c.code} marked not completed`);
+      }
+    }
+    return cascaded;
   }
 
   function isNodeEligible(node: RenderNode, crDone: number): boolean {
@@ -431,24 +601,44 @@ if (payloadEl) {
   }
 
   function computeDownstreamLayers(startNodeId: string): RenderNode[][] {
-    const dist = new Map<string, number>();
-    dist.set(startNodeId, 0);
-    const queue: string[] = [startNodeId];
-    while (queue.length) {
-      const cur = queue.shift()!;
-      const d = dist.get(cur)!;
+    // Find all reachable downstream nodes (skip hidden/unscheduled nodes so Step-by-Step never shows "Sem 0")
+    const reachable = new Set<string>();
+    const stack = [startNodeId];
+    while (stack.length) {
+      const cur = stack.pop()!;
       for (const nxt of childrenOf.get(cur) || []) {
-        if (!dist.has(nxt)) {
-          dist.set(nxt, d + 1);
-          queue.push(nxt);
-        }
+        const n = nodeById.get(nxt);
+        if (!n || isNodeHidden(n) || n.semester === 0 || reachable.has(nxt)) continue;
+        reachable.add(nxt);
+        stack.push(nxt);
       }
     }
+
+    // Longest-path relaxation so every prerequisite sits strictly left of its dependents
+    const dist = new Map<string, number>();
+    dist.set(startNodeId, 0);
+    for (const id of reachable) dist.set(id, 1);
+
+    for (let pass = 0; pass < reachable.size + 2; pass++) {
+      let changed = false;
+      for (const fromId of [startNodeId, ...reachable]) {
+        const baseD = dist.get(fromId) || 0;
+        for (const toId of childrenOf.get(fromId) || []) {
+          if (!reachable.has(toId)) continue;
+          if ((dist.get(toId) || 0) < baseD + 1) {
+            dist.set(toId, baseD + 1);
+            changed = true;
+          }
+        }
+      }
+      if (!changed) break;
+    }
+
     const layers: RenderNode[][] = [];
-    for (const [id, d] of dist) {
-      if (d === 0) continue;
+    for (const id of reachable) {
+      const d = dist.get(id) || 1;
       const n = nodeById.get(id);
-      if (!n || isNodeHidden(n)) continue;
+      if (!n) continue;
       while (layers.length < d) layers.push([]);
       layers[d - 1].push(n);
     }
@@ -461,8 +651,9 @@ if (payloadEl) {
   function appendArrowMarkers(svgEl: SVGSVGElement, prefix: string) {
     const cs = getComputedStyle(document.documentElement);
     const idleColor = cs.getPropertyValue('--arrow-idle').trim() || '#7E93B4';
-    const upColor = cs.getPropertyValue('--arrow-upstream').trim() || '#D97706';
+    const upColor = cs.getPropertyValue('--arrow-upstream').trim() || '#B42318';
     const downColor = cs.getPropertyValue('--arrow-active').trim() || '#097DB2';
+    const doneColor = cs.getPropertyValue('--arrow-done').trim() || '#109464';
 
     const defs = document.createElementNS(SVG_NS, 'defs');
     const makeMarker = (id: string, color: string, size: number) => {
@@ -485,7 +676,8 @@ if (payloadEl) {
     defs.append(
       makeMarker('idle', idleColor, 7),
       makeMarker('up', upColor, 9),
-      makeMarker('down', downColor, 9)
+      makeMarker('down', downColor, 9),
+      makeMarker('done', doneColor, 8.5)
     );
     svgEl.appendChild(defs);
   }
@@ -498,7 +690,7 @@ if (payloadEl) {
   const trailsGrid = document.getElementById('trailsGrid')!;
   const unverifiedList = document.getElementById('unverifiedList')!;
   const searchInput = document.getElementById('courseSearch') as HTMLInputElement;
-  const filterChips = document.querySelectorAll<HTMLButtonElement>('#filterChips .chip');
+  const filterChips = document.querySelectorAll<HTMLButtonElement>('#filterChips .chip[data-filter]');
   const viewToggleBtn = document.getElementById('viewToggleBtn')!;
   const resetProgressBtn = document.getElementById('resetProgressBtn')!;
   const zoomControls = document.getElementById('zoomControls')!;
@@ -549,10 +741,32 @@ if (payloadEl) {
   const semPlanLockedGrid = document.getElementById('semPlanLockedGrid')!;
   const semPlanImpactNote = document.getElementById('semPlanImpactNote')!;
   const semPlanDoneBtn = document.getElementById('semPlanDoneBtn')!;
+  const unscheduledBar = document.getElementById('unscheduledBar')!;
+  const unscheduledChips = document.getElementById('unscheduledChips')!;
   const waiveEng102Chk = document.getElementById('waiveEng102Chk') as HTMLInputElement;
+  const waiveEng102QuickBtn = document.getElementById('waiveEng102QuickBtn') as HTMLButtonElement | null;
+  const moreToolsBtn = document.getElementById('moreToolsBtn');
+  const moreToolsPanel = document.getElementById('moreToolsPanel');
+  const quickFitBtn = document.getElementById('quickFitBtn');
   const toastEl = document.getElementById('mapToast')!;
 
-  waiveEng102Chk.checked = eng102Waived;
+  function syncWaiverControls() {
+    waiveEng102Chk.checked = eng102Waived;
+    if (waiveEng102QuickBtn) {
+      waiveEng102QuickBtn.classList.toggle('is-active', eng102Waived);
+      waiveEng102QuickBtn.setAttribute('aria-pressed', String(eng102Waived));
+      waiveEng102QuickBtn.textContent = eng102Waived ? '✓ ENG 102 Waived' : 'ENG 102 Waived?';
+    }
+  }
+  syncWaiverControls();
+
+  moreToolsBtn?.addEventListener('click', () => {
+    if (!moreToolsPanel) return;
+    const open = moreToolsPanel.hidden;
+    moreToolsPanel.hidden = !open;
+    moreToolsBtn.setAttribute('aria-expanded', String(open));
+    moreToolsBtn.textContent = open ? 'Less ▴' : 'More ▾';
+  });
 
   let activeFilter = 'all';
   let searchQuery = '';
@@ -607,13 +821,9 @@ if (payloadEl) {
       return;
     }
     if (completed.has(c.code)) {
-      completed.delete(c.code);
-      saveCompleted();
-      showToast(`${c.code} marked not completed`);
+      unmarkCourseWithCascade(c);
     } else {
-      completed.add(c.code);
-      saveCompleted();
-      showToast(`✓ ${c.code} marked completed!`, 'ok');
+      if (!tryMarkCourseComplete(c)) return;
     }
     renderMap();
     renderTrailsAndUnverified();
@@ -688,6 +898,13 @@ if (payloadEl) {
     const sel = document.createElement('select');
     sel.className = compact ? 'sem-move-select' : 'select';
     sel.setAttribute('aria-label', `Move ${node.labelCode} to semester`);
+
+    const unschedOpt = document.createElement('option');
+    unschedOpt.value = '0';
+    unschedOpt.textContent = compact ? 'Remove (later)' : 'Removed / Take Later';
+    if (node.semester === 0) unschedOpt.selected = true;
+    sel.appendChild(unschedOpt);
+
     for (let s = 1; s <= 12; s++) {
       const opt = document.createElement('option');
       opt.value = String(s);
@@ -707,7 +924,7 @@ if (payloadEl) {
     }
     sel.addEventListener('change', () => {
       const next = parseInt(sel.value, 10);
-      if (next >= 1 && next <= 12 && next !== node.semester) {
+      if (next >= 0 && next <= 12 && next !== node.semester) {
         moveNodeToSemester(node.id, next);
       }
     });
@@ -791,11 +1008,13 @@ if (payloadEl) {
     if (enableDrag) {
       btn.draggable = true;
       btn.addEventListener('dragstart', (e) => {
+        hoveredNodeId = null;
+        applySpotlightClasses();
+        drawArrows();
         draggingNodeId = node.id;
         btn.classList.add('is-dragging');
         e.dataTransfer?.setData('text/plain', node.id);
         if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
-        // Highlight valid vs blocked destination lanes
         stage.querySelectorAll<HTMLElement>('.sem-lane').forEach((lane) => {
           const targetSem = parseInt(lane.dataset.sem || '0', 10);
           if (!targetSem || targetSem === node.semester) return;
@@ -806,6 +1025,7 @@ if (payloadEl) {
       });
       btn.addEventListener('dragend', () => {
         draggingNodeId = null;
+        hoveredNodeId = null;
         btn.classList.remove('is-dragging');
         stage.querySelectorAll<HTMLElement>('.sem-lane').forEach((lane) => {
           lane.classList.remove('is-drop-valid', 'is-drop-blocked', 'is-drop-over');
@@ -899,6 +1119,7 @@ if (payloadEl) {
     const upSet = focusId ? parentsOf.get(focusId) : null;
 
     const idleEdges: SVGPathElement[] = [];
+    const doneEdges: SVGPathElement[] = [];
     const activeEdges: SVGPathElement[] = [];
     let idx = 0;
 
@@ -908,24 +1129,36 @@ if (payloadEl) {
       for (const fromId of pIds) {
         const a = pos.get(fromId);
         if (!a) continue;
+        const fromNode = nodeById.get(fromId);
+        const fromDone = Boolean(fromNode && (isNodeCompleted(fromNode) || isNodeHidden(fromNode)));
         const path = document.createElementNS(SVG_NS, 'path');
         path.setAttribute('d', buildEdgePath(a, b, Math.abs(b.sem - a.sem), idx++));
         path.classList.add('flow-edge');
 
         if (focusId) {
           if (toId === focusId && upSet?.has(fromId)) {
-            path.classList.add('is-upstream');
-            path.setAttribute('marker-end', 'url(#ft-up)');
+            // Already-completed prerequisite arrow stays accomplishing green; missing prerequisite shows red
+            if (fromDone) {
+              path.classList.add('is-done-edge');
+              path.setAttribute('marker-end', 'url(#ft-done)');
+            } else {
+              path.classList.add('is-upstream');
+              path.setAttribute('marker-end', 'url(#ft-up)');
+            }
             activeEdges.push(path);
           } else if ((fromId === focusId || downSet?.has(fromId)) && downSet?.has(toId)) {
-            path.classList.add('is-downstream');
-            path.setAttribute('marker-end', 'url(#ft-down)');
+            path.classList.add(fromDone ? 'is-done-edge' : 'is-downstream');
+            path.setAttribute('marker-end', fromDone ? 'url(#ft-done)' : 'url(#ft-down)');
             activeEdges.push(path);
           } else {
             path.classList.add('is-dim');
             path.setAttribute('marker-end', 'url(#ft-idle)');
             idleEdges.push(path);
           }
+        } else if (fromDone) {
+          path.classList.add('is-done-edge');
+          path.setAttribute('marker-end', 'url(#ft-done)');
+          doneEdges.push(path);
         } else {
           path.setAttribute('marker-end', 'url(#ft-idle)');
           idleEdges.push(path);
@@ -934,6 +1167,7 @@ if (payloadEl) {
     }
 
     for (const p of idleEdges) svg.appendChild(p);
+    for (const p of doneEdges) svg.appendChild(p);
     for (const p of activeEdges) svg.appendChild(p);
   }
 
@@ -947,8 +1181,8 @@ if (payloadEl) {
     semPlanSummaryTitle.textContent = `Semester ${activePlanSem}: ${activeNodes.length} course${activeNodes.length === 1 ? '' : 's'} · ${cr} / ${MAX_CREDITS_PER_SEM} cr` + (eng102Waived ? ' (ENG 102 waived)' : '');
     semPlanMarkDoneBtn.textContent = `Mark Sem ${activePlanSem} Done`;
     semPlanCustomTag.hidden = !custom;
-    semPlanResetBtn.hidden = !custom;
-    waiveEng102Chk.checked = eng102Waived;
+    semPlanResetBtn.hidden = false;
+    syncWaiverControls();
 
     // Semester selector pills (1..12)
     semPickerRow.replaceChildren();
@@ -984,7 +1218,9 @@ if (payloadEl) {
     }
 
     // Left column: courses currently in activePlanSem
-    semPlanChosenLabel.textContent = `Courses in Semester ${activePlanSem}`;
+    semPlanChosenLabel.textContent = activePlanSem === 1
+      ? 'Recommended Courses in Semester 1 (click × to remove)'
+      : `Courses in Semester ${activePlanSem} (click × to remove)`;
     semPlanChosenGrid.replaceChildren();
     if (!activeNodes.length) {
       const emp = document.createElement('div');
@@ -1005,16 +1241,57 @@ if (payloadEl) {
         title.textContent = n.labelTitle;
         left.append(code, title);
 
+        // Warn inline if a credit milestone is no longer satisfied by earlier semesters
+        if (n.creditsRequired) {
+          const priorCr = priorScheduledCredits(activePlanSem, n.id);
+          if (priorCr < n.creditsRequired) {
+            const cw = document.createElement('span');
+            cw.style.cssText = 'font-size:0.7rem; color:var(--warn); font-weight:600;';
+            cw.textContent = `⚠ Needs ${n.creditsRequired}+ cr before Sem ${activePlanSem} (${priorCr} cr scheduled)`;
+            left.appendChild(cw);
+          }
+        }
+
+        // Warn inline if a prerequisite is removed/unscheduled or later than activePlanSem
+        for (const grp of n.prereqs) {
+          const okGrp = grp.some((req) => {
+            const key = canon(req);
+            if (eng102Waived && key === 'ENG 102') return true;
+            const pid = codeToNodeId.get(key);
+            if (!pid) return isCourseDone(req);
+            const p = nodeById.get(pid);
+            if (!p || isNodeHidden(p)) return true;
+            if (p.semester === 0) return isNodeCompleted(p);
+            return p.semester < activePlanSem;
+          });
+          if (!okGrp) {
+            const w = document.createElement('span');
+            w.style.cssText = 'font-size:0.7rem; color:var(--warn); font-weight:600;';
+            const pLabel = grp.length > 1 ? grp.join(' or ') : grp[0];
+            w.textContent = `⚠ Needs ${pLabel} in an earlier sem`;
+            left.appendChild(w);
+            break;
+          }
+        }
+
         const ctrls = document.createElement('div');
         ctrls.className = 'sem-move-controls';
         ctrls.appendChild(makeMoveSelect(n, true));
+        const rmBtn = document.createElement('button');
+        rmBtn.type = 'button';
+        rmBtn.className = 'sem-remove-btn';
+        rmBtn.textContent = '×';
+        rmBtn.title = `Remove ${n.labelCode} from Semester ${activePlanSem} (take later)`;
+        rmBtn.setAttribute('aria-label', `Remove ${n.labelCode} from Semester ${activePlanSem}`);
+        rmBtn.addEventListener('click', () => unscheduleNode(n.id));
+        ctrls.appendChild(rmBtn);
         row.append(left, ctrls);
         semPlanChosenGrid.appendChild(row);
       }
     }
 
     // Right column: courses NOT in activePlanSem, split into addable vs locked
-    semPlanPoolLabel.textContent = `Available to Move into Semester ${activePlanSem}`;
+    semPlanPoolLabel.textContent = `Available to Add to Semester ${activePlanSem}`;
     semPlanPoolGrid.replaceChildren();
     semPlanLockedGrid.replaceChildren();
 
@@ -1028,8 +1305,18 @@ if (payloadEl) {
       else locked.push({ node: n, reason: chk.reason || 'Prerequisite not met' });
     }
 
-    addable.sort((a, b) => Number(b.ok) - Number(a.ok) || a.node.semester - b.node.semester || a.node.labelCode.localeCompare(b.node.labelCode));
-    locked.sort((a, b) => a.node.semester - b.node.semester || a.node.labelCode.localeCompare(b.node.labelCode));
+    // Show removed/unscheduled courses FIRST so users can immediately add them back to any valid semester
+    addable.sort((a, b) =>
+      Number(b.node.semester === 0) - Number(a.node.semester === 0) ||
+      Number(b.ok) - Number(a.ok) ||
+      a.node.semester - b.node.semester ||
+      a.node.labelCode.localeCompare(b.node.labelCode)
+    );
+    locked.sort((a, b) =>
+      Number(b.node.semester === 0) - Number(a.node.semester === 0) ||
+      a.node.semester - b.node.semester ||
+      a.node.labelCode.localeCompare(b.node.labelCode)
+    );
 
     if (!addable.length) {
       const emp = document.createElement('div');
@@ -1039,15 +1326,16 @@ if (payloadEl) {
     } else {
       for (const item of addable) {
         const n = item.node;
+        const isUnsched = n.semester === 0;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'sem1-item';
+        btn.className = 'sem1-item' + (isUnsched ? ' is-unscheduled' : '');
         btn.disabled = !item.ok;
         const left = document.createElement('span');
         left.className = 'sem1-item-left';
         const code = document.createElement('span');
         code.className = 'sem1-item-code';
-        code.textContent = `${n.labelCode} (from Sem ${n.semester})`;
+        code.textContent = isUnsched ? `${n.labelCode} (Removed — add back)` : `${n.labelCode} (from Sem ${n.semester})`;
         const title = document.createElement('span');
         title.className = 'sem1-item-title';
         title.textContent = n.labelTitle;
@@ -1074,7 +1362,9 @@ if (payloadEl) {
         left.className = 'sem1-item-left';
         const code = document.createElement('span');
         code.className = 'sem1-item-code';
-        code.textContent = `${item.node.labelCode} (Sem ${item.node.semester})`;
+        code.textContent = item.node.semester === 0
+          ? `${item.node.labelCode} (Removed)`
+          : `${item.node.labelCode} (Sem ${item.node.semester})`;
         const reason = document.createElement('span');
         reason.className = 'sem1-item-title';
         reason.textContent = item.reason;
@@ -1086,10 +1376,28 @@ if (payloadEl) {
       semPlanLockedWrap.hidden = true;
     }
 
+    // Show Removed / Take Later tray whenever any course is unscheduled
+    const unschedNodes = [...nodeById.values()].filter((n) => !isNodeHidden(n) && n.semester === 0);
+    unscheduledChips.replaceChildren();
+    if (unschedNodes.length) {
+      unscheduledBar.hidden = false;
+      for (const n of unschedNodes) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip';
+        chip.textContent = `${n.labelCode} (${n.credits} cr) + Add`;
+        chip.title = `Add ${n.labelCode} to Semester ${activePlanSem}`;
+        chip.addEventListener('click', () => moveNodeToSemester(n.id, activePlanSem));
+        unscheduledChips.appendChild(chip);
+      }
+    } else {
+      unscheduledBar.hidden = true;
+    }
+
     const movedCount = Object.keys(customSemOf).length;
     semPlanImpactNote.textContent = movedCount > 0 || eng102Waived
-      ? `Custom plan active (${movedCount} moved course${movedCount === 1 ? '' : 's'}${eng102Waived ? ', ENG 102 waived' : ''}) — prerequisite order automatically enforced.`
-      : 'Showing official default NSU BS-EEE semester layout. Double-click any card on the map to mark it completed.';
+      ? `Custom plan active (${movedCount} moved/removed${eng102Waived ? ', ENG 102 waived' : ''}) — prerequisite order automatically enforced.`
+      : 'Recommended courses are pre-loaded. Click × to remove any course you want to take later, or add courses from the right.';
   }
 
   // ---------- STEP-BY-STEP EXPLORER ----------
@@ -1299,9 +1607,19 @@ if (payloadEl) {
         const dx = Math.max(20, (b.xL - a.xR) * 0.5);
         path.setAttribute('d', `M ${a.xR} ${a.yM} C ${a.xR + dx} ${a.yM}, ${b.xL - dx} ${b.yM}, ${b.xL - 1} ${b.yM}`);
         path.classList.add('flow-edge');
+        const fromNode = nodeById.get(fromId);
+        const fromDone = Boolean(fromNode && (isNodeCompleted(fromNode) || isNodeHidden(fromNode)));
         if (toId === focusId && upSet.has(fromId)) {
-          path.classList.add('is-upstream');
-          path.setAttribute('marker-end', 'url(#st-up)');
+          if (fromDone) {
+            path.classList.add('is-done-edge');
+            path.setAttribute('marker-end', 'url(#st-done)');
+          } else {
+            path.classList.add('is-upstream');
+            path.setAttribute('marker-end', 'url(#st-up)');
+          }
+        } else if (fromDone) {
+          path.classList.add('is-done-edge');
+          path.setAttribute('marker-end', 'url(#st-done)');
         } else {
           path.classList.add('is-downstream');
           path.setAttribute('marker-end', 'url(#st-down)');
@@ -1471,6 +1789,7 @@ if (payloadEl) {
 
     stepExplorer.hidden = !isStep;
     zoomControls.hidden = isStep || forceListView;
+    if (quickFitBtn) quickFitBtn.hidden = isStep || forceListView;
     viewToggleBtn.hidden = isStep;
 
     if (isStep) {
@@ -1503,16 +1822,21 @@ if (payloadEl) {
       lane.dataset.sem = String(s);
 
       lane.addEventListener('dragover', (e) => {
-        if (!draggingNodeId) return;
+        if (!draggingNodeId || lane.classList.contains('is-drop-blocked')) return;
         e.preventDefault();
         lane.classList.add('is-drop-over');
       });
-      lane.addEventListener('dragleave', () => lane.classList.remove('is-drop-over'));
+      lane.addEventListener('dragleave', (e) => {
+        if (!lane.contains(e.relatedTarget as Node | null)) {
+          lane.classList.remove('is-drop-over');
+        }
+      });
       lane.addEventListener('drop', (e) => {
         e.preventDefault();
         lane.classList.remove('is-drop-over');
         const id = e.dataTransfer?.getData('text/plain') || draggingNodeId;
         draggingNodeId = null;
+        hoveredNodeId = null;
         if (id) moveNodeToSemester(id, s);
       });
 
@@ -1528,7 +1852,8 @@ if (payloadEl) {
         activePlanSem = s;
         setPlanPanelOpen(true);
         renderSemesterPlanner();
-        semPlanPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        semPlanPanel.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
       });
 
       const hTxt = document.createElement('span');
@@ -1661,24 +1986,20 @@ if (payloadEl) {
     parent.appendChild(row);
   }
 
-  function appendCourseFlags(container: HTMLElement, c: Course) {
-    const hasUnv = ['title', 'credits', 'lab', 'semester', 'category', 'prerequisiteRule'].some((k) =>
-      String((c as unknown as Record<string, unknown>)[k] ?? '').includes('UNVERIFIED')
-    );
-    if (c.pdfWebDiscrepancy) {
-      const warn = document.createElement('div');
-      warn.className = 'warn-box';
-      const b = document.createElement('strong');
-      b.textContent = 'PDF vs. Web Discrepancy: ';
-      warn.append(b, c.pdfWebDiscrepancy);
-      container.appendChild(warn);
-    }
-    if (hasUnv) {
-      const warn = document.createElement('div');
-      warn.className = 'warn-box';
-      warn.textContent = 'Contains UNVERIFIED fields — double-check with NSU ECE advising or RDS before finalizing your plan.';
-      container.appendChild(warn);
-    }
+  function cleanCourseTitle(c: Course): string {
+    return /^UNVERIFIED\b/i.test(c.title) ? '' : c.title;
+  }
+
+  function appendCourseFlags(_container: HTMLElement, _c: Course) {
+    // Discrepancy and UNVERIFIED verbose notices intentionally kept out of the minimal course side panel.
+  }
+
+  function formatPrereqShort(c: Course): string {
+    const groups = c.prerequisites || [];
+    if (!groups.length && !c.creditsRequired) return 'None';
+    const parts = groups.map((g) => (g.length > 1 ? `(${g.join(' or ')})` : g[0]));
+    if (c.creditsRequired) parts.push(`${c.creditsRequired}+ cr`);
+    return parts.join(' & ');
   }
 
   function appendDrawerQuickActions(container: HTMLElement, nodeId: string | null) {
@@ -1686,163 +2007,161 @@ if (payloadEl) {
     const node = nodeById.get(nodeId);
     if (!node || isNodeHidden(node)) return;
 
-    const row = document.createElement('div');
-    row.style.cssText = 'display:flex; flex-wrap:wrap; gap:0.5rem;';
-    const stepBtn = document.createElement('button');
-    stepBtn.type = 'button';
-    stepBtn.className = 'btn btn-primary btn-sm';
-    stepBtn.textContent = 'Explore Step-by-Step →';
-    stepBtn.addEventListener('click', () => {
-      drawer.hidden = true;
-      selectedNodeId = null;
-      startStepCourse(nodeId, true);
-    });
-    row.appendChild(stepBtn);
-
-    if (viewMode === 'step') {
-      const fullBtn = document.createElement('button');
-      fullBtn.type = 'button';
-      fullBtn.className = 'btn btn-sm';
-      fullBtn.textContent = 'Show in Full Tree';
-      fullBtn.addEventListener('click', () => {
-        viewMode = 'full';
-        forceListView = false;
-        selectedNodeId = nodeId;
-        renderMap();
-      });
-      row.appendChild(fullBtn);
-    }
-    container.appendChild(row);
-
-    // Move to any valid semester dropdown (mobile-friendly!)
     const moveSec = document.createElement('div');
     moveSec.className = 'drawer-section';
     const h = document.createElement('h4');
-    h.textContent = 'Move to Semester (Open Credit · Max 14 cr)';
+    h.textContent = 'Semester';
     moveSec.append(h, makeMoveSelect(node, false));
     container.appendChild(moveSec);
+  }
+
+  function appendDrawerFooter(container: HTMLElement, nodeId: string | null) {
+    const foot = document.createElement('div');
+    foot.style.cssText = 'display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-top:auto; padding-top:0.85rem; border-top:1px solid var(--border);';
+
+    const left = document.createElement('div');
+    left.style.cssText = 'display:flex; flex-wrap:wrap; gap:0.45rem;';
+    if (nodeId) {
+      const stepBtn = document.createElement('button');
+      stepBtn.type = 'button';
+      stepBtn.className = 'btn btn-primary btn-sm';
+      stepBtn.textContent = 'Step-by-Step →';
+      stepBtn.addEventListener('click', () => {
+        drawer.hidden = true;
+        selectedNodeId = null;
+        startStepCourse(nodeId, true);
+      });
+      left.appendChild(stepBtn);
+
+      if (viewMode === 'step') {
+        const fullBtn = document.createElement('button');
+        fullBtn.type = 'button';
+        fullBtn.className = 'btn btn-sm';
+        fullBtn.textContent = 'Full Tree';
+        fullBtn.addEventListener('click', () => {
+          drawer.hidden = true;
+          viewMode = 'full';
+          forceListView = false;
+          selectedNodeId = nodeId;
+          renderMap();
+        });
+        left.appendChild(fullBtn);
+      }
+    }
+    foot.appendChild(left);
+
+    if (reportOutdatedUrl) {
+      const a = document.createElement('a');
+      a.href = reportOutdatedUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.style.cssText = 'font-size:0.78rem; color:var(--text-muted);';
+      a.textContent = 'Report issue';
+      foot.appendChild(a);
+    }
+
+    if (foot.children.length) container.appendChild(foot);
   }
 
   function openCourseDetail(c: Course, nodeId: string | null) {
     selectedNodeId = nodeId;
     drawerCode.textContent = c.category + (c.trail ? ` · ${c.trail}` : '');
-    drawerTitle.textContent = `${c.code}: ${c.title}`;
+    const tClean = cleanCourseTitle(c);
+    drawerTitle.textContent = tClean ? `${c.code}: ${tClean}` : c.code;
     drawerContent.replaceChildren();
 
-    appendDrawerQuickActions(drawerContent, nodeId);
+    // Compact stat pills (only show relevant ones)
+    const pills = document.createElement('div');
+    pills.className = 'chip-row';
+    const addPill = (txt: string, cls = 'badge') => {
+      const b = document.createElement('span');
+      b.className = cls;
+      b.textContent = txt;
+      pills.appendChild(b);
+    };
+    addPill(`${c.credits} cr`, 'badge badge-accent');
+    if (c.lab === 'yes') addPill('Lab');
+    if (c.creditsRequired) addPill(`${c.creditsRequired}+ cr req`);
+    if (c.corequisites?.length) addPill(`Coreq: ${c.corequisites.join(', ')}`);
+    if (!nodeId && c.semester === null) addPill('Elective');
+    drawerContent.appendChild(pills);
 
+    // Completion toggle (enforces prereqs & credit milestones)
+    const isDone = completed.has(c.code);
+    const reqCheck = getMissingRequirements(c);
     const chkLabel = document.createElement('label');
     chkLabel.className = 'card';
-    chkLabel.style.cssText = 'display:flex; align-items:center; gap:0.65rem; padding:0.75rem 0.9rem; cursor:pointer;';
+    chkLabel.style.cssText = 'display:flex; align-items:center; gap:0.65rem; padding:0.7rem 0.9rem;' + (!isDone && !reqCheck.ok ? ' opacity:0.7; cursor:not-allowed;' : ' cursor:pointer;');
     const chk = document.createElement('input');
     chk.type = 'checkbox';
-    chk.checked = completed.has(c.code);
+    chk.checked = isDone;
+    chk.disabled = !isDone && !reqCheck.ok;
     chk.addEventListener('change', () => {
-      if (chk.checked) completed.add(c.code);
-      else completed.delete(c.code);
-      saveCompleted();
+      if (chk.checked) {
+        if (!tryMarkCourseComplete(c)) {
+          chk.checked = false;
+          return;
+        }
+      } else {
+        unmarkCourseWithCascade(c);
+      }
       renderMap();
       renderTrailsAndUnverified();
+      openCourseDetail(c, nodeId);
     });
     const chkTxt = document.createElement('strong');
-    chkTxt.textContent = 'Mark this course as completed (or double-click card)';
+    chkTxt.style.fontSize = '0.9rem';
+    chkTxt.textContent = !isDone && !reqCheck.ok
+      ? `Locked — need ${reqCheck.summary} first`
+      : (isDone ? 'Completed' : 'Mark as completed');
     chkLabel.append(chk, chkTxt);
     drawerContent.appendChild(chkLabel);
 
-    const metaBox = document.createElement('div');
-    const plannedNode = nodeId ? nodeById.get(nodeId) : null;
-    appendMetaRow(metaBox, 'Credits', String(c.credits));
-    appendMetaRow(metaBox, 'Lab', String(c.lab));
-    appendMetaRow(
-      metaBox,
-      'Planned Semester',
-      plannedNode ? `Sem ${plannedNode.semester}` + (plannedNode.semester !== plannedNode.baseSemester ? ` (default: Sem ${plannedNode.baseSemester})` : '') : (c.semester === null ? 'Elective (Sem 11–12 slot)' : String(c.semester))
-    );
-    appendMetaRow(metaBox, 'Prerequisite Rule', c.prerequisiteRule || 'None');
-    if (c.corequisites?.length) appendMetaRow(metaBox, 'Corequisites', c.corequisites.join(', '));
-    if (c.creditsRequired) appendMetaRow(metaBox, 'Credit Milestone', `${c.creditsRequired} credits completed`);
-    if (c.aliases?.length) appendMetaRow(metaBox, 'Aliases', c.aliases.join(', '));
-    drawerContent.appendChild(metaBox);
+    // Clean Semester move dropdown
+    appendDrawerQuickActions(drawerContent, nodeId);
 
-    if (nodeId) {
-      const node = nodeById.get(nodeId);
-      const crDone = earnedCredits();
-      if (node && !isNodeCompleted(node) && !isNodeEligible(node, crDone)) {
-        const missing: string[] = [];
-        if (node.creditsRequired && crDone < node.creditsRequired) {
-          missing.push(`${Math.round((node.creditsRequired - crDone) * 10) / 10} more credits (need ${node.creditsRequired} cr)`);
-        }
-        for (const grp of node.prereqs) {
-          if (!grp.some((req) => isCourseDone(req))) {
-            missing.push(grp.length > 1 ? `One of: ${grp.join(' or ')}` : grp[0]);
-          }
-        }
-        if (missing.length) {
-          const sec = document.createElement('div');
-          sec.className = 'drawer-section';
-          const h = document.createElement('h4');
-          h.textContent = 'Still Needed Before Taking This Course';
-          const box = document.createElement('div');
-          box.className = 'warn-box';
-          box.textContent = missing.join(' · ');
-          sec.append(h, box);
-          drawerContent.appendChild(sec);
-        }
-      }
+    // Essential prereqs (red = required before taking) / unlocks (green = opens next)
+    const prereqShort = formatPrereqShort(c);
+    if (prereqShort !== 'None') {
+      const reqBox = document.createElement('div');
+      reqBox.className = 'impact-box';
+      const lead = document.createElement('strong');
+      lead.textContent = 'Requires: ';
+      reqBox.append(lead, prereqShort);
+      drawerContent.appendChild(reqBox);
+    } else {
+      const metaBox = document.createElement('div');
+      appendMetaRow(metaBox, 'Requires', 'None');
+      drawerContent.appendChild(metaBox);
     }
 
-    appendCourseFlags(drawerContent, c);
+    if (c.aliases?.length) {
+      const aliasBox = document.createElement('div');
+      appendMetaRow(aliasBox, 'Also listed as', c.aliases.join(', '));
+      drawerContent.appendChild(aliasBox);
+    }
 
     if (nodeId) {
       const impactIds = downstreamImpact(nodeId);
-      const sec = document.createElement('div');
-      sec.className = 'drawer-section';
-      const h = document.createElement('h4');
-      h.textContent = 'What if I drop or delay this course?';
-      sec.appendChild(h);
-      if (impactIds.length === 0) {
-        const p = document.createElement('p');
-        p.style.cssText = 'margin:0; font-size:0.86rem; color:var(--text-muted);';
-        p.textContent = 'No mapped downstream courses directly depend on this course.';
-        sec.appendChild(p);
-      } else {
+      if (impactIds.length > 0) {
         const box = document.createElement('div');
-        box.className = 'impact-box';
+        box.className = 'unlock-box';
         const lead = document.createElement('strong');
-        lead.textContent = `Blocks ${impactIds.length} downstream course(s): `;
-        const list = impactIds.map((id) => nodeById.get(id)?.labelCode || id).join(', ');
-        box.append(lead, list);
-        sec.appendChild(box);
+        lead.textContent = `Unlocks ${impactIds.length}: `;
+        box.append(lead, impactIds.map((id) => nodeById.get(id)?.labelCode || id).join(', '));
+        drawerContent.appendChild(box);
       }
-      drawerContent.appendChild(sec);
     }
 
-    if (c.notes) {
-      const p = document.createElement('p');
-      p.style.cssText = 'font-size:0.84rem; color:var(--text-muted); margin:0;';
-      p.textContent = c.notes;
-      drawerContent.appendChild(p);
-    }
+    // Discrepancy & UNVERIFIED flags stay strictly inside the drawer (per AGENTS.md)
+    appendCourseFlags(drawerContent, c);
 
-    if (c.source) {
-      const src = document.createElement('p');
-      src.style.cssText = 'font-size:0.78rem; color:var(--text-muted); margin:0; font-family:var(--font-mono);';
-      src.textContent = `Source: ${c.source}`;
-      drawerContent.appendChild(src);
-    }
-
-    if (reportOutdatedUrl) {
-      const a = document.createElement('a');
-      a.className = 'btn btn-sm';
-      a.href = reportOutdatedUrl;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.textContent = 'Report outdated info';
-      drawerContent.appendChild(a);
-    }
+    // Footer actions
+    appendDrawerFooter(drawerContent, nodeId);
 
     drawer.hidden = false;
     renderMap();
+    openDrawerFocus();
   }
 
   function openDrawer(node: RenderNode) {
@@ -1851,43 +2170,62 @@ if (payloadEl) {
       return;
     }
     selectedNodeId = node.id;
-    drawerCode.textContent = `Choice Group · Semester ${node.semester} (${node.credits} cr counted once)`;
+    drawerCode.textContent = `Choice Group · ${node.credits} cr (pick 1)`;
     drawerTitle.textContent = node.labelCode;
     drawerContent.replaceChildren();
 
     appendDrawerQuickActions(drawerContent, node.id);
 
-    const p = document.createElement('p');
-    p.style.cssText = 'margin:0; font-size:0.88rem; color:var(--text-muted);';
-    p.textContent = 'Pick ONE course from this group to satisfy your degree requirement. Ticking any option marks the group complete.';
-    drawerContent.appendChild(p);
-
     for (const m of node.members) {
       const box = document.createElement('div');
       box.className = 'card';
-      box.style.display = 'grid';
-      box.style.gap = '0.5rem';
+      box.style.cssText = 'display:grid; gap:0.4rem; padding:0.75rem 0.9rem;';
 
+      const isMemberDone = completed.has(m.code);
+      const mReq = getMissingRequirements(m);
       const lbl = document.createElement('label');
-      lbl.style.cssText = 'display:flex; align-items:center; gap:0.55rem; cursor:pointer;';
+      lbl.style.cssText = 'display:flex; align-items:center; gap:0.55rem;' + (!isMemberDone && !mReq.ok ? ' opacity:0.65; cursor:not-allowed;' : ' cursor:pointer;');
       const chk = document.createElement('input');
       chk.type = 'checkbox';
-      chk.checked = completed.has(m.code);
+      chk.checked = isMemberDone;
+      chk.disabled = !isMemberDone && !mReq.ok;
       chk.addEventListener('change', () => {
-        if (chk.checked) completed.add(m.code);
-        else completed.delete(m.code);
-        saveCompleted();
+        if (chk.checked) {
+          if (!tryMarkCourseComplete(m)) {
+            chk.checked = false;
+            return;
+          }
+        } else {
+          unmarkCourseWithCascade(m);
+        }
         renderMap();
+        renderTrailsAndUnverified();
+        openDrawer(node);
       });
       const st = document.createElement('strong');
-      st.textContent = `${m.code}: ${m.title}`;
+      st.style.fontSize = '0.9rem';
+      const mClean = cleanCourseTitle(m);
+      st.textContent = mClean ? `${m.code}: ${mClean}` : m.code;
       lbl.append(chk, st);
       box.appendChild(lbl);
 
-      const meta = document.createElement('span');
-      meta.style.cssText = 'font-size:0.8rem; color:var(--text-muted);';
-      meta.textContent = `Credits: ${m.credits} · Prereq: ${m.prerequisiteRule}` + (m.aliases?.length ? ` · Aliases: ${m.aliases.join(', ')}` : '');
-      box.appendChild(meta);
+      if (!isMemberDone && !mReq.ok) {
+        const lockNote = document.createElement('span');
+        lockNote.style.cssText = 'font-size:0.78rem; color:var(--warn); font-weight:600;';
+        lockNote.textContent = `Locked — need ${mReq.summary} first`;
+        box.appendChild(lockNote);
+      }
+
+      const prereqTxt = formatPrereqShort(m);
+      if (prereqTxt !== 'None' || m.aliases?.length) {
+        const meta = document.createElement('span');
+        meta.style.cssText = 'font-size:0.78rem; color:var(--text-muted);';
+        const bits: string[] = [];
+        if (prereqTxt !== 'None') bits.push(`Requires: ${prereqTxt}`);
+        if (m.aliases?.length) bits.push(`Also: ${m.aliases.join(', ')}`);
+        meta.textContent = bits.join(' · ');
+        box.appendChild(meta);
+      }
 
       appendCourseFlags(box, m);
       drawerContent.appendChild(box);
@@ -1896,34 +2234,61 @@ if (payloadEl) {
     const impactIds = downstreamImpact(node.id);
     if (impactIds.length) {
       const box = document.createElement('div');
-      box.className = 'impact-box';
-      box.textContent = `What if dropped? Blocks: ${impactIds.map((id) => nodeById.get(id)?.labelCode || id).join(', ')}`;
+      box.className = 'unlock-box';
+      const lead = document.createElement('strong');
+      lead.textContent = `Unlocks ${impactIds.length}: `;
+      box.append(lead, impactIds.map((id) => nodeById.get(id)?.labelCode || id).join(', '));
       drawerContent.appendChild(box);
     }
 
-    if (reportOutdatedUrl) {
-      const a = document.createElement('a');
-      a.className = 'btn btn-sm';
-      a.href = reportOutdatedUrl;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.textContent = 'Report outdated info';
-      drawerContent.appendChild(a);
-    }
+    appendDrawerFooter(drawerContent, node.id);
 
     drawer.hidden = false;
     renderMap();
+    openDrawerFocus();
+  }
+
+  let lastDrawerTriggerId: string | null = null;
+  function openDrawerFocus() {
+    if (selectedNodeId) lastDrawerTriggerId = selectedNodeId;
+    drawerClose.focus();
   }
 
   function closeDrawer() {
+    const restoreId = lastDrawerTriggerId;
     drawer.hidden = true;
     selectedNodeId = null;
+    lastDrawerTriggerId = null;
     renderMap();
+    if (restoreId) {
+      requestAnimationFrame(() => {
+        document.querySelector<HTMLElement>(`[data-node-id="${CSS.escape(restoreId)}"], [data-step-node-id="${CSS.escape(restoreId)}"] button`)?.focus();
+      });
+    }
   }
 
   drawerClose.addEventListener('click', closeDrawer);
   drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
+  document.addEventListener('keydown', (e) => {
+    if (drawer.hidden) return;
+    if (e.key === 'Escape') {
+      closeDrawer();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusable = [...drawer.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
 
   // Open-Credit Semester Planner controls
   function setPlanPanelOpen(open: boolean) {
@@ -1937,52 +2302,123 @@ if (payloadEl) {
     requestAnimationFrame(drawArrows);
   });
 
-  waiveEng102Chk.addEventListener('change', () => {
-    eng102Waived = waiveEng102Chk.checked;
+  function setEng102Waived(next: boolean) {
+    eng102Waived = next;
+    let msg = '';
+    let tone: 'neutral' | 'ok' | 'warn' = 'neutral';
+
     if (eng102Waived) {
       delete customSemOf['ENG 102'];
       completed.delete('ENG 102');
+      saveEng102Waived();
+      recomputeEffectiveSemesters();
+
+      // Auto-place ENG 103 right into Sem 1 (taking ENG 102's 3-cr slot) if Sem 1 has room under 14 cr
+      let placedEng103 = false;
+      const eng103 = nodeById.get('ENG 103');
+      if (eng103 && eng103.semester !== 1 && semCredits(1, eng103.id) + eng103.credits <= MAX_CREDITS_PER_SEM + 1e-6) {
+        customSemOf['ENG 103'] = 1;
+        placedEng103 = true;
+      }
+
+      const pruned = pruneInvalidCompletions();
       saveCompleted();
-      showToast('ENG 102 waived — ENG 103 is now unlocked (even for Sem 1)!', 'ok');
+      savePlan();
+      recomputeEffectiveSemesters();
+
+      if (pruned.length) {
+        msg = `ENG 102 waived${placedEng103 ? ' · ENG 103 moved to Sem 1' : ''} (unmarked ${pruned.join(', ')} — credit requirement dropped)`;
+        tone = 'warn';
+      } else if (placedEng103) {
+        msg = `ENG 102 waived — ENG 103 moved into Sem 1 (${semCredits(1)}/${MAX_CREDITS_PER_SEM} cr)`;
+        tone = 'ok';
+      } else {
+        msg = `ENG 102 waived — ENG 103 is unlocked (Sem 1 full at ${semCredits(1)}/${MAX_CREDITS_PER_SEM} cr)`;
+        tone = 'ok';
+      }
     } else {
-      // Restore ENG 102 to Sem 1 (or keep ENG 103 at least Sem 2 via recomputeEffectiveSemesters)
       delete customSemOf['ENG 102'];
+      // If ENG 103 was moved into Sem 1, restore it cleanly to Sem 2
       if (customSemOf['ENG 103'] === 1) delete customSemOf['ENG 103'];
-      showToast('ENG 102 waiver removed — prerequisite restored.');
+      saveEng102Waived();
+      const pruned = pruneInvalidCompletions();
+      savePlan();
+      recomputeEffectiveSemesters();
+
+      if (pruned.length) {
+        msg = `ENG 102 restored to Sem 1 & ENG 103 to Sem 2 (unmarked ${pruned.join(', ')})`;
+        tone = 'warn';
+      } else {
+        msg = 'ENG 102 waiver removed — ENG 102 restored to Sem 1, ENG 103 to Sem 2';
+      }
     }
-    saveEng102Waived();
-    savePlan();
+
+    syncWaiverControls();
+    if (!drawer.hidden) { drawer.hidden = true; selectedNodeId = null; }
+    showToast(msg, tone);
     renderMap();
     renderTrailsAndUnverified();
-  });
+  }
+
+  waiveEng102Chk.addEventListener('change', () => setEng102Waived(waiveEng102Chk.checked));
+  waiveEng102QuickBtn?.addEventListener('click', () => setEng102Waived(!eng102Waived));
 
   semPlanResetBtn.addEventListener('click', () => {
     eng102Waived = false;
     saveEng102Waived();
     customSemOf = {};
+    if (!drawer.hidden) { drawer.hidden = true; selectedNodeId = null; }
     try {
       localStorage.removeItem(PLAN_STORAGE_KEY);
       localStorage.removeItem(LEGACY_SEM1_KEY);
     } catch { /* ignore */ }
-    showToast('Restored official Semester 1–12 defaults');
+    const pruned = pruneInvalidCompletions();
+    if (pruned.length) {
+      showToast(`Restored defaults (unmarked ${pruned.join(', ')} — missing prerequisites)`, 'warn');
+    } else {
+      showToast('Restored official Semester 1–12 defaults');
+    }
     renderMap();
+    renderTrailsAndUnverified();
   });
 
   semPlanMarkDoneBtn.addEventListener('click', () => {
+    const semNodes = nodesBySem.get(activePlanSem) || [];
     let added = 0;
     let choicePending = 0;
-    for (const n of nodesBySem.get(activePlanSem) || []) {
+    const skipped: string[] = [];
+
+    // Repeated passes handle credit milestones unlocked within the same semester
+    for (let pass = 0; pass < 4; pass++) {
+      let progress = false;
+      for (const n of semNodes) {
+        if (n.isChoice || isNodeCompleted(n)) continue;
+        if (tryMarkCourseComplete(n.primary, true)) {
+          added++;
+          progress = true;
+        }
+      }
+      if (!progress) break;
+    }
+
+    for (const n of semNodes) {
       if (n.isChoice) {
         if (!isNodeCompleted(n)) choicePending++;
       } else if (!completed.has(n.primary.code)) {
-        completed.add(n.primary.code);
-        added++;
+        const req = getMissingRequirements(n.primary);
+        skipped.push(`${n.primary.code} (needs ${req.summary})`);
       }
     }
-    saveCompleted();
+
     renderMap();
     renderTrailsAndUnverified();
-    if (choicePending > 0) {
+
+    if (skipped.length) {
+      showToast(
+        `Marked ${added} Sem ${activePlanSem} course(s); skipped locked: ${skipped.slice(0, 2).join(', ')}${skipped.length > 2 ? ` +${skipped.length - 2} more` : ''}`,
+        'warn'
+      );
+    } else if (choicePending > 0) {
       showToast(`✓ Marked ${added} Sem ${activePlanSem} course(s) done — click choice group(s) to pick your option!`, 'ok');
     } else {
       showToast(`✓ Marked ${added} Sem ${activePlanSem} course(s) completed!`, 'ok');
@@ -2055,6 +2491,7 @@ if (payloadEl) {
   resetProgressBtn.addEventListener('click', () => {
     completed.clear();
     saveCompleted();
+    if (!drawer.hidden) { drawer.hidden = true; selectedNodeId = null; }
     showToast('Cleared all completed courses');
     renderMap();
     renderTrailsAndUnverified();
@@ -2069,6 +2506,7 @@ if (payloadEl) {
     } else {
       stage.style.marginBottom = '';
     }
+    if (quickFitBtn) quickFitBtn.textContent = clamped < 0.8 ? '100%' : 'Fit';
     requestAnimationFrame(drawArrows);
   }
 
@@ -2079,6 +2517,21 @@ if (payloadEl) {
     const avail = flowchartShell.clientWidth - 36;
     const fullW = stage.scrollWidth;
     if (fullW > 0) setZoom(avail / fullW);
+  });
+  quickFitBtn?.addEventListener('click', () => {
+    if (forceListView || viewMode !== 'full') return;
+    const cur = parseFloat(zoomRange.value) || 1;
+    if (cur < 0.8) {
+      setZoom(1);
+      quickFitBtn.textContent = 'Fit';
+    } else {
+      const avail = flowchartShell.clientWidth - 36;
+      const fullW = stage.scrollWidth;
+      if (fullW > 0) {
+        setZoom(avail / fullW);
+        quickFitBtn.textContent = '100%';
+      }
+    }
   });
 
   resetZoomBtn.addEventListener('click', () => setZoom(1));
@@ -2115,6 +2568,21 @@ if (payloadEl) {
   }
   tabMap.addEventListener('click', () => showTab('map'));
   tabCalc.addEventListener('click', () => showTab('calc'));
+  [tabMap, tabCalc].forEach((tb, idx, list) => {
+    tb.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        const nextIdx = e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1 : (idx + 1) % list.length;
+        showTab(nextIdx === 0 ? 'map' : 'calc');
+        list[nextIdx].focus();
+      }
+    });
+  });
+  function syncCourseHash() {
+    if (window.location.hash === '#calculator') showTab('calc');
+    else showTab('map');
+  }
+  window.addEventListener('hashchange', syncCourseHash);
   if (window.location.hash === '#calculator') showTab('calc');
 
   // Export PDF
@@ -2198,13 +2666,13 @@ if (payloadEl) {
 
           ctx.fillStyle = isDark ? '#F2F6FC' : '#1A1D5C';
           ctx.font = 'bold 13px monospace';
-          ctx.fillText((done ? '✓ ' : '') + n.labelCode, x + 10, cy + 21);
+          ctx.fillText((done ? '✓ ' : '') + n.labelCode, x + 10, cy + 21, colW - 68);
           ctx.fillStyle = isDark ? '#9AA6C4' : '#52607E';
           ctx.font = '12px monospace';
-          ctx.fillText(`${n.credits} cr`, x + colW - 46, cy + 21);
+          ctx.fillText(`${n.credits} cr`, x + colW - 48, cy + 21, 42);
           ctx.font = '12px system-ui, sans-serif';
           const shortTitle = n.labelTitle.length > 36 ? n.labelTitle.slice(0, 35) + '…' : n.labelTitle;
-          ctx.fillText(shortTitle, x + 10, cy + 41);
+          ctx.fillText(shortTitle, x + 10, cy + 41, colW - 20);
           cy += boxH + 8;
         }
       }
@@ -2217,6 +2685,10 @@ if (payloadEl) {
     link.click();
   });
 
+  const healedOnLoad = pruneInvalidCompletions();
   renderMap();
   renderTrailsAndUnverified();
+  if (healedOnLoad.length) {
+    showToast(`Cleaned up ${healedOnLoad.length} saved course(s) missing prerequisites: ${healedOnLoad.slice(0, 4).join(', ')}`, 'warn');
+  }
 }

@@ -65,7 +65,10 @@ const allAllowed = new Set([...siteConfig.allowedDomains, ...siteConfig.eventReg
 const urlRe = /https?:\/\/[^\s"'<>]+/gi;
 
 function isAllowed(raw) {
-  const cleaned = raw.replace(/[.,;]+$/, '');
+  let cleaned = raw.replace(/[.,;:!?]+$/, '');
+  while (cleaned.endsWith(')') && (cleaned.match(/\(/g) || []).length < (cleaned.match(/\)/g) || []).length) {
+    cleaned = cleaned.slice(0, -1);
+  }
   try {
     const u = new URL(cleaned);
     if (u.protocol !== 'https:') return false;

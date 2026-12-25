@@ -16,11 +16,16 @@ jobs:
     # Only run on non-fork PRs to avoid exposing write token or auto-merging forks
     if: github.event.pull_request.head.repo.full_name == github.repository
     steps:
-      - name: Checkout base branch policy
+      - name: Checkout base branch policy and fetch PR head
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           fetch-depth: 0
+
+      - name: Fetch PR head commit
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: git fetch --no-tags origin "$HEAD_SHA"
 
       - name: Verify actor-to-folder isolation & URL allowlist
         id: guard
@@ -41,7 +46,7 @@ jobs:
           const baseSha = process.env.BASE_SHA;
           const headSha = process.env.HEAD_SHA;
 
-          const filesRaw = execFileSync('git', ['diff', '--name-only', baseSha, headSha], { encoding: 'utf8' });
+          const filesRaw = execFileSync('git', ['diff', '--name-only', `${baseSha}...${headSha}`], { encoding: 'utf8' });
           const files = filesRaw.split('\n').map((s) => s.trim()).filter(Boolean);
 
           if (files.length === 0) {
@@ -80,14 +85,22 @@ jobs:
           }
 
           // Check newly added/modified Markdown files for disallowed URLs or inline script XSS
-          const allowDomains = [...siteConfig.allowedDomains, ...siteConfig.eventRegistrationDomains].map((d) => d.toLowerCase());
-          const urlRe = /https?:\/\/[^\s)"'>]+/gi;
-          const allowedUrl = (raw) => {
+          const noticeDomains = siteConfig.allowedDomains.map((d) => d.toLowerCase());
+          const eventDomains = [...siteConfig.allowedDomains, ...siteConfig.eventRegistrationDomains].map((d) => d.toLowerCase());
+          const urlRe = /https?:\/\/[^\s"'<>]+/gi;
+          const cleanUrl = (raw) => {
+            let u = raw.replace(/[.,;:!?]+$/, '');
+            while (u.endsWith(')') && (u.match(/\(/g) || []).length < (u.match(/\)/g) || []).length) {
+              u = u.slice(0, -1);
+            }
+            return u;
+          };
+          const allowedUrl = (raw, domains) => {
             try {
-              const u = new URL(raw);
+              const u = new URL(cleanUrl(raw));
               if (u.protocol !== 'https:') return false;
               const h = u.hostname.toLowerCase();
-              return allowDomains.some((d) => h === d || h.endsWith('.' + d));
+              return domains.some((d) => h === d || h.endsWith('.' + d));
             } catch {
               return false;
             }
@@ -105,9 +118,10 @@ jobs:
               console.error(`DENIED: Unsafe HTML/script pattern found in ${f}`);
               process.exit(1);
             }
+            const domains = f.startsWith('src/content/events/') ? eventDomains : noticeDomains;
             for (const m of content.matchAll(urlRe)) {
-              if (!allowedUrl(m[0])) {
-                console.error(`DENIED: Disallowed URL in ${f}: ${m[0]}`);
+              if (!allowedUrl(m[0], domains)) {
+                console.error(`DENIED: Disallowed URL in ${f}: ${cleanUrl(m[0])}`);
                 process.exit(1);
               }
             }

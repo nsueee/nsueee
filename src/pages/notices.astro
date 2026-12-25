@@ -90,6 +90,10 @@ const evergreen = siteConfig.evergreenLinks.filter((l: { url: string }) => sanit
         </div>
       )}
 
+      {sortedNotices.length > 0 && (
+        <p id="noticesEmptyFiltered" class="empty-state" hidden>No notices in this category yet.</p>
+      )}
+
       {evergreen.length > 0 && (
         <section style="margin-top:1.75rem;">
           <h2 style="font-size:1.2rem; margin-bottom:0.75rem;">Evergreen NSU Links</h2>
@@ -145,14 +149,15 @@ const evergreen = siteConfig.evergreenLinks.filter((l: { url: string }) => sanit
         {conduct.disclaimer} Source: {conduct.sourceTitle}.
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem; align-items:center;">
-        <input id="conductSearch" class="input" style="max-width:380px;" type="search" placeholder="Search offence: smoking, proxy, ID, cheating..." />
+        <input id="conductSearch" class="input" style="max-width:380px;" type="search" aria-label="Search Code of Conduct rules" placeholder="Search offence: smoking, proxy, ID, cheating..." />
         <div class="chip-row">
           {['smoking', 'proxy', 'ID', 'cheating', 'social media', 'parking', 'club'].map((term) => (
             <button class="chip" type="button" data-cquick={term}>{term}</button>
           ))}
         </div>
       </div>
-      <p id="conductCount" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted); margin:0 0 0.75rem;"></p>
+      <p id="conductCount" class="num" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted); margin:0 0 0.75rem;"></p>
+      <p id="conductEmptyFiltered" class="empty-state" hidden>No matching rules found. Try another keyword.</p>
 
       <div id="conductGroups" style="display:grid; gap:1.25rem;">
         {conduct.categories.map((grp) => (
