@@ -9,20 +9,32 @@ const posterDialogImg = document.getElementById('posterDialogImg') as HTMLImageE
 
 let activeChapter = 'all';
 let containMode = false;
+let lastPosterTrigger: HTMLElement | null = null;
+
+function parseDhakaDate(raw: string): number {
+  if (!raw) return NaN;
+  const hasOffset = /[zZ]|[+-]\d{2}:\d{2}$/.test(raw);
+  const normalized = hasOffset ? raw : (raw.length === 10 ? `${raw}T00:00:00+06:00` : `${raw}+06:00`);
+  return Date.parse(normalized);
+}
 
 function computeStatus(startStr: string, endStr?: string): 'upcoming' | 'ongoing' | 'past' {
   const now = Date.now();
-  const start = Date.parse(startStr);
-  const end = endStr ? Date.parse(endStr) : start + 2 * 3600 * 1000;
+  const start = parseDhakaDate(startStr);
   if (Number.isNaN(start)) return 'upcoming';
+  const parsedEnd = endStr ? parseDhakaDate(endStr) : NaN;
+  const end = Number.isNaN(parsedEnd) ? start + 2 * 3600 * 1000 : parsedEnd;
   if (now < start) return 'upcoming';
   if (now <= end) return 'ongoing';
   return 'past';
 }
 
 function fmtCountdown(targetStr: string): string {
-  const diff = Date.parse(targetStr) - Date.now();
-  if (Number.isNaN(diff) || diff <= 0) return '';
+  const target = parseDhakaDate(targetStr);
+  if (Number.isNaN(target)) return '';
+  const diff = target - Date.now();
+  if (diff <= 0) return 'Registration closed';
+  if (diff < 60000) return 'Reg closes in <1m';
   const mins = Math.floor(diff / 60000);
   const days = Math.floor(mins / 1440);
   const hrs = Math.floor((mins % 1440) / 60);
@@ -64,9 +76,14 @@ function applyFilters() {
 }
 
 chapterBtns.forEach((b) => {
+  b.setAttribute('aria-pressed', String(b.classList.contains('is-active')));
   b.addEventListener('click', () => {
-    chapterBtns.forEach((x) => x.classList.remove('is-active'));
+    chapterBtns.forEach((x) => {
+      x.classList.remove('is-active');
+      x.setAttribute('aria-pressed', 'false');
+    });
     b.classList.add('is-active');
+    b.setAttribute('aria-pressed', 'true');
     activeChapter = b.dataset.chapter || 'all';
     applyFilters();
   });
@@ -74,22 +91,32 @@ chapterBtns.forEach((b) => {
 statusSel?.addEventListener('change', applyFilters);
 semSel?.addEventListener('change', applyFilters);
 
-cropBtn?.addEventListener('click', () => {
-  containMode = !containMode;
-  document.querySelectorAll('.poster-wrap').forEach((wrap) => wrap.classList.toggle('is-contain', containMode));
-  cropBtn.textContent = containMode ? 'Crop to fill' : 'Show full poster';
-});
+if (cropBtn) {
+  if (cards.length === 0) (cropBtn as HTMLButtonElement).disabled = true;
+  cropBtn.setAttribute('aria-pressed', 'false');
+  cropBtn.addEventListener('click', () => {
+    containMode = !containMode;
+    document.querySelectorAll('.poster-wrap').forEach((wrap) => wrap.classList.toggle('is-contain', containMode));
+    cropBtn.textContent = containMode ? 'Crop to fill' : 'Show full poster';
+    cropBtn.setAttribute('aria-pressed', String(containMode));
+  });
+}
 
-document.querySelectorAll<HTMLImageElement>('[data-full-poster]').forEach((img) => {
-  img.addEventListener('click', () => {
+document.querySelectorAll<HTMLElement>('[data-full-poster]').forEach((el) => {
+  el.addEventListener('click', () => {
     if (!posterDialog || !posterDialogImg) return;
-    posterDialogImg.src = img.dataset.fullPoster || '';
-    posterDialogImg.alt = img.alt;
+    lastPosterTrigger = el;
+    posterDialogImg.src = el.dataset.fullPoster || '';
+    posterDialogImg.alt = el.dataset.posterAlt || el.getAttribute('alt') || 'Event poster preview';
     posterDialog.showModal();
   });
 });
 document.getElementById('posterCloseBtn')?.addEventListener('click', () => posterDialog?.close());
 posterDialog?.addEventListener('click', (e) => { if (e.target === posterDialog) posterDialog.close(); });
+posterDialog?.addEventListener('close', () => {
+  lastPosterTrigger?.focus();
+  lastPosterTrigger = null;
+});
 
 // Safe RFC 5545 .ics export
 function icsEscape(s: string): string {
@@ -99,24 +126,29 @@ function icsEscape(s: string): string {
     .replace(/,/g, '\\,')
     .replace(/;/g, '\\;');
 }
-function icsUtc(dateStr: string): string {
-  const d = new Date(dateStr);
-  return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+function icsUtcFromMs(ms: number): string {
+  return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 }
 
 document.querySelectorAll<HTMLButtonElement>('[data-ics]').forEach((btn) => {
   btn.addEventListener('click', () => {
     try {
       const ev = JSON.parse(btn.dataset.ics || '{}');
-      const start = icsUtc(ev.startAt);
-      const end = icsUtc(ev.endAt || new Date(Date.parse(ev.startAt) + 2 * 3600 * 1000).toISOString());
+      const startMs = parseDhakaDate(ev.startAt);
+      if (Number.isNaN(startMs)) throw new Error('Invalid start date');
+      const parsedEnd = ev.endAt ? parseDhakaDate(ev.endAt) : NaN;
+      const endMs = Number.isNaN(parsedEnd) ? startMs + 2 * 3600 * 1000 : parsedEnd;
+      const slug = (ev.title || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'event';
+      const uid = `${slug}-${startMs}@nsueee.com`;
       const ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
         'PRODID:-//NSUEEE//Events//EN',
         'BEGIN:VEVENT',
-        `DTSTART:${start}`,
-        `DTEND:${end}`,
+        `UID:${uid}`,
+        `DTSTAMP:${icsUtcFromMs(Date.now())}`,
+        `DTSTART:${icsUtcFromMs(startMs)}`,
+        `DTEND:${icsUtcFromMs(endMs)}`,
         `SUMMARY:${icsEscape(ev.title || 'NSU EEE Event')}`,
         `LOCATION:${icsEscape(ev.venue || '')}`,
         `DESCRIPTION:${icsEscape(ev.summary || '')}`,
@@ -127,10 +159,13 @@ document.querySelectorAll<HTMLButtonElement>('[data-ics]').forEach((btn) => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${(ev.title || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
+      a.download = `${slug}.ics`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } catch { /* ignore malformed metadata */ }
+    } catch {
+      btn.textContent = 'Invalid date';
+      setTimeout(() => { btn.textContent = 'Add to Calendar (.ics)'; }, 2000);
+    }
   });
 });
 

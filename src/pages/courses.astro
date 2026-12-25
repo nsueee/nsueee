@@ -108,6 +108,7 @@ const payload = {
             <button id="modeStepBtn" class="mode-btn" type="button" aria-pressed="false">Step-by-Step</button>
           </div>
           <div class="search-wrap">
+            <label for="courseSearch" class="visually-hidden">Search courses</label>
             <input id="courseSearch" class="input" type="search" placeholder="Search code, title, or alias (e.g., ETE 141)..." />
           </div>
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
@@ -129,7 +130,7 @@ const payload = {
         </div>
 
         <div class="progress-summary">
-          <strong id="progressText" style="color:var(--text-strong); font-family:var(--font-mono);">0 / 130 cr completed</strong>
+          <strong id="progressText" class="num" style="color:var(--text-strong); font-family:var(--font-mono);">0 / 130 cr completed</strong>
           <div class="progress-bar" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
           <span id="milestoneBadges" class="chip-row"></span>
         </div>
@@ -141,7 +142,7 @@ const payload = {
           <span><i class="dot dot-grp"></i>Choice Group</span>
           <span><i class="line-key line-up"></i>Take first</span>
           <span><i class="line-key line-down"></i>Unlocks next</span>
-          <span style="font-style:italic;">Double-click = toggle done · Drag = move sem</span>
+          <span>Double-click: toggle done · Drag: move sem</span>
           <span id="zoomControls" style="margin-left:auto; display:inline-flex; align-items:center; gap:0.4rem;">
             <label for="zoomRange">Zoom</label>
             <input id="zoomRange" type="range" min="0.45" max="1.2" step="0.05" value="1" />
@@ -248,24 +249,25 @@ const payload = {
           <div class="card">
             <h2 style="font-size:1.15rem; margin-bottom:0.5rem;">Marks to Letter Grade Checker</h2>
             <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+              <label for="marksInput" class="visually-hidden">Numeric marks out of 100</label>
               <input id="marksInput" class="input" style="max-width:160px;" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 85" />
               <span id="marksResult" class="badge badge-accent" style="font-size:0.88rem;">Enter 0–100 marks</span>
             </div>
           </div>
         </div>
 
-        <aside class="calc-side" style="display:grid; gap:1rem; position:sticky; top:84px;">
+        <aside class="calc-side">
           <div class="card">
             <span class="eyebrow">Live Results · Nothing Stored</span>
             <div style="margin:0.5rem 0 1rem;">
               <div class="field-label">Semester GPA</div>
               <div id="resSemGpa" class="metric-mid">0.00</div>
-              <div id="resSemCr" class="field-label">0 credits</div>
+              <div id="resSemCr" class="field-label num">0 credits</div>
             </div>
             <div style="margin:0.5rem 0 1rem;">
               <div class="field-label">Overall CGPA</div>
               <div id="resCgpa" class="metric-big">0.00</div>
-              <div id="resTotCr" class="field-label">0 credits</div>
+              <div id="resTotCr" class="field-label num">0 credits</div>
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.75rem;">
               <span id="resStanding" class="badge"></span>

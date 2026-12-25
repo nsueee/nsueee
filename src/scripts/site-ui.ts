@@ -18,9 +18,36 @@ themeBtn?.addEventListener('click', () => {
 
 const menuBtn = document.getElementById('menuToggle');
 const mobileMenu = document.getElementById('mobileMenu');
+const headerEl = document.querySelector('.site-header');
+
+function setMobileMenu(open: boolean) {
+  if (!mobileMenu || !menuBtn) return;
+  mobileMenu.hidden = !open;
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+
 menuBtn?.addEventListener('click', () => {
   if (!mobileMenu) return;
-  const open = !mobileMenu.hidden;
-  mobileMenu.hidden = open;
-  menuBtn.setAttribute('aria-expanded', String(!open));
+  setMobileMenu(mobileMenu.hidden);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && mobileMenu && !mobileMenu.hidden) {
+    setMobileMenu(false);
+    menuBtn?.focus();
+  }
+});
+
+document.addEventListener('click', (e) => {
+  if (!mobileMenu || mobileMenu.hidden) return;
+  if (headerEl && !headerEl.contains(e.target as Node)) {
+    setMobileMenu(false);
+  }
+});
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 780 && mobileMenu && !mobileMenu.hidden) {
+    setMobileMenu(false);
+  }
 });

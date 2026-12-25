@@ -286,6 +286,23 @@ if (payloadEl) {
     return Math.round(total * 10) / 10;
   }
 
+  // Longest downstream chain depth from a node (prevents placing parent & child in Sem 12 simultaneously)
+  const downstreamDepthMemo = new Map<string, number>();
+  function longestDownstreamDepth(nodeId: string, visiting = new Set<string>()): number {
+    if (downstreamDepthMemo.has(nodeId)) return downstreamDepthMemo.get(nodeId)!;
+    if (visiting.has(nodeId)) return 0;
+    visiting.add(nodeId);
+    let maxChild = 0;
+    for (const cid of childrenOf.get(nodeId) || []) {
+      const child = nodeById.get(cid);
+      if (!child || isNodeHidden(child)) continue;
+      maxChild = Math.max(maxChild, 1 + longestDownstreamDepth(cid, visiting));
+    }
+    visiting.delete(nodeId);
+    downstreamDepthMemo.set(nodeId, maxChild);
+    return maxChild;
+  }
+
   function checkPlacement(node: RenderNode, targetSem: number): { ok: boolean; reason?: string; type?: 'prereq' | 'credit' | 'cap' } {
     if (isNodeHidden(node)) return { ok: false, reason: 'ENG 102 is waived', type: 'prereq' };
     if (targetSem === 0) return { ok: true }; // Always allowed to unschedule / take later
@@ -296,6 +313,17 @@ if (payloadEl) {
       return {
         ok: false,
         reason: 'Major elective slot (recommended Sem 11–12 after core courses)',
+        type: 'prereq'
+      };
+    }
+
+    // Ensure room remains after targetSem for downstream dependents (prevents EEE 499A + EEE 499B both in Sem 12)
+    downstreamDepthMemo.clear();
+    const maxSem = 12 - longestDownstreamDepth(node.id);
+    if (targetSem > maxSem) {
+      return {
+        ok: false,
+        reason: `Needs room for dependent course(s) after it (latest: Sem ${maxSem})`,
         type: 'prereq'
       };
     }
@@ -408,13 +436,21 @@ if (payloadEl) {
       }
     }
 
-    const extra = cascaded > 0 ? ` · shifted ${cascaded} dependent course${cascaded === 1 ? '' : 's'} forward` : '';
-    const fromLabel = prevSem === 0 ? 'Removed' : `Sem ${prevSem}`;
-    showToast(`Moved ${node.labelCode}: ${fromLabel} → Sem ${targetSem} (${semCredits(targetSem)}/${MAX_CREDITS_PER_SEM} cr)${extra}${coreqNote}`, coreqNote ? 'warn' : 'ok');
+    const overCapSems: number[] = [];
+    for (let s = 1; s <= 12; s++) {
+      if (semCredits(s) > MAX_CREDITS_PER_SEM + 1e-6) overCapSems.push(s);
+    }
 
-    if (!drawer.hidden && selectedNodeId === nodeId && !node.isChoice) {
+    const extra = cascaded > 0 ? ` · shifted ${cascaded} dependent course${cascaded === 1 ? '' : 's'} forward` : '';
+    const capWarn = overCapSems.length ? ` (check ${overCapSems.map((s) => `S${s}`).join(', ')} >14 cr)` : '';
+    const fromLabel = prevSem === 0 ? 'Removed' : `Sem ${prevSem}`;
+    showToast(`Moved ${node.labelCode}: ${fromLabel} → Sem ${targetSem} (${semCredits(targetSem)}/${MAX_CREDITS_PER_SEM} cr)${extra}${coreqNote}${capWarn}`, (coreqNote || capWarn) ? 'warn' : 'ok');
+
+    // Refresh open drawer for BOTH single courses and choice groups
+    if (!drawer.hidden && selectedNodeId === nodeId) {
       renderMap();
-      openCourseDetail(node.primary, node.id);
+      if (node.isChoice) openDrawer(node);
+      else openCourseDetail(node.primary, node.id);
     } else {
       renderMap();
     }
@@ -543,7 +579,6 @@ if (payloadEl) {
 
   function isNodeEligible(node: RenderNode, crDone: number): boolean {
     if (isNodeCompleted(node) || isNodeHidden(node)) return false;
-    if (node.isChoice) return node.members.some((m) => getMissingRequirements(m).ok);
     if (node.creditsRequired && crDone < node.creditsRequired) return false;
     for (const grp of node.prereqs) {
       if (!grp.some((req) => isCourseDone(req))) return false;
@@ -566,24 +601,44 @@ if (payloadEl) {
   }
 
   function computeDownstreamLayers(startNodeId: string): RenderNode[][] {
-    const dist = new Map<string, number>();
-    dist.set(startNodeId, 0);
-    const queue: string[] = [startNodeId];
-    while (queue.length) {
-      const cur = queue.shift()!;
-      const d = dist.get(cur)!;
+    // Find all reachable downstream nodes (skip hidden/unscheduled nodes so Step-by-Step never shows "Sem 0")
+    const reachable = new Set<string>();
+    const stack = [startNodeId];
+    while (stack.length) {
+      const cur = stack.pop()!;
       for (const nxt of childrenOf.get(cur) || []) {
-        if (!dist.has(nxt)) {
-          dist.set(nxt, d + 1);
-          queue.push(nxt);
-        }
+        const n = nodeById.get(nxt);
+        if (!n || isNodeHidden(n) || n.semester === 0 || reachable.has(nxt)) continue;
+        reachable.add(nxt);
+        stack.push(nxt);
       }
     }
+
+    // Longest-path relaxation so every prerequisite sits strictly left of its dependents
+    const dist = new Map<string, number>();
+    dist.set(startNodeId, 0);
+    for (const id of reachable) dist.set(id, 1);
+
+    for (let pass = 0; pass < reachable.size + 2; pass++) {
+      let changed = false;
+      for (const fromId of [startNodeId, ...reachable]) {
+        const baseD = dist.get(fromId) || 0;
+        for (const toId of childrenOf.get(fromId) || []) {
+          if (!reachable.has(toId)) continue;
+          if ((dist.get(toId) || 0) < baseD + 1) {
+            dist.set(toId, baseD + 1);
+            changed = true;
+          }
+        }
+      }
+      if (!changed) break;
+    }
+
     const layers: RenderNode[][] = [];
-    for (const [id, d] of dist) {
-      if (d === 0) continue;
+    for (const id of reachable) {
+      const d = dist.get(id) || 1;
       const n = nodeById.get(id);
-      if (!n || isNodeHidden(n)) continue;
+      if (!n) continue;
       while (layers.length < d) layers.push([]);
       layers[d - 1].push(n);
     }
@@ -931,11 +986,13 @@ if (payloadEl) {
     if (enableDrag) {
       btn.draggable = true;
       btn.addEventListener('dragstart', (e) => {
+        hoveredNodeId = null;
+        applySpotlightClasses();
+        drawArrows();
         draggingNodeId = node.id;
         btn.classList.add('is-dragging');
         e.dataTransfer?.setData('text/plain', node.id);
         if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
-        // Highlight valid vs blocked destination lanes
         stage.querySelectorAll<HTMLElement>('.sem-lane').forEach((lane) => {
           const targetSem = parseInt(lane.dataset.sem || '0', 10);
           if (!targetSem || targetSem === node.semester) return;
@@ -946,6 +1003,7 @@ if (payloadEl) {
       });
       btn.addEventListener('dragend', () => {
         draggingNodeId = null;
+        hoveredNodeId = null;
         btn.classList.remove('is-dragging');
         stage.querySelectorAll<HTMLElement>('.sem-lane').forEach((lane) => {
           lane.classList.remove('is-drop-valid', 'is-drop-blocked', 'is-drop-over');
@@ -1146,6 +1204,17 @@ if (payloadEl) {
         title.className = 'sem1-item-title';
         title.textContent = n.labelTitle;
         left.append(code, title);
+
+        // Warn inline if a credit milestone is no longer satisfied by earlier semesters
+        if (n.creditsRequired) {
+          const priorCr = priorScheduledCredits(activePlanSem, n.id);
+          if (priorCr < n.creditsRequired) {
+            const cw = document.createElement('span');
+            cw.style.cssText = 'font-size:0.7rem; color:var(--warn); font-weight:600;';
+            cw.textContent = `⚠ Needs ${n.creditsRequired}+ cr before Sem ${activePlanSem} (${priorCr} cr scheduled)`;
+            left.appendChild(cw);
+          }
+        }
 
         // Warn inline if a prerequisite is removed/unscheduled or later than activePlanSem
         for (const grp of n.prereqs) {
@@ -1706,16 +1775,21 @@ if (payloadEl) {
       lane.dataset.sem = String(s);
 
       lane.addEventListener('dragover', (e) => {
-        if (!draggingNodeId) return;
+        if (!draggingNodeId || lane.classList.contains('is-drop-blocked')) return;
         e.preventDefault();
         lane.classList.add('is-drop-over');
       });
-      lane.addEventListener('dragleave', () => lane.classList.remove('is-drop-over'));
+      lane.addEventListener('dragleave', (e) => {
+        if (!lane.contains(e.relatedTarget as Node | null)) {
+          lane.classList.remove('is-drop-over');
+        }
+      });
       lane.addEventListener('drop', (e) => {
         e.preventDefault();
         lane.classList.remove('is-drop-over');
         const id = e.dataTransfer?.getData('text/plain') || draggingNodeId;
         draggingNodeId = null;
+        hoveredNodeId = null;
         if (id) moveNodeToSemester(id, s);
       });
 
@@ -1731,7 +1805,8 @@ if (payloadEl) {
         activePlanSem = s;
         setPlanPanelOpen(true);
         renderSemesterPlanner();
-        semPlanPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        semPlanPanel.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
       });
 
       const hTxt = document.createElement('span');
@@ -1929,6 +2004,7 @@ if (payloadEl) {
         fullBtn.className = 'btn btn-sm';
         fullBtn.textContent = 'Full Tree';
         fullBtn.addEventListener('click', () => {
+          drawer.hidden = true;
           viewMode = 'full';
           forceListView = false;
           selectedNodeId = nodeId;
@@ -2034,6 +2110,7 @@ if (payloadEl) {
 
     drawer.hidden = false;
     renderMap();
+    openDrawerFocus();
   }
 
   function openDrawer(node: RenderNode) {
@@ -2116,17 +2193,50 @@ if (payloadEl) {
 
     drawer.hidden = false;
     renderMap();
+    openDrawerFocus();
+  }
+
+  let lastDrawerTriggerId: string | null = null;
+  function openDrawerFocus() {
+    if (selectedNodeId) lastDrawerTriggerId = selectedNodeId;
+    drawerClose.focus();
   }
 
   function closeDrawer() {
+    const restoreId = lastDrawerTriggerId;
     drawer.hidden = true;
     selectedNodeId = null;
+    lastDrawerTriggerId = null;
     renderMap();
+    if (restoreId) {
+      requestAnimationFrame(() => {
+        document.querySelector<HTMLElement>(`[data-node-id="${CSS.escape(restoreId)}"], [data-step-node-id="${CSS.escape(restoreId)}"] button`)?.focus();
+      });
+    }
   }
 
   drawerClose.addEventListener('click', closeDrawer);
   drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
+  document.addEventListener('keydown', (e) => {
+    if (drawer.hidden) return;
+    if (e.key === 'Escape') {
+      closeDrawer();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusable = [...drawer.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
 
   // Open-Credit Semester Planner controls
   function setPlanPanelOpen(open: boolean) {
@@ -2145,8 +2255,13 @@ if (payloadEl) {
     if (eng102Waived) {
       delete customSemOf['ENG 102'];
       completed.delete('ENG 102');
+      const pruned = pruneInvalidCompletions();
       saveCompleted();
-      showToast('ENG 102 waived — ENG 103 is now unlocked (even for Sem 1)!', 'ok');
+      if (pruned.length) {
+        showToast(`ENG 102 waived (unmarked ${pruned.join(', ')} because total fell below credit requirement)`, 'warn');
+      } else {
+        showToast('ENG 102 waived — ENG 103 is now unlocked (even for Sem 1)!', 'ok');
+      }
     } else {
       delete customSemOf['ENG 102'];
       if (customSemOf['ENG 103'] === 1) delete customSemOf['ENG 103'];
@@ -2159,6 +2274,7 @@ if (payloadEl) {
     }
     saveEng102Waived();
     savePlan();
+    if (!drawer.hidden) { drawer.hidden = true; selectedNodeId = null; }
     renderMap();
     renderTrailsAndUnverified();
   });
@@ -2167,6 +2283,7 @@ if (payloadEl) {
     eng102Waived = false;
     saveEng102Waived();
     customSemOf = {};
+    if (!drawer.hidden) { drawer.hidden = true; selectedNodeId = null; }
     try {
       localStorage.removeItem(PLAN_STORAGE_KEY);
       localStorage.removeItem(LEGACY_SEM1_KEY);
@@ -2290,6 +2407,7 @@ if (payloadEl) {
   resetProgressBtn.addEventListener('click', () => {
     completed.clear();
     saveCompleted();
+    if (!drawer.hidden) { drawer.hidden = true; selectedNodeId = null; }
     showToast('Cleared all completed courses');
     renderMap();
     renderTrailsAndUnverified();
@@ -2350,6 +2468,21 @@ if (payloadEl) {
   }
   tabMap.addEventListener('click', () => showTab('map'));
   tabCalc.addEventListener('click', () => showTab('calc'));
+  [tabMap, tabCalc].forEach((tb, idx, list) => {
+    tb.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        const nextIdx = e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1 : (idx + 1) % list.length;
+        showTab(nextIdx === 0 ? 'map' : 'calc');
+        list[nextIdx].focus();
+      }
+    });
+  });
+  function syncCourseHash() {
+    if (window.location.hash === '#calculator') showTab('calc');
+    else showTab('map');
+  }
+  window.addEventListener('hashchange', syncCourseHash);
   if (window.location.hash === '#calculator') showTab('calc');
 
   // Export PDF
@@ -2433,13 +2566,13 @@ if (payloadEl) {
 
           ctx.fillStyle = isDark ? '#F2F6FC' : '#1A1D5C';
           ctx.font = 'bold 13px monospace';
-          ctx.fillText((done ? '✓ ' : '') + n.labelCode, x + 10, cy + 21);
+          ctx.fillText((done ? '✓ ' : '') + n.labelCode, x + 10, cy + 21, colW - 68);
           ctx.fillStyle = isDark ? '#9AA6C4' : '#52607E';
           ctx.font = '12px monospace';
-          ctx.fillText(`${n.credits} cr`, x + colW - 46, cy + 21);
+          ctx.fillText(`${n.credits} cr`, x + colW - 48, cy + 21, 42);
           ctx.font = '12px system-ui, sans-serif';
           const shortTitle = n.labelTitle.length > 36 ? n.labelTitle.slice(0, 35) + '…' : n.labelTitle;
-          ctx.fillText(shortTitle, x + 10, cy + 41);
+          ctx.fillText(shortTitle, x + 10, cy + 41, colW - 20);
           cy += boxH + 8;
         }
       }

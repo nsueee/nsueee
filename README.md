@@ -39,7 +39,7 @@ Under **Settings → Rules → Rulesets → New branch ruleset**:
 - Enable: **Require a pull request before merging** with **Required approvals: `0`** (so chapter-only event PRs can auto-merge after checks pass; `path-guard` blocks non-maintainers from touching anything outside their own chapter folder)
 - Enable: **Require status checks to pass** and add:
   - `path-guard`
-  - `optimize-posters`
+  - *(Leave `optimize-posters` non-required so PRs that don't touch posters don't stay stuck waiting — it still runs automatically whenever poster images change.)*
 
 ### 3. Deploy to Cloudflare Workers Static Assets ($0, No Card)
 1. In Cloudflare Dashboard → **Workers & Pages → Create → Import a repository**, select `nsueee/nsueee`.

@@ -89,13 +89,45 @@ if (totEl) {
       t += c.c * GP[Number(c.g)];
     }
     let semPts = t;
+    let passedRetakeCr = 0;
+    let failedRetakeCr = 0;
     for (const k of state.r) {
-      t += k.c * Math.max(GP[Number(k.w)] - GP[Number(k.o)], 0);
+      const oldIdx = Number(k.o);
+      const oldGp = GP[oldIdx];
+      const newGp = GP[Number(k.w)];
+      t += k.c * Math.max(newGp - oldGp, 0);
       n += k.c;
-      semPts += k.c * GP[Number(k.w)];
+      semPts += k.c * newGp;
+      // Failed courses (F, index 10) are not included in "Credits passed", so add their credits to denominator
+      if (oldIdx === 10) failedRetakeCr += k.c;
+      else passedRetakeCr += k.c;
     }
+
+    const errs: string[] = [];
+    [totEl, passEl, curEl, tgtEl].forEach((el) => el?.classList.remove('is-invalid'));
+    if (tot < 0) { errs.push('Degree credits must be a positive number.'); totEl?.classList.add('is-invalid'); }
+    if (pass < 0) { errs.push('Credits passed must be a positive number.'); passEl.classList.add('is-invalid'); }
+    else if (pass < passedRetakeCr) { errs.push(`Credits passed (${pass}) must be at least your non-F retake credits (${passedRetakeCr}).`); passEl.classList.add('is-invalid'); }
+    else if (tot > 0 && pass > tot) { errs.push(`Credits passed cannot exceed total degree credits (${tot}).`); passEl.classList.add('is-invalid'); }
+    if (cg > 4 || cg < 0) { errs.push('Current CGPA must be between 0.00 and 4.00.'); curEl.classList.add('is-invalid'); }
+    if (tg > 4 || tg < 0) { errs.push('Target CGPA must be between 0.00 and 4.00.'); tgtEl.classList.add('is-invalid'); }
+
+    resErr.textContent = errs.join(' ');
+    resErr.hidden = errs.length === 0;
+
+    if (errs.length > 0) {
+      resSemGpa.textContent = '—';
+      resSemCr.textContent = 'Fix input error above';
+      resCgpa.textContent = '—';
+      resTotCr.textContent = '—';
+      resStanding.hidden = true;
+      resMaxRow.hidden = true;
+      resNeedRow.hidden = true;
+      return;
+    }
+
     const sCr = e + n;
-    const cr = pass + e;
+    const cr = pass + e + failedRetakeCr;
     const base = pass * cg + t;
     const cgpa = cr ? base / cr : 0;
     const left = Math.max(0, tot - cr);
@@ -109,7 +141,8 @@ if (totEl) {
     resTotCr.textContent = `${cr} credits`;
 
     if (toggleStanding.checked && cr > 0) {
-      const good = cgpa >= 2 - 1e-9;
+      // Match displayed 2-decimal rounded value so 1.996 -> "2.00" never warns falsely
+      const good = Number(f2(cgpa)) >= 2;
       resStanding.textContent = good ? 'Good academic standing' : 'Below 2.00 · Probation warning';
       resStanding.className = good ? 'badge badge-ok' : 'badge badge-danger';
       resStanding.hidden = false;
@@ -124,18 +157,6 @@ if (totEl) {
       resNeedLbl.textContent = `Needed avg GPA (${left} cr left)`;
       resNeed.textContent = left <= 0 ? 'No credits left' : hi < tg - 1e-9 ? 'Not reachable' : need <= 0 ? 'Already reached' : f2(need);
     }
-
-    [totEl, passEl, curEl, tgtEl].forEach((el) => el?.classList.remove('is-invalid'));
-    let err = '';
-    if (pass < 0) { err = 'Credits passed must be a positive number.'; passEl.classList.add('is-invalid'); }
-    else if (pass < n) { err = `Credits passed (${pass}) must be at least your retake credits (${n}).`; passEl.classList.add('is-invalid'); }
-    else if (tot > 0 && pass > tot) { err = `Credits passed cannot exceed total degree credits (${tot}).`; passEl.classList.add('is-invalid'); }
-    else if (cg > 4 || cg < 0) { err = 'Current CGPA must be between 0.00 and 4.00.'; curEl.classList.add('is-invalid'); }
-    else if (tg > 4 || tg < 0) { err = 'Target CGPA must be between 0.00 and 4.00.'; tgtEl.classList.add('is-invalid'); }
-    else if (tot < 0) { err = 'Degree credits must be a positive number.'; totEl?.classList.add('is-invalid'); }
-
-    resErr.textContent = err;
-    resErr.hidden = !err;
   }
 
   function draw() {
@@ -160,13 +181,16 @@ if (totEl) {
       name.className = 'input';
       name.maxLength = 24;
       name.placeholder = 'Course (optional)';
+      name.setAttribute('aria-label', `Course ${idx + 1} name`);
       name.value = row.n;
       name.addEventListener('input', () => { row.n = name.value; });
 
       const crSel = buildCreditSelect(row.c);
+      crSel.setAttribute('aria-label', `Course ${idx + 1} credits`);
       crSel.addEventListener('change', () => { row.c = Number(crSel.value); calc(); });
 
       const grSel = buildGradeSelect(row.g, true);
+      grSel.setAttribute('aria-label', `Course ${idx + 1} grade`);
       grSel.addEventListener('change', () => { row.g = grSel.value; calc(); });
 
       wrap.append(del, name, crSel, grSel);
@@ -189,16 +213,20 @@ if (totEl) {
       name.className = 'input';
       name.maxLength = 24;
       name.placeholder = 'Course';
+      name.setAttribute('aria-label', `Retake ${idx + 1} name`);
       name.value = row.n;
       name.addEventListener('input', () => { row.n = name.value; });
 
       const crSel = buildCreditSelect(row.c);
+      crSel.setAttribute('aria-label', `Retake ${idx + 1} credits`);
       crSel.addEventListener('change', () => { row.c = Number(crSel.value); calc(); });
 
       const oldSel = buildGradeSelect(row.o, false, 3); // B or lower only (index >= 3)
+      oldSel.setAttribute('aria-label', `Retake ${idx + 1} previous grade`);
       oldSel.addEventListener('change', () => { row.o = oldSel.value; calc(); });
 
       const newSel = buildGradeSelect(row.w, false, 0);
+      newSel.setAttribute('aria-label', `Retake ${idx + 1} new grade`);
       newSel.addEventListener('change', () => { row.w = newSel.value; calc(); });
 
       wrap.append(del, name, crSel, oldSel, newSel);
@@ -224,6 +252,10 @@ if (totEl) {
   });
   document.getElementById('cgReset')?.addEventListener('click', () => {
     state = makeDefault();
+    toggleStanding.checked = true;
+    if (marksInput) marksInput.value = '';
+    if (marksResult) marksResult.textContent = 'Enter 0–100 marks';
+    scaleRows.forEach((r) => r.classList.remove('is-hit'));
     draw();
     calc();
   });

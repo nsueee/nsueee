@@ -42,10 +42,11 @@ const searchIndex = courses.map((c) => ({
       </p>
 
       <div class="hero-search">
+        <label for="homeSearch" class="visually-hidden">Search courses</label>
         <input id="homeSearch" class="input" type="search" placeholder="Search course code or title (e.g., EEE 141, Signals, ETE 111)..." autocomplete="off" />
         <a href="/courses" class="btn btn-primary">Open Map</a>
       </div>
-      <div id="homeSearchResults" class="quick-results" hidden></div>
+      <div id="homeSearchResults" class="quick-results" role="region" aria-label="Course search suggestions" aria-live="polite" hidden></div>
     </div>
   </section>
 
@@ -189,6 +190,19 @@ const searchIndex = courses.map((c) => ({
         }
       }
       box.hidden = false;
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && box && !box.hidden) {
+        box.hidden = true;
+        input?.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!box || box.hidden) return;
+      if (e.target !== input && !box.contains(e.target as Node)) {
+        box.hidden = true;
+      }
     });
   </script>
 </BaseLayout>
