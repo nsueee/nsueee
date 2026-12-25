@@ -652,7 +652,7 @@ if (payloadEl) {
     const cs = getComputedStyle(document.documentElement);
     const idleColor = cs.getPropertyValue('--arrow-idle').trim() || '#7E93B4';
     const upColor = cs.getPropertyValue('--arrow-upstream').trim() || '#B42318';
-    const downColor = cs.getPropertyValue('--arrow-active').trim() || '#0D7A52';
+    const downColor = cs.getPropertyValue('--arrow-active').trim() || '#097DB2';
     const doneColor = cs.getPropertyValue('--arrow-done').trim() || '#109464';
 
     const defs = document.createElementNS(SVG_NS, 'defs');
