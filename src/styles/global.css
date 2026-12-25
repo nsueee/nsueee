@@ -403,10 +403,28 @@ a.card:active { transform: translateY(0); }
   padding: 3.2rem 0 2rem;
   text-align: center;
 }
+.hero.hero-left {
+  text-align: left;
+  padding: 3rem 0 1.75rem;
+}
+.hero .eyebrow.hero-label {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  margin-bottom: 0.55rem;
+  color: var(--accent-hover);
+}
+[data-theme="dark"] .hero .eyebrow.hero-label { color: var(--accent); }
 .hero h1 {
   font-size: clamp(2rem, 4.4vw, 3.1rem);
   max-width: 19ch;
   margin: 0 auto 0.85rem;
+}
+.hero.hero-left h1 {
+  margin: 0 0 0.75rem;
+  max-width: 20ch;
 }
 .hero p.lead {
   margin: 0 auto 1.6rem;
@@ -414,11 +432,17 @@ a.card:active { transform: translateY(0); }
   color: var(--text-muted);
   font-size: 1.05rem;
 }
+.hero.hero-left p.lead {
+  margin: 0 0 1.5rem;
+}
 .hero-search {
   max-width: 620px;
   margin: 0 auto 1rem;
   display: flex;
   gap: 0.5rem;
+}
+.hero.hero-left .hero-search {
+  margin: 0 0 0.75rem;
 }
 .hero-search .input { padding: 0.78rem 1rem; font-size: 0.98rem; }
 .hero-search .btn { white-space: nowrap; flex-shrink: 0; }
@@ -431,6 +455,62 @@ a.card:active { transform: translateY(0); }
   border-radius: var(--r-lg);
   overflow: hidden;
   box-shadow: var(--shadow-md);
+}
+.hero.hero-left .quick-results {
+  margin: 0.35rem 0 0;
+}
+@media (max-width: 520px) {
+  .hero.hero-left .hero-search { flex-direction: column; }
+}
+
+.home-features {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 1rem;
+}
+.feature-main {
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.75rem;
+}
+.feature-main h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.55rem;
+}
+.feature-main p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 44ch;
+}
+.feature-sub {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.25rem 1.35rem;
+}
+.feature-sub h2 {
+  font-size: 1.18rem;
+  margin-bottom: 0.35rem;
+}
+.feature-sub p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+@media (max-width: 780px) {
+  .home-features {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .feature-main {
+    grid-row: auto;
+    padding: 1.4rem;
+  }
+  .feature-main h2 { font-size: 1.4rem; }
 }
 .qr-item {
   display: flex;
