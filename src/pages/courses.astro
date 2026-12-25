@@ -35,6 +35,60 @@ const payload = {
 
     <!-- PANEL 1: COURSE MAP -->
     <section id="panel-map" role="tabpanel" aria-labelledby="tabMap">
+      <!-- Dynamic Semester 1 Planner (Max 14 cr) -->
+      <section class="sem1-bar card no-print" aria-label="Dynamic Semester 1 planner">
+        <div class="sem1-summary">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
+            <span class="badge badge-accent">Max 14 cr / sem</span>
+            <strong id="sem1SummaryTitle" style="color:var(--text-strong); font-size:0.94rem;">Semester 1 Plan: 5 courses · 8 / 14 cr</strong>
+            <span id="sem1CustomTag" class="badge badge-ok" hidden>Custom</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+            <button id="sem1ToggleBtn" class="btn btn-primary btn-sm" type="button" aria-expanded="false" aria-controls="sem1Panel">Customize Sem 1</button>
+            <button id="sem1MarkDoneBtn" class="btn btn-sm" type="button">Mark Sem 1 Done</button>
+            <button id="sem1ResetBtn" class="btn btn-sm" type="button" hidden>Reset Default</button>
+          </div>
+        </div>
+
+        <div id="sem1Panel" class="sem1-panel" hidden>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.65rem;">
+            <p style="margin:0; font-size:0.86rem; color:var(--text-muted); flex:1 1 320px;">
+              Build your own first semester (take fewer courses, or add other courses with <strong>no prerequisites</strong> up to the <strong>14-credit limit</strong>). The main flowchart and Step-by-Step map update automatically right after you choose.
+            </p>
+            <label class="waiver-toggle" for="waiveEng102Chk">
+              <input id="waiveEng102Chk" type="checkbox" />
+              <span><strong>ENG 102 waived</strong> (admission test)</span>
+            </label>
+          </div>
+
+          <div class="sem1-meter-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem;">
+              <strong id="sem1MeterLabel" style="font-family:var(--font-mono); color:var(--text-strong);">8.0 / 14 cr used</strong>
+              <span id="sem1Remaining" style="color:var(--text-muted);">6 cr remaining</span>
+            </div>
+            <div class="progress-bar" aria-hidden="true"><div id="sem1MeterFill" class="progress-fill"></div></div>
+          </div>
+
+          <p id="sem1LimitMsg" class="warn-box" role="alert" hidden style="margin:0;"></p>
+
+          <div class="sem1-cols">
+            <div>
+              <div class="step-starter-label" style="margin-bottom:0.45rem;">Your Semester 1 Courses (click to remove)</div>
+              <div id="sem1ChosenGrid" class="sem1-grid"></div>
+            </div>
+            <div>
+              <div class="step-starter-label" style="margin-bottom:0.45rem;">Add Prerequisite-Free Courses (optional)</div>
+              <div id="sem1PoolGrid" class="sem1-grid"></div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; padding-top:0.5rem; border-top:1px solid var(--border);">
+            <span id="sem1ImpactNote" style="font-size:0.8rem; color:var(--text-muted);"></span>
+            <button id="sem1DoneBtn" class="btn btn-primary btn-sm" type="button">Apply &amp; View Map</button>
+          </div>
+        </div>
+      </section>
+
       <div class="map-toolbar">
         <div class="toolbar-top">
           <div class="mode-switch" role="group" aria-label="Map viewing mode">

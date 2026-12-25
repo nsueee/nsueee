@@ -21,6 +21,7 @@ interface Course {
 
 interface RenderNode {
   id: string;
+  baseSemester: number;
   semester: number;
   labelCode: string;
   labelTitle: string;
@@ -35,6 +36,9 @@ interface RenderNode {
 }
 
 const STORAGE_KEY = 'nsueee-completed-v1';
+const SEM1_STORAGE_KEY = 'nsueee-sem1-plan-v1';
+const ENG102_WAIVED_KEY = 'nsueee-waived-eng102-v1';
+const MAX_CREDITS_PER_SEM = 14;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const payloadEl = document.getElementById('coursesPayload');
 
@@ -52,12 +56,24 @@ if (payloadEl) {
   }
   const canon = (code: string) => aliasToCode.get(code) || code;
 
-  // Completion state (browser-only localStorage)
+  // Completion & admission-test waiver state (browser-only localStorage)
   let completed = new Set<string>();
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     if (Array.isArray(saved)) completed = new Set(saved.filter((x) => typeof x === 'string'));
   } catch { /* ignore */ }
+
+  let eng102Waived = false;
+  try {
+    eng102Waived = localStorage.getItem(ENG102_WAIVED_KEY) === '1';
+  } catch { /* ignore */ }
+
+  function saveEng102Waived() {
+    try {
+      if (eng102Waived) localStorage.setItem(ENG102_WAIVED_KEY, '1');
+      else localStorage.removeItem(ENG102_WAIVED_KEY);
+    } catch { /* ignore */ }
+  }
 
   function saveCompleted() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed])); } catch { /* ignore */ }
@@ -92,6 +108,7 @@ if (payloadEl) {
       const cr = c.choiceGroupCreditsCountedOnce ?? (typeof c.credits === 'number' ? c.credits : 0);
       const node: RenderNode = {
         id: `grp:${c.choiceGroup}`,
+        baseSemester: sem,
         semester: sem,
         labelCode: shortCodes,
         labelTitle: `Choose 1 of ${members.length} courses`,
@@ -110,6 +127,7 @@ if (payloadEl) {
     } else {
       const node: RenderNode = {
         id: c.code,
+        baseSemester: sem,
         semester: sem,
         labelCode: c.code,
         labelTitle: c.title,
@@ -147,6 +165,142 @@ if (payloadEl) {
     }
   }
 
+  // Dynamic Semester 1 Planner (max 14 cr, zero-prerequisite courses only; ENG 102 waiver unlocks ENG 103)
+  const defaultSem1Ids: string[] = [];
+  for (const n of nodeById.values()) {
+    if (n.baseSemester === 1) defaultSem1Ids.push(n.id);
+  }
+  const baseOrder = new Map<string, number>();
+  let orderCounter = 0;
+  for (const n of nodeById.values()) baseOrder.set(n.id, orderCounter++);
+
+  function isNodeAllowedInSem1(n: RenderNode): boolean {
+    if (n.categoryKey === 'elective' || n.creditsRequired) return false;
+    if (n.id === 'ENG 102' && eng102Waived) return false;
+    if (n.prereqs.length === 0) return true;
+    // If ENG 102 is waived via admission test, ENG 103 has no remaining prerequisite
+    if (eng102Waived && n.prereqs.every((grp) => grp.every((req) => canon(req) === 'ENG 102'))) {
+      return true;
+    }
+    return false;
+  }
+
+  function getEligibleSem1Pool(): RenderNode[] {
+    return [...nodeById.values()]
+      .filter(isNodeAllowedInSem1)
+      .sort((a, b) => a.baseSemester - b.baseSemester || a.credits - b.credits || a.labelCode.localeCompare(b.labelCode));
+  }
+
+  function getDefaultSem1ActiveIds(): string[] {
+    return defaultSem1Ids.filter((id) => !(eng102Waived && id === 'ENG 102'));
+  }
+
+  function calcPlanCredits(ids: Iterable<string>): number {
+    let sum = 0;
+    for (const id of ids) {
+      if (eng102Waived && id === 'ENG 102') continue;
+      sum += nodeById.get(id)?.credits || 0;
+    }
+    return Math.round(sum * 10) / 10;
+  }
+
+  let sem1Plan = new Set<string>(getDefaultSem1ActiveIds());
+  try {
+    const raw = JSON.parse(localStorage.getItem(SEM1_STORAGE_KEY) || 'null');
+    if (Array.isArray(raw)) {
+      const cleaned: string[] = [];
+      let total = 0;
+      for (const id of raw) {
+        if (typeof id !== 'string' || cleaned.includes(id)) continue;
+        const node = nodeById.get(id);
+        if (!node || !isNodeAllowedInSem1(node)) continue;
+        if (total + node.credits <= MAX_CREDITS_PER_SEM + 1e-6) {
+          cleaned.push(id);
+          total += node.credits;
+        }
+      }
+      sem1Plan = new Set(cleaned);
+    }
+  } catch { /* ignore */ }
+
+  function saveSem1Plan() {
+    try { localStorage.setItem(SEM1_STORAGE_KEY, JSON.stringify([...sem1Plan])); } catch { /* ignore */ }
+  }
+
+  function isCustomSem1(): boolean {
+    if (eng102Waived) return true;
+    if (sem1Plan.size !== defaultSem1Ids.length) return true;
+    return defaultSem1Ids.some((id) => !sem1Plan.has(id));
+  }
+
+  let bumpedDownstreamCount = 0;
+  let deferredFromSem1Count = 0;
+
+  function recomputeEffectiveSemesters() {
+    const custom = isCustomSem1();
+    deferredFromSem1Count = 0;
+    bumpedDownstreamCount = 0;
+
+    // If ENG 102 is waived, ensure it isn't in Sem 1 plan; if un-waived, remove prereq-blocked courses from Sem 1
+    for (const id of [...sem1Plan]) {
+      const n = nodeById.get(id);
+      if (!n || !isNodeAllowedInSem1(n)) sem1Plan.delete(id);
+    }
+
+    for (const n of nodeById.values()) {
+      if (eng102Waived && n.id === 'ENG 102') {
+        n.semester = 1; // keep slot hidden from Sem 2 deferred count
+      } else if (sem1Plan.has(n.id)) {
+        n.semester = 1;
+      } else if (n.baseSemester === 1) {
+        n.semester = 2;
+        deferredFromSem1Count++;
+      } else {
+        n.semester = n.baseSemester;
+      }
+    }
+
+    if (custom && deferredFromSem1Count > 0) {
+      for (let pass = 0; pass < 12; pass++) {
+        let changed = false;
+        for (const [toId, pIds] of parentsOf) {
+          const child = nodeById.get(toId);
+          if (!child || sem1Plan.has(toId) || (eng102Waived && toId === 'ENG 102')) continue;
+          let maxParentSem = 0;
+          for (const pid of pIds) {
+            if (eng102Waived && pid === 'ENG 102') continue;
+            const parent = nodeById.get(pid);
+            if (parent && parent.semester > maxParentSem) maxParentSem = parent.semester;
+          }
+          if (maxParentSem > 0 && child.semester <= maxParentSem) {
+            const nextSem = Math.min(12, maxParentSem + 1);
+            if (nextSem > child.semester) {
+              child.semester = nextSem;
+              changed = true;
+            }
+          }
+        }
+        if (!changed) break;
+      }
+    }
+
+    for (const n of nodeById.values()) {
+      if (n.baseSemester !== 1 && !sem1Plan.has(n.id) && n.semester > n.baseSemester) {
+        bumpedDownstreamCount++;
+      }
+    }
+
+    for (let s = 1; s <= 12; s++) nodesBySem.set(s, []);
+    for (const n of nodeById.values()) {
+      // Hide waived ENG 102 from semester lanes (it does not need to be taken in any semester)
+      if (eng102Waived && n.id === 'ENG 102') continue;
+      nodesBySem.get(n.semester)?.push(n);
+    }
+    for (let s = 1; s <= 12; s++) {
+      nodesBySem.get(s)!.sort((a, b) => a.baseSemester - b.baseSemester || (baseOrder.get(a.id) || 0) - (baseOrder.get(b.id) || 0));
+    }
+  }
+
   function isNodeCompleted(node: RenderNode): boolean {
     if (node.isChoice) return node.members.some((m) => completed.has(m.code));
     return completed.has(node.primary.code);
@@ -170,7 +324,9 @@ if (payloadEl) {
   }
 
   function isCourseDone(code: string): boolean {
-    const target = byCode.get(canon(code));
+    const key = canon(code);
+    if (eng102Waived && key === 'ENG 102') return true;
+    const target = byCode.get(key);
     if (!target) return false;
     if (target.choiceGroup) {
       return courses.some((m) => m.choiceGroup === target.choiceGroup && completed.has(m.code));
@@ -300,6 +456,23 @@ if (payloadEl) {
   const drawerTitle = document.getElementById('drawerTitle')!;
   const drawerContent = document.getElementById('drawerContent')!;
   const drawerClose = document.getElementById('drawerClose')!;
+
+  const sem1SummaryTitle = document.getElementById('sem1SummaryTitle')!;
+  const sem1CustomTag = document.getElementById('sem1CustomTag')!;
+  const sem1ToggleBtn = document.getElementById('sem1ToggleBtn')!;
+  const sem1MarkDoneBtn = document.getElementById('sem1MarkDoneBtn')!;
+  const sem1ResetBtn = document.getElementById('sem1ResetBtn')!;
+  const sem1Panel = document.getElementById('sem1Panel')!;
+  const sem1MeterLabel = document.getElementById('sem1MeterLabel')!;
+  const sem1Remaining = document.getElementById('sem1Remaining')!;
+  const sem1MeterFill = document.getElementById('sem1MeterFill')!;
+  const sem1LimitMsg = document.getElementById('sem1LimitMsg')!;
+  const sem1ChosenGrid = document.getElementById('sem1ChosenGrid')!;
+  const sem1PoolGrid = document.getElementById('sem1PoolGrid')!;
+  const sem1ImpactNote = document.getElementById('sem1ImpactNote')!;
+  const sem1DoneBtn = document.getElementById('sem1DoneBtn')!;
+  const waiveEng102Chk = document.getElementById('waiveEng102Chk') as HTMLInputElement;
+  waiveEng102Chk.checked = eng102Waived;
 
   let activeFilter = 'all';
   let searchQuery = '';
@@ -797,6 +970,7 @@ if (payloadEl) {
 
     const upIds = parentsOf.get(focusNode.id) || new Set<string>();
     const upNodes = [...upIds]
+      .filter((id) => !(eng102Waived && id === 'ENG 102'))
       .map((id) => nodeById.get(id))
       .filter((n): n is RenderNode => Boolean(n))
       .sort((a, b) => a.semester - b.semester || a.labelCode.localeCompare(b.labelCode));
@@ -946,9 +1120,113 @@ if (payloadEl) {
     }
   }
 
+  function renderSem1Planner(notice = '') {
+    const eligibleSem1Pool = getEligibleSem1Pool();
+    const chosenNodes = eligibleSem1Pool.filter((n) => sem1Plan.has(n.id));
+    const poolNodes = eligibleSem1Pool.filter((n) => !sem1Plan.has(n.id));
+    const cr = calcPlanCredits(sem1Plan);
+    const rem = Math.round((MAX_CREDITS_PER_SEM - cr) * 10) / 10;
+    const custom = isCustomSem1();
+
+    sem1SummaryTitle.textContent = `Semester 1 Plan: ${chosenNodes.length} course${chosenNodes.length === 1 ? '' : 's'} · ${cr} / ${MAX_CREDITS_PER_SEM} cr` + (eng102Waived ? ' (ENG 102 waived)' : '');
+    sem1CustomTag.hidden = !custom;
+    sem1ResetBtn.hidden = !custom;
+    waiveEng102Chk.checked = eng102Waived;
+    sem1MeterLabel.textContent = `${cr} / ${MAX_CREDITS_PER_SEM} cr used`;
+    sem1Remaining.textContent = rem > 0 ? `${rem} cr remaining` : 'Full (14 cr max reached)';
+    sem1MeterFill.style.width = `${Math.min(100, (cr / MAX_CREDITS_PER_SEM) * 100)}%`;
+
+    if (notice) {
+      sem1LimitMsg.textContent = notice;
+      sem1LimitMsg.hidden = false;
+    } else if (rem <= 0) {
+      sem1LimitMsg.textContent = 'Semester 1 is full at 14 credits (max allowed per semester). Remove a course first to add another.';
+      sem1LimitMsg.hidden = false;
+    } else {
+      sem1LimitMsg.hidden = true;
+    }
+
+    sem1ChosenGrid.replaceChildren();
+    if (!chosenNodes.length) {
+      const emp = document.createElement('div');
+      emp.className = 'step-empty';
+      emp.textContent = 'No courses selected for Semester 1 yet. Add courses from the right list.';
+      sem1ChosenGrid.appendChild(emp);
+    } else {
+      for (const n of chosenNodes) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sem1-item is-chosen';
+        const left = document.createElement('span');
+        left.className = 'sem1-item-left';
+        const code = document.createElement('span');
+        code.className = 'sem1-item-code';
+        code.textContent = n.labelCode;
+        const title = document.createElement('span');
+        title.className = 'sem1-item-title';
+        title.textContent = n.labelTitle;
+        left.append(code, title);
+
+        const right = document.createElement('span');
+        right.className = 'sem1-item-right';
+        right.textContent = `${n.credits} cr · ×`;
+        btn.append(left, right);
+        btn.addEventListener('click', () => {
+          sem1Plan.delete(n.id);
+          saveSem1Plan();
+          renderMap();
+        });
+        sem1ChosenGrid.appendChild(btn);
+      }
+    }
+
+    sem1PoolGrid.replaceChildren();
+    for (const n of poolNodes) {
+      const wouldExceed = cr + n.credits > MAX_CREDITS_PER_SEM + 1e-6;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sem1-item';
+      btn.disabled = wouldExceed;
+      const left = document.createElement('span');
+      left.className = 'sem1-item-left';
+      const code = document.createElement('span');
+      code.className = 'sem1-item-code';
+      code.textContent = n.labelCode + (n.baseSemester === 1 ? ' (Default)' : ` (from Sem ${n.baseSemester})`);
+      const title = document.createElement('span');
+      title.className = 'sem1-item-title';
+      title.textContent = n.labelTitle;
+      left.append(code, title);
+
+      const right = document.createElement('span');
+      right.className = 'sem1-item-right';
+      right.textContent = wouldExceed ? `${n.credits} cr (>14)` : `+ ${n.credits} cr`;
+      btn.append(left, right);
+      btn.addEventListener('click', () => {
+        if (calcPlanCredits(sem1Plan) + n.credits > MAX_CREDITS_PER_SEM + 1e-6) {
+          renderSem1Planner(`Cannot add ${n.labelCode} (${n.credits} cr) — that would exceed the 14-credit semester limit.`);
+          return;
+        }
+        sem1Plan.add(n.id);
+        saveSem1Plan();
+        renderMap();
+      });
+      sem1PoolGrid.appendChild(btn);
+    }
+
+    const notes: string[] = [];
+    if (eng102Waived) notes.push('ENG 102 waived (hidden from map, ENG 103 unlocked — confirm credit policy with advising)');
+    if (deferredFromSem1Count > 0) notes.push(`${deferredFromSem1Count} default Sem 1 course(s) moved to Sem 2`);
+    if (bumpedDownstreamCount > 0) notes.push(`${bumpedDownstreamCount} dependent course(s) shifted forward to keep arrows left-to-right`);
+    sem1ImpactNote.textContent = notes.length
+      ? notes.join(' · ')
+      : (custom ? 'Pulled-in courses updated cleanly on the map.' : 'Showing official default Semester 1 (8 cr). You can add up to 6 more cr of no-prereq courses.');
+  }
+
   function renderMap() {
+    recomputeEffectiveSemesters();
     const cr = earnedCredits();
     renderProgress();
+    renderSem1Planner();
     syncModeUI();
 
     if (viewMode === 'step') {
@@ -962,15 +1240,17 @@ if (payloadEl) {
       const lane = document.createElement('div');
       lane.className = 'sem-lane';
       const nodes = nodesBySem.get(s) || [];
-      const semCr = nodes.reduce((sum, n) => sum + n.credits, 0);
+      const semCr = Math.round(nodes.reduce((sum, n) => sum + n.credits, 0) * 10) / 10;
+      const overCap = semCr > MAX_CREDITS_PER_SEM + 1e-6;
 
       const head = document.createElement('div');
-      head.className = 'sem-head';
+      head.className = 'sem-head' + (overCap ? ' is-over-cap' : '');
+      if (overCap) head.title = `Exceeds the ${MAX_CREDITS_PER_SEM}-credit semester limit`;
       const hTxt = document.createElement('span');
       hTxt.textContent = `Sem ${s}`;
       const crTxt = document.createElement('span');
       crTxt.className = 'cr';
-      crTxt.textContent = `${semCr} cr`;
+      crTxt.textContent = s === 1 ? `${semCr}/${MAX_CREDITS_PER_SEM} cr` : (overCap ? `${semCr} cr!` : `${semCr} cr`);
       head.append(hTxt, crTxt);
       lane.appendChild(head);
 
@@ -984,13 +1264,14 @@ if (payloadEl) {
       const det = document.createElement('details');
       if (s <= 2 || (searchQuery && (nodesBySem.get(s) || []).some(matchesSearch))) det.open = true;
       const nodes = nodesBySem.get(s) || [];
-      const semCr = nodes.reduce((sum, n) => sum + n.credits, 0);
+      const semCr = Math.round(nodes.reduce((sum, n) => sum + n.credits, 0) * 10) / 10;
+      const overCap = semCr > MAX_CREDITS_PER_SEM + 1e-6;
       const sumEl = document.createElement('summary');
       const left = document.createElement('span');
       left.textContent = `Semester ${s}`;
       const right = document.createElement('span');
-      right.className = 'badge';
-      right.textContent = `${semCr} cr`;
+      right.className = overCap ? 'badge badge-warn' : 'badge';
+      right.textContent = s === 1 ? `${semCr}/${MAX_CREDITS_PER_SEM} cr` : (overCap ? `${semCr} cr (over 14)` : `${semCr} cr`);
       sumEl.append(left, right);
       det.appendChild(sumEl);
 
@@ -1338,6 +1619,63 @@ if (payloadEl) {
   drawerClose.addEventListener('click', closeDrawer);
   drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
+
+  // Semester 1 Planner controls
+  function setSem1PanelOpen(open: boolean) {
+    sem1Panel.hidden = !open;
+    sem1ToggleBtn.setAttribute('aria-expanded', String(open));
+    sem1ToggleBtn.textContent = open ? 'Hide Sem 1 Picker' : 'Customize Sem 1';
+  }
+  sem1ToggleBtn.addEventListener('click', () => setSem1PanelOpen(sem1Panel.hidden));
+  sem1DoneBtn.addEventListener('click', () => {
+    setSem1PanelOpen(false);
+    requestAnimationFrame(drawArrows);
+  });
+  waiveEng102Chk.addEventListener('change', () => {
+    eng102Waived = waiveEng102Chk.checked;
+    if (eng102Waived) {
+      sem1Plan.delete('ENG 102');
+      completed.delete('ENG 102');
+      saveCompleted();
+    } else {
+      sem1Plan.delete('ENG 103');
+      if (calcPlanCredits(sem1Plan) + (nodeById.get('ENG 102')?.credits || 3) <= MAX_CREDITS_PER_SEM + 1e-6) {
+        sem1Plan.add('ENG 102');
+      }
+    }
+    saveEng102Waived();
+    saveSem1Plan();
+    renderMap();
+    renderTrailsAndUnverified();
+  });
+  sem1ResetBtn.addEventListener('click', () => {
+    eng102Waived = false;
+    saveEng102Waived();
+    sem1Plan = new Set(defaultSem1Ids);
+    saveSem1Plan();
+    renderMap();
+  });
+  sem1MarkDoneBtn.addEventListener('click', () => {
+    let addedCount = 0;
+    let choicePending = 0;
+    for (const id of sem1Plan) {
+      const n = nodeById.get(id);
+      if (!n) continue;
+      if (n.isChoice) {
+        if (!isNodeCompleted(n)) choicePending++;
+      } else if (!completed.has(n.primary.code)) {
+        completed.add(n.primary.code);
+        addedCount++;
+      }
+    }
+    saveCompleted();
+    renderMap();
+    renderTrailsAndUnverified();
+    if (choicePending > 0) {
+      setSem1PanelOpen(true);
+      renderSem1Planner(`Marked ${addedCount} course(s) complete! Click your choice group card(s) on the map to pick which exact option you took.`);
+    }
+  });
 
   // Mode toggle buttons
   modeFullBtn.addEventListener('click', () => {

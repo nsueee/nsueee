@@ -609,8 +609,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
 }
 .step-card.is-choice { border-style: dashed; }
-.step-card.is-done { border-color: var(--ok); background: var(--ok-soft); }
-.step-card.is-eligible { border-color: var(--accent); background: var(--accent-soft); }
+.step-card.is-done {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 11%, var(--surface));
+}
+.step-card.is-eligible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+}
 .step-card.is-focus {
   border-color: var(--accent);
   border-width: 2px;
@@ -748,6 +754,123 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-weight: 600;
   color: var(--text-muted);
 }
+.sem-head.is-over-cap {
+  border-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+}
+.sem-head.is-over-cap span.cr {
+  color: var(--warn);
+  font-weight: 700;
+}
+
+/* Dynamic Semester 1 Planner */
+.sem1-bar {
+  margin-bottom: 1rem;
+  padding: 0.95rem 1.15rem;
+  display: grid;
+  gap: 0.85rem;
+}
+.sem1-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
+.sem1-panel {
+  border-top: 1px solid var(--border);
+  padding-top: 0.9rem;
+  display: grid;
+  gap: 0.85rem;
+}
+.sem1-meter-wrap {
+  display: grid;
+  gap: 0.35rem;
+}
+.sem1-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.sem1-grid {
+  display: grid;
+  gap: 0.45rem;
+}
+.sem1-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.52rem 0.72rem;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-body);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.sem1-item:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.sem1-item.is-chosen {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+}
+.sem1-item:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.sem1-item-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.sem1-item-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.sem1-item-title {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sem1-item-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.waiver-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.72rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-elevated);
+  font-size: 0.82rem;
+  color: var(--text-strong);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.waiver-toggle:hover { border-color: var(--accent); }
+.c-node.is-waived {
+  border-style: dashed;
+  border-color: var(--border-strong);
+  background: var(--surface-elevated);
+  color: var(--text-muted);
+}
 
 .c-node {
   display: flex;
@@ -769,8 +892,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   box-shadow: var(--shadow-sm);
 }
 .c-node.is-choice { border-style: dashed; }
-.c-node.is-eligible { border-color: var(--accent); background: var(--accent-soft); }
-.c-node.is-done { border-color: var(--ok); background: var(--ok-soft); }
+.c-node.is-eligible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+}
+.c-node.is-done {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 11%, var(--surface));
+}
 .c-node.is-locked { background: var(--locked-bg); color: var(--locked-text); }
 .c-node.is-dim { opacity: 0.24; }
 .c-node.is-rel-up {
