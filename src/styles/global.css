@@ -872,6 +872,121 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: var(--text-muted);
 }
 
+/* All-semester picker pills, move controls, drag-and-drop & toast */
+.sem-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.sem-pick-btn {
+  padding: 0.34rem 0.62rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text-body);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+.sem-pick-btn:hover { border-color: var(--accent); color: var(--accent); }
+.sem-pick-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+.sem-pick-btn.is-over:not(.is-active) {
+  border-color: var(--warn);
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+}
+.sem1-chosen-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.68rem;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+.sem-move-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+.sem-move-select {
+  padding: 0.22rem 0.4rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.locked-details {
+  margin-top: 0.65rem;
+  border-top: 1px dashed var(--border);
+  padding-top: 0.5rem;
+}
+.locked-details > summary {
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.sem-lane.is-drop-valid {
+  outline: 2px dashed var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+.sem-lane.is-drop-over {
+  outline: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+.sem-lane.is-drop-blocked {
+  opacity: 0.55;
+}
+.c-node[draggable="true"] { cursor: grab; }
+.c-node.is-dragging { opacity: 0.45; cursor: grabbing; }
+.map-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  z-index: 200;
+  padding: 0.62rem 1.1rem;
+  border-radius: var(--r-pill);
+  background: var(--text-strong);
+  color: var(--surface);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  max-width: min(92vw, 520px);
+  text-align: center;
+}
+.map-toast.is-warn {
+  background: var(--warn);
+  color: #FFFFFF;
+}
+.map-toast.is-ok {
+  background: var(--ok);
+  color: #FFFFFF;
+}
+@media (max-width: 600px) {
+  .sem1-chosen-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sem-move-controls { justify-content: space-between; }
+}
+
 .c-node {
   display: flex;
   flex-direction: column;

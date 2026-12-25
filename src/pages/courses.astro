@@ -20,7 +20,7 @@ const payload = {
       <div>
         <p class="eyebrow">Feature 01 · 130-Credit Curriculum</p>
         <h1>BS-EEE Course Map &amp; CGPA Planner</h1>
-        <p>Click any course node to inspect prerequisites, corequisites, choice alternatives, drop impact, and official syllabus discrepancies. Progress saves only in your browser.</p>
+        <p>Click any course for details, or <strong>double-click</strong> to mark it completed. Plan any semester (max 14 cr) with automatic prerequisite checks — progress saves only in your browser.</p>
       </div>
       <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
         <button id="exportPdfBtn" class="btn btn-sm" type="button">Print / PDF</button>
@@ -35,25 +35,25 @@ const payload = {
 
     <!-- PANEL 1: COURSE MAP -->
     <section id="panel-map" role="tabpanel" aria-labelledby="tabMap">
-      <!-- Dynamic Semester 1 Planner (Max 14 cr) -->
-      <section class="sem1-bar card no-print" aria-label="Dynamic Semester 1 planner">
+      <!-- Dynamic Open-Credit Semester Planner (All Semesters 1-12, Max 14 cr) -->
+      <section class="sem1-bar card no-print" aria-label="Open-credit semester planner">
         <div class="sem1-summary">
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
-            <span class="badge badge-accent">Max 14 cr / sem</span>
-            <strong id="sem1SummaryTitle" style="color:var(--text-strong); font-size:0.94rem;">Semester 1 Plan: 5 courses · 8 / 14 cr</strong>
-            <span id="sem1CustomTag" class="badge badge-ok" hidden>Custom</span>
+            <span class="badge badge-accent">Open Credit · Max 14 cr/sem</span>
+            <strong id="semPlanSummaryTitle" style="color:var(--text-strong); font-size:0.94rem;">Semester 1: 5 courses · 8 / 14 cr</strong>
+            <span id="semPlanCustomTag" class="badge badge-ok" hidden>Custom Plan</span>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
-            <button id="sem1ToggleBtn" class="btn btn-primary btn-sm" type="button" aria-expanded="false" aria-controls="sem1Panel">Customize Sem 1</button>
-            <button id="sem1MarkDoneBtn" class="btn btn-sm" type="button">Mark Sem 1 Done</button>
-            <button id="sem1ResetBtn" class="btn btn-sm" type="button" hidden>Reset Default</button>
+            <button id="semPlanToggleBtn" class="btn btn-primary btn-sm" type="button" aria-expanded="false" aria-controls="semPlanPanel">Plan Semesters</button>
+            <button id="semPlanMarkDoneBtn" class="btn btn-sm" type="button">Mark Sem 1 Done</button>
+            <button id="semPlanResetBtn" class="btn btn-sm" type="button" hidden>Reset Plan</button>
           </div>
         </div>
 
-        <div id="sem1Panel" class="sem1-panel" hidden>
+        <div id="semPlanPanel" class="sem1-panel" hidden>
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.65rem;">
             <p style="margin:0; font-size:0.86rem; color:var(--text-muted); flex:1 1 320px;">
-              Build your own first semester (take fewer courses, or add other courses with <strong>no prerequisites</strong> up to the <strong>14-credit limit</strong>). The main flowchart and Step-by-Step map update automatically right after you choose.
+              Pick any semester below (<strong>Sem 1–12</strong>) to add, remove, or move courses freely — up to <strong>14 credits per semester</strong>, while respecting prerequisites and credit milestones. You can also <strong>drag &amp; drop</strong> cards between columns on desktop.
             </p>
             <label class="waiver-toggle" for="waiveEng102Chk">
               <input id="waiveEng102Chk" type="checkbox" />
@@ -61,30 +61,37 @@ const payload = {
             </label>
           </div>
 
+          <!-- Semester Selector Pills (1..12) -->
+          <div id="semPickerRow" class="sem-picker-row" role="tablist" aria-label="Choose semester to edit"></div>
+
           <div class="sem1-meter-wrap">
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem;">
-              <strong id="sem1MeterLabel" style="font-family:var(--font-mono); color:var(--text-strong);">8.0 / 14 cr used</strong>
-              <span id="sem1Remaining" style="color:var(--text-muted);">6 cr remaining</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; gap:0.5rem; flex-wrap:wrap;">
+              <strong id="semPlanMeterLabel" style="font-family:var(--font-mono); color:var(--text-strong);">Semester 1: 8 / 14 cr used</strong>
+              <span id="semPlanRemaining" style="color:var(--text-muted);">6 cr remaining</span>
             </div>
-            <div class="progress-bar" aria-hidden="true"><div id="sem1MeterFill" class="progress-fill"></div></div>
+            <div class="progress-bar" aria-hidden="true"><div id="semPlanMeterFill" class="progress-fill"></div></div>
           </div>
 
-          <p id="sem1LimitMsg" class="warn-box" role="alert" hidden style="margin:0;"></p>
+          <p id="semPlanLimitMsg" class="warn-box" role="alert" hidden style="margin:0;"></p>
 
           <div class="sem1-cols">
             <div>
-              <div class="step-starter-label" style="margin-bottom:0.45rem;">Your Semester 1 Courses (click to remove)</div>
-              <div id="sem1ChosenGrid" class="sem1-grid"></div>
+              <div id="semPlanChosenLabel" class="step-starter-label" style="margin-bottom:0.45rem;">Courses in Semester 1</div>
+              <div id="semPlanChosenGrid" class="sem1-grid"></div>
             </div>
             <div>
-              <div class="step-starter-label" style="margin-bottom:0.45rem;">Add Prerequisite-Free Courses (optional)</div>
-              <div id="sem1PoolGrid" class="sem1-grid"></div>
+              <div id="semPlanPoolLabel" class="step-starter-label" style="margin-bottom:0.45rem;">Available to Add to Semester 1 (prerequisites met)</div>
+              <div id="semPlanPoolGrid" class="sem1-grid"></div>
+              <details id="semPlanLockedWrap" class="locked-details" hidden>
+                <summary id="semPlanLockedSummary">Show locked courses</summary>
+                <div id="semPlanLockedGrid" class="sem1-grid" style="margin-top:0.5rem;"></div>
+              </details>
             </div>
           </div>
 
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; padding-top:0.5rem; border-top:1px solid var(--border);">
-            <span id="sem1ImpactNote" style="font-size:0.8rem; color:var(--text-muted);"></span>
-            <button id="sem1DoneBtn" class="btn btn-primary btn-sm" type="button">Apply &amp; View Map</button>
+            <span id="semPlanImpactNote" style="font-size:0.8rem; color:var(--text-muted);"></span>
+            <button id="semPlanDoneBtn" class="btn btn-primary btn-sm" type="button">Apply &amp; View Map</button>
           </div>
         </div>
       </section>
@@ -129,6 +136,7 @@ const payload = {
           <span><i class="dot dot-grp"></i>Choice Group</span>
           <span><i class="line-key line-up"></i>Take first</span>
           <span><i class="line-key line-down"></i>Unlocks next</span>
+          <span style="font-style:italic;">Double-click = toggle done · Drag = move sem</span>
           <span id="zoomControls" style="margin-left:auto; display:inline-flex; align-items:center; gap:0.4rem;">
             <label for="zoomRange">Zoom</label>
             <input id="zoomRange" type="range" min="0.45" max="1.2" step="0.05" value="1" />
@@ -300,6 +308,9 @@ const payload = {
       <div id="drawerContent" style="display:grid; gap:0.95rem;"></div>
     </div>
   </div>
+
+  <!-- Floating action toast -->
+  <div id="mapToast" class="map-toast" role="status" aria-live="polite" hidden></div>
 
   <script id="coursesPayload" type="application/json" set:html={JSON.stringify(payload).replace(/</g, '\\u003c')}></script>
   <script>
