@@ -35,123 +35,130 @@ const payload = {
 
     <!-- PANEL 1: COURSE MAP -->
     <section id="panel-map" role="tabpanel" aria-labelledby="tabMap">
-      <!-- Dynamic Open-Credit Semester Planner (All Semesters 1-12, Max 14 cr) -->
-      <section class="sem1-bar card no-print" aria-label="Open-credit semester planner">
-        <div class="sem1-summary">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
-            <span class="badge badge-accent">Open Credit · Max 14 cr/sem</span>
-            <strong id="semPlanSummaryTitle" style="color:var(--text-strong); font-size:0.94rem;">Semester 1: 5 courses · 8 / 14 cr</strong>
-            <span id="semPlanCustomTag" class="badge badge-ok" hidden>Custom Plan</span>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
-            <button id="semPlanToggleBtn" class="btn btn-primary btn-sm" type="button" aria-expanded="false" aria-controls="semPlanPanel">Plan Semesters</button>
-            <button id="semPlanMarkDoneBtn" class="btn btn-sm" type="button">Mark Sem 1 Done</button>
-            <button id="semPlanResetBtn" class="btn btn-sm" type="button" hidden>Reset Plan</button>
-          </div>
-        </div>
-
-        <div id="semPlanPanel" class="sem1-panel" hidden>
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.65rem;">
-            <p style="margin:0; font-size:0.86rem; color:var(--text-muted); flex:1 1 320px;">
-              Pick any semester below (<strong>Sem 1–12</strong>) to add, remove, or move courses freely — up to <strong>14 credits per semester</strong>, while respecting prerequisites and credit milestones. You can also <strong>drag &amp; drop</strong> cards between columns on desktop.
-            </p>
-            <label class="waiver-toggle" for="waiveEng102Chk">
-              <input id="waiveEng102Chk" type="checkbox" />
-              <span><strong>ENG 102 waived</strong> (admission test)</span>
-            </label>
-          </div>
-
-          <!-- Semester Selector Pills (1..12) -->
-          <div id="semPickerRow" class="sem-picker-row" role="tablist" aria-label="Choose semester to edit"></div>
-
-          <div class="sem1-meter-wrap">
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; gap:0.5rem; flex-wrap:wrap;">
-              <strong id="semPlanMeterLabel" style="font-family:var(--font-mono); color:var(--text-strong);">Semester 1: 8 / 14 cr used</strong>
-              <span id="semPlanRemaining" style="color:var(--text-muted);">6 cr remaining</span>
-            </div>
-            <div class="progress-bar" aria-hidden="true"><div id="semPlanMeterFill" class="progress-fill"></div></div>
-          </div>
-
-          <p id="semPlanLimitMsg" class="warn-box" role="alert" hidden style="margin:0;"></p>
-
-          <div class="sem1-cols">
-            <div>
-              <div id="semPlanChosenLabel" class="step-starter-label" style="margin-bottom:0.45rem;">Recommended Courses in Semester 1 (click × to remove)</div>
-              <div id="semPlanChosenGrid" class="sem1-grid"></div>
-            </div>
-            <div>
-              <div id="semPlanPoolLabel" class="step-starter-label" style="margin-bottom:0.45rem;">Available to Add to Semester 1 (prerequisites met)</div>
-              <div id="semPlanPoolGrid" class="sem1-grid"></div>
-              <details id="semPlanLockedWrap" class="locked-details" hidden>
-                <summary id="semPlanLockedSummary">Show locked courses</summary>
-                <div id="semPlanLockedGrid" class="sem1-grid" style="margin-top:0.5rem;"></div>
-              </details>
-            </div>
-          </div>
-
-          <div id="unscheduledBar" class="unscheduled-bar" hidden>
-            <span class="step-starter-label">Removed / Take Later:</span>
-            <div id="unscheduledChips" class="chip-row"></div>
-          </div>
-
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; padding-top:0.5rem; border-top:1px solid var(--border);">
-            <span id="semPlanImpactNote" style="font-size:0.8rem; color:var(--text-muted);"></span>
-            <button id="semPlanDoneBtn" class="btn btn-primary btn-sm" type="button">Apply &amp; View Map</button>
-          </div>
-        </div>
-      </section>
-
       <div class="map-toolbar">
-        <div class="toolbar-top">
+        <!-- Row 1: Minimal Primary Bar -->
+        <div class="toolbar-primary">
           <div class="mode-switch" role="group" aria-label="Map viewing mode">
             <button id="modeFullBtn" class="mode-btn is-active" type="button" aria-pressed="true">Full Tree</button>
             <button id="modeStepBtn" class="mode-btn" type="button" aria-pressed="false">Step-by-Step</button>
           </div>
           <div class="search-wrap">
             <label for="courseSearch" class="visually-hidden">Search courses</label>
-            <input id="courseSearch" class="input" type="search" placeholder="Search code, title, or alias (e.g., ETE 141)..." />
+            <input id="courseSearch" class="input" type="search" placeholder="Search course (e.g., EEE 141, ETE 141)..." />
           </div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
-            <button id="viewToggleBtn" class="btn btn-sm" type="button">List View</button>
-            <button id="resetProgressBtn" class="btn btn-sm" type="button">Clear Done</button>
+          <button id="waiveEng102QuickBtn" class="waiver-cta" type="button" aria-pressed="false" title="Admission-test waiver: hides ENG 102 and places ENG 103 in Semester 1">
+            ENG 102 Waived?
+          </button>
+          <button id="semPlanToggleBtn" class="btn btn-primary btn-sm" type="button" aria-expanded="false" aria-controls="semPlanPanel">Plan Semesters</button>
+          <button id="moreToolsBtn" class="btn btn-sm" type="button" aria-expanded="false" aria-controls="moreToolsPanel">More ▾</button>
+        </div>
+
+        <!-- Collapsible Extras Drawer (Filters, Actions, Zoom) -->
+        <div id="moreToolsPanel" class="more-tools-panel card no-print" hidden>
+          <div class="more-tools-row">
+            <span class="step-starter-label">Filter</span>
+            <div class="chip-row" id="filterChips">
+              <button class="chip is-active" type="button" data-filter="all">All</button>
+              <button class="chip" type="button" data-filter="eligible">Ready Next</button>
+              <button class="chip" type="button" data-filter="done">Completed</button>
+              <button class="chip" type="button" data-filter="eee-core">EEE Core</button>
+              <button class="chip" type="button" data-filter="seps">SEPS Core</button>
+              <button class="chip" type="button" data-filter="ged">Uni Core / GED</button>
+              <button class="chip" type="button" data-filter="lab">Labs</button>
+              <button class="chip" type="button" data-filter="capstone">Capstone</button>
+              <button class="chip" type="button" data-filter="elective">Electives</button>
+            </div>
+          </div>
+          <div class="more-tools-row" style="justify-content:space-between;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+              <button id="semPlanMarkDoneBtn" class="btn btn-sm" type="button">Mark Sem 1 Done</button>
+              <button id="viewToggleBtn" class="btn btn-sm" type="button">List View</button>
+              <button id="resetProgressBtn" class="btn btn-sm" type="button">Clear Done</button>
+              <button id="semPlanResetBtn" class="btn btn-sm" type="button" hidden>Reset Plan</button>
+            </div>
+            <div id="zoomControls" style="display:inline-flex; align-items:center; gap:0.4rem;">
+              <label for="zoomRange" style="font-size:0.78rem; color:var(--text-muted);">Zoom</label>
+              <input id="zoomRange" type="range" min="0.45" max="1.2" step="0.05" value="1" />
+              <button id="fitZoomBtn" class="btn btn-sm" type="button" title="Fit all 12 semesters on screen">Fit</button>
+              <button id="resetZoomBtn" class="btn btn-sm" type="button" title="Reset zoom to 100%">100%</button>
+            </div>
+          </div>
+          <div class="legend-row" style="padding-top:0.35rem; border-top:1px solid var(--border);">
+            <span><i class="dot dot-done"></i>Completed</span>
+            <span><i class="dot dot-elig"></i>Eligible Next</span>
+            <span><i class="dot dot-lock"></i>Locked</span>
+            <span><i class="dot dot-grp"></i>Choice Group</span>
+            <span><i class="line-key line-up"></i>Requires</span>
+            <span><i class="line-key line-down"></i>Unlocks / Done</span>
+            <span>Double-click: toggle done · Drag: move sem</span>
           </div>
         </div>
 
-        <div class="chip-row" id="filterChips">
-          <button class="chip is-active" type="button" data-filter="all">All</button>
-          <button class="chip" type="button" data-filter="eligible">Ready Next</button>
-          <button class="chip" type="button" data-filter="done">Completed</button>
-          <button class="chip" type="button" data-filter="eee-core">EEE Core</button>
-          <button class="chip" type="button" data-filter="seps">SEPS Core</button>
-          <button class="chip" type="button" data-filter="ged">Uni Core / GED</button>
-          <button class="chip" type="button" data-filter="lab">Labs</button>
-          <button class="chip" type="button" data-filter="capstone">Capstone</button>
-          <button class="chip" type="button" data-filter="elective">Electives</button>
-          <button id="waiveEng102QuickBtn" class="chip chip-waiver" type="button" aria-pressed="false" title="Admission-test waiver: hides ENG 102 and places ENG 103 in Semester 1">ENG 102 Waived</button>
-        </div>
-
+        <!-- Hidden summary hooks kept for dynamic updates -->
         <div class="progress-summary">
           <strong id="progressText" class="num" style="color:var(--text-strong); font-family:var(--font-mono);">0 / 130 cr completed</strong>
           <div class="progress-bar" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
           <span id="milestoneBadges" class="chip-row"></span>
-        </div>
-
-        <div class="legend-row">
-          <span><i class="dot dot-done"></i>Completed</span>
-          <span><i class="dot dot-elig"></i>Eligible Next</span>
-          <span><i class="dot dot-lock"></i>Locked</span>
-          <span><i class="dot dot-grp"></i>Choice Group</span>
-          <span><i class="line-key line-up"></i>Take first</span>
-          <span><i class="line-key line-down"></i>Unlocks next</span>
-          <span>Double-click: toggle done · Drag: move sem</span>
-          <span id="zoomControls" style="margin-left:auto; display:inline-flex; align-items:center; gap:0.4rem;">
-            <label for="zoomRange">Zoom</label>
-            <input id="zoomRange" type="range" min="0.45" max="1.2" step="0.05" value="1" />
-            <button id="fitZoomBtn" class="btn btn-sm" type="button" title="Fit all 12 semesters on screen">Fit</button>
-            <button id="resetZoomBtn" class="btn btn-sm" type="button" title="Reset zoom to 100%">100%</button>
-          </span>
+          <span id="semPlanCustomTag" class="badge badge-ok" hidden>Custom Plan</span>
+          <button id="quickFitBtn" class="btn btn-sm no-print" type="button" title="Fit all 12 semesters on screen">Fit</button>
         </div>
       </div>
+
+      <!-- Collapsible Open-Credit Semester Planner (All Semesters 1-12, Max 14 cr) -->
+      <section id="semPlanPanel" class="sem1-bar card no-print" aria-label="Open-credit semester planner" hidden>
+        <div class="sem1-summary">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
+            <span class="badge badge-accent">Open Credit · Max 14 cr/sem</span>
+            <strong id="semPlanSummaryTitle" style="color:var(--text-strong); font-size:0.94rem;">Semester 1: 5 courses · 8 / 14 cr</strong>
+          </div>
+          <label class="waiver-toggle" for="waiveEng102Chk">
+            <input id="waiveEng102Chk" type="checkbox" />
+            <span><strong>ENG 102 waived</strong> (admission test)</span>
+          </label>
+        </div>
+
+        <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
+          Pick any semester (<strong>Sem 1–12</strong>) to add, remove, or move courses freely up to <strong>14 credits per semester</strong>. Prerequisites and credit milestones update automatically.
+        </p>
+
+        <!-- Semester Selector Pills (1..12) -->
+        <div id="semPickerRow" class="sem-picker-row" role="tablist" aria-label="Choose semester to edit"></div>
+
+        <div class="sem1-meter-wrap">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; gap:0.5rem; flex-wrap:wrap;">
+            <strong id="semPlanMeterLabel" style="font-family:var(--font-mono); color:var(--text-strong);">Semester 1: 8 / 14 cr used</strong>
+            <span id="semPlanRemaining" style="color:var(--text-muted);">6 cr remaining</span>
+          </div>
+          <div class="progress-bar" aria-hidden="true"><div id="semPlanMeterFill" class="progress-fill"></div></div>
+        </div>
+
+        <p id="semPlanLimitMsg" class="warn-box" role="alert" hidden style="margin:0;"></p>
+
+        <div class="sem1-cols">
+          <div>
+            <div id="semPlanChosenLabel" class="step-starter-label" style="margin-bottom:0.45rem;">Recommended Courses in Semester 1 (click × to remove)</div>
+            <div id="semPlanChosenGrid" class="sem1-grid"></div>
+          </div>
+          <div>
+            <div id="semPlanPoolLabel" class="step-starter-label" style="margin-bottom:0.45rem;">Available to Add to Semester 1 (prerequisites met)</div>
+            <div id="semPlanPoolGrid" class="sem1-grid"></div>
+            <details id="semPlanLockedWrap" class="locked-details" hidden>
+              <summary id="semPlanLockedSummary">Show locked courses</summary>
+              <div id="semPlanLockedGrid" class="sem1-grid" style="margin-top:0.5rem;"></div>
+            </details>
+          </div>
+        </div>
+
+        <div id="unscheduledBar" class="unscheduled-bar" hidden>
+          <span class="step-starter-label">Removed / Take Later:</span>
+          <div id="unscheduledChips" class="chip-row"></div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; padding-top:0.5rem; border-top:1px solid var(--border);">
+          <span id="semPlanImpactNote" style="font-size:0.8rem; color:var(--text-muted);"></span>
+          <button id="semPlanDoneBtn" class="btn btn-primary btn-sm" type="button">Apply &amp; View Map</button>
+        </div>
+      </section>
 
       <!-- Step-by-Step Interactive Explorer -->
       <div id="stepExplorer" class="step-explorer" hidden>

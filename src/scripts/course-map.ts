@@ -745,6 +745,9 @@ if (payloadEl) {
   const unscheduledChips = document.getElementById('unscheduledChips')!;
   const waiveEng102Chk = document.getElementById('waiveEng102Chk') as HTMLInputElement;
   const waiveEng102QuickBtn = document.getElementById('waiveEng102QuickBtn') as HTMLButtonElement | null;
+  const moreToolsBtn = document.getElementById('moreToolsBtn');
+  const moreToolsPanel = document.getElementById('moreToolsPanel');
+  const quickFitBtn = document.getElementById('quickFitBtn');
   const toastEl = document.getElementById('mapToast')!;
 
   function syncWaiverControls() {
@@ -752,10 +755,18 @@ if (payloadEl) {
     if (waiveEng102QuickBtn) {
       waiveEng102QuickBtn.classList.toggle('is-active', eng102Waived);
       waiveEng102QuickBtn.setAttribute('aria-pressed', String(eng102Waived));
-      waiveEng102QuickBtn.textContent = eng102Waived ? '✓ ENG 102 Waived' : 'ENG 102 Waived';
+      waiveEng102QuickBtn.textContent = eng102Waived ? '✓ ENG 102 Waived' : 'ENG 102 Waived?';
     }
   }
   syncWaiverControls();
+
+  moreToolsBtn?.addEventListener('click', () => {
+    if (!moreToolsPanel) return;
+    const open = moreToolsPanel.hidden;
+    moreToolsPanel.hidden = !open;
+    moreToolsBtn.setAttribute('aria-expanded', String(open));
+    moreToolsBtn.textContent = open ? 'Less ▴' : 'More ▾';
+  });
 
   let activeFilter = 'all';
   let searchQuery = '';
@@ -1778,6 +1789,7 @@ if (payloadEl) {
 
     stepExplorer.hidden = !isStep;
     zoomControls.hidden = isStep || forceListView;
+    if (quickFitBtn) quickFitBtn.hidden = isStep || forceListView;
     viewToggleBtn.hidden = isStep;
 
     if (isStep) {
@@ -1974,24 +1986,12 @@ if (payloadEl) {
     parent.appendChild(row);
   }
 
-  function appendCourseFlags(container: HTMLElement, c: Course) {
-    const hasUnv = ['title', 'credits', 'lab', 'semester', 'category', 'prerequisiteRule'].some((k) =>
-      String((c as unknown as Record<string, unknown>)[k] ?? '').includes('UNVERIFIED')
-    );
-    if (c.pdfWebDiscrepancy) {
-      const warn = document.createElement('div');
-      warn.className = 'warn-box';
-      const b = document.createElement('strong');
-      b.textContent = 'PDF vs. Web Discrepancy: ';
-      warn.append(b, c.pdfWebDiscrepancy);
-      container.appendChild(warn);
-    }
-    if (hasUnv) {
-      const warn = document.createElement('div');
-      warn.className = 'warn-box';
-      warn.textContent = 'Contains UNVERIFIED fields — double-check with NSU ECE advising or RDS before finalizing your plan.';
-      container.appendChild(warn);
-    }
+  function cleanCourseTitle(c: Course): string {
+    return /^UNVERIFIED\b/i.test(c.title) ? '' : c.title;
+  }
+
+  function appendCourseFlags(_container: HTMLElement, _c: Course) {
+    // Discrepancy and UNVERIFIED verbose notices intentionally kept out of the minimal course side panel.
   }
 
   function formatPrereqShort(c: Course): string {
@@ -2066,7 +2066,8 @@ if (payloadEl) {
   function openCourseDetail(c: Course, nodeId: string | null) {
     selectedNodeId = nodeId;
     drawerCode.textContent = c.category + (c.trail ? ` · ${c.trail}` : '');
-    drawerTitle.textContent = `${c.code}: ${c.title}`;
+    const tClean = cleanCourseTitle(c);
+    drawerTitle.textContent = tClean ? `${c.code}: ${tClean}` : c.code;
     drawerContent.replaceChildren();
 
     // Compact stat pills (only show relevant ones)
@@ -2203,7 +2204,8 @@ if (payloadEl) {
       });
       const st = document.createElement('strong');
       st.style.fontSize = '0.9rem';
-      st.textContent = `${m.code}: ${m.title}`;
+      const mClean = cleanCourseTitle(m);
+      st.textContent = mClean ? `${m.code}: ${mClean}` : m.code;
       lbl.append(chk, st);
       box.appendChild(lbl);
 
@@ -2504,6 +2506,7 @@ if (payloadEl) {
     } else {
       stage.style.marginBottom = '';
     }
+    if (quickFitBtn) quickFitBtn.textContent = clamped < 0.8 ? '100%' : 'Fit';
     requestAnimationFrame(drawArrows);
   }
 
@@ -2514,6 +2517,21 @@ if (payloadEl) {
     const avail = flowchartShell.clientWidth - 36;
     const fullW = stage.scrollWidth;
     if (fullW > 0) setZoom(avail / fullW);
+  });
+  quickFitBtn?.addEventListener('click', () => {
+    if (forceListView || viewMode !== 'full') return;
+    const cur = parseFloat(zoomRange.value) || 1;
+    if (cur < 0.8) {
+      setZoom(1);
+      quickFitBtn.textContent = 'Fit';
+    } else {
+      const avail = flowchartShell.clientWidth - 36;
+      const fullW = stage.scrollWidth;
+      if (fullW > 0) {
+        setZoom(avail / fullW);
+        quickFitBtn.textContent = '100%';
+      }
+    }
   });
 
   resetZoomBtn.addEventListener('click', () => setZoom(1));
