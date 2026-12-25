@@ -1,0 +1,163 @@
+# Replace YOUR_SUBDOMAIN with your deployed sveltia-cms-auth Cloudflare Worker subdomain before first sign-in.
+backend:
+  name: github
+  repo: nsueee/nsueee
+  branch: main
+  base_url: https://sveltia-cms-auth.YOUR_SUBDOMAIN.workers.dev
+
+# Required for Path-Guard PR isolation: every save opens a cms/* branch PR instead of pushing to main.
+publish_mode: editorial_workflow
+
+media_folder: "public/media/events"
+public_folder: "/media/events"
+
+# Dual Guard (1/2): client-side WebP conversion strips EXIF metadata & shrinks posters before commit.
+media_libraries:
+  default:
+    config:
+      max_file_size: 10485760
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 80
+          width: 1600
+          height: 1600
+
+collections:
+  - name: "events-ieee-sb"
+    label: "Events · IEEE SB"
+    label_singular: "IEEE SB Event"
+    folder: "src/content/events/ieee-sb"
+    media_folder: "/public/media/events/ieee-sb"
+    public_folder: "/media/events/ieee-sb"
+    create: true
+    slug: "{{year}}-{{month}}-{{slug}}"
+    summary: "{{title}} — {{startAt}}"
+    fields:
+      - { label: "Chapter", name: "chapter", widget: "hidden", default: "ieee-sb" }
+      - { label: "Event Title", name: "title", widget: "string", required: true }
+      - { label: "Start Date & Time (Asia/Dhaka +06:00)", name: "startAt", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: true }
+      - { label: "End Date & Time (Asia/Dhaka +06:00)", name: "endAt", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: false }
+      - { label: "Venue", name: "venue", widget: "string", required: true }
+      - { label: "Registration Link (HTTPS only)", name: "registrationUrl", widget: "string", required: false, pattern: ["^https://.+", "Must start with https://"] }
+      - { label: "Registration Deadline (+06:00)", name: "registrationDeadline", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: false }
+      - { label: "Registration Fee (e.g., Free or BDT 200)", name: "fee", widget: "string", default: "Free", required: true }
+      - { label: "Target Audience", name: "audience", widget: "select", options: ["Freshers", "All NSU Students", "EEE Students", "Chapter Members", "Open to All"], default: "All NSU Students", required: true }
+      - { label: "Semester Archive Tag (e.g., Fall 2026)", name: "semesterTag", widget: "string", required: true }
+      - { label: "Event Poster (auto-converted to WebP, max 300 KB)", name: "poster", widget: "image", required: true }
+      - { label: "Poster Alt Text", name: "posterAlt", widget: "string", required: true }
+      - { label: "Short Summary", name: "summary", widget: "text", required: true }
+      - { label: "Full Details", name: "body", widget: "markdown", required: false }
+  - name: "events-ieee-pes"
+    label: "Events · IEEE PES"
+    label_singular: "IEEE PES Event"
+    folder: "src/content/events/ieee-pes"
+    media_folder: "/public/media/events/ieee-pes"
+    public_folder: "/media/events/ieee-pes"
+    create: true
+    slug: "{{year}}-{{month}}-{{slug}}"
+    summary: "{{title}} — {{startAt}}"
+    fields:
+      - { label: "Chapter", name: "chapter", widget: "hidden", default: "ieee-pes" }
+      - { label: "Event Title", name: "title", widget: "string", required: true }
+      - { label: "Start Date & Time (Asia/Dhaka +06:00)", name: "startAt", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: true }
+      - { label: "End Date & Time (Asia/Dhaka +06:00)", name: "endAt", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: false }
+      - { label: "Venue", name: "venue", widget: "string", required: true }
+      - { label: "Registration Link (HTTPS only)", name: "registrationUrl", widget: "string", required: false, pattern: ["^https://.+", "Must start with https://"] }
+      - { label: "Registration Deadline (+06:00)", name: "registrationDeadline", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: false }
+      - { label: "Registration Fee (e.g., Free or BDT 200)", name: "fee", widget: "string", default: "Free", required: true }
+      - { label: "Target Audience", name: "audience", widget: "select", options: ["Freshers", "All NSU Students", "EEE Students", "Chapter Members", "Open to All"], default: "All NSU Students", required: true }
+      - { label: "Semester Archive Tag (e.g., Fall 2026)", name: "semesterTag", widget: "string", required: true }
+      - { label: "Event Poster (auto-converted to WebP, max 300 KB)", name: "poster", widget: "image", required: true }
+      - { label: "Poster Alt Text", name: "posterAlt", widget: "string", required: true }
+      - { label: "Short Summary", name: "summary", widget: "text", required: true }
+      - { label: "Full Details", name: "body", widget: "markdown", required: false }
+  - name: "events-ieee-wie"
+    label: "Events · IEEE WIE"
+    label_singular: "IEEE WIE Event"
+    folder: "src/content/events/ieee-wie"
+    media_folder: "/public/media/events/ieee-wie"
+    public_folder: "/media/events/ieee-wie"
+    create: true
+    slug: "{{year}}-{{month}}-{{slug}}"
+    summary: "{{title}} — {{startAt}}"
+    fields:
+      - { label: "Chapter", name: "chapter", widget: "hidden", default: "ieee-wie" }
+      - { label: "Event Title", name: "title", widget: "string", required: true }
+      - { label: "Start Date & Time (Asia/Dhaka +06:00)", name: "startAt", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: true }
+      - { label: "End Date & Time (Asia/Dhaka +06:00)", name: "endAt", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: false }
+      - { label: "Venue", name: "venue", widget: "string", required: true }
+      - { label: "Registration Link (HTTPS only)", name: "registrationUrl", widget: "string", required: false, pattern: ["^https://.+", "Must start with https://"] }
+      - { label: "Registration Deadline (+06:00)", name: "registrationDeadline", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: false }
+      - { label: "Registration Fee (e.g., Free or BDT 200)", name: "fee", widget: "string", default: "Free", required: true }
+      - { label: "Target Audience", name: "audience", widget: "select", options: ["Freshers", "All NSU Students", "EEE Students", "Chapter Members", "Open to All"], default: "All NSU Students", required: true }
+      - { label: "Semester Archive Tag (e.g., Fall 2026)", name: "semesterTag", widget: "string", required: true }
+      - { label: "Event Poster (auto-converted to WebP, max 300 KB)", name: "poster", widget: "image", required: true }
+      - { label: "Poster Alt Text", name: "posterAlt", widget: "string", required: true }
+      - { label: "Short Summary", name: "summary", widget: "text", required: true }
+      - { label: "Full Details", name: "body", widget: "markdown", required: false }
+  - name: "events-ieee-ias"
+    label: "Events · IEEE IAS"
+    label_singular: "IEEE IAS Event"
+    folder: "src/content/events/ieee-ias"
+    media_folder: "/public/media/events/ieee-ias"
+    public_folder: "/media/events/ieee-ias"
+    create: true
+    slug: "{{year}}-{{month}}-{{slug}}"
+    summary: "{{title}} — {{startAt}}"
+    fields:
+      - { label: "Chapter", name: "chapter", widget: "hidden", default: "ieee-ias" }
+      - { label: "Event Title", name: "title", widget: "string", required: true }
+      - { label: "Start Date & Time (Asia/Dhaka +06:00)", name: "startAt", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: true }
+      - { label: "End Date & Time (Asia/Dhaka +06:00)", name: "endAt", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: false }
+      - { label: "Venue", name: "venue", widget: "string", required: true }
+      - { label: "Registration Link (HTTPS only)", name: "registrationUrl", widget: "string", required: false, pattern: ["^https://.+", "Must start with https://"] }
+      - { label: "Registration Deadline (+06:00)", name: "registrationDeadline", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: false }
+      - { label: "Registration Fee (e.g., Free or BDT 200)", name: "fee", widget: "string", default: "Free", required: true }
+      - { label: "Target Audience", name: "audience", widget: "select", options: ["Freshers", "All NSU Students", "EEE Students", "Chapter Members", "Open to All"], default: "All NSU Students", required: true }
+      - { label: "Semester Archive Tag (e.g., Fall 2026)", name: "semesterTag", widget: "string", required: true }
+      - { label: "Event Poster (auto-converted to WebP, max 300 KB)", name: "poster", widget: "image", required: true }
+      - { label: "Poster Alt Text", name: "posterAlt", widget: "string", required: true }
+      - { label: "Short Summary", name: "summary", widget: "text", required: true }
+      - { label: "Full Details", name: "body", widget: "markdown", required: false }
+  - name: "events-acm"
+    label: "Events · ACM"
+    label_singular: "ACM Event"
+    folder: "src/content/events/acm"
+    media_folder: "/public/media/events/acm"
+    public_folder: "/media/events/acm"
+    create: true
+    slug: "{{year}}-{{month}}-{{slug}}"
+    summary: "{{title}} — {{startAt}}"
+    fields:
+      - { label: "Chapter", name: "chapter", widget: "hidden", default: "acm" }
+      - { label: "Event Title", name: "title", widget: "string", required: true }
+      - { label: "Start Date & Time (Asia/Dhaka +06:00)", name: "startAt", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: true }
+      - { label: "End Date & Time (Asia/Dhaka +06:00)", name: "endAt", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: false }
+      - { label: "Venue", name: "venue", widget: "string", required: true }
+      - { label: "Registration Link (HTTPS only)", name: "registrationUrl", widget: "string", required: false, pattern: ["^https://.+", "Must start with https://"] }
+      - { label: "Registration Deadline (+06:00)", name: "registrationDeadline", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: false }
+      - { label: "Registration Fee (e.g., Free or BDT 200)", name: "fee", widget: "string", default: "Free", required: true }
+      - { label: "Target Audience", name: "audience", widget: "select", options: ["Freshers", "All NSU Students", "EEE Students", "Chapter Members", "Open to All"], default: "All NSU Students", required: true }
+      - { label: "Semester Archive Tag (e.g., Fall 2026)", name: "semesterTag", widget: "string", required: true }
+      - { label: "Event Poster (auto-converted to WebP, max 300 KB)", name: "poster", widget: "image", required: true }
+      - { label: "Poster Alt Text", name: "posterAlt", widget: "string", required: true }
+      - { label: "Short Summary", name: "summary", widget: "text", required: true }
+      - { label: "Full Details", name: "body", widget: "markdown", required: false }
+  - name: "notices"
+    label: "NSU Notices (Maintainer Only)"
+    label_singular: "Notice"
+    folder: "src/content/notices"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} ({{category}})"
+    fields:
+      - { label: "Notice Title", name: "title", widget: "string", required: true }
+      - { label: "Category", name: "category", widget: "select", options: ["Academic Calendar", "Advising & Registration", "Exams & Rooms", "EEE Department", "General Policy"], required: true }
+      - { label: "Published Date", name: "publishedAt", widget: "datetime", format: "YYYY-MM-DD", time_format: false, required: true }
+      - { label: "Pinned to Top", name: "pinned", widget: "boolean", default: false }
+      - { label: "Short Summary", name: "summary", widget: "text", required: true }
+      - { label: "Official Source URL (HTTPS allowlisted)", name: "officialUrl", widget: "string", required: true, pattern: ["^https://.+", "Must start with https://"] }
+      - { label: "Source Label (e.g., NSU ECE Dept.)", name: "sourceLabel", widget: "string", default: "North South University", required: true }
+      - { label: "Additional Notes", name: "body", widget: "markdown", required: false }

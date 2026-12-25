@@ -1,0 +1,91 @@
+/* Palette sampled directly from official NSUEEE logo marks (WCAG AA verified). */
+:root,
+[data-theme="light"] {
+  --bg: #F6F8FC;
+  --bg-page: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-elevated: #EEF3FA;
+  --border: #D4DEEC;
+  --border-strong: #B0C0D6;
+
+  --text-strong: #1A1D5C;   /* 15.28:1 on #FFFFFF (from light wordmark 'NSU') */
+  --text-body: #26304B;     /* 13.07:1 on #FFFFFF */
+  --text-muted: #52607E;    /*  6.30:1 on #FFFFFF */
+
+  --brand-navy: #1B1E5C;    /* from light icon mark */
+  --brand-cyan: #28B1E7;    /* graphic/border accent only in light mode */
+  --accent: #097DB2;        /*  4.58:1 on #FFFFFF (from light wordmark 'EEE') */
+  --accent-hover: #07638E;  /*  6.59:1 on #FFFFFF */
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(9, 125, 178, 0.10);
+
+  --ok: #0D7A52;
+  --ok-soft: rgba(13, 122, 82, 0.11);
+  --warn: #9A5B06;
+  --warn-soft: rgba(217, 138, 17, 0.13);
+  --danger: #B42318;
+  --danger-soft: rgba(180, 35, 24, 0.10);
+  --locked-bg: #F1F4F9;
+  --locked-text: #6B7894;
+  --arrow-idle: #7E93B4;
+  --arrow-active: #097DB2;
+  --arrow-upstream: #D97706;
+
+  --shadow-sm: 0 1px 2px rgba(26, 29, 92, 0.05);
+  --shadow-md: 0 8px 24px rgba(26, 29, 92, 0.08);
+  --shadow-lg: 0 20px 50px rgba(26, 29, 92, 0.16);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0C0D1F;            /* from dark wordmark background */
+  --bg-page: #0C0D1F;
+  --surface: #131630;
+  --surface-elevated: #1A1E3E;
+  --border: #262D56;
+  --border-strong: #374174;
+
+  --text-strong: #F2F6FC;   /* 17.72:1 on #0C0D1F */
+  --text-body: #D5DEF2;
+  --text-muted: #9AA6C4;    /*  7.89:1 on #0C0D1F */
+
+  --brand-navy: #0B0F20;    /* from dark icon inner mark */
+  --brand-cyan: #29B0E7;    /*  7.74:1 on #0C0D1F (from dark wordmark 'EEE') */
+  --accent: #29B0E7;
+  --accent-hover: #53C3F0;
+  --accent-fg: #0B0F20;     /*  7.67:1 on #29B0E7 */
+  --accent-soft: rgba(41, 176, 231, 0.14);
+
+  --ok: #34D399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #FBBF24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+  --locked-bg: #10132A;
+  --locked-text: #6D7A9C;
+  --arrow-idle: #5B6B9F;
+  --arrow-active: #29B0E7;
+  --arrow-upstream: #FBBF24;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.40);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.60);
+
+  color-scheme: dark;
+}
+
+:root {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+  --r-pill: 999px;
+
+  --container: 1240px;
+  --header-h: 64px;
+}

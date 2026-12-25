@@ -1,0 +1,127 @@
+name: Path Guard & Chapter Auto-Merge
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  path-guard:
+    name: path-guard
+    runs-on: ubuntu-latest
+    # Only run on non-fork PRs to avoid exposing write token or auto-merging forks
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - name: Checkout base branch policy
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+
+      - name: Verify actor-to-folder isolation & URL allowlist
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node --input-type=module << 'EOF'
+          import fs from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+
+          const policy = JSON.parse(fs.readFileSync('.github/chapter-editors.json', 'utf8'));
+          const siteConfig = JSON.parse(fs.readFileSync('src/data/site-config.json', 'utf8'));
+          const author = process.env.PR_AUTHOR;
+          const baseSha = process.env.BASE_SHA;
+          const headSha = process.env.HEAD_SHA;
+
+          const filesRaw = execFileSync('git', ['diff', '--name-only', baseSha, headSha], { encoding: 'utf8' });
+          const files = filesRaw.split('\n').map((s) => s.trim()).filter(Boolean);
+
+          if (files.length === 0) {
+            console.log('No changed files.');
+            process.exit(0);
+          }
+
+          const isMaintainer = policy.maintainers.includes(author);
+          const allowedChapterSlugs = Object.entries(policy.chapters)
+            .filter(([, users]) => Array.isArray(users) && users.includes(author))
+            .map(([slug]) => slug);
+
+          const isChapterEventFile = (f, slug) =>
+            f.startsWith(`src/content/events/${slug}/`) || f.startsWith(`public/media/events/${slug}/`);
+
+          const isAnyChapterEventFile = (f) =>
+            Object.keys(policy.chapters).some((slug) => isChapterEventFile(f, slug));
+
+          // Always block non-maintainers from workflows, data, code, config, or other chapters
+          if (!isMaintainer) {
+            if (allowedChapterSlugs.length === 0) {
+              console.error(`DENIED: User @${author} is not listed in .github/chapter-editors.json.`);
+              process.exit(1);
+            }
+            for (const f of files) {
+              if (f.includes('..')) {
+                console.error(`DENIED: Suspicious path ${f}`);
+                process.exit(1);
+              }
+              const ok = allowedChapterSlugs.some((slug) => isChapterEventFile(f, slug));
+              if (!ok) {
+                console.error(`DENIED: @${author} (chapters: ${allowedChapterSlugs.join(', ')}) cannot modify ${f}`);
+                process.exit(1);
+              }
+            }
+          }
+
+          // Check newly added/modified Markdown files for disallowed URLs or inline script XSS
+          const allowDomains = [...siteConfig.allowedDomains, ...siteConfig.eventRegistrationDomains].map((d) => d.toLowerCase());
+          const urlRe = /https?:\/\/[^\s)"'>]+/gi;
+          const allowedUrl = (raw) => {
+            try {
+              const u = new URL(raw);
+              if (u.protocol !== 'https:') return false;
+              const h = u.hostname.toLowerCase();
+              return allowDomains.some((d) => h === d || h.endsWith('.' + d));
+            } catch {
+              return false;
+            }
+          };
+
+          for (const f of files) {
+            if (!f.endsWith('.md')) continue;
+            let content = '';
+            try {
+              content = execFileSync('git', ['show', `${headSha}:${f}`], { encoding: 'utf8' });
+            } catch {
+              continue; // deleted file
+            }
+            if (/javascript:|vbscript:|<script\b|onerror\s*=|onload\s*=/i.test(content)) {
+              console.error(`DENIED: Unsafe HTML/script pattern found in ${f}`);
+              process.exit(1);
+            }
+            for (const m of content.matchAll(urlRe)) {
+              if (!allowedUrl(m[0])) {
+                console.error(`DENIED: Disallowed URL in ${f}: ${m[0]}`);
+                process.exit(1);
+              }
+            }
+          }
+
+          // Auto-merge ONLY if every changed file is strictly inside chapter event folders
+          const chapterOnly = files.every(isAnyChapterEventFile);
+          console.log(`ALLOWED @${author} | files=${files.length} | chapterOnly=${chapterOnly}`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `automerge=${chapterOnly ? 'true' : 'false'}\n`);
+          EOF
+
+      - name: Enable squash auto-merge for chapter event PRs (0 required approvals)
+        if: steps.guard.outputs.automerge == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr merge --squash --auto "$PR_NUMBER"

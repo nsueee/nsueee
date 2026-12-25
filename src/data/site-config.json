@@ -1,0 +1,128 @@
+{
+  "siteName": "NSUEEE",
+  "siteTitle": "NSU EEE Student Portal",
+  "domain": "nsueee.com",
+  "timezone": "Asia/Dhaka",
+  "utcOffset": "+06:00",
+  "githubRepo": "nsueee/nsueee",
+  "forms": {
+    "reportOutdatedUrl": "https://docs.google.com/forms/d/e/1FAIpQLSf2MTBWMVSUcrF0tZ_oFFoclHvl6EN6K--AlNStIN0NQ9S88A/viewform",
+    "submitResourceUrl": "",
+    "submitEventUrl": ""
+  },
+  "allowedDomains": [
+    "northsouth.edu",
+    "www.northsouth.edu",
+    "ece.northsouth.edu",
+    "rds3.northsouth.edu",
+    "rds2.northsouth.edu",
+    "library.northsouth.edu",
+    "admissions.northsouth.edu",
+    "drive.google.com",
+    "docs.google.com",
+    "forms.gle",
+    "youtube.com",
+    "www.youtube.com",
+    "youtu.be",
+    "github.com",
+    "ieee.org",
+    "www.ieee.org",
+    "acm.org",
+    "www.acm.org"
+  ],
+  "eventRegistrationDomains": [
+    "forms.gle",
+    "docs.google.com",
+    "northsouth.edu",
+    "www.northsouth.edu",
+    "ieee.org",
+    "events.vtools.ieee.org",
+    "acm.org",
+    "github.com",
+    "facebook.com",
+    "www.facebook.com",
+    "instagram.com",
+    "www.instagram.com",
+    "linkedin.com",
+    "www.linkedin.com"
+  ],
+  "evergreenLinks": [
+    {
+      "label": "RDS Student Portal",
+      "url": "https://rds3.northsouth.edu/",
+      "note": "Course registration, advising, grades, attendance, and billing."
+    },
+    {
+      "label": "NSU Canvas LMS",
+      "url": "https://www.northsouth.edu/canvas/",
+      "note": "Official Canvas login guide and course classroom dashboard."
+    },
+    {
+      "label": "Academic Calendar",
+      "url": "https://www.northsouth.edu/academic/academic-calendar/",
+      "note": "Official trimester and bi-semester dates, holidays, and exams."
+    },
+    {
+      "label": "NSU Library",
+      "url": "https://library.northsouth.edu/",
+      "note": "Online journals, books, e-resources, and library services."
+    },
+    {
+      "label": "ECE Department",
+      "url": "https://ece.northsouth.edu/",
+      "note": "Department of Electrical & Computer Engineering portal and faculty."
+    },
+    {
+      "label": "NSU Announcements",
+      "url": "https://www.northsouth.edu/nsu-announcements/",
+      "note": "University-wide circulars, exam schedules, and registration notices."
+    },
+    {
+      "label": "NSU Admissions",
+      "url": "https://admissions.northsouth.edu/",
+      "note": "Undergraduate and graduate admissions information and portal."
+    },
+    {
+      "label": "UG Admission Requirements",
+      "url": "https://admissions.northsouth.edu/undergraduate_requirement",
+      "note": "Official eligibility criteria for incoming undergraduate applicants."
+    }
+  ],
+  "chapters": [
+    {
+      "slug": "ieee-sb",
+      "short": "IEEE SB",
+      "name": "IEEE NSU Student Branch",
+      "logo": "/brand/chapters/ieee-sb.webp",
+      "socialUrl": "https://www.facebook.com/ieeensusb"
+    },
+    {
+      "slug": "ieee-pes",
+      "short": "IEEE PES",
+      "name": "IEEE NSU Power & Energy Society SBC",
+      "logo": "",
+      "socialUrl": ""
+    },
+    {
+      "slug": "ieee-wie",
+      "short": "IEEE WIE",
+      "name": "IEEE NSU Women in Engineering AG",
+      "logo": "",
+      "socialUrl": ""
+    },
+    {
+      "slug": "ieee-ias",
+      "short": "IEEE IAS",
+      "name": "IEEE NSU Industry Applications Society SBC",
+      "logo": "",
+      "socialUrl": ""
+    },
+    {
+      "slug": "acm",
+      "short": "ACM",
+      "name": "NSU ACM Student Chapter",
+      "logo": "/brand/chapters/acm.webp",
+      "socialUrl": "https://www.facebook.com/nsuacmsc"
+    }
+  ]
+}

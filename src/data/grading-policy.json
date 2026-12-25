@@ -1,0 +1,141 @@
+{
+  "sourceTitle": "NSU Academic Information and Policies 2026 & NSU grading chart (user-supplied summary)",
+  "lastUpdated": "2026-11-27",
+  "nonCreditGrades": [
+    "I",
+    "W"
+  ],
+  "retakeEligibilityMaxGrade": "B",
+  "retakeMaxAttempts": 3,
+  "probationThreshold": 2.0,
+  "defaultDegreeCredits": 130,
+  "scale": [
+    {
+      "minScore": 93,
+      "range": "93 and above",
+      "grade": "A",
+      "points": 4.0
+    },
+    {
+      "minScore": 90,
+      "range": "90 to 92",
+      "grade": "A-",
+      "points": 3.7
+    },
+    {
+      "minScore": 87,
+      "range": "87 to 89",
+      "grade": "B+",
+      "points": 3.3
+    },
+    {
+      "minScore": 83,
+      "range": "83 to 86",
+      "grade": "B",
+      "points": 3.0
+    },
+    {
+      "minScore": 80,
+      "range": "80 to 82",
+      "grade": "B-",
+      "points": 2.7
+    },
+    {
+      "minScore": 77,
+      "range": "77 to 79",
+      "grade": "C+",
+      "points": 2.3
+    },
+    {
+      "minScore": 73,
+      "range": "73 to 76",
+      "grade": "C",
+      "points": 2.0
+    },
+    {
+      "minScore": 70,
+      "range": "70 to 72",
+      "grade": "C-",
+      "points": 1.7
+    },
+    {
+      "minScore": 67,
+      "range": "67 to 69",
+      "grade": "D+",
+      "points": 1.3
+    },
+    {
+      "minScore": 60,
+      "range": "60 to 66",
+      "grade": "D",
+      "points": 1.0
+    },
+    {
+      "minScore": 0,
+      "range": "Below 60",
+      "grade": "F",
+      "points": 0.0
+    }
+  ],
+  "policies": [
+    {
+      "id": "retake",
+      "question": "Can I retake a B+ at NSU?",
+      "answer": "No. At NSU you can retake a course only if your grade is B or lower. B+, A- and A cannot be retaken."
+    },
+    {
+      "id": "best",
+      "question": "Which grade counts after a retake at NSU?",
+      "answer": "Your best grade. A lower grade on the retake does not hurt you."
+    },
+    {
+      "id": "times",
+      "question": "How many times can I retake a course at NSU?",
+      "answer": "Three times. A fourth time needs approval from the Vice-Chancellor."
+    },
+    {
+      "id": "probation",
+      "question": "What CGPA puts you on probation at NSU?",
+      "answer": "When your CGPA is below 2.00. You get 3 terms to bring it back to 2.00. If you can't, you are dismissed in the 4th term. Graduate programs: below 2.75 (2.70 for EMBA)."
+    },
+    {
+      "id": "drop",
+      "question": "What is the NSU course drop deadline without a W?",
+      "answer": "Until the end of week 3. Nothing goes on your record."
+    },
+    {
+      "id": "w",
+      "question": "When does a drop show W?",
+      "answer": "From the end of week 3 to the end of week 6 (week 12 in the semester system). After that you cannot drop."
+    },
+    {
+      "id": "add",
+      "question": "Until when can I add a course at NSU?",
+      "answer": "Week 1 with your advisor's OK, if there is space. Week 2 also needs the instructor's OK. After that, no adding."
+    },
+    {
+      "id": "absent",
+      "question": "Can I be dropped for missing classes?",
+      "answer": "Yes. Missing 3 classes in a row can get you dropped. So can never coming in the first 2 weeks without telling the instructor."
+    },
+    {
+      "id": "quit",
+      "question": "What if I just stop going to classes?",
+      "answer": "You get F in every course. To leave a term properly, withdraw through the Registrar's Office by week 6 (week 12 in the semester system)."
+    },
+    {
+      "id": "locked",
+      "question": "Why can't I register for higher courses?",
+      "answer": "Pass your required 100 level courses by your 3rd term and ENG105 by your 4th term, or other courses stay locked. Failing a required 100 level course twice locks everything except English until you pass it."
+    },
+    {
+      "id": "fulltime",
+      "question": "How many credits is full time?",
+      "answer": "At least 12 credits per trimester, or 15 per semester."
+    }
+  ],
+  "notes": [
+    "Official NSU grading chart lists I (Incomplete) and W (Withdrawal) with 0.0 points and excludes them from GPA/CGPA computation.",
+    "Note on ENG 105 policy text: NSU general policy mentions ENG 105; in the BSEEE 130-credit sheet, the English sequence is ENG 102 -> ENG 103 -> ENG 111. Confirm with department advising."
+  ]
+}

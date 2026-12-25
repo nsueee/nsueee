@@ -1,0 +1,115 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import siteConfig from '../data/site-config.json';
+
+interface Props {
+  title: string;
+  description: string;
+  currentPath?: string;
+}
+
+const { title, description, currentPath = '/' } = Astro.props;
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? `https://${siteConfig.domain}`;
+const canonical = new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImage = `${siteOrigin}/brand/og-card.png`;
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/courses', label: 'Course Map' },
+  { href: '/events', label: 'Events' },
+  { href: '/notices', label: 'Notices & Rules' }
+];
+const norm = (p: string) => p.replace(/\/$/, '') || '/';
+const active = norm(currentPath);
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/brand/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#1A1D5C" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline src="/theme-init.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container nav-row">
+        <a href="/" class="brand-link" aria-label="NSUEEE Home">
+          <img src="/brand/logo-full-light.webp" alt="NSUEEE" class="brand-lockup logo-light" width="132" height="32" />
+          <img src="/brand/logo-full-dark.webp" alt="NSUEEE" class="brand-lockup logo-dark" width="132" height="32" />
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          {nav.map((item) => (
+            <a href={item.href} class="nav-link" aria-current={active === norm(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="nav-actions">
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light or dark mode">
+            <span id="themeLabel">Dark</span>
+          </button>
+          <button id="menuToggle" class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile navigation" hidden>
+        {nav.map((item) => (
+          <a href={item.href} aria-current={active === norm(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <div>
+          <strong style="color: var(--text-strong);">NSUEEE</strong> — Unofficial student resource hub for North South University EEE. Always confirm advising and official policy with NSU.
+        </div>
+        <div class="footer-links">
+          <a href="/courses">Course Map</a>
+          <a href="/courses#calculator">CGPA Calculator</a>
+          <a href="/events">Events</a>
+          <a href="/notices">Notices & Rules</a>
+          {siteConfig.forms.reportOutdatedUrl && (
+            <a href={siteConfig.forms.reportOutdatedUrl} target="_blank" rel="noopener noreferrer">Report outdated info</a>
+          )}
+          {siteConfig.forms.submitResourceUrl && (
+            <a href={siteConfig.forms.submitResourceUrl} target="_blank" rel="noopener noreferrer">Submit resource</a>
+          )}
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/site-ui.ts';
+    </script>
+  </body>
+</html>

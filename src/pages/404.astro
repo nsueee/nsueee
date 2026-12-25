@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page Not Found — NSUEEE" description="The requested page could not be found on nsueee.com.">
+  <div class="container" style="padding:4.5rem 1.25rem; text-align:center;">
+    <p class="eyebrow">Error 404</p>
+    <h1 style="font-size:2.4rem; margin-bottom:0.7rem;">Page not found</h1>
+    <p style="color:var(--text-muted); max-width:44ch; margin:0 auto 1.5rem;">
+      That link may have moved or does not exist yet. Jump back to the course map, events board, or notices.
+    </p>
+    <div style="display:flex; justify-content:center; gap:0.6rem; flex-wrap:wrap;">
+      <a href="/" class="btn btn-primary">Home</a>
+      <a href="/courses" class="btn">Course Map</a>
+      <a href="/events" class="btn">Events</a>
+      <a href="/notices" class="btn">Notices</a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,26 @@
+{
+  "name": "nsueee",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Free, static-first NSU EEE student portal: course map, CGPA calculator, IEEE & ACM events, and NSU notices.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check:data": "node scripts/check-data.mjs",
+    "check:posters": "node scripts/check-posters.mjs",
+    "fix:posters": "node scripts/check-posters.mjs --fix",
+    "build": "node scripts/check-data.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5",
+    "typescript": "^5.9.0"
+  }
+}

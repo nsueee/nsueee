@@ -1,0 +1,1160 @@
+{
+  "sourceTitle": "NSU Code of Conduct for Students (2021 copy, user-supplied summary)",
+  "lastUpdated": "2026-11-27",
+  "disclaimer": "Each rule shows the maximum penalty listed in the code. NSU evaluates each case individually and may assign a lesser penalty.",
+  "categories": [
+    {
+      "category": "Smoking, alcohol and weapons",
+      "rules": [
+        {
+          "offense": "Smoking or vaping on campus",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Fine BDT 500",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Fine BDT 3,000 + written warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Carrying cigarettes, a vape or anything that can start a fire",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Item taken + verbal warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Written warning + guardian called",
+              "severity": "standard"
+            }
+          ]
+        },
+        {
+          "offense": "Smoking near campus",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Verbal warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Written warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Fine BDT 500",
+              "severity": "standard"
+            }
+          ]
+        },
+        {
+          "offense": "Drinking alcohol or taking drugs on campus",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Coming to campus drunk or high",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Fine up to BDT 25,000 + guardian called + suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Making, selling or having alcohol or drugs",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Guardian called + suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Using firearms, explosives or unapproved fireworks",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Expulsion + item taken",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Having arms, explosives or dangerous chemicals",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Guardian called + suspension + item taken",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Carrying a knife, stick or anything that can hurt someone (lighters and matches count too)",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning + guardian called + item taken",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Attendance, ID card and parking",
+      "rules": [
+        {
+          "offense": "Giving proxy attendance for an absent friend",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Fine up to BDT 5,000 + written warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Guardian called + suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Giving your ID to someone for proxy",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Fine up to BDT 10,000 + written warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Renting out your ID, original or copy",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Making a copy of your own ID",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Fine up to BDT 10,000",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Guardian called + suspension",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Helping an outsider get into campus",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Fine up to BDT 25,000",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Guardian called + suspension",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Making an ID so an outsider can get in",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Fine up to BDT 35,000",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Guardian called + suspension",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Helping another student get in unlawfully",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Fine up to BDT 5,000",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Written warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Guardian called + suspension",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Making an ID for another student",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Fine up to BDT 25,000",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Written warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Guardian called + suspension",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Refusing a security check, or not showing your ID or parking card",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Verbal warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Written warning + guardian called",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Wrong parking or speeding in or around campus",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Fine BDT 100 + parking card held 3 days",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Written warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Guardian called",
+              "severity": "standard"
+            }
+          ]
+        },
+        {
+          "offense": "Bringing unapproved visitors in through parking",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Fine up to BDT 25,000",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Staying on campus late at night without the VC office's permission",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Guardian called + suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Exams and honesty",
+      "rules": [
+        {
+          "offense": "Cheating, copying, plagiarism, or sharing exam papers",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "F for the work or the course, or the Proctor decides",
+              "severity": "standard"
+            }
+          ]
+        },
+        {
+          "offense": "Helping current students with a course you already finished",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning + guardian called + fine up to BDT 20,000",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Suspension + fine up to BDT 30,000",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Forging or misusing university papers, records or money",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Expulsion + pay back losses",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Making a false complaint about someone",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Guardian called + suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Fake guardian, fake medical papers or other lies to staff",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Fine up to BDT 25,000 + guardian called",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "False information on academic matters, or faking academic data",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Guardian called + suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Interfering with the admission process",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Behaviour and respect",
+      "rules": [
+        {
+          "offense": "Disrupting classes, exams, events or offices, also online",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning + guardian called",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Arguing with or refusing an official's instructions",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning + guardian called",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Fine up to BDT 10,000",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Entering restricted areas (staff rooms, the other gender's lounge or toilet)",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Fine up to BDT 10,000",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Serious disrespect over religion, gender, race, politics or class",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning + guardian called",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Threats or pressure on someone, also on social media",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Guardian called + suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Hitting, pushing or physically threatening someone",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Guardian called + suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Sexual harassment, in person or online",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Guardian called + suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Secretly recording someone to threaten them",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Guardian called + suspension",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Sexual behaviour or public display of affection on campus",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Indecent exposure",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Verbal warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Written warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Fine up to BDT 5,000",
+              "severity": "standard"
+            }
+          ]
+        },
+        {
+          "offense": "Obscene language, trolling, stalking or cyber-bullying",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Fine up to BDT 5,000",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Cruelty to people or animals",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Social media, NSU name and promotions",
+      "rules": [
+        {
+          "offense": "Damaging NSU's reputation, online or offline",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Spreading messages that insult or provoke NSU people",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Public posts or comments that insult faculty, officials or NSU",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Suspension + fine up to BDT 10,000",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Suspension + fine up to BDT 20,000",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Sharing leaked or unofficial NSU announcements or documents",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Using NSU's name or logo for something that benefits students or alumni, without approval",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Suspension + pay back losses",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Collecting money or donations without written approval",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Suspension + pay back losses",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Supporting extremism or terrorism",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Expulsion + handed to police",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Promoting a business or cause on campus without Proctor's Office approval",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning + fine up to BDT 100,000",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Promo material bigger than allowed or in the wrong spot",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Fine up to BDT 5,000",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Fine up to BDT 10,000",
+              "severity": "standard"
+            }
+          ]
+        },
+        {
+          "offense": "Complaining publicly about something you agreed to on a consent form",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Property and money",
+      "rules": [
+        {
+          "offense": "Arson, or damaging property on purpose or by negligence",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Expulsion + pay for damage",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Reckless behaviour that damages property",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Guardian called + suspension + pay for damage + fine of double the value",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion + pay for damage",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Tampering with lifts, locks or equipment, or hacking NSU systems",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Guardian called + written warning + pay for damage + fine of double the value",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Suspension + pay for damage + fine of double the value",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Misusing university money, equipment or space",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Expulsion + pay back",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Having or moving stolen goods",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Suspension + pay back + fine of double the value",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion + pay back",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Helping steal or hide university property",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Guardian called + suspension + fine of double the value",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion + pay back",
+              "severity": "expulsion"
+            }
+          ]
+        },
+        {
+          "offense": "Misusing sponsor or club money",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Suspension + pay back + fine of double the amount",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Expulsion + pay back",
+              "severity": "expulsion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Clubs and TAs",
+      "rules": [
+        {
+          "offense": "Club promotion without approval, or that disturbs classes",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Proctor's Office and VC decide",
+              "severity": "standard"
+            }
+          ]
+        },
+        {
+          "offense": "Breaking club rules or posting wrong promo material",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Proctor's Office and VC decide",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Club suspended 1 semester",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Club suspended 1 year",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "A member who does not meet NSU requirements",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning + fine up to BDT 10,000",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Removed from the club",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Banned from all clubs",
+              "severity": "standard"
+            }
+          ]
+        },
+        {
+          "offense": "Former or non-members using the club room or joining in",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning + fine up to BDT 10,000",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Banned from all clubs",
+              "severity": "standard"
+            }
+          ]
+        },
+        {
+          "offense": "Members letting them in",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning + fine up to BDT 10,000 + membership cancelled",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Banned from all clubs",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Club suspended 1 semester + banned from all clubs",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Leaving the club room or event area dirty",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Those responsible and leaders removed + club suspended 1 semester",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Club suspended 1 year",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Leaving rubbish or promo material after an event",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning + fine up to BDT 1,000",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Those responsible and leaders removed + club suspended 1 semester",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Banned from all clubs",
+              "severity": "standard"
+            }
+          ]
+        },
+        {
+          "offense": "Covering club room windows or doors",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Club suspended 1 semester",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Club suspended 1 year",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "Taking members who are on probation or have CGPA under 2.5",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Those responsible and leaders removed + club suspended 1 semester",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Club suspended 1 year",
+              "severity": "suspension"
+            }
+          ]
+        },
+        {
+          "offense": "A TA doing unapproved work or treating a student unfairly",
+          "penalties": [
+            {
+              "occurrence": "1st",
+              "penalty": "Written warning or TA contract ended",
+              "severity": "standard"
+            },
+            {
+              "occurrence": "2nd",
+              "penalty": "Suspension",
+              "severity": "suspension"
+            },
+            {
+              "occurrence": "3rd",
+              "penalty": "Expulsion",
+              "severity": "expulsion"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "definitions": [
+    {
+      "term": "Verbal warning",
+      "meaning": "An official warning, noted in your file."
+    },
+    {
+      "term": "Written warning, guardian called",
+      "meaning": "A final warning. Your guardian comes in and you both sign a bond."
+    },
+    {
+      "term": "Fine",
+      "meaning": "Money you pay. \"Up to\" means NSU picks the amount, at most that much."
+    },
+    {
+      "term": "Suspension",
+      "meaning": "You cannot attend or use the campus for a while, for example up to 2 semesters."
+    },
+    {
+      "term": "Expulsion",
+      "meaning": "You are removed from NSU for good. It shows on your transcript."
+    }
+  ],
+  "complaintProcedure": [
+    "Someone files a written complaint at the Proctor's Office, or by email.",
+    "You and your guardian get the charges in writing first.",
+    "At the hearing you explain and can bring evidence and witnesses. If you don't come, it goes on without you.",
+    "Not happy with the decision? Apply in writing to the Disciplinary Committee Chairperson within 10 days. That decision is final."
+  ]
+}

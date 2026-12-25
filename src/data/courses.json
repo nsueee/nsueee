@@ -1,0 +1,1918 @@
+[
+  {
+    "code": "ENG 102",
+    "title": "Introduction to Composition",
+    "credits": 3,
+    "lab": "no",
+    "semester": 1,
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "ENG 103",
+    "title": "Intermediate Composition",
+    "credits": 3,
+    "lab": "no",
+    "semester": 2,
+    "category": "University Core",
+    "prerequisites": [
+      [
+        "ENG 102"
+      ]
+    ],
+    "prerequisiteRule": "ENG102/Waiver",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "ENG 111",
+    "title": "Public Speaking",
+    "credits": 3,
+    "lab": "no",
+    "semester": 3,
+    "category": "University Core",
+    "prerequisites": [
+      [
+        "ENG 103"
+      ]
+    ],
+    "prerequisiteRule": "ENG103 (arrow on PDF p. 3; omitted/shifted next to ENG111 on PDF p. 2 table)",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "PHI 101",
+    "title": "Introduction to Philosophy",
+    "credits": 3,
+    "lab": "no",
+    "semester": "UNVERIFIED",
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "PHI 104",
+    "title": "Introduction to Ethics",
+    "credits": 3,
+    "lab": "no",
+    "semester": 4,
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "LBA 101",
+    "title": "Bangladesh Culture and Heritage",
+    "credits": 3,
+    "lab": "no",
+    "semester": "UNVERIFIED",
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "LBA 102",
+    "title": "Introduction to World Civilization",
+    "credits": 3,
+    "lab": "no",
+    "semester": "UNVERIFIED",
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "POL 101",
+    "title": "Introduction to Political Science",
+    "credits": 3,
+    "lab": "no",
+    "semester": 8,
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": "POL_101_OR_POL_104",
+    "aliases": [],
+    "choiceGroupCreditsCountedOnce": 3
+  },
+  {
+    "code": "POL 104",
+    "title": "Introduction to Governance",
+    "credits": 3,
+    "lab": "no",
+    "semester": 8,
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": "POL_101_OR_POL_104",
+    "aliases": [],
+    "choiceGroupCreditsCountedOnce": 3
+  },
+  {
+    "code": "ECO 101",
+    "title": "Introduction to Microeconomics",
+    "credits": 3,
+    "lab": "no",
+    "semester": 9,
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": "ECO_101_OR_ECO_104",
+    "aliases": [],
+    "choiceGroupCreditsCountedOnce": 3
+  },
+  {
+    "code": "ECO 104",
+    "title": "Introduction to Macroeconomics",
+    "credits": 3,
+    "lab": "no",
+    "semester": 9,
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": "ECO_101_OR_ECO_104",
+    "aliases": [],
+    "choiceGroupCreditsCountedOnce": 3
+  },
+  {
+    "code": "SOC 101",
+    "title": "Introduction to Sociology",
+    "credits": 3,
+    "lab": "no",
+    "semester": 10,
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": "SOC_101_OR_ANT_101_OR_ENV_203",
+    "aliases": [],
+    "choiceGroupCreditsCountedOnce": 3
+  },
+  {
+    "code": "ENV 203/GEO 205",
+    "title": "Introduction to Bangladesh Geography",
+    "credits": 3,
+    "lab": "no",
+    "semester": 10,
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": "SOC_101_OR_ANT_101_OR_ENV_203",
+    "aliases": [
+      "ENV 203",
+      "GEO 205"
+    ],
+    "choiceGroupCreditsCountedOnce": 3
+  },
+  {
+    "code": "ANT 101",
+    "title": "Introduction to Anthropology",
+    "credits": 3,
+    "lab": "no",
+    "semester": 10,
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": "SOC_101_OR_ANT_101_OR_ENV_203",
+    "aliases": [],
+    "choiceGroupCreditsCountedOnce": 3
+  },
+  {
+    "code": "BIO 103",
+    "title": "Biology I",
+    "credits": 4,
+    "lab": "yes",
+    "semester": 9,
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "MAT 116",
+    "title": "Pre-Calculus",
+    "credits": 0,
+    "lab": "no",
+    "semester": 1,
+    "category": "SEPS Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 3 (Requirements: 0 credits) & Tab 5 (Courses: lists 3 credits - UNVERIFIED discrepancy); BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Credits: PDF pp. 1–2 and web Tab 3 list 0 cr.; web Tab 5 lists 3 cr. Prerequisite: PDF lists None; web Tab 5 table lists 'None' (description text says 'Prerequisite: High School Mathematics.').",
+    "aliases": []
+  },
+  {
+    "code": "MAT 120",
+    "title": "Calculus-I",
+    "credits": 3,
+    "lab": "no",
+    "semester": 2,
+    "category": "SEPS Core",
+    "prerequisites": [
+      [
+        "MAT 116"
+      ]
+    ],
+    "prerequisiteRule": "MAT116",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "MAT 125",
+    "title": "Linear Algebra",
+    "credits": 3,
+    "lab": "no",
+    "semester": 2,
+    "category": "SEPS Core",
+    "prerequisites": [
+      [
+        "MAT 116"
+      ]
+    ],
+    "prerequisiteRule": "MAT116",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [],
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'MAT 116 or an adequate test score'; PDF p. 2 lists 'MAT116'."
+  },
+  {
+    "code": "MAT 130",
+    "title": "Calculus II",
+    "credits": 3,
+    "lab": "no",
+    "semester": 3,
+    "category": "SEPS Core",
+    "prerequisites": [
+      [
+        "MAT 120"
+      ]
+    ],
+    "prerequisiteRule": "MAT120",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "MAT 250",
+    "title": "Calculus III",
+    "credits": 3,
+    "lab": "no",
+    "semester": 4,
+    "category": "SEPS Core",
+    "prerequisites": [
+      [
+        "MAT 130"
+      ]
+    ],
+    "prerequisiteRule": "MAT130",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "MAT 350",
+    "title": "Engineering Mathematics",
+    "credits": 3,
+    "lab": "no",
+    "semester": 5,
+    "category": "SEPS Core",
+    "prerequisites": [
+      [
+        "MAT 250"
+      ]
+    ],
+    "prerequisiteRule": "MAT250",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "MAT 361",
+    "title": "Probability and Statistics",
+    "credits": 3,
+    "lab": "no",
+    "semester": 6,
+    "category": "SEPS Core",
+    "prerequisites": [
+      [
+        "MAT 250"
+      ]
+    ],
+    "prerequisiteRule": "MAT250",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "PHY 107",
+    "title": "Physics I",
+    "credits": 4,
+    "lab": "yes",
+    "semester": 3,
+    "category": "SEPS Core",
+    "prerequisites": [
+      [
+        "MAT 120"
+      ]
+    ],
+    "prerequisiteRule": "MAT120",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [],
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'MAT 120 and Physics in HSC/A Level.'; PDF p. 2 lists 'MAT120'."
+  },
+  {
+    "code": "PHY 108",
+    "title": "Physics II",
+    "credits": 4,
+    "lab": "yes",
+    "semester": 4,
+    "category": "SEPS Core",
+    "prerequisites": [
+      [
+        "MAT 130"
+      ],
+      [
+        "PHY 107"
+      ]
+    ],
+    "prerequisiteRule": "MAT130 and PHY107",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'MAT 240, PHY 107'; PDF p. 2 lists 'MAT130 and PHY107' (also shown on PDF p. 3 flowchart).",
+    "aliases": []
+  },
+  {
+    "code": "CHE 101",
+    "title": "Chemistry I",
+    "credits": 4,
+    "lab": "yes",
+    "semester": 7,
+    "category": "SEPS Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 452",
+    "title": "Engineering Economics",
+    "credits": 3,
+    "lab": "no",
+    "semester": 10,
+    "category": "SEPS Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "CEE 110",
+    "title": "Engineering Drawing (EEE 154)",
+    "credits": 1,
+    "lab": "UNVERIFIED",
+    "semester": 1,
+    "category": "SEPS Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "PDF pp. 1–3 list as 'EEE154 (CEE110)'; web Tab 3 and Tab 5 list as 'CEE 110 Engineering Drawing (EEE 154)'.",
+    "aliases": [
+      "EEE 154"
+    ]
+  },
+  {
+    "code": "CSE 115",
+    "title": "Programming Language I",
+    "credits": 3,
+    "lab": "no",
+    "semester": 3,
+    "category": "SEPS Core",
+    "prerequisites": [
+      [
+        "MAT 116"
+      ]
+    ],
+    "prerequisiteRule": "MAT116",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'None'; PDF p. 2 lists 'MAT116' (also shown on PDF p. 3 flowchart).",
+    "aliases": []
+  },
+  {
+    "code": "CSE 115L",
+    "title": "Programming Language I Lab",
+    "credits": 1,
+    "lab": "yes",
+    "semester": 3,
+    "category": "SEPS Core",
+    "prerequisites": [
+      [
+        "MAT 116"
+      ]
+    ],
+    "prerequisiteRule": "MAT116",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 3 (Requirements); BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [],
+    "pdfWebDiscrepancy": "Listed in PDF pp. 1–3 as CSE115+CL (4 cr. combined) with prereq MAT116 and in web Tab 3 as CSE115L (1 cr.); missing standalone accordion entry in web Tab 5."
+  },
+  {
+    "code": "EEE 111",
+    "title": "Analog Electronics-I",
+    "credits": 3,
+    "lab": "no",
+    "semester": 4,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 141"
+      ]
+    ],
+    "prerequisiteRule": "EEE141",
+    "corequisites": [
+      "EEE 111L"
+    ],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'EEE 141/ETE 141 Electrical Circuits-I'; PDF p. 2 lists 'EEE141' (ETE 141 moved to EEE 141 aliases).",
+    "aliases": [
+      "ETE 111"
+    ]
+  },
+  {
+    "code": "EEE 111L",
+    "title": "Analog Electronics-I Lab",
+    "credits": 1,
+    "lab": "yes",
+    "semester": 4,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 141"
+      ]
+    ],
+    "prerequisiteRule": "EEE141",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "ETE 111L"
+    ],
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'EEE 141/ETE 141 Electrical Circuits-I'; PDF p. 2 lists 'EEE141' for EEE111+CL."
+  },
+  {
+    "code": "EEE 141",
+    "title": "Electrical Circuits I",
+    "credits": 3,
+    "lab": "no",
+    "semester": 1,
+    "category": "EEE Major Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [
+      "EEE 141L"
+    ],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'MAT 120 (Calculus and Analytic Geometry I)'; PDF p. 2 lists no prerequisite (and PDF p. 3 flowchart shows no incoming arrow).",
+    "aliases": [
+      "ETE 141"
+    ]
+  },
+  {
+    "code": "EEE 141L",
+    "title": "Electrical Circuits I Lab",
+    "credits": 1,
+    "lab": "yes",
+    "semester": 1,
+    "category": "EEE Major Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [],
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'MAT 120 (Calculus and Analytic Geometry I)'; PDF p. 2 lists no prerequisite for EEE141+CL (and PDF p. 3 flowchart shows no incoming arrow)."
+  },
+  {
+    "code": "EEE 211",
+    "title": "Digital Logic Design",
+    "credits": 3,
+    "lab": "no",
+    "semester": 5,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 111"
+      ]
+    ],
+    "prerequisiteRule": "EEE111",
+    "corequisites": [
+      "EEE 211L"
+    ],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Web Tab 5 lists prerequisite 'CSE173 Discrete Mathematics' and summary mentions lab 'CSE 231L'; PDF p. 2 lists prerequisite 'EEE111' (also shown on PDF p. 3 flowchart) and 'EEE211+IL' (corequisite corrected to EEE 211L).",
+    "aliases": []
+  },
+  {
+    "code": "EEE 211L",
+    "title": "Digital Logic Design Lab",
+    "credits": 0,
+    "lab": "yes",
+    "semester": 5,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 111"
+      ]
+    ],
+    "prerequisiteRule": "EEE111",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [],
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'CSE173 Discrete Mathematics'; PDF p. 2 lists 'EEE111' for EEE211+IL (also shown on PDF p. 3 flowchart)."
+  },
+  {
+    "code": "EEE 221",
+    "title": "Signals and Systems",
+    "credits": 3,
+    "lab": "no",
+    "semester": 7,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "MAT 350"
+      ],
+      [
+        "CSE 115"
+      ]
+    ],
+    "prerequisiteRule": "MAT350 and CSE115",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'MAT 350' only and summary mentions 'separate mandatory laboratory session every week as EEE 221L'; PDF pp. 1–3 list 'EEE221' with no lab and prerequisites 'MAT350 and CSE115'.",
+    "aliases": []
+  },
+  {
+    "code": "EEE 241",
+    "title": "Electrical Circuits II",
+    "credits": 3,
+    "lab": "no",
+    "semester": 2,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 141"
+      ]
+    ],
+    "prerequisiteRule": "EEE141",
+    "corequisites": [
+      "EEE 241L"
+    ],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'EEE141/ETE141 – Electrical Circuits'; PDF p. 2 lists 'EEE141' (ETE 141 moved to EEE 141 aliases).",
+    "aliases": [
+      "ETE 241"
+    ]
+  },
+  {
+    "code": "EEE 241L",
+    "title": "Electrical Circuits II Lab",
+    "credits": 1,
+    "lab": "yes",
+    "semester": 2,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 141"
+      ]
+    ],
+    "prerequisiteRule": "EEE141",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "ETE 241L"
+    ],
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'EEE141/ETE141 – Electrical Circuits'; PDF p. 2 lists 'EEE141' for EEE241+CL."
+  },
+  {
+    "code": "EEE 299",
+    "title": "Junior Design Project I",
+    "credits": 1,
+    "lab": "UNVERIFIED",
+    "semester": 6,
+    "category": "EEE Major Capstone Design",
+    "prerequisites": [],
+    "prerequisiteRule": "60 credits completed",
+    "corequisites": [],
+    "creditsRequired": 60,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [],
+    "pdfWebDiscrepancy": "PDF p. 3 flowchart shows dashed lines near EEE211/EEE311 visually, but footnote states '† after completion of 60 credits' and PDF p. 2 states '60 credits completed'."
+  },
+  {
+    "code": "EEE 311",
+    "title": "Analog Electronics II",
+    "credits": 3,
+    "lab": "no",
+    "semester": 5,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 111"
+      ]
+    ],
+    "prerequisiteRule": "EEE111",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'EEE 111/ETE 111 Analog Electronics I'; PDF p. 2 lists 'EEE111' (ETE 111 moved to EEE 111 aliases).",
+    "aliases": [
+      "ETE 311"
+    ]
+  },
+  {
+    "code": "EEE 311L",
+    "title": "Analog Electronics II Lab",
+    "credits": 1,
+    "lab": "yes",
+    "semester": 5,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 111"
+      ]
+    ],
+    "prerequisiteRule": "EEE111",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "ETE 311L"
+    ],
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'EEE 111/ETE 111 Analog Electronics I'; PDF p. 2 lists 'EEE111' for EEE311+CL."
+  },
+  {
+    "code": "EEE 312",
+    "title": "Power Electronics",
+    "credits": 3,
+    "lab": "no",
+    "semester": 9,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 311"
+      ]
+    ],
+    "prerequisiteRule": "EEE311",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'EEE 211, MAT 350'; PDF p. 2 lists 'EEE311' (also shown on PDF p. 3 flowchart).",
+    "aliases": []
+  },
+  {
+    "code": "EEE 312L",
+    "title": "Power Electronics Lab",
+    "credits": 0,
+    "lab": "yes",
+    "semester": 9,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 311"
+      ]
+    ],
+    "prerequisiteRule": "EEE311",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [],
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'EEE 211, MAT 350'; PDF p. 2 lists 'EEE311' for EEE312+IL."
+  },
+  {
+    "code": "EEE 321",
+    "title": "Introduction to Communications Systems",
+    "credits": 3,
+    "lab": "no",
+    "semester": 10,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 221"
+      ],
+      [
+        "MAT 361"
+      ]
+    ],
+    "prerequisiteRule": "EEE221, MAT361",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 321L",
+    "title": "Introduction to Communications Systems Lab",
+    "credits": 0,
+    "lab": "yes",
+    "semester": 10,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 221"
+      ],
+      [
+        "MAT 361"
+      ]
+    ],
+    "prerequisiteRule": "EEE221, MAT361",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 342",
+    "title": "Control Engineering",
+    "credits": 3,
+    "lab": "no",
+    "semester": 8,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 221"
+      ],
+      [
+        "MAT 125"
+      ]
+    ],
+    "prerequisiteRule": "EEE221 and MAT125",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'EEE 221' only; PDF p. 2 lists 'EEE221 and MAT125' (also shown on PDF p. 3 flowchart).",
+    "aliases": []
+  },
+  {
+    "code": "EEE 342L",
+    "title": "Control Engineering Lab",
+    "credits": 1,
+    "lab": "yes",
+    "semester": 8,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 221"
+      ],
+      [
+        "MAT 125"
+      ]
+    ],
+    "prerequisiteRule": "EEE221 and MAT125",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [],
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'EEE 221' only; PDF p. 2 lists 'EEE221 and MAT125' for EEE342+CL."
+  },
+  {
+    "code": "EEE 361",
+    "title": "Electromagnetic Fields & Waves",
+    "credits": 3,
+    "lab": "no",
+    "semester": 7,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "PHY 108"
+      ],
+      [
+        "MAT 350"
+      ]
+    ],
+    "prerequisiteRule": "PHY108 and MAT350",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "ETE 361"
+    ]
+  },
+  {
+    "code": "EEE 362",
+    "title": "Power Systems",
+    "credits": 3,
+    "lab": "no",
+    "semester": 9,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 363"
+      ]
+    ],
+    "prerequisiteRule": "EEE363",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'EEE 241'; PDF p. 2 lists 'EEE363' (also shown on PDF p. 3 flowchart).",
+    "aliases": []
+  },
+  {
+    "code": "EEE 362L",
+    "title": "Power Systems Lab",
+    "credits": 0,
+    "lab": "yes",
+    "semester": 9,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 363"
+      ]
+    ],
+    "prerequisiteRule": "EEE363",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [],
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'EEE 241'; PDF p. 2 lists 'EEE363' for EEE362+IL."
+  },
+  {
+    "code": "EEE 363",
+    "title": "Electrical Machines",
+    "credits": 3,
+    "lab": "no",
+    "semester": 8,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 241"
+      ],
+      [
+        "EEE 111"
+      ]
+    ],
+    "prerequisiteRule": "EEE241 and EEE111",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'EEE 241' only; PDF p. 2 lists 'EEE241 and EEE111' (also shown on PDF p. 3 flowchart).",
+    "aliases": []
+  },
+  {
+    "code": "EEE 363L",
+    "title": "Electrical Machines Lab",
+    "credits": 1,
+    "lab": "yes",
+    "semester": 8,
+    "category": "EEE Major Core",
+    "prerequisites": [
+      [
+        "EEE 241"
+      ],
+      [
+        "EEE 111"
+      ]
+    ],
+    "prerequisiteRule": "EEE241 and EEE111",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [],
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'EEE 241' only; PDF p. 2 lists 'EEE241 and EEE111' for EEE363+CL."
+  },
+  {
+    "code": "EEE 498",
+    "title": "Internship/Co-op/Directed Research",
+    "credits": 0,
+    "lab": "no",
+    "semester": 10,
+    "category": "Intern/Co-op/Directed Research",
+    "prerequisites": [],
+    "prerequisiteRule": "Completion of 80 credits (web Tab 5; not printed on PDF)",
+    "corequisites": [],
+    "creditsRequired": 80,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, p. 3 (Recommended Sequence flowchart)",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Shown in Semester 10 on PDF p. 3 flowchart with no prerequisite printed; omitted from PDF pp. 1–2 tables. Web Tab 5 lists 'Completion of 80 credits'.",
+    "aliases": [
+      "CSE 498",
+      "ETE 498"
+    ]
+  },
+  {
+    "code": "EEE 499A",
+    "title": "Senior Design I",
+    "credits": 1.5,
+    "lab": "yes",
+    "semester": 11,
+    "category": "EEE Major Capstone Design",
+    "prerequisites": [],
+    "prerequisiteRule": "100 credits completed (PDF p. 3: after completion of 100 credits and all core courses)",
+    "corequisites": [],
+    "creditsRequired": 100,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'Completion of at least 100 credit hours including all the major core courses, math and science courses, Ethics, Language and Communication related courses.'",
+    "aliases": [
+      "CSE 499A",
+      "ETE 499A"
+    ]
+  },
+  {
+    "code": "EEE 499B",
+    "title": "Senior Design II",
+    "credits": 1.5,
+    "lab": "yes",
+    "semester": 12,
+    "category": "EEE Major Capstone Design",
+    "prerequisites": [
+      [
+        "EEE 499A"
+      ]
+    ],
+    "prerequisiteRule": "EEE499A",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "CSE 499B",
+      "ETE 499B"
+    ]
+  },
+  {
+    "code": "EEE 410",
+    "title": "Semiconductor Devices and Technology",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [
+      [
+        "EEE 111"
+      ]
+    ],
+    "prerequisiteRule": "EEE 111",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Solid State Electronics Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Solid State Electronics Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 411",
+    "title": "Introduction to VLSI Design",
+    "credits": 3,
+    "lab": "yes",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [
+      [
+        "EEE 410"
+      ]
+    ],
+    "prerequisiteRule": "EEE410",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Solid State Electronics Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Solid State Electronics Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 413",
+    "title": "Verilog HDL: Modeling, Simulation and Synthesis",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Solid State Electronics Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Solid State Electronics Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 414",
+    "title": "Advanced VLSI Chip Design Methodology and Optimization using HDL",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Solid State Electronics Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Solid State Electronics Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 415",
+    "title": "CMOS Analog Circuit Design",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [
+      [
+        "EEE 411"
+      ]
+    ],
+    "prerequisiteRule": "EEE 411",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Solid State Electronics Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Solid State Electronics Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 491",
+    "title": "Special Topics",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None (Description states: 'Prerequisite: Consent from the department chair and the concerned faculty.')",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Solid State Electronics Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Solid State Electronics Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 461",
+    "title": "Power System Operations & Reliability",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Power System Engineering Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Power System Engineering Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 462",
+    "title": "Switchgear and Protection",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Power System Engineering Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Power System Engineering Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 464",
+    "title": "Power Stations",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Power System Engineering Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Power System Engineering Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 465",
+    "title": "High Voltage Engineering",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Power System Engineering Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Power System Engineering Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 492",
+    "title": "Special Topics",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None (Description states: 'Prerequisite: Consent from the department chair and the concerned faculty.')",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Power System Engineering Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Power System Engineering Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 422",
+    "title": "Principles of Digital Communications",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Communications Engineering Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Communications Engineering Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "ETE 422"
+    ]
+  },
+  {
+    "code": "EEE 424",
+    "title": "Mobile and Wireless Communication System",
+    "credits": 3,
+    "lab": "UNVERIFIED",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [
+      [
+        "EEE 422"
+      ]
+    ],
+    "prerequisiteRule": "None (Description states: 'Prerequisite: EEE 422')",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Communications Engineering Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Communications Engineering Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "ETE 424"
+    ]
+  },
+  {
+    "code": "EEE 426",
+    "title": "Fiber Optic Communication System",
+    "credits": 4,
+    "lab": "yes",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Communications Engineering Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Communications Engineering Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "ETE 426"
+    ]
+  },
+  {
+    "code": "EEE 427",
+    "title": "Satellite Communication System",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Communications Engineering Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Communications Engineering Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "ETE 427"
+    ]
+  },
+  {
+    "code": "EEE 428",
+    "title": "RF and Microwave Engineering",
+    "credits": 3,
+    "lab": "yes",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Communications Engineering Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Communications Engineering Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "ETE 428"
+    ]
+  },
+  {
+    "code": "EEE 493",
+    "title": "Special Topics",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None (Description states: 'Prerequisite: Consent from the department chair and the concerned faculty')",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Communications Engineering Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Communications Engineering Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 432",
+    "title": "Artificial Intelligence",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [
+      [
+        "CSE 225"
+      ],
+      [
+        "CSE 332"
+      ]
+    ],
+    "prerequisiteRule": "CSE 225 and CSE 332; or consent of instructor",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Robotics and Intelligence System Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Robotics and Intelligence System Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "CSE 440"
+    ]
+  },
+  {
+    "code": "EEE 433",
+    "title": "Pattern Recognition and Neural Network",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [
+      [
+        "EEE 432"
+      ]
+    ],
+    "prerequisiteRule": "EEE 432 and consent of the instructor.",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Robotics and Intelligence System Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Robotics and Intelligence System Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "CSE 465"
+    ]
+  },
+  {
+    "code": "EEE 436",
+    "title": "Theory of Fuzzy Systems",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [
+      [
+        "EEE 432"
+      ]
+    ],
+    "prerequisiteRule": "EEE 432 or Consent from Instructor",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Robotics and Intelligence System Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Robotics and Intelligence System Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "CSE 470"
+    ]
+  },
+  {
+    "code": "EEE 453",
+    "title": "Microprocessor Interface and Embedded System",
+    "credits": 3,
+    "lab": "yes",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Robotics and Intelligence System Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Robotics and Intelligence System Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "ETE 453"
+    ]
+  },
+  {
+    "code": "EEE 468",
+    "title": "Computer Vision",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [
+      [
+        "EEE 432"
+      ]
+    ],
+    "prerequisiteRule": "CSE 440 (Artificial Intelligence)",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Robotics and Intelligence System Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Robotics and Intelligence System Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "CSE 468"
+    ],
+    "pdfWebDiscrepancy": "Web Tab 3 lists 'EEE 468 Sustainable Energy Technology Systems' under Power System Engineering Trail AND 'EEE 468 Computer Vision (*CSE 468)' under Robotics and Intelligence System Trail; web Tab 5 only has the accordion entry for 'EEE 468 Computer Vision'."
+  },
+  {
+    "code": "EEE 494",
+    "title": "Special Topics",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None (Description states: 'Prerequisite: Consent from the department chair and the concerned faculty')",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Robotics and Intelligence System Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Robotics and Intelligence System Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "EEE 331",
+    "title": "Data Communications & Networks",
+    "credits": 3,
+    "lab": "yes",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Telecommunication System Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Telecommunication System Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "ETE 331"
+    ]
+  },
+  {
+    "code": "EEE 421",
+    "title": "Stochastic Signals and Systems",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Telecommunication System Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Telecommunication System Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "ETE 421"
+    ]
+  },
+  {
+    "code": "EEE 423",
+    "title": "Principles of Telecommunication Network",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [
+      [
+        "EEE 331"
+      ]
+    ],
+    "prerequisiteRule": "ETE 331 or consent from Instructor",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Telecommunication System Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Telecommunication System Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "ETE 423"
+    ]
+  },
+  {
+    "code": "EEE 451",
+    "title": "Telecommunications Business and Management",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Telecommunication System Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Telecommunication System Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "ETE 451"
+    ]
+  },
+  {
+    "code": "EEE 471",
+    "title": "Digital Signal Processing",
+    "credits": 3,
+    "lab": "yes",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Telecommunication System Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Telecommunication System Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [
+      "ETE 471"
+    ]
+  },
+  {
+    "code": "EEE 495",
+    "title": "Special Topics",
+    "credits": 3,
+    "lab": "no",
+    "semester": null,
+    "category": "EEE Major Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "None (Description states: 'Prerequisite: Consent from the department chair and the concerned faculty')",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": "Telecommunication System Trail",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Telecommunication System Trail; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "BEN 205",
+    "title": "Bengali Language & Literature",
+    "credits": 3,
+    "lab": "no",
+    "semester": 5,
+    "category": "University Core",
+    "prerequisites": [
+      [
+        "ENG 103"
+      ]
+    ],
+    "prerequisiteRule": "ENG103",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "BSEEE_130_semester_year.pdf, pp. 1–3; Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 3 (Requirements)",
+    "choiceGroup": "BEN_205_OR_ENG_115",
+    "choiceGroupCreditsCountedOnce": 3,
+    "pdfWebDiscrepancy": "Web Tab 3 lists code 'BAN 205' ('Bangla Language', 3 cr.) and Tab 5 has no entry; PDF pp. 1–3 list 'BEN205: Bengali Language & Literature' (3 cr.) in Semester 5 with prerequisite 'ENG103'.",
+    "aliases": [
+      "BAN 205"
+    ]
+  },
+  {
+    "code": "HIS 102",
+    "title": "Introduction to World Civilization",
+    "credits": 3,
+    "lab": "no",
+    "semester": 6,
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "UNVERIFIED (listed in Tab 3 Requirements; Tab 5 has LBA 102 instead)",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 3 (Requirements); BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": null,
+    "aliases": [],
+    "pdfWebDiscrepancy": "PDF pp. 1–3 and web Tab 3 list 'HIS 102: Introduction to World Civilization'; web Tab 5 has 'LBA 102: Introduction to World Civilization' (same title, different code)."
+  },
+  {
+    "code": "HIS 103",
+    "title": "Emergence of Bangladesh",
+    "credits": 3,
+    "lab": "no",
+    "semester": 7,
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "UNVERIFIED (listed in Tab 3 Requirements; Tab 5 has LBA 101 instead)",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 3 (Requirements); BSEEE_130_semester_year.pdf, pp. 1–3",
+    "choiceGroup": "HIS_101_OR_HIS_103",
+    "choiceGroupCreditsCountedOnce": 3,
+    "aliases": [],
+    "pdfWebDiscrepancy": "PDF pp. 1–3 and web Tab 3 list 'HIS 103: Emergence of Bangladesh'; web Tab 5 lists 'LBA 101: Bangladesh Culture and Heritage' (different title and code — verify equivalence)."
+  },
+  {
+    "code": "HIS 101",
+    "title": "UNVERIFIED (not present in attached HTML or PDF)",
+    "credits": 3,
+    "lab": "UNVERIFIED",
+    "semester": 7,
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "UNVERIFIED",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "choiceGroup": "HIS_101_OR_HIS_103",
+    "choiceGroupCreditsCountedOnce": 3,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Added per user rule (choice pair with HIS 103); semester aligned with HIS 103 (BSEEE_130_semester_year.pdf, pp. 1–3); details UNVERIFIED",
+    "aliases": []
+  },
+  {
+    "code": "ENG 115",
+    "title": "UNVERIFIED (not present in attached HTML or PDF)",
+    "credits": 3,
+    "lab": "UNVERIFIED",
+    "semester": 5,
+    "category": "University Core",
+    "prerequisites": [],
+    "prerequisiteRule": "UNVERIFIED",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "choiceGroup": "BEN_205_OR_ENG_115",
+    "choiceGroupCreditsCountedOnce": 3,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Added per user rule (choice pair with BEN 205); semester aligned with BEN 205 (BSEEE_130_semester_year.pdf, pp. 1–3); details UNVERIFIED",
+    "aliases": []
+  },
+  {
+    "code": "CSE 225",
+    "title": "UNVERIFIED",
+    "credits": "UNVERIFIED",
+    "lab": "UNVERIFIED",
+    "semester": "UNVERIFIED",
+    "category": "UNVERIFIED (referenced code)",
+    "prerequisites": [],
+    "prerequisiteRule": "UNVERIFIED",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "choiceGroup": null,
+    "notes": "Referenced in web Tab 5 prerequisite for EEE 432 ('CSE 225 and CSE 332; or consent of instructor'). No standalone entry in attached PDF or HTML.",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Referenced in HTML Tab 5; no standalone entry in attached HTML or PDF",
+    "aliases": []
+  },
+  {
+    "code": "CSE 332",
+    "title": "UNVERIFIED",
+    "credits": "UNVERIFIED",
+    "lab": "UNVERIFIED",
+    "semester": "UNVERIFIED",
+    "category": "UNVERIFIED (referenced code)",
+    "prerequisites": [],
+    "prerequisiteRule": "UNVERIFIED",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "choiceGroup": null,
+    "notes": "Referenced in web Tab 5 prerequisite for EEE 432 ('CSE 225 and CSE 332; or consent of instructor'). No standalone entry in attached PDF or HTML.",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Referenced in HTML Tab 5; no standalone entry in attached HTML or PDF",
+    "aliases": []
+  },
+  {
+    "code": "ELECT1",
+    "title": "EEE Major Elective I (Slot)",
+    "credits": 3,
+    "lab": "UNVERIFIED",
+    "semester": 11,
+    "category": "EEE Major Elective Slot",
+    "prerequisites": [],
+    "prerequisiteRule": "Choose from EEE Major Elective trails (min. 2 courses from one trail, remaining 1 from any other trail; HTML Tab 3).",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "aliases": [],
+    "choiceGroup": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "BSEEE_130_semester_year.pdf, pp. 1–3; Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 3 (Requirements)"
+  },
+  {
+    "code": "ELECT2",
+    "title": "EEE Major Elective II (Slot)",
+    "credits": 3,
+    "lab": "UNVERIFIED",
+    "semester": 11,
+    "category": "EEE Major Elective Slot",
+    "prerequisites": [],
+    "prerequisiteRule": "Choose from EEE Major Elective trails (min. 2 courses from one trail, remaining 1 from any other trail; HTML Tab 3).",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "aliases": [],
+    "choiceGroup": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "BSEEE_130_semester_year.pdf, pp. 1–3; Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 3 (Requirements)"
+  },
+  {
+    "code": "ELECT3",
+    "title": "EEE Major Elective III (Slot)",
+    "credits": 3,
+    "lab": "UNVERIFIED",
+    "semester": 12,
+    "category": "EEE Major Elective Slot",
+    "prerequisites": [],
+    "prerequisiteRule": "Choose from EEE Major Elective trails (min. 2 courses from one trail, remaining 1 from any other trail; HTML Tab 3).",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "aliases": [],
+    "choiceGroup": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "BSEEE_130_semester_year.pdf, pp. 1–3; Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 3 (Requirements)"
+  }
+]

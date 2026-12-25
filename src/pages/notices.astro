@@ -1,0 +1,201 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import grading from '../data/grading-policy.json';
+import conduct from '../data/code-of-conduct.json';
+import siteConfig from '../data/site-config.json';
+import { sanitizeHref } from '../utils/url-guard';
+
+const allNotices = await getCollection('notices');
+const sortedNotices = await Promise.all(
+  [...allNotices]
+    .sort((a, b) => {
+      if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
+      return b.data.publishedAt.getTime() - a.data.publishedAt.getTime();
+    })
+    .map(async (n) => {
+      const { Content } = await render(n);
+      return {
+        ...n.data,
+        hasBody: Boolean(n.body?.trim()),
+        Content,
+        dateStr: n.data.publishedAt.toISOString().slice(0, 10),
+        officialUrl: sanitizeHref(n.data.officialUrl) || ''
+      };
+    })
+);
+
+const categories = ['All', 'Academic Calendar', 'Advising & Registration', 'Exams & Rooms', 'EEE Department', 'General Policy'];
+const evergreen = siteConfig.evergreenLinks.filter((l: { url: string }) => sanitizeHref(l.url));
+---
+<BaseLayout
+  title="NSU Notices, Grading Rules & Code of Conduct — NSUEEE"
+  description="Official North South University notices alongside searchable 2026 grading, retake, probation, drop deadlines, and Code of Conduct rules."
+  currentPath="/notices"
+>
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Feature 03 · Verified Student Reference</p>
+        <h1>Notices &amp; Important NSU Rules</h1>
+        <p>Short summaries linking straight to official sources, plus your searchable NSU grading policies and Code of Conduct guide.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Notices and policies">
+      <button id="ntab-notices" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="npanel-notices">Notices Feed</button>
+      <button id="ntab-grading" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="npanel-grading">Grading &amp; Policies</button>
+      <button id="ntab-conduct" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="npanel-conduct">Code of Conduct</button>
+    </div>
+
+    <!-- Tab 1: Notices -->
+    <section id="npanel-notices" role="tabpanel" aria-labelledby="ntab-notices">
+      <div class="chip-row" id="noticeCats" style="margin-bottom:1rem;">
+        {categories.map((cat, idx) => (
+          <button class={`chip${idx === 0 ? ' is-active' : ''}`} type="button" data-ncat={cat}>{cat}</button>
+        ))}
+      </div>
+
+      {sortedNotices.length === 0 ? (
+        <div class="empty-state">
+          <strong>No NSU notices posted yet</strong>
+          Publish official notices via <code>/admin</code> as maintainer. Check Grading &amp; Policies or Code of Conduct above for live reference rules.
+        </div>
+      ) : (
+        <div id="noticesList" class="rule-list">
+          {sortedNotices.map((n) => (
+            <article class="rule-item" data-ncat={n.category}>
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; margin-bottom:0.35rem;">
+                <div style="display:flex; gap:0.4rem; align-items:center;">
+                  {n.pinned && <span class="badge badge-warn">Pinned</span>}
+                  <span class="badge badge-accent">{n.category}</span>
+                </div>
+                <time style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted);">{n.dateStr}</time>
+              </div>
+              <h2 style="font-size:1.05rem; margin-bottom:0.3rem;">{n.title}</h2>
+              <p style="margin:0 0 0.55rem; font-size:0.88rem; color:var(--text-muted);">{n.summary}</p>
+              {n.hasBody && (
+                <details class="md-details" open={n.pinned}>
+                  <summary>View full schedule &amp; details</summary>
+                  <div class="md-body"><n.Content /></div>
+                </details>
+              )}
+              {n.officialUrl && (
+                <div style="margin-top:0.7rem;">
+                  <a href={n.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">Official source: {n.sourceLabel} →</a>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
+
+      {evergreen.length > 0 && (
+        <section style="margin-top:1.75rem;">
+          <h2 style="font-size:1.2rem; margin-bottom:0.75rem;">Evergreen NSU Links</h2>
+          <div class="grid-3">
+            {evergreen.map((item: { label: string; url: string; note?: string }) => (
+              <a href={item.url} class="card" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+                <strong style="color:var(--text-strong);">{item.label}</strong>
+                {item.note && <p style="margin:0.25rem 0 0; font-size:0.84rem; color:var(--text-muted);">{item.note}</p>}
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </section>
+
+    <!-- Tab 2: Grading & Policies -->
+    <section id="npanel-grading" role="tabpanel" aria-labelledby="ntab-grading" hidden>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">Source: {grading.sourceTitle} · Last updated {grading.lastUpdated}.</p>
+      <div class="grid-2" style="align-items:start;">
+        <div class="card">
+          <h2 style="font-size:1.15rem; margin-bottom:0.6rem;">NSU Grading Scale</h2>
+          <table class="scale-table">
+            <thead><tr><th>Marks</th><th>Grade</th><th>Points</th></tr></thead>
+            <tbody>
+              {grading.scale.map((row) => (
+                <tr>
+                  <td>{row.range}</td>
+                  <td>{row.grade}</td>
+                  <td style="font-family:var(--font-mono);">{row.points.toFixed(1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div style="margin-top:0.85rem; display:grid; gap:0.4rem;">
+            {grading.notes.map((n) => <p class="warn-box" style="margin:0; font-size:0.8rem;">{n}</p>)}
+          </div>
+        </div>
+
+        <div class="rule-list">
+          {grading.policies.map((p) => (
+            <details class="rule-item">
+              <summary style="cursor:pointer; font-weight:700; color:var(--text-strong);">{p.question}</summary>
+              <p style="margin:0.45rem 0 0; font-size:0.88rem;">{p.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Code of Conduct -->
+    <section id="npanel-conduct" role="tabpanel" aria-labelledby="ntab-conduct" hidden>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">
+        {conduct.disclaimer} Source: {conduct.sourceTitle}.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem; align-items:center;">
+        <input id="conductSearch" class="input" style="max-width:380px;" type="search" placeholder="Search offence: smoking, proxy, ID, cheating..." />
+        <div class="chip-row">
+          {['smoking', 'proxy', 'ID', 'cheating', 'social media', 'parking', 'club'].map((term) => (
+            <button class="chip" type="button" data-cquick={term}>{term}</button>
+          ))}
+        </div>
+      </div>
+      <p id="conductCount" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted); margin:0 0 0.75rem;"></p>
+
+      <div id="conductGroups" style="display:grid; gap:1.25rem;">
+        {conduct.categories.map((grp) => (
+          <div class="card" data-cgroup>
+            <h2 style="font-size:1.1rem; margin-bottom:0.75rem;">{grp.category}</h2>
+            <div class="rule-list">
+              {grp.rules.map((r) => (
+                <div class="rule-item" data-crule>
+                  <strong style="color:var(--text-strong);">{r.offense}</strong>
+                  <ol>
+                    {r.penalties.map((p) => (
+                      <li class={`sev-${p.severity}`}>
+                        <strong>{p.occurrence}:</strong> {p.penalty}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="grid-2" style="margin-top:1.5rem;">
+        <div class="card">
+          <h3 style="font-size:1.05rem; margin-bottom:0.5rem;">Penalty Definitions</h3>
+          <dl style="margin:0; display:grid; gap:0.5rem; font-size:0.86rem;">
+            {conduct.definitions.map((d) => (
+              <div><dt style="font-weight:700; color:var(--text-strong);">{d.term}</dt><dd style="margin:0; color:var(--text-muted);">{d.meaning}</dd></div>
+            ))}
+          </dl>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.05rem; margin-bottom:0.5rem;">Complaint &amp; Appeal Steps</h3>
+          <ol style="margin:0; padding-left:1.2rem; display:grid; gap:0.4rem; font-size:0.86rem;">
+            {conduct.complaintProcedure.map((s) => <li>{s}</li>)}
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import '../scripts/notices-filter.ts';
+  </script>
+</BaseLayout>

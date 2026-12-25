@@ -1,0 +1,194 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import courses from '../data/courses.json';
+import conduct from '../data/code-of-conduct.json';
+import grading from '../data/grading-policy.json';
+import siteConfig from '../data/site-config.json';
+
+const events = await getCollection('events');
+const notices = await getCollection('notices');
+
+const chapterMap = new Map(siteConfig.chapters.map((c) => [c.slug, c]));
+const sortedEvents = [...events].sort((a, b) => b.data.startAt.localeCompare(a.data.startAt)).slice(0, 3);
+const sortedNotices = [...notices].sort((a, b) => {
+  if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
+  return b.data.publishedAt.getTime() - a.data.publishedAt.getTime();
+}).slice(0, 4);
+
+const coreCount = courses.filter((c) => ['EEE Major Core', 'SEPS Core', 'University Core', 'EEE Major Capstone Design', 'Intern/Co-op/Directed Research'].includes(c.category)).length;
+const electiveCount = courses.filter((c) => c.category === 'EEE Major Elective').length;
+const conductCount = conduct.categories.reduce((acc, g) => acc + g.rules.length, 0);
+
+const searchIndex = courses.map((c) => ({
+  code: c.code,
+  title: c.title,
+  cat: c.category,
+  sem: typeof c.semester === 'number' ? `Sem ${c.semester}` : (c.trail || 'Unverified'),
+  aliases: c.aliases || []
+}));
+---
+<BaseLayout
+  title="NSUEEE — NSU EEE Course Map, CGPA Calculator, Events & Notices"
+  description="Student-built hub for North South University EEE: interactive 12-semester prerequisite flowchart, CGPA & retake calculator, IEEE/ACM chapter events, and NSU policies."
+  currentPath="/"
+>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">North South University · BS-EEE 130-Credit Curriculum</p>
+      <h1>Everything an NSU EEE student needs in one fast place.</h1>
+      <p class="lead">
+        Interactive prerequisite flowchart, browser-side completion tracker, CGPA &amp; retake calculator, IEEE/ACM chapter events, and searchable NSU academic rules — zero logins, zero ads.
+      </p>
+
+      <div class="hero-search">
+        <input id="homeSearch" class="input" type="search" placeholder="Search course code or title (e.g., EEE 141, Signals, ETE 111)..." autocomplete="off" />
+        <a href="/courses" class="btn btn-primary">Open Map</a>
+      </div>
+      <div id="homeSearchResults" class="quick-results" hidden></div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="stat-strip">
+      <div class="stat-card">
+        <strong>130 cr</strong>
+        <span>BS-EEE target degree credits</span>
+      </div>
+      <div class="stat-card">
+        <strong>{coreCount}</strong>
+        <span>Core, GED, capstone &amp; lab entries</span>
+      </div>
+      <div class="stat-card">
+        <strong>{electiveCount}</strong>
+        <span>Major electives across 5 trails</span>
+      </div>
+      <div class="stat-card">
+        <strong>{conductCount}</strong>
+        <span>Searchable NSU conduct rules</span>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom: 2rem;">
+      <a href="/courses" class="card" style="text-decoration: none;">
+        <p class="eyebrow">Feature 01</p>
+        <h2 style="font-size: 1.2rem; margin-bottom: 0.4rem;">Course Map &amp; Planner</h2>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted);">
+          Left-to-right Semester 1–12 prerequisite flowchart, combined choice groups, credit milestones, drop-impact checker, and PDF/PNG export.
+        </p>
+      </a>
+
+      <a href="/courses#calculator" class="card" style="text-decoration: none;">
+        <p class="eyebrow">Calculator</p>
+        <h2 style="font-size: 1.2rem; margin-bottom: 0.4rem;">CGPA &amp; Retake Tool</h2>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted);">
+          Semester GPA, overall CGPA, best-grade retake simulator, probation check (&lt; {grading.probationThreshold.toFixed(2)}), target GPA planner, and marks checker.
+        </p>
+      </a>
+
+      <a href="/notices" class="card" style="text-decoration: none;">
+        <p class="eyebrow">Policies &amp; Notices</p>
+        <h2 style="font-size: 1.2rem; margin-bottom: 0.4rem;">Notices &amp; NSU Rules</h2>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted);">
+          Official NSU notices feed alongside searchable 2026 grading/retake/drop policies and the NSU Code of Conduct penalty finder.
+        </p>
+      </a>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.85rem;">
+          <h2 style="font-size:1.15rem;">Latest IEEE &amp; ACM Events</h2>
+          <a href="/events" class="btn btn-sm">View all</a>
+        </div>
+        {sortedEvents.length === 0 ? (
+          <div class="empty-state">
+            <strong>No events published yet</strong>
+            Publish events via /admin for {siteConfig.chapters.map((c) => c.short).join(', ')}.
+          </div>
+        ) : (
+          <div style="display:grid; gap:0.65rem;">
+            {sortedEvents.map((ev) => (
+              <a href="/events" style="display:flex; justify-content:space-between; gap:0.75rem; padding:0.65rem; border:1px solid var(--border); border-radius:var(--r-md); text-decoration:none;">
+                <div>
+                  <div style="font-weight:600; color:var(--text-strong);">{ev.data.title}</div>
+                  <div style="font-size:0.82rem; color:var(--text-muted);">{ev.data.venue} · {ev.data.startAt.slice(0, 10)}</div>
+                </div>
+                <span class="chapter-pill">{chapterMap.get(ev.data.chapter)?.logo && <img src={chapterMap.get(ev.data.chapter)!.logo} alt="" class="chapter-badge-img" width="24" height="24" loading="lazy" />}<span class="badge badge-accent">{chapterMap.get(ev.data.chapter)?.short || ev.data.chapter.toUpperCase()}</span></span>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.85rem;">
+          <h2 style="font-size:1.15rem;">Important Notices</h2>
+          <a href="/notices" class="btn btn-sm">View all</a>
+        </div>
+        {sortedNotices.length === 0 ? (
+          <div class="empty-state">
+            <strong>No notices posted yet</strong>
+            Ready for Batch 2 official NSU notices. Meanwhile, the searchable 2026 Grading Policy &amp; Code of Conduct are live on Notices &amp; Rules.
+          </div>
+        ) : (
+          <div style="display:grid; gap:0.65rem;">
+            {sortedNotices.map((n) => (
+              <a href="/notices" style="display:block; padding:0.65rem; border:1px solid var(--border); border-radius:var(--r-md); text-decoration:none;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+                  <span style="font-weight:600; color:var(--text-strong);">{n.data.title}</span>
+                  <span class="badge">{n.data.category}</span>
+                </div>
+                <div style="font-size:0.82rem; color:var(--text-muted); margin-top:0.2rem;">{n.data.summary}</div>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  </section>
+
+  <script id="homeSearchData" type="application/json" set:html={JSON.stringify(searchIndex).replace(/</g, '\\u003c')}></script>
+  <script>
+    const dataEl = document.getElementById('homeSearchData');
+    const input = document.getElementById('homeSearch') as HTMLInputElement | null;
+    const box = document.getElementById('homeSearchResults');
+    const rows: Array<{ code: string; title: string; cat: string; sem: string; aliases: string[] }> =
+      dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+
+    input?.addEventListener('input', () => {
+      if (!box) return;
+      const q = input.value.trim().toLowerCase();
+      if (!q) { box.hidden = true; box.replaceChildren(); return; }
+      const hits = rows.filter((r) =>
+        r.code.toLowerCase().includes(q) ||
+        r.title.toLowerCase().includes(q) ||
+        r.aliases.some((a) => a.toLowerCase().includes(q))
+      ).slice(0, 6);
+
+      box.replaceChildren();
+      if (!hits.length) {
+        const empty = document.createElement('div');
+        empty.className = 'qr-item';
+        empty.textContent = 'No matching courses found.';
+        box.appendChild(empty);
+      } else {
+        for (const h of hits) {
+          const a = document.createElement('a');
+          a.className = 'qr-item';
+          a.href = `/courses?q=${encodeURIComponent(h.code)}`;
+          const left = document.createElement('span');
+          const strong = document.createElement('strong');
+          strong.textContent = h.code;
+          left.append(strong, ` — ${h.title}`);
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = h.sem;
+          a.append(left, badge);
+          box.appendChild(a);
+        }
+      }
+      box.hidden = false;
+    });
+  </script>
+</BaseLayout>

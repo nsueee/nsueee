@@ -1,0 +1,13 @@
+{
+  "_comment": "Add personal GitHub login(s) to maintainers if different from 'nsueee', plus chapter rep logins once onboarded. All listed accounts must enable GitHub 2FA.",
+  "maintainers": [
+    "nsueee"
+  ],
+  "chapters": {
+    "ieee-sb": [],
+    "ieee-pes": [],
+    "ieee-wie": [],
+    "ieee-ias": [],
+    "acm": []
+  }
+}

@@ -1,0 +1,45 @@
+# NSUEEE Project Brief & Permanent Rules
+
+## Who I Am & How to Talk to Me
+- I am building nsueee.com, an unofficial student resource hub for North South University (NSU) BS-EEE students.
+- I do not know programming. Use plain English, keep instructions step by step, and never ask me to edit code manually.
+- Explain any warning or error in one simple sentence before fixing it.
+
+## Hard Non-Negotiable Rules
+1. **$0 permanently (no credit card anywhere):** The ONLY paid item is the `nsueee.com` domain (buying soon; use the free `*.workers.dev` preview URL first). NEVER suggest paid plans, Cloudflare R2, Cloudflare Zero Trust Access, private GitHub repos requiring GitHub Pro, databases, or paid APIs.
+2. **Do not invent data:** Never make up courses, prerequisites, notices, dates, events, fees, registration URLs, logos, or chapter usernames. Leave missing items blank or clearly marked pending.
+3. **Preserve locked architecture:**
+   - Framework: Astro 7 static MPA (`astro@^7.5.3`) + TypeScript islands (zero live backend, zero ads, zero tracking cookies).
+   - Hosting: Cloudflare Workers Static Assets (`wrangler.jsonc`, serving `./dist`, `not_found_handling: "404-page"`, no Worker script).
+   - Repo: Public GitHub repo `https://github.com/nsueee/nsueee` on GitHub Free (required for free branch protection rulesets and unlimited standard Actions minutes).
+   - Admin CMS: Sveltia CMS (`/admin`, `publish_mode: editorial_workflow`) + `sveltia-cms-auth` Cloudflare Worker using GitHub OAuth. No Zero Trust Access.
+   - Chapter isolation: PR-based workflow guarded by `.github/workflows/path-guard.yml` + `.github/chapter-editors.json`. Auto-merge (`0` required human approvals) is allowed ONLY when every changed file sits strictly inside chapter event folders (`src/content/events/<slug>/` or `public/media/events/<slug>/`). Keep GitHub App `Workflows` permission set to `No access`.
+   - Poster dual guard: Sveltia client-side WebP transform (`quality: 80`, max `1600px`, EXIF stripped) + `.github/workflows/optimize-posters.yml` (`scripts/check-posters.mjs` using `sharp`: blocks SVGs, non-WebP files, corrupt files, dimensions > `2048px`, and files > `300 KB`).
+   - Submissions/Reports: Google Forms only (no Turnstile, no custom backend endpoints).
+4. **Security rules (never weaken):**
+   - Keep `public/_headers` strict (HSTS, `X-Content-Type-Options: nosniff`, `DENY` framing, `Referrer-Policy`, `script-src 'self'` on public routes, and `Cross-Origin-Opener-Policy: same-origin-allow-popups` scoped strictly to `/admin/*`).
+   - Never use `innerHTML`, `outerHTML`, `eval`, or unescaped script JSON (keep `<` escaped as `\u003c`).
+   - Enforce HTTPS and domain allowlists via `src/utils/url-guard.ts` and `scripts/check-data.mjs`.
+   - In `.github/workflows/path-guard.yml`, keep `execFileSync` (no shell interpolation) and never switch to `pull_request_target` with checked-out fork code.
+   - Never commit passwords, tokens, OAuth secrets, student IDs, or personal contact info into Git.
+5. **Brand palette & UI rules:**
+   - Light & Dark toggle (default Light). Palette sampled from uploaded NSUEEE logos in `src/styles/tokens.css`:
+     - Light: bg `#F6F8FC`/`#FFFFFF`, text `#1A1D5C`, accent/buttons `#097DB2` (AA-safe on white; keep `#28B1E7` graphic-only in light mode).
+     - Dark: bg `#0C0D1F`, surface `#131630`, text `#F2F6FC`, accent `#29B0E7`.
+   - On `/courses`: Left-to-right Semester 1–12 flowchart with SVG arrows, combined dashed `choiceGroup` nodes, `UNVERIFIED` and `pdfWebDiscrepancy` warnings shown ONLY inside the course detail drawer (never on cards), browser-only `localStorage` progress tracker, mobile collapsible list toggle, PDF print + Canvas PNG export.
+   - CGPA calculator runs purely in memory (never saved to `localStorage`).
+   - Events compute Upcoming / Ongoing / Past using `Asia/Dhaka` (`+06:00`), show chapter logos, crop/full toggle + modal, and `.ics` download.
+6. **Verified data already inside this repo:**
+   - `src/data/courses.json`: 94 entries (0 cycles, 0 missing prereqs). Semesters 1–12 sum to 127.0 cr counting choice groups once (`PHI 101`, `LBA 101`, `LBA 102` remain `UNVERIFIED`).
+   - `src/data/grading-policy.json`: NSU grading scale + 2026 policy FAQs (note: `ENG 105` vs BS-EEE `ENG 102/103/111` flagged).
+   - `src/data/code-of-conduct.json`: 67 searchable rules across 7 categories.
+   - `src/content/events/`: 2 archived Fall 2026 events (`ieee-sb`, `acm`) with EXIF-stripped WebP posters.
+   - `src/content/notices/`: 1 pinned Fall 2026 Final Exam Schedule notice (`NSU/C of E/24 (AC/CS/ES) V-2/2039`) linking to official `northsouth.edu`.
+   - `src/data/site-config.json`: Linked to `nsueee/nsueee`, 8 evergreen NSU links, Google Form wired to `reportOutdatedUrl`, IEEE SB and ACM logos/Facebook pages.
+
+## Pending Items (Ask Me Before Filling)
+- Confirm whether the existing Google Form URL is for "Report outdated info" or "Submit notes/resources" (and whether I have a second form URL).
+- IEEE PES, IEEE WIE, and IEEE IAS logos and social URLs.
+- My personal GitHub login (if different from `nsueee`) and chapter reps' GitHub usernames (2FA required) for `.github/chapter-editors.json`.
+- Deploying `sveltia-cms-auth` Worker and replacing `YOUR_SUBDOMAIN` in `public/admin/config.yml`.
+- Purchasing `nsueee.com` later and setting `PUBLIC_SITE_URL=https://nsueee.com`.

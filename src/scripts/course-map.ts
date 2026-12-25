@@ -1,0 +1,1573 @@
+interface Course {
+  code: string;
+  title: string;
+  credits: number | string;
+  lab: string;
+  semester: number | string | null;
+  category: string;
+  prerequisites: string[][];
+  prerequisiteRule: string;
+  corequisites: string[];
+  creditsRequired: number | null;
+  trail: string | null;
+  curriculumVersion?: string;
+  source?: string;
+  choiceGroup: string | null;
+  choiceGroupCreditsCountedOnce?: number;
+  aliases: string[];
+  pdfWebDiscrepancy?: string;
+  notes?: string;
+}
+
+interface RenderNode {
+  id: string;
+  semester: number;
+  labelCode: string;
+  labelTitle: string;
+  credits: number;
+  isChoice: boolean;
+  members: Course[];
+  primary: Course;
+  hasLab: boolean;
+  categoryKey: string;
+  prereqs: string[][];
+  creditsRequired: number | null;
+}
+
+const STORAGE_KEY = 'nsueee-completed-v1';
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const payloadEl = document.getElementById('coursesPayload');
+
+if (payloadEl) {
+  const payload = JSON.parse(payloadEl.textContent || '{}');
+  const courses: Course[] = payload.courses || [];
+  const reportOutdatedUrl: string = payload.reportOutdatedUrl || '';
+
+  // Map aliases & codes
+  const byCode = new Map<string, Course>();
+  const aliasToCode = new Map<string, string>();
+  for (const c of courses) {
+    byCode.set(c.code, c);
+    for (const a of c.aliases || []) aliasToCode.set(a, c.code);
+  }
+  const canon = (code: string) => aliasToCode.get(code) || code;
+
+  // Completion state (browser-only localStorage)
+  let completed = new Set<string>();
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if (Array.isArray(saved)) completed = new Set(saved.filter((x) => typeof x === 'string'));
+  } catch { /* ignore */ }
+
+  function saveCompleted() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed])); } catch { /* ignore */ }
+  }
+
+  function catKey(c: Course): string {
+    if (c.category === 'EEE Major Capstone Design') return 'capstone';
+    if (c.category === 'EEE Major Core' || c.category === 'Intern/Co-op/Directed Research') return 'eee-core';
+    if (c.category === 'SEPS Core') return 'seps';
+    if (c.category === 'University Core') return 'ged';
+    if (c.category.includes('Elective')) return 'elective';
+    return 'other';
+  }
+
+  // Group Semester 1..12 nodes (combining choiceGroup into ONE node per lane)
+  const nodesBySem = new Map<number, RenderNode[]>();
+  const nodeById = new Map<string, RenderNode>();
+  const codeToNodeId = new Map<string, string>();
+
+  for (let s = 1; s <= 12; s++) nodesBySem.set(s, []);
+
+  const semCourses = courses.filter((c) => typeof c.semester === 'number' && c.semester >= 1 && c.semester <= 12);
+  const seenGroups = new Set<string>();
+
+  for (const c of semCourses) {
+    const sem = c.semester as number;
+    if (c.choiceGroup) {
+      if (seenGroups.has(c.choiceGroup)) continue;
+      seenGroups.add(c.choiceGroup);
+      const members = semCourses.filter((m) => m.choiceGroup === c.choiceGroup);
+      const shortCodes = members.map((m) => m.code.split('/')[0].trim()).join(' / ');
+      const cr = c.choiceGroupCreditsCountedOnce ?? (typeof c.credits === 'number' ? c.credits : 0);
+      const node: RenderNode = {
+        id: `grp:${c.choiceGroup}`,
+        semester: sem,
+        labelCode: shortCodes,
+        labelTitle: `Choose 1 of ${members.length} courses`,
+        credits: cr,
+        isChoice: true,
+        members,
+        primary: c,
+        hasLab: members.some((m) => m.lab === 'yes'),
+        categoryKey: catKey(c),
+        prereqs: c.prerequisites || [],
+        creditsRequired: c.creditsRequired
+      };
+      nodesBySem.get(sem)!.push(node);
+      nodeById.set(node.id, node);
+      for (const m of members) codeToNodeId.set(m.code, node.id);
+    } else {
+      const node: RenderNode = {
+        id: c.code,
+        semester: sem,
+        labelCode: c.code,
+        labelTitle: c.title,
+        credits: typeof c.credits === 'number' ? c.credits : 0,
+        isChoice: false,
+        members: [c],
+        primary: c,
+        hasLab: c.lab === 'yes',
+        categoryKey: catKey(c),
+        prereqs: c.prerequisites || [],
+        creditsRequired: c.creditsRequired
+      };
+      nodesBySem.get(sem)!.push(node);
+      nodeById.set(node.id, node);
+      codeToNodeId.set(c.code, node.id);
+    }
+  }
+
+  // Adjacency for arrows & BFS
+  const parentsOf = new Map<string, Set<string>>();
+  const childrenOf = new Map<string, Set<string>>();
+  for (const [id] of nodeById) {
+    parentsOf.set(id, new Set());
+    childrenOf.set(id, new Set());
+  }
+  for (const [, node] of nodeById) {
+    for (const grp of node.prereqs) {
+      for (const req of grp) {
+        const pid = codeToNodeId.get(canon(req));
+        if (pid && pid !== node.id) {
+          parentsOf.get(node.id)!.add(pid);
+          childrenOf.get(pid)!.add(node.id);
+        }
+      }
+    }
+  }
+
+  function isNodeCompleted(node: RenderNode): boolean {
+    if (node.isChoice) return node.members.some((m) => completed.has(m.code));
+    return completed.has(node.primary.code);
+  }
+
+  function earnedCredits(): number {
+    let total = 0;
+    const countedGroups = new Set<string>();
+    for (const code of completed) {
+      const c = byCode.get(code);
+      if (!c) continue;
+      if (c.choiceGroup) {
+        if (countedGroups.has(c.choiceGroup)) continue;
+        countedGroups.add(c.choiceGroup);
+        total += c.choiceGroupCreditsCountedOnce ?? (typeof c.credits === 'number' ? c.credits : 0);
+      } else if (typeof c.credits === 'number') {
+        total += c.credits;
+      }
+    }
+    return Math.round(total * 10) / 10;
+  }
+
+  function isCourseDone(code: string): boolean {
+    const target = byCode.get(canon(code));
+    if (!target) return false;
+    if (target.choiceGroup) {
+      return courses.some((m) => m.choiceGroup === target.choiceGroup && completed.has(m.code));
+    }
+    return completed.has(target.code);
+  }
+
+  function isNodeEligible(node: RenderNode, crDone: number): boolean {
+    if (isNodeCompleted(node)) return false;
+    if (node.creditsRequired && crDone < node.creditsRequired) return false;
+    for (const grp of node.prereqs) {
+      const satisfied = grp.some((req) => isCourseDone(req));
+      if (!satisfied) return false;
+    }
+    return true;
+  }
+
+  function downstreamImpact(startNodeId: string): string[] {
+    const seen = new Set<string>();
+    const queue = [...(childrenOf.get(startNodeId) || [])];
+    while (queue.length) {
+      const cur = queue.shift()!;
+      if (seen.has(cur)) continue;
+      seen.add(cur);
+      for (const nxt of childrenOf.get(cur) || []) {
+        if (!seen.has(nxt)) queue.push(nxt);
+      }
+    }
+    return [...seen];
+  }
+
+  function computeDownstreamLayers(startNodeId: string): RenderNode[][] {
+    const dist = new Map<string, number>();
+    dist.set(startNodeId, 0);
+    const queue: string[] = [startNodeId];
+    while (queue.length) {
+      const cur = queue.shift()!;
+      const d = dist.get(cur)!;
+      for (const nxt of childrenOf.get(cur) || []) {
+        if (!dist.has(nxt)) {
+          dist.set(nxt, d + 1);
+          queue.push(nxt);
+        }
+      }
+    }
+    const layers: RenderNode[][] = [];
+    for (const [id, d] of dist) {
+      if (d === 0) continue;
+      const n = nodeById.get(id);
+      if (!n) continue;
+      while (layers.length < d) layers.push([]);
+      layers[d - 1].push(n);
+    }
+    for (const layer of layers) {
+      layer.sort((a, b) => a.semester - b.semester || a.labelCode.localeCompare(b.labelCode));
+    }
+    return layers;
+  }
+
+  function appendArrowMarkers(svgEl: SVGSVGElement, prefix: string) {
+    const cs = getComputedStyle(document.documentElement);
+    const idleColor = cs.getPropertyValue('--arrow-idle').trim() || '#7E93B4';
+    const upColor = cs.getPropertyValue('--arrow-upstream').trim() || '#D97706';
+    const downColor = cs.getPropertyValue('--arrow-active').trim() || '#097DB2';
+
+    const defs = document.createElementNS(SVG_NS, 'defs');
+    const makeMarker = (id: string, color: string, size: number) => {
+      const m = document.createElementNS(SVG_NS, 'marker');
+      m.setAttribute('id', `${prefix}-${id}`);
+      m.setAttribute('viewBox', '0 0 10 10');
+      m.setAttribute('refX', '8.5');
+      m.setAttribute('refY', '5');
+      m.setAttribute('markerWidth', String(size));
+      m.setAttribute('markerHeight', String(size));
+      m.setAttribute('orient', 'auto');
+      m.setAttribute('markerUnits', 'userSpaceOnUse');
+      const p = document.createElementNS(SVG_NS, 'path');
+      p.setAttribute('d', 'M 0 1.2 L 9.5 5 L 0 8.8 L 2.2 5 Z');
+      p.setAttribute('fill', color);
+      m.appendChild(p);
+      return m;
+    };
+
+    defs.append(
+      makeMarker('idle', idleColor, 7),
+      makeMarker('up', upColor, 9),
+      makeMarker('down', downColor, 9)
+    );
+    svgEl.appendChild(defs);
+  }
+
+  // DOM refs
+  const stage = document.getElementById('flowchartStage')!;
+  const svg = document.getElementById('flowSvg') as unknown as SVGSVGElement;
+  const flowchartShell = document.getElementById('flowchartShell')!;
+  const accordion = document.getElementById('semesterAccordion')!;
+  const trailsGrid = document.getElementById('trailsGrid')!;
+  const unverifiedList = document.getElementById('unverifiedList')!;
+  const searchInput = document.getElementById('courseSearch') as HTMLInputElement;
+  const filterChips = document.querySelectorAll<HTMLButtonElement>('#filterChips .chip');
+  const viewToggleBtn = document.getElementById('viewToggleBtn')!;
+  const resetProgressBtn = document.getElementById('resetProgressBtn')!;
+  const zoomControls = document.getElementById('zoomControls')!;
+  const zoomRange = document.getElementById('zoomRange') as HTMLInputElement;
+  const fitZoomBtn = document.getElementById('fitZoomBtn')!;
+  const resetZoomBtn = document.getElementById('resetZoomBtn')!;
+  const progressText = document.getElementById('progressText')!;
+  const progressFill = document.getElementById('progressFill')!;
+  const milestoneBadges = document.getElementById('milestoneBadges')!;
+
+  const modeFullBtn = document.getElementById('modeFullBtn')!;
+  const modeStepBtn = document.getElementById('modeStepBtn')!;
+  const stepExplorer = document.getElementById('stepExplorer')!;
+  const stepHeading = document.getElementById('stepHeading')!;
+  const stepSub = document.getElementById('stepSub')!;
+  const stepPrevBtn = document.getElementById('stepPrevBtn')!;
+  const stepNextBtn = document.getElementById('stepNextBtn')!;
+  const stepAllBtn = document.getElementById('stepAllBtn')!;
+  const stepBackFullBtn = document.getElementById('stepBackFullBtn')!;
+  const stepCrumbs = document.getElementById('stepCrumbs')!;
+  const stepStarter = document.getElementById('stepStarter')!;
+  const stepCanvas = document.getElementById('stepCanvas')!;
+  const stepHint = document.getElementById('stepHint')!;
+
+  const drawer = document.getElementById('courseDrawer')!;
+  const drawerCode = document.getElementById('drawerCode')!;
+  const drawerTitle = document.getElementById('drawerTitle')!;
+  const drawerContent = document.getElementById('drawerContent')!;
+  const drawerClose = document.getElementById('drawerClose')!;
+
+  let activeFilter = 'all';
+  let searchQuery = '';
+  let selectedNodeId: string | null = null;
+  let hoveredNodeId: string | null = null;
+  let forceListView = window.innerWidth < 900;
+  let viewMode: 'full' | 'step' = 'full';
+
+  // Step-by-step state
+  let stepFocusId: string | null = null;
+  let stepDepth = 1;
+  let stepTrail: string[] = [];
+  let lastRevealedDepth = 0;
+
+  // Apply URL query (?q=EEE+141)
+  const urlQ = new URLSearchParams(window.location.search).get('q');
+  if (urlQ) {
+    searchQuery = urlQ.trim().toLowerCase();
+    searchInput.value = urlQ;
+  }
+
+  function matchesFilter(node: RenderNode, crDone: number): boolean {
+    if (activeFilter === 'all') return true;
+    if (activeFilter === 'eligible') return isNodeEligible(node, crDone);
+    if (activeFilter === 'done') return isNodeCompleted(node);
+    if (activeFilter === 'lab') return node.hasLab;
+    return node.categoryKey === activeFilter;
+  }
+
+  function matchesSearch(node: RenderNode): boolean {
+    if (!searchQuery) return true;
+    return node.members.some((m) =>
+      m.code.toLowerCase().includes(searchQuery) ||
+      m.title.toLowerCase().includes(searchQuery) ||
+      (m.aliases || []).some((a) => a.toLowerCase().includes(searchQuery))
+    );
+  }
+
+  function activeSpotlightId(): string | null {
+    return hoveredNodeId || selectedNodeId;
+  }
+
+  function applySpotlightClasses() {
+    const focusId = activeSpotlightId();
+    const downSet = focusId ? new Set(downstreamImpact(focusId)) : null;
+    const upSet = focusId ? parentsOf.get(focusId) : null;
+
+    stage.querySelectorAll<HTMLElement>('.c-node').forEach((el) => {
+      const id = el.dataset.nodeId!;
+      el.classList.remove('is-rel-up', 'is-rel-down', 'is-spot-dim');
+      if (!focusId) return;
+      if (id === focusId) return;
+      if (upSet?.has(id)) el.classList.add('is-rel-up');
+      else if (downSet?.has(id)) el.classList.add('is-rel-down');
+      else el.style.opacity = '0.32';
+    });
+
+    if (!focusId) {
+      stage.querySelectorAll<HTMLElement>('.c-node').forEach((el) => {
+        el.style.opacity = '';
+      });
+    }
+  }
+
+  function makeNodeCard(node: RenderNode, crDone: number): HTMLButtonElement {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'c-node';
+    btn.dataset.nodeId = node.id;
+    const done = isNodeCompleted(node);
+    const elig = isNodeEligible(node, crDone);
+    if (node.isChoice) btn.classList.add('is-choice');
+    if (done) btn.classList.add('is-done');
+    else if (elig) btn.classList.add('is-eligible');
+    else btn.classList.add('is-locked');
+
+    if (selectedNodeId === node.id) btn.classList.add('is-selected');
+    const matchF = matchesFilter(node, crDone);
+    const matchS = matchesSearch(node);
+    if (!matchF || !matchS) btn.classList.add('is-dim');
+    else if (searchQuery) btn.classList.add('is-match');
+
+    const top = document.createElement('div');
+    top.className = 'c-code-row';
+    const codeEl = document.createElement('span');
+    codeEl.className = 'c-code';
+    codeEl.textContent = (done ? '✓ ' : '') + node.labelCode;
+    const crEl = document.createElement('span');
+    crEl.className = 'c-cr';
+    crEl.textContent = `${node.credits} cr`;
+    top.append(codeEl, crEl);
+
+    const titleEl = document.createElement('span');
+    titleEl.className = 'c-title';
+    titleEl.textContent = node.labelTitle;
+
+    const meta = document.createElement('div');
+    meta.className = 'c-meta';
+    if (node.hasLab) {
+      const t = document.createElement('span');
+      t.className = 'mini-tag';
+      t.textContent = 'LAB';
+      meta.appendChild(t);
+    }
+    if (node.creditsRequired) {
+      const t = document.createElement('span');
+      t.className = 'mini-tag';
+      t.textContent = `${node.creditsRequired}+ cr`;
+      meta.appendChild(t);
+    }
+    if (node.isChoice) {
+      const t = document.createElement('span');
+      t.className = 'mini-tag';
+      t.textContent = 'CHOICE';
+      meta.appendChild(t);
+    }
+    const nextCount = childrenOf.get(node.id)?.size || 0;
+    if (nextCount > 0) {
+      const t = document.createElement('span');
+      t.className = 'mini-tag';
+      t.textContent = `→ ${nextCount}`;
+      meta.appendChild(t);
+    }
+
+    btn.append(top, titleEl);
+    if (meta.children.length) btn.appendChild(meta);
+
+    btn.addEventListener('click', () => openDrawer(node));
+    btn.addEventListener('mouseenter', () => {
+      if (viewMode !== 'full' || forceListView) return;
+      hoveredNodeId = node.id;
+      applySpotlightClasses();
+      drawArrows();
+    });
+    btn.addEventListener('mouseleave', () => {
+      if (viewMode !== 'full' || forceListView) return;
+      if (hoveredNodeId === node.id) {
+        hoveredNodeId = null;
+        applySpotlightClasses();
+        drawArrows();
+      }
+    });
+    return btn;
+  }
+
+  function renderProgress() {
+    const cr = earnedCredits();
+    const pct = Math.min(100, (cr / 130) * 100);
+    progressText.textContent = `${cr} / 130 cr completed`;
+    progressFill.style.width = `${pct}%`;
+
+    milestoneBadges.replaceChildren();
+    for (const ms of [60, 80, 100]) {
+      const b = document.createElement('span');
+      b.className = cr >= ms ? 'badge badge-ok' : 'badge';
+      b.textContent = cr >= ms ? `${ms} cr unlocked` : `${ms} cr`;
+      milestoneBadges.appendChild(b);
+    }
+  }
+
+  function buildEdgePath(
+    a: { xL: number; xR: number; yM: number },
+    b: { xL: number; xR: number; yM: number },
+    semSpan: number,
+    edgeIdx: number
+  ): string {
+    const startX = a.xR;
+    const endX = b.xL - 1;
+    const dist = endX - startX;
+    if (semSpan <= 1 || dist < 240) {
+      const dx = Math.max(22, dist * 0.5);
+      return `M ${startX} ${a.yM} C ${startX + dx} ${a.yM}, ${endX - dx} ${b.yM}, ${endX} ${b.yM}`;
+    }
+    // Gentle vertical offset in the lane channel for long multi-semester jumps so lines stay readable
+    const arcOffset = ((edgeIdx % 5) - 2) * 14;
+    const midX = startX + dist * 0.5;
+    const c1y = a.yM + arcOffset * 0.4;
+    const c2y = b.yM + arcOffset * 0.4;
+    return `M ${startX} ${a.yM} C ${startX + 46} ${c1y}, ${midX - 50} ${c2y}, ${midX} ${(a.yM + b.yM) / 2 + arcOffset * 0.35} S ${endX - 46} ${b.yM}, ${endX} ${b.yM}`;
+  }
+
+  function getOffsetBox(el: HTMLElement, ancestor: HTMLElement) {
+    let x = 0;
+    let y = 0;
+    let cur: HTMLElement | null = el;
+    while (cur && cur !== ancestor) {
+      x += cur.offsetLeft;
+      y += cur.offsetTop;
+      cur = cur.offsetParent as HTMLElement | null;
+    }
+    return { xL: x, xR: x + el.offsetWidth, yM: y + el.offsetHeight / 2 };
+  }
+
+  function drawArrows() {
+    if (flowchartShell.hidden || viewMode !== 'full') return;
+    const w = stage.scrollWidth;
+    const h = stage.scrollHeight;
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.setAttribute('width', String(w));
+    svg.setAttribute('height', String(h));
+    svg.replaceChildren();
+    appendArrowMarkers(svg, 'ft');
+
+    const pos = new Map<string, { xL: number; xR: number; yM: number; sem: number }>();
+    stage.querySelectorAll<HTMLElement>('.c-node').forEach((el) => {
+      const id = el.dataset.nodeId!;
+      const box = getOffsetBox(el, stage);
+      const node = nodeById.get(id);
+      pos.set(id, {
+        ...box,
+        sem: node?.semester || 1
+      });
+    });
+
+    const focusId = activeSpotlightId();
+    const downSet = focusId ? new Set(downstreamImpact(focusId)) : null;
+    const upSet = focusId ? parentsOf.get(focusId) : null;
+
+    const idleEdges: SVGPathElement[] = [];
+    const activeEdges: SVGPathElement[] = [];
+    let idx = 0;
+
+    for (const [toId, pIds] of parentsOf) {
+      const b = pos.get(toId);
+      if (!b) continue;
+      for (const fromId of pIds) {
+        const a = pos.get(fromId);
+        if (!a) continue;
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('d', buildEdgePath(a, b, Math.abs(b.sem - a.sem), idx++));
+        path.classList.add('flow-edge');
+
+        if (focusId) {
+          if (toId === focusId && upSet?.has(fromId)) {
+            path.classList.add('is-upstream');
+            path.setAttribute('marker-end', 'url(#ft-up)');
+            activeEdges.push(path);
+          } else if ((fromId === focusId || downSet?.has(fromId)) && downSet?.has(toId)) {
+            path.classList.add('is-downstream');
+            path.setAttribute('marker-end', 'url(#ft-down)');
+            activeEdges.push(path);
+          } else {
+            path.classList.add('is-dim');
+            path.setAttribute('marker-end', 'url(#ft-idle)');
+            idleEdges.push(path);
+          }
+        } else {
+          path.setAttribute('marker-end', 'url(#ft-idle)');
+          idleEdges.push(path);
+        }
+      }
+    }
+
+    // Draw idle lines first, then highlighted lines cleanly on top
+    for (const p of idleEdges) svg.appendChild(p);
+    for (const p of activeEdges) svg.appendChild(p);
+  }
+
+  // ---------- STEP-BY-STEP EXPLORER ----------
+  function startStepCourse(nodeId: string, resetTrail = false) {
+    if (!nodeById.has(nodeId)) return;
+    viewMode = 'step';
+    stepFocusId = nodeId;
+    stepDepth = 1;
+    lastRevealedDepth = 1;
+    if (resetTrail) {
+      stepTrail = [nodeId];
+    } else {
+      const existing = stepTrail.indexOf(nodeId);
+      if (existing >= 0) stepTrail = stepTrail.slice(0, existing + 1);
+      else stepTrail.push(nodeId);
+    }
+    syncModeUI();
+    renderStepExplorer();
+  }
+
+  function makeStepCard(node: RenderNode, role: 'up' | 'focus' | 'next', crDone: number): HTMLDivElement {
+    const card = document.createElement('div');
+    card.className = 'step-card';
+    if (node.isChoice) card.classList.add('is-choice');
+    const done = isNodeCompleted(node);
+    const elig = isNodeEligible(node, crDone);
+    if (done) card.classList.add('is-done');
+    else if (role === 'focus') card.classList.add('is-focus');
+    else if (role === 'up') card.classList.add('is-up');
+    else if (elig) card.classList.add('is-eligible');
+    card.dataset.stepNodeId = node.id;
+
+    const mainBtn = document.createElement('button');
+    mainBtn.type = 'button';
+    mainBtn.className = 'step-card-main';
+    mainBtn.addEventListener('click', () => {
+      if (node.id === stepFocusId) openDrawer(node);
+      else startStepCourse(node.id, false);
+    });
+
+    const top = document.createElement('div');
+    top.className = 'c-code-row';
+    const codeEl = document.createElement('span');
+    codeEl.className = 'c-code';
+    codeEl.textContent = (done ? '✓ ' : '') + node.labelCode;
+    const crEl = document.createElement('span');
+    crEl.className = 'c-cr';
+    crEl.textContent = `Sem ${node.semester} · ${node.credits} cr`;
+    top.append(codeEl, crEl);
+
+    const titleEl = document.createElement('span');
+    titleEl.className = 'c-title';
+    titleEl.textContent = node.labelTitle;
+
+    const meta = document.createElement('div');
+    meta.className = 'c-meta';
+    if (node.hasLab) {
+      const t = document.createElement('span');
+      t.className = 'mini-tag';
+      t.textContent = 'LAB';
+      meta.appendChild(t);
+    }
+    if (node.creditsRequired) {
+      const t = document.createElement('span');
+      t.className = 'mini-tag';
+      t.textContent = `${node.creditsRequired}+ cr`;
+      meta.appendChild(t);
+    }
+    if (node.isChoice) {
+      const t = document.createElement('span');
+      t.className = 'mini-tag';
+      t.textContent = 'CHOICE';
+      meta.appendChild(t);
+    }
+
+    mainBtn.append(top, titleEl);
+    if (meta.children.length) mainBtn.appendChild(meta);
+    card.appendChild(mainBtn);
+
+    const foot = document.createElement('div');
+    foot.className = 'step-card-foot';
+    const unlocks = childrenOf.get(node.id)?.size || 0;
+    const count = document.createElement('span');
+    count.className = 'step-count-tag';
+    count.textContent = role === 'focus'
+      ? (unlocks ? `${unlocks} direct next` : 'End of chain')
+      : (unlocks ? `Trace → ${unlocks}` : 'End of chain');
+
+    const detBtn = document.createElement('button');
+    detBtn.type = 'button';
+    detBtn.className = 'step-mini-btn';
+    detBtn.textContent = 'Details';
+    detBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openDrawer(node);
+    });
+
+    foot.append(count, detBtn);
+    card.appendChild(foot);
+    return card;
+  }
+
+  function renderStepStarter(crDone: number) {
+    stepStarter.replaceChildren();
+    const sem1 = (nodesBySem.get(1) || []);
+    const allNodes = [...nodeById.values()];
+
+    if (searchQuery) {
+      const hits = allNodes.filter(matchesSearch).slice(0, 12);
+      const grp = document.createElement('div');
+      grp.className = 'step-starter-group';
+      const lbl = document.createElement('div');
+      lbl.className = 'step-starter-label';
+      lbl.textContent = `Search matches (${hits.length})`;
+      grp.appendChild(lbl);
+      if (!hits.length) {
+        const empty = document.createElement('div');
+        empty.className = 'step-empty';
+        empty.textContent = 'No mapped Semester 1–12 courses matched that search.';
+        grp.appendChild(empty);
+      } else {
+        const grid = document.createElement('div');
+        grid.className = 'step-starter-grid';
+        for (const n of hits) grid.appendChild(makeStepCard(n, 'next', crDone));
+        grp.appendChild(grid);
+      }
+      stepStarter.appendChild(grp);
+      return;
+    }
+
+    const groups: Array<{ label: string; nodes: RenderNode[] }> = [
+      { label: 'Start from Semester 1', nodes: sem1 },
+      {
+        label: 'Popular Chain Starters',
+        nodes: ['EEE 141', 'EEE 241', 'EEE 221', 'MAT 120', 'PHY 107', 'CSE 115', 'EEE 211', 'EEE 311']
+          .map((id) => nodeById.get(id))
+          .filter((n): n is RenderNode => Boolean(n))
+      }
+    ];
+
+    for (const g of groups) {
+      if (!g.nodes.length) continue;
+      const grp = document.createElement('div');
+      grp.className = 'step-starter-group';
+      const lbl = document.createElement('div');
+      lbl.className = 'step-starter-label';
+      lbl.textContent = g.label;
+      const grid = document.createElement('div');
+      grid.className = 'step-starter-grid';
+      for (const n of g.nodes) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'c-node' + (isNodeCompleted(n) ? ' is-done' : isNodeEligible(n, crDone) ? ' is-eligible' : '');
+        const top = document.createElement('div');
+        top.className = 'c-code-row';
+        const c = document.createElement('span');
+        c.className = 'c-code';
+        c.textContent = (isNodeCompleted(n) ? '✓ ' : '') + n.labelCode;
+        const unlocks = childrenOf.get(n.id)?.size || 0;
+        const tag = document.createElement('span');
+        tag.className = 'c-cr';
+        tag.textContent = unlocks ? `${unlocks} next →` : `${n.credits} cr`;
+        top.append(c, tag);
+        const t = document.createElement('span');
+        t.className = 'c-title';
+        t.textContent = n.labelTitle;
+        b.append(top, t);
+        b.addEventListener('click', () => startStepCourse(n.id, true));
+        grid.appendChild(b);
+      }
+      grp.append(lbl, grid);
+      stepStarter.appendChild(grp);
+    }
+  }
+
+  function drawStepArrows(stageEl: HTMLElement, svgEl: SVGSVGElement, focusId: string, upSet: Set<string>) {
+    const w = stageEl.scrollWidth;
+    const h = stageEl.scrollHeight;
+    svgEl.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svgEl.setAttribute('width', String(w));
+    svgEl.setAttribute('height', String(h));
+    svgEl.replaceChildren();
+    appendArrowMarkers(svgEl, 'st');
+
+    const cardRects = new Map<string, { xL: number; xR: number; yM: number }>();
+    stageEl.querySelectorAll<HTMLElement>('[data-step-node-id]').forEach((el) => {
+      const id = el.dataset.stepNodeId!;
+      cardRects.set(id, getOffsetBox(el, stageEl));
+    });
+
+    for (const [toId, pIds] of parentsOf) {
+      const b = cardRects.get(toId);
+      if (!b) continue;
+      for (const fromId of pIds) {
+        const a = cardRects.get(fromId);
+        if (!a) continue;
+        if (b.xL <= a.xR - 4) continue;
+        const path = document.createElementNS(SVG_NS, 'path');
+        const dx = Math.max(20, (b.xL - a.xR) * 0.5);
+        path.setAttribute('d', `M ${a.xR} ${a.yM} C ${a.xR + dx} ${a.yM}, ${b.xL - dx} ${b.yM}, ${b.xL - 1} ${b.yM}`);
+        path.classList.add('flow-edge');
+        if (toId === focusId && upSet.has(fromId)) {
+          path.classList.add('is-upstream');
+          path.setAttribute('marker-end', 'url(#st-up)');
+        } else {
+          path.classList.add('is-downstream');
+          path.setAttribute('marker-end', 'url(#st-down)');
+        }
+        svgEl.appendChild(path);
+      }
+    }
+  }
+
+  function renderStepExplorer() {
+    const crDone = earnedCredits();
+
+    // If user searches while in step mode, let them switch starter via search results
+    if (!stepFocusId || (searchQuery && stepFocusId === null)) {
+      stepHeading.textContent = 'Pick a starting course to trace what comes next';
+      stepSub.textContent = 'Click any course below (or search above) to see its prerequisites and reveal unlocked courses step by step.';
+      stepPrevBtn.hidden = true;
+      stepNextBtn.hidden = true;
+      stepAllBtn.hidden = true;
+      stepCrumbs.hidden = true;
+      stepCanvas.hidden = true;
+      stepHint.hidden = true;
+      stepStarter.hidden = false;
+      renderStepStarter(crDone);
+      return;
+    }
+
+    const focusNode = nodeById.get(stepFocusId);
+    if (!focusNode) return;
+
+    const layers = computeDownstreamLayers(focusNode.id);
+    const maxDepth = layers.length;
+    if (maxDepth > 0 && stepDepth > maxDepth) stepDepth = maxDepth;
+    if (maxDepth === 0) stepDepth = 0;
+
+    const upIds = parentsOf.get(focusNode.id) || new Set<string>();
+    const upNodes = [...upIds]
+      .map((id) => nodeById.get(id))
+      .filter((n): n is RenderNode => Boolean(n))
+      .sort((a, b) => a.semester - b.semester || a.labelCode.localeCompare(b.labelCode));
+
+    stepHeading.textContent = `${focusNode.labelCode}: ${focusNode.labelTitle}`;
+    if (maxDepth === 0) {
+      stepSub.textContent = 'No mapped downstream courses depend on this course. Click a prerequisite or another starter course to explore.';
+    } else {
+      stepSub.textContent = `Showing step ${stepDepth} of ${maxDepth} (${layers.flat().length} total unlocked course(s) ahead).`;
+    }
+
+    stepPrevBtn.hidden = maxDepth === 0 || stepDepth <= 1;
+    stepNextBtn.hidden = maxDepth === 0 || stepDepth >= maxDepth;
+    stepNextBtn.textContent = stepDepth < maxDepth ? `Next Step (${stepDepth + 1}/${maxDepth}) →` : 'Next Step →';
+    stepAllBtn.hidden = maxDepth <= 1 || stepDepth >= maxDepth;
+
+    // Breadcrumb trail + Reset Starter pill
+    stepCrumbs.replaceChildren();
+    const homeCrumb = document.createElement('button');
+    homeCrumb.type = 'button';
+    homeCrumb.className = 'crumb-btn';
+    homeCrumb.textContent = 'All Starters';
+    homeCrumb.addEventListener('click', () => {
+      stepFocusId = null;
+      stepTrail = [];
+      renderStepExplorer();
+    });
+    stepCrumbs.appendChild(homeCrumb);
+
+    stepTrail.forEach((id, i) => {
+      const n = nodeById.get(id);
+      if (!n) return;
+      const sep = document.createElement('span');
+      sep.className = 'crumb-sep';
+      sep.textContent = '→';
+      const cb = document.createElement('button');
+      cb.type = 'button';
+      cb.className = 'crumb-btn' + (i === stepTrail.length - 1 ? ' is-current' : '');
+      cb.textContent = n.labelCode;
+      cb.addEventListener('click', () => startStepCourse(id, false));
+      stepCrumbs.append(sep, cb);
+    });
+    stepCrumbs.hidden = false;
+
+    // If user typed a search query while focused, show matching quick-jump strip above the chain
+    if (searchQuery) {
+      stepStarter.hidden = false;
+      renderStepStarter(crDone);
+    } else {
+      stepStarter.hidden = true;
+    }
+
+    // Build step-by-step stage
+    stepCanvas.hidden = false;
+    stepHint.hidden = false;
+    stepCanvas.replaceChildren();
+
+    const stageEl = document.createElement('div');
+    stageEl.className = 'step-stage';
+    const svgEl = document.createElementNS(SVG_NS, 'svg');
+    svgEl.classList.add('step-svg');
+    svgEl.setAttribute('aria-hidden', 'true');
+    stageEl.appendChild(svgEl);
+
+    // Column 0: Direct Prerequisites (Take First)
+    const upCol = document.createElement('div');
+    upCol.className = 'step-col';
+    const upHead = document.createElement('div');
+    upHead.className = 'step-col-head is-up';
+    const upTitle = document.createElement('span');
+    upTitle.textContent = '← Take First';
+    const upBadge = document.createElement('span');
+    upBadge.className = 'badge';
+    upBadge.textContent = `${upNodes.length}`;
+    upHead.append(upTitle, upBadge);
+    upCol.appendChild(upHead);
+    if (!upNodes.length) {
+      const emp = document.createElement('div');
+      emp.className = 'step-empty';
+      emp.textContent = focusNode.creditsRequired
+        ? `Requires ${focusNode.creditsRequired}+ completed credits.`
+        : 'No prerequisite courses — you can start right here!';
+      upCol.appendChild(emp);
+    } else {
+      for (const n of upNodes) upCol.appendChild(makeStepCard(n, 'up', crDone));
+    }
+    stageEl.appendChild(upCol);
+
+    // Column 1: Focus Course
+    const focusCol = document.createElement('div');
+    focusCol.className = 'step-col';
+    const fHead = document.createElement('div');
+    fHead.className = 'step-col-head is-focus';
+    const fTitle = document.createElement('span');
+    fTitle.textContent = '● Selected Course';
+    const fBadge = document.createElement('span');
+    fBadge.className = 'badge badge-accent';
+    fBadge.textContent = `Sem ${focusNode.semester}`;
+    fHead.append(fTitle, fBadge);
+    focusCol.appendChild(fHead);
+    focusCol.appendChild(makeStepCard(focusNode, 'focus', crDone));
+    stageEl.appendChild(focusCol);
+
+    // Downstream step columns up to stepDepth
+    for (let d = 1; d <= stepDepth; d++) {
+      const layer = layers[d - 1];
+      if (!layer) break;
+      const col = document.createElement('div');
+      col.className = 'step-col' + (d > lastRevealedDepth ? ' is-entering' : '');
+      const head = document.createElement('div');
+      head.className = 'step-col-head is-next';
+      const title = document.createElement('span');
+      title.textContent = d === 1 ? 'Next Step (+1) →' : `Step +${d} →`;
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = `${layer.length}`;
+      head.append(title, badge);
+      col.appendChild(head);
+      for (const n of layer) col.appendChild(makeStepCard(n, 'next', crDone));
+      stageEl.appendChild(col);
+    }
+
+    lastRevealedDepth = stepDepth;
+    stepCanvas.appendChild(stageEl);
+
+    requestAnimationFrame(() => drawStepArrows(stageEl, svgEl, focusNode.id, upIds));
+  }
+
+  function syncModeUI() {
+    const isStep = viewMode === 'step';
+    modeFullBtn.classList.toggle('is-active', !isStep);
+    modeStepBtn.classList.toggle('is-active', isStep);
+    modeFullBtn.setAttribute('aria-pressed', String(!isStep));
+    modeStepBtn.setAttribute('aria-pressed', String(isStep));
+
+    stepExplorer.hidden = !isStep;
+    zoomControls.hidden = isStep || forceListView;
+    viewToggleBtn.hidden = isStep;
+
+    if (isStep) {
+      flowchartShell.hidden = true;
+      accordion.hidden = true;
+    } else {
+      flowchartShell.hidden = forceListView;
+      accordion.hidden = !forceListView;
+      viewToggleBtn.textContent = forceListView ? 'Flowchart View' : 'List View';
+    }
+  }
+
+  function renderMap() {
+    const cr = earnedCredits();
+    renderProgress();
+    syncModeUI();
+
+    if (viewMode === 'step') {
+      renderStepExplorer();
+      return;
+    }
+
+    // Desktop stage
+    stage.querySelectorAll('.sem-lane').forEach((el) => el.remove());
+    for (let s = 1; s <= 12; s++) {
+      const lane = document.createElement('div');
+      lane.className = 'sem-lane';
+      const nodes = nodesBySem.get(s) || [];
+      const semCr = nodes.reduce((sum, n) => sum + n.credits, 0);
+
+      const head = document.createElement('div');
+      head.className = 'sem-head';
+      const hTxt = document.createElement('span');
+      hTxt.textContent = `Sem ${s}`;
+      const crTxt = document.createElement('span');
+      crTxt.className = 'cr';
+      crTxt.textContent = `${semCr} cr`;
+      head.append(hTxt, crTxt);
+      lane.appendChild(head);
+
+      for (const node of nodes) lane.appendChild(makeNodeCard(node, cr));
+      stage.appendChild(lane);
+    }
+
+    // Mobile list accordion
+    accordion.replaceChildren();
+    for (let s = 1; s <= 12; s++) {
+      const det = document.createElement('details');
+      if (s <= 2 || (searchQuery && (nodesBySem.get(s) || []).some(matchesSearch))) det.open = true;
+      const nodes = nodesBySem.get(s) || [];
+      const semCr = nodes.reduce((sum, n) => sum + n.credits, 0);
+      const sumEl = document.createElement('summary');
+      const left = document.createElement('span');
+      left.textContent = `Semester ${s}`;
+      const right = document.createElement('span');
+      right.className = 'badge';
+      right.textContent = `${semCr} cr`;
+      sumEl.append(left, right);
+      det.appendChild(sumEl);
+
+      const body = document.createElement('div');
+      body.className = 'sem-list-body';
+      for (const node of nodes) body.appendChild(makeNodeCard(node, cr));
+      det.appendChild(body);
+      accordion.appendChild(det);
+    }
+
+    applySpotlightClasses();
+    requestAnimationFrame(drawArrows);
+  }
+
+  function renderTrailsAndUnverified() {
+    // 5 Elective trails
+    const trailGroups = new Map<string, Course[]>();
+    for (const c of courses) {
+      if (c.category === 'EEE Major Elective' && c.trail) {
+        if (!trailGroups.has(c.trail)) trailGroups.set(c.trail, []);
+        trailGroups.get(c.trail)!.push(c);
+      }
+    }
+    trailsGrid.replaceChildren();
+    for (const [trailName, list] of trailGroups) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const h = document.createElement('h3');
+      h.style.fontSize = '1.02rem';
+      h.style.marginBottom = '0.6rem';
+      h.textContent = trailName;
+      card.appendChild(h);
+
+      const wrap = document.createElement('div');
+      wrap.style.display = 'grid';
+      wrap.style.gap = '0.45rem';
+      for (const c of list) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'c-node';
+        if (completed.has(c.code)) btn.classList.add('is-done');
+        const row = document.createElement('div');
+        row.className = 'c-code-row';
+        const ce = document.createElement('span');
+        ce.className = 'c-code';
+        ce.textContent = `${c.code} — ${c.title}`;
+        const cr = document.createElement('span');
+        cr.className = 'c-cr';
+        cr.textContent = `${c.credits} cr`;
+        row.append(ce, cr);
+        btn.appendChild(row);
+        btn.addEventListener('click', () => openCourseDetail(c, null));
+        wrap.appendChild(btn);
+      }
+      card.appendChild(wrap);
+      trailsGrid.appendChild(card);
+    }
+
+    // Unverified semester items
+    const unv = courses.filter((c) => c.semester === 'UNVERIFIED');
+    unverifiedList.replaceChildren();
+    for (const c of unv) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'c-node is-choice';
+      const top = document.createElement('div');
+      top.className = 'c-code-row';
+      const code = document.createElement('span');
+      code.className = 'c-code';
+      code.textContent = c.code;
+      const cr = document.createElement('span');
+      cr.className = 'c-cr';
+      cr.textContent = typeof c.credits === 'number' ? `${c.credits} cr` : 'UNVERIFIED';
+      top.append(code, cr);
+      const t = document.createElement('span');
+      t.className = 'c-title';
+      t.textContent = c.title;
+      btn.append(top, t);
+      btn.addEventListener('click', () => openCourseDetail(c, null));
+      unverifiedList.appendChild(btn);
+    }
+  }
+
+  function appendMetaRow(parent: HTMLElement, label: string, value: string) {
+    const row = document.createElement('div');
+    row.className = 'kv-line';
+    const l = document.createElement('span');
+    l.style.color = 'var(--text-muted)';
+    l.textContent = label;
+    const v = document.createElement('strong');
+    v.style.textAlign = 'right';
+    v.textContent = value;
+    row.append(l, v);
+    parent.appendChild(row);
+  }
+
+  function appendCourseFlags(container: HTMLElement, c: Course) {
+    const hasUnv = ['title', 'credits', 'lab', 'semester', 'category', 'prerequisiteRule'].some((k) =>
+      String((c as unknown as Record<string, unknown>)[k] ?? '').includes('UNVERIFIED')
+    );
+    if (c.pdfWebDiscrepancy) {
+      const warn = document.createElement('div');
+      warn.className = 'warn-box';
+      const b = document.createElement('strong');
+      b.textContent = 'PDF vs. Web Discrepancy: ';
+      warn.append(b, c.pdfWebDiscrepancy);
+      container.appendChild(warn);
+    }
+    if (hasUnv) {
+      const warn = document.createElement('div');
+      warn.className = 'warn-box';
+      warn.textContent = 'Contains UNVERIFIED fields — double-check with NSU ECE advising or RDS before finalizing your plan.';
+      container.appendChild(warn);
+    }
+  }
+
+  function appendDrawerQuickActions(container: HTMLElement, nodeId: string | null) {
+    if (!nodeId) return;
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex; flex-wrap:wrap; gap:0.5rem;';
+    const stepBtn = document.createElement('button');
+    stepBtn.type = 'button';
+    stepBtn.className = 'btn btn-primary btn-sm';
+    stepBtn.textContent = 'Explore Step-by-Step →';
+    stepBtn.addEventListener('click', () => {
+      drawer.hidden = true;
+      selectedNodeId = null;
+      startStepCourse(nodeId, true);
+    });
+    row.appendChild(stepBtn);
+
+    if (viewMode === 'step') {
+      const fullBtn = document.createElement('button');
+      fullBtn.type = 'button';
+      fullBtn.className = 'btn btn-sm';
+      fullBtn.textContent = 'Show in Full Tree';
+      fullBtn.addEventListener('click', () => {
+        viewMode = 'full';
+        forceListView = false;
+        selectedNodeId = nodeId;
+        renderMap();
+      });
+      row.appendChild(fullBtn);
+    }
+    container.appendChild(row);
+  }
+
+  function openCourseDetail(c: Course, nodeId: string | null) {
+    selectedNodeId = nodeId;
+    drawerCode.textContent = c.category + (c.trail ? ` · ${c.trail}` : '');
+    drawerTitle.textContent = `${c.code}: ${c.title}`;
+    drawerContent.replaceChildren();
+
+    appendDrawerQuickActions(drawerContent, nodeId);
+
+    // Completion toggle
+    const chkLabel = document.createElement('label');
+    chkLabel.className = 'card';
+    chkLabel.style.cssText = 'display:flex; align-items:center; gap:0.65rem; padding:0.75rem 0.9rem; cursor:pointer;';
+    const chk = document.createElement('input');
+    chk.type = 'checkbox';
+    chk.checked = completed.has(c.code);
+    chk.addEventListener('change', () => {
+      if (chk.checked) completed.add(c.code);
+      else completed.delete(c.code);
+      saveCompleted();
+      renderMap();
+      renderTrailsAndUnverified();
+    });
+    const chkTxt = document.createElement('strong');
+    chkTxt.textContent = 'Mark this course as completed (saved in browser)';
+    chkLabel.append(chk, chkTxt);
+    drawerContent.appendChild(chkLabel);
+
+    const metaBox = document.createElement('div');
+    appendMetaRow(metaBox, 'Credits', String(c.credits));
+    appendMetaRow(metaBox, 'Lab', String(c.lab));
+    appendMetaRow(metaBox, 'Suggested Semester', c.semester === null ? 'Elective (Sem 11–12 slot)' : String(c.semester));
+    appendMetaRow(metaBox, 'Prerequisite Rule', c.prerequisiteRule || 'None');
+    if (c.corequisites?.length) appendMetaRow(metaBox, 'Corequisites', c.corequisites.join(', '));
+    if (c.creditsRequired) appendMetaRow(metaBox, 'Credit Milestone', `${c.creditsRequired} credits completed`);
+    if (c.aliases?.length) appendMetaRow(metaBox, 'Aliases', c.aliases.join(', '));
+    drawerContent.appendChild(metaBox);
+
+    // Missing prerequisites helper
+    if (nodeId) {
+      const node = nodeById.get(nodeId);
+      const crDone = earnedCredits();
+      if (node && !isNodeCompleted(node) && !isNodeEligible(node, crDone)) {
+        const missing: string[] = [];
+        if (node.creditsRequired && crDone < node.creditsRequired) {
+          missing.push(`${Math.round((node.creditsRequired - crDone) * 10) / 10} more credits (need ${node.creditsRequired} cr)`);
+        }
+        for (const grp of node.prereqs) {
+          if (!grp.some((req) => isCourseDone(req))) {
+            missing.push(grp.length > 1 ? `One of: ${grp.join(' or ')}` : grp[0]);
+          }
+        }
+        if (missing.length) {
+          const sec = document.createElement('div');
+          sec.className = 'drawer-section';
+          const h = document.createElement('h4');
+          h.textContent = 'Still Needed Before Taking This Course';
+          const box = document.createElement('div');
+          box.className = 'warn-box';
+          box.textContent = missing.join(' · ');
+          sec.append(h, box);
+          drawerContent.appendChild(sec);
+        }
+      }
+    }
+
+    // Flags ONLY inside drawer (per AGENTS.md)
+    appendCourseFlags(drawerContent, c);
+
+    // What if I drop X? Impact checker
+    if (nodeId) {
+      const impactIds = downstreamImpact(nodeId);
+      const sec = document.createElement('div');
+      sec.className = 'drawer-section';
+      const h = document.createElement('h4');
+      h.textContent = 'What if I drop or delay this course?';
+      sec.appendChild(h);
+      if (impactIds.length === 0) {
+        const p = document.createElement('p');
+        p.style.cssText = 'margin:0; font-size:0.86rem; color:var(--text-muted);';
+        p.textContent = 'No mapped downstream courses directly depend on this course.';
+        sec.appendChild(p);
+      } else {
+        const box = document.createElement('div');
+        box.className = 'impact-box';
+        const lead = document.createElement('strong');
+        lead.textContent = `Blocks ${impactIds.length} downstream course(s): `;
+        const list = impactIds.map((id) => nodeById.get(id)?.labelCode || id).join(', ');
+        box.append(lead, list);
+        sec.appendChild(box);
+      }
+      drawerContent.appendChild(sec);
+    }
+
+    if (c.notes) {
+      const p = document.createElement('p');
+      p.style.cssText = 'font-size:0.84rem; color:var(--text-muted); margin:0;';
+      p.textContent = c.notes;
+      drawerContent.appendChild(p);
+    }
+
+    if (c.source) {
+      const src = document.createElement('p');
+      src.style.cssText = 'font-size:0.78rem; color:var(--text-muted); margin:0; font-family:var(--font-mono);';
+      src.textContent = `Source: ${c.source}`;
+      drawerContent.appendChild(src);
+    }
+
+    if (reportOutdatedUrl) {
+      const a = document.createElement('a');
+      a.className = 'btn btn-sm';
+      a.href = reportOutdatedUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = 'Report outdated info';
+      drawerContent.appendChild(a);
+    }
+
+    drawer.hidden = false;
+    renderMap();
+  }
+
+  function openDrawer(node: RenderNode) {
+    if (!node.isChoice) {
+      openCourseDetail(node.primary, node.id);
+      return;
+    }
+    selectedNodeId = node.id;
+    drawerCode.textContent = `Choice Group · Semester ${node.semester} (${node.credits} cr counted once)`;
+    drawerTitle.textContent = node.labelCode;
+    drawerContent.replaceChildren();
+
+    appendDrawerQuickActions(drawerContent, node.id);
+
+    const p = document.createElement('p');
+    p.style.cssText = 'margin:0; font-size:0.88rem; color:var(--text-muted);';
+    p.textContent = 'Pick ONE course from this group to satisfy your degree requirement. Ticking any option marks the group complete.';
+    drawerContent.appendChild(p);
+
+    for (const m of node.members) {
+      const box = document.createElement('div');
+      box.className = 'card';
+      box.style.display = 'grid';
+      box.style.gap = '0.5rem';
+
+      const lbl = document.createElement('label');
+      lbl.style.cssText = 'display:flex; align-items:center; gap:0.55rem; cursor:pointer;';
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.checked = completed.has(m.code);
+      chk.addEventListener('change', () => {
+        if (chk.checked) completed.add(m.code);
+        else completed.delete(m.code);
+        saveCompleted();
+        renderMap();
+      });
+      const st = document.createElement('strong');
+      st.textContent = `${m.code}: ${m.title}`;
+      lbl.append(chk, st);
+      box.appendChild(lbl);
+
+      const meta = document.createElement('span');
+      meta.style.cssText = 'font-size:0.8rem; color:var(--text-muted);';
+      meta.textContent = `Credits: ${m.credits} · Prereq: ${m.prerequisiteRule}` + (m.aliases?.length ? ` · Aliases: ${m.aliases.join(', ')}` : '');
+      box.appendChild(meta);
+
+      appendCourseFlags(box, m);
+      drawerContent.appendChild(box);
+    }
+
+    const impactIds = downstreamImpact(node.id);
+    if (impactIds.length) {
+      const box = document.createElement('div');
+      box.className = 'impact-box';
+      box.textContent = `What if dropped? Blocks: ${impactIds.map((id) => nodeById.get(id)?.labelCode || id).join(', ')}`;
+      drawerContent.appendChild(box);
+    }
+
+    if (reportOutdatedUrl) {
+      const a = document.createElement('a');
+      a.className = 'btn btn-sm';
+      a.href = reportOutdatedUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = 'Report outdated info';
+      drawerContent.appendChild(a);
+    }
+
+    drawer.hidden = false;
+    renderMap();
+  }
+
+  function closeDrawer() {
+    drawer.hidden = true;
+    selectedNodeId = null;
+    renderMap();
+  }
+
+  drawerClose.addEventListener('click', closeDrawer);
+  drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); });
+
+  // Mode toggle buttons
+  modeFullBtn.addEventListener('click', () => {
+    viewMode = 'full';
+    renderMap();
+  });
+  modeStepBtn.addEventListener('click', () => {
+    viewMode = 'step';
+    if (!stepFocusId && selectedNodeId) {
+      stepFocusId = selectedNodeId;
+      stepTrail = [selectedNodeId];
+      stepDepth = 1;
+    }
+    renderMap();
+  });
+  stepBackFullBtn.addEventListener('click', () => {
+    viewMode = 'full';
+    forceListView = false;
+    selectedNodeId = stepFocusId;
+    renderMap();
+  });
+  stepPrevBtn.addEventListener('click', () => {
+    if (stepDepth > 1) {
+      stepDepth--;
+      lastRevealedDepth = stepDepth;
+      renderStepExplorer();
+    }
+  });
+  stepNextBtn.addEventListener('click', () => {
+    if (!stepFocusId) return;
+    const maxD = computeDownstreamLayers(stepFocusId).length;
+    if (stepDepth < maxD) {
+      stepDepth++;
+      renderStepExplorer();
+    }
+  });
+  stepAllBtn.addEventListener('click', () => {
+    if (!stepFocusId) return;
+    const maxD = computeDownstreamLayers(stepFocusId).length;
+    stepDepth = maxD;
+    lastRevealedDepth = 0;
+    renderStepExplorer();
+  });
+
+  searchInput.addEventListener('input', () => {
+    searchQuery = searchInput.value.trim().toLowerCase();
+    renderMap();
+  });
+
+  filterChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      filterChips.forEach((c) => c.classList.remove('is-active'));
+      chip.classList.add('is-active');
+      activeFilter = chip.dataset.filter || 'all';
+      if (viewMode === 'step' && activeFilter !== 'all') viewMode = 'full';
+      renderMap();
+    });
+  });
+
+  viewToggleBtn.addEventListener('click', () => {
+    forceListView = !forceListView;
+    renderMap();
+  });
+
+  resetProgressBtn.addEventListener('click', () => {
+    completed.clear();
+    saveCompleted();
+    renderMap();
+    renderTrailsAndUnverified();
+  });
+
+  function setZoom(z: number) {
+    const clamped = Math.min(1.2, Math.max(0.45, Math.round(z * 100) / 100));
+    zoomRange.value = String(clamped);
+    stage.style.transform = `scale(${clamped})`;
+    if (clamped < 1) {
+      stage.style.marginBottom = `-${Math.round(stage.scrollHeight * (1 - clamped))}px`;
+    } else {
+      stage.style.marginBottom = '';
+    }
+    requestAnimationFrame(drawArrows);
+  }
+
+  zoomRange.addEventListener('input', () => {
+    setZoom(parseFloat(zoomRange.value) || 1);
+  });
+
+  fitZoomBtn.addEventListener('click', () => {
+    if (forceListView || viewMode !== 'full') return;
+    const avail = flowchartShell.clientWidth - 36;
+    const fullW = stage.scrollWidth;
+    if (fullW > 0) setZoom(avail / fullW);
+  });
+
+  resetZoomBtn.addEventListener('click', () => setZoom(1));
+
+  window.addEventListener('resize', () => {
+    if (viewMode === 'step') renderStepExplorer();
+    else requestAnimationFrame(drawArrows);
+  });
+
+  // Redraw arrow colors immediately when Light <-> Dark mode toggles
+  const themeObserver = new MutationObserver(() => {
+    if (viewMode === 'step') renderStepExplorer();
+    else requestAnimationFrame(drawArrows);
+  });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // Tab switching (Course Map vs CGPA Calculator)
+  const tabMap = document.getElementById('tabMap')!;
+  const tabCalc = document.getElementById('tabCalc')!;
+  const panelMap = document.getElementById('panel-map')!;
+  const panelCalc = document.getElementById('panel-calc')!;
+
+  function showTab(which: 'map' | 'calc') {
+    const isMap = which === 'map';
+    tabMap.classList.toggle('is-active', isMap);
+    tabCalc.classList.toggle('is-active', !isMap);
+    tabMap.setAttribute('aria-selected', String(isMap));
+    tabCalc.setAttribute('aria-selected', String(!isMap));
+    panelMap.hidden = !isMap;
+    panelCalc.hidden = isMap;
+    if (isMap) {
+      if (viewMode === 'step') renderStepExplorer();
+      else requestAnimationFrame(drawArrows);
+    }
+  }
+  tabMap.addEventListener('click', () => showTab('map'));
+  tabCalc.addEventListener('click', () => showTab('calc'));
+  if (window.location.hash === '#calculator') showTab('calc');
+
+  // Export PDF
+  document.getElementById('exportPdfBtn')?.addEventListener('click', () => {
+    viewMode = 'full';
+    forceListView = false;
+    showTab('map');
+    renderMap();
+    window.print();
+  });
+
+  // Export PNG (100% client-side Canvas 2D, CSP-safe)
+  document.getElementById('exportPngBtn')?.addEventListener('click', () => {
+    const cols = 4;
+    const colW = 300;
+    const pad = 28;
+    const rowGap = 16;
+    const boxH = 54;
+    const crDone = earnedCredits();
+
+    const rowHeights: number[] = [];
+    for (let r = 0; r < 3; r++) {
+      let maxItems = 1;
+      for (let c = 0; c < cols; c++) {
+        maxItems = Math.max(maxItems, (nodesBySem.get(r * 4 + c + 1) || []).length);
+      }
+      rowHeights.push(44 + maxItems * (boxH + 8) + 12);
+    }
+    const width = pad * 2 + cols * colW + (cols - 1) * 18;
+    const height = 100 + rowHeights.reduce((a, b) => a + b, 0) + rowGap * 2 + pad;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    ctx.fillStyle = isDark ? '#0C0D1F' : '#F6F8FC';
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.fillStyle = isDark ? '#F2F6FC' : '#1A1D5C';
+    ctx.font = 'bold 26px system-ui, sans-serif';
+    ctx.fillText('NSU BS-EEE Course Roadmap', pad, 46);
+    ctx.fillStyle = isDark ? '#29B0E7' : '#097DB2';
+    ctx.font = '600 15px monospace';
+    ctx.fillText(`Completed: ${crDone} / 130 cr  ·  nsueee.com`, pad, 74);
+
+    let y = 96;
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < cols; c++) {
+        const sem = r * 4 + c + 1;
+        const x = pad + c * (colW + 18);
+        const nodes = nodesBySem.get(sem) || [];
+        const semCr = nodes.reduce((sum, n) => sum + n.credits, 0);
+
+        ctx.fillStyle = isDark ? '#1A1E3E' : '#EEF3FA';
+        ctx.fillRect(x, y, colW, 34);
+        ctx.fillStyle = isDark ? '#F2F6FC' : '#1A1D5C';
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.fillText(`Semester ${sem}  (${semCr} cr)`, x + 12, y + 22);
+
+        let cy = y + 42;
+        for (const n of nodes) {
+          const done = isNodeCompleted(n);
+          const elig = isNodeEligible(n, crDone);
+          ctx.fillStyle = done
+            ? (isDark ? '#113A2F' : '#E6F6EF')
+            : elig
+              ? (isDark ? '#132C45' : '#E7F4FA')
+              : (isDark ? '#131630' : '#FFFFFF');
+          ctx.strokeStyle = done
+            ? '#0D7A52'
+            : elig
+              ? (isDark ? '#29B0E7' : '#097DB2')
+              : (isDark ? '#262D56' : '#D4DEEC');
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(x, cy, colW, boxH);
+          ctx.strokeRect(x, cy, colW, boxH);
+
+          ctx.fillStyle = isDark ? '#F2F6FC' : '#1A1D5C';
+          ctx.font = 'bold 13px monospace';
+          ctx.fillText((done ? '✓ ' : '') + n.labelCode, x + 10, cy + 21);
+          ctx.fillStyle = isDark ? '#9AA6C4' : '#52607E';
+          ctx.font = '12px monospace';
+          ctx.fillText(`${n.credits} cr`, x + colW - 46, cy + 21);
+          ctx.font = '12px system-ui, sans-serif';
+          const shortTitle = n.labelTitle.length > 36 ? n.labelTitle.slice(0, 35) + '…' : n.labelTitle;
+          ctx.fillText(shortTitle, x + 10, cy + 41);
+          cy += boxH + 8;
+        }
+      }
+      y += rowHeights[r] + rowGap;
+    }
+
+    const link = document.createElement('a');
+    link.download = 'nsueee-roadmap.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+
+  renderMap();
+  renderTrailsAndUnverified();
+}

@@ -1,0 +1,170 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteConfig from '../data/site-config.json';
+import { safeMediaPath, sanitizeHref } from '../utils/url-guard';
+
+const allEvents = await getCollection('events');
+const chapterMap = new Map(siteConfig.chapters.map((c) => [c.slug, c]));
+
+const serialized = await Promise.all(
+  [...allEvents]
+    .sort((a, b) => b.data.startAt.localeCompare(a.data.startAt))
+    .map(async (e) => {
+      const { Content } = await render(e);
+      const ch = chapterMap.get(e.data.chapter);
+      return {
+        id: e.id,
+        ...e.data,
+        hasBody: Boolean(e.body?.trim()),
+        Content,
+        poster: safeMediaPath(e.data.poster) || '',
+        registrationUrl: sanitizeHref(e.data.registrationUrl, true) || '',
+        chapterName: ch?.name || e.data.chapter,
+        chapterShort: ch?.short || e.data.chapter,
+        chapterLogo: ch?.logo || '',
+        chapterSocial: sanitizeHref(ch?.socialUrl, true) || ''
+      };
+    })
+);
+
+const semesters = [...new Set(serialized.map((e) => e.semesterTag))];
+const chaptersWithLinks = siteConfig.chapters.map((c) => ({
+  ...c,
+  safeSocial: sanitizeHref(c.socialUrl, true) || ''
+}));
+---
+<BaseLayout
+  title="IEEE & ACM Events — NSUEEE"
+  description="Upcoming, ongoing, and archived workshops, seminars, and competitions from IEEE NSU Student Branch, PES, WIE, IAS, and NSU ACM Student Chapter."
+  currentPath="/events"
+>
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Feature 02 · Asia/Dhaka (UTC+6)</p>
+        <h1>IEEE &amp; ACM Chapter Events</h1>
+        <p>Live status badges and registration countdowns computed automatically in Bangladesh Standard Time (UTC+6).</p>
+      </div>
+      <div class="no-print" style="display:flex; gap:0.5rem;">
+        <button id="cropToggleBtn" class="btn btn-sm" type="button">Show full poster</button>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+      <div class="chip-row" id="chapterFilters">
+        <button class="chip is-active" type="button" data-chapter="all">All</button>
+        {siteConfig.chapters.map((ch) => (
+          <button class="chip" type="button" data-chapter={ch.slug}>{ch.short}</button>
+        ))}
+      </div>
+      <div style="display:flex; gap:0.5rem;">
+        <select id="statusFilter" class="select" style="width:auto;" aria-label="Filter by status">
+          <option value="all">All statuses</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="ongoing">Ongoing</option>
+          <option value="past">Past archive</option>
+        </select>
+        {semesters.length > 0 && (
+          <select id="semesterFilter" class="select" style="width:auto;" aria-label="Filter by semester">
+            <option value="all">All semesters</option>
+            {semesters.map((s) => <option value={s}>{s}</option>)}
+          </select>
+        )}
+      </div>
+    </div>
+
+    {serialized.length === 0 ? (
+      <div class="empty-state">
+        <strong>No chapter events uploaded yet</strong>
+        Publish events via <code>/admin</code> for IEEE SB, PES, WIE, IAS, and ACM to populate this board automatically.
+      </div>
+    ) : (
+      <div id="eventsGrid" class="grid-3">
+        {serialized.map((ev) => (
+          <article class="card event-card" data-chapter={ev.chapter} data-semester={ev.semesterTag} data-start={ev.startAt} data-end={ev.endAt || ''} data-deadline={ev.registrationDeadline || ''}>
+            <div class="poster-wrap">
+              <img src={ev.poster} alt={ev.posterAlt} loading="lazy" data-full-poster={ev.poster} />
+            </div>
+            <div class="event-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                <span class="chapter-pill">
+                  {ev.chapterLogo && (
+                    <img src={ev.chapterLogo} alt={ev.chapterShort} class="chapter-badge-img" width="24" height="24" loading="lazy" />
+                  )}
+                  <span class="badge badge-accent">{ev.chapterShort}</span>
+                </span>
+                <span class="badge" data-status-badge>Checking...</span>
+              </div>
+              <h2 style="font-size:1.08rem;">{ev.title}</h2>
+              <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">{ev.summary}</p>
+              <div style="font-size:0.82rem; display:grid; gap:0.2rem; color:var(--text-body);">
+                <span><strong>When:</strong> {ev.startAt.replace('T', ' ').slice(0, 16)}{ev.endAt ? ` – ${ev.endAt.slice(11, 16)}` : ''} BST</span>
+                <span><strong>Venue:</strong> {ev.venue}</span>
+                <span><strong>Fee:</strong> {ev.fee} · <strong>For:</strong> {ev.audience}</span>
+                <span data-countdown style="font-family:var(--font-mono); font-size:0.76rem; color:var(--accent);"></span>
+              </div>
+              {ev.hasBody && (
+                <details class="md-details">
+                  <summary>Speakers &amp; full details</summary>
+                  <div class="md-body"><ev.Content /></div>
+                </details>
+              )}
+              <div class="event-actions">
+                {ev.registrationUrl && (
+                  <a href={ev.registrationUrl} class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Register</a>
+                )}
+                <button class="btn btn-sm" type="button" data-ics={JSON.stringify({ title: ev.title, startAt: ev.startAt, endAt: ev.endAt, venue: ev.venue, summary: ev.summary })}>
+                  Add to Calendar (.ics)
+                </button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+    <p id="eventsEmptyFiltered" class="empty-state" style="margin-top:1rem;" hidden>No events match those filters.</p>
+
+    <section style="margin-top:2.25rem;">
+      <h2 style="font-size:1.2rem; margin-bottom:0.85rem;">Contributing Chapters</h2>
+      <div class="chapter-dir-grid">
+        {chaptersWithLinks.map((ch) =>
+          ch.safeSocial ? (
+            <a href={ch.safeSocial} class="chapter-dir-card" target="_blank" rel="noopener noreferrer">
+              {ch.logo ? (
+                <img src={ch.logo} alt={ch.name} class="chapter-logo-tile" width="44" height="44" loading="lazy" />
+              ) : (
+                <span class="chapter-logo-fallback">{ch.short.replace('IEEE ', '')}</span>
+              )}
+              <div>
+                <div style="font-weight:700; font-size:0.9rem; color:var(--text-strong);">{ch.short}</div>
+                <div style="font-size:0.78rem; color:var(--text-muted);">{ch.name}</div>
+                <div style="font-size:0.74rem; color:var(--accent); font-weight:600;">Official page →</div>
+              </div>
+            </a>
+          ) : (
+            <div class="chapter-dir-card">
+              <span class="chapter-logo-fallback">{ch.short.replace('IEEE ', '')}</span>
+              <div>
+                <div style="font-weight:700; font-size:0.9rem; color:var(--text-strong);">{ch.short}</div>
+                <div style="font-size:0.78rem; color:var(--text-muted);">{ch.name}</div>
+                <div style="font-size:0.72rem; color:var(--text-muted);">Logo &amp; link pending</div>
+              </div>
+            </div>
+          )
+        )}
+      </div>
+    </section>
+  </div>
+
+  <dialog id="posterDialog" class="poster-dialog" aria-label="Full poster preview">
+    <div style="display:flex; justify-content:flex-end; padding:0.5rem;">
+      <button id="posterCloseBtn" class="btn btn-sm" type="button">Close</button>
+    </div>
+    <img id="posterDialogImg" src="" alt="" style="max-height:80vh; width:auto; margin:0 auto;" />
+  </dialog>
+
+  <script>
+    import '../scripts/events-filter.ts';
+  </script>
+</BaseLayout>
