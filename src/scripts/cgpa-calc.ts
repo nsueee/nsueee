@@ -122,12 +122,13 @@ if (totEl) {
     resNeedRow.hidden = !(tg > 0 && ok);
     if (tg > 0 && ok) {
       resNeedLbl.textContent = `Needed avg GPA (${left} cr left)`;
-      resNeed.textContent = left <= 0 ? 'No credits left' : hi <= tg ? 'Not reachable' : need <= 0 ? 'Already reached' : f2(need);
+      resNeed.textContent = left <= 0 ? 'No credits left' : hi < tg - 1e-9 ? 'Not reachable' : need <= 0 ? 'Already reached' : f2(need);
     }
 
     [totEl, passEl, curEl, tgtEl].forEach((el) => el?.classList.remove('is-invalid'));
     let err = '';
-    if (pass < n) { err = `Credits passed (${pass}) must be at least your retake credits (${n}).`; passEl.classList.add('is-invalid'); }
+    if (pass < 0) { err = 'Credits passed must be a positive number.'; passEl.classList.add('is-invalid'); }
+    else if (pass < n) { err = `Credits passed (${pass}) must be at least your retake credits (${n}).`; passEl.classList.add('is-invalid'); }
     else if (tot > 0 && pass > tot) { err = `Credits passed cannot exceed total degree credits (${tot}).`; passEl.classList.add('is-invalid'); }
     else if (cg > 4 || cg < 0) { err = 'Current CGPA must be between 0.00 and 4.00.'; curEl.classList.add('is-invalid'); }
     else if (tg > 4 || tg < 0) { err = 'Target CGPA must be between 0.00 and 4.00.'; tgtEl.classList.add('is-invalid'); }

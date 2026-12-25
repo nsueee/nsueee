@@ -421,10 +421,11 @@ if (payloadEl) {
     return true;
   }
 
-  function earnedCredits(): number {
+  function earnedCredits(excludeCode?: string): number {
     let total = 0;
     const countedGroups = new Set<string>();
     for (const code of completed) {
+      if (excludeCode && code === excludeCode) continue;
       const c = byCode.get(code);
       if (!c) continue;
       if (c.choiceGroup) {
@@ -438,8 +439,111 @@ if (payloadEl) {
     return Math.round(total * 10) / 10;
   }
 
+  function getMissingRequirements(c: Course): { ok: boolean; missing: string[]; summary: string } {
+    const missing: string[] = [];
+    if (eng102Waived && c.code === 'ENG 102') {
+      return { ok: false, missing: ['Waived via admission test'], summary: 'Waived via admission test' };
+    }
+    for (const grp of c.prerequisites || []) {
+      if (!grp.some((req) => isCourseDone(req))) {
+        missing.push(grp.length > 1 ? `one of ${grp.join(' or ')}` : grp[0]);
+      }
+    }
+    if (c.creditsRequired) {
+      const crWithoutSelf = earnedCredits(c.code);
+      if (crWithoutSelf < c.creditsRequired) {
+        missing.push(`${c.creditsRequired}+ completed credits (have ${crWithoutSelf} cr)`);
+      }
+    }
+    return {
+      ok: missing.length === 0,
+      missing,
+      summary: missing.join(' and ')
+    };
+  }
+
+  // Ensures no impossible completion state can ever persist (single selection per choiceGroup + prereqs + credit milestones)
+  function pruneInvalidCompletions(): string[] {
+    const removed: string[] = [];
+
+    // 1. Keep at most one course per choiceGroup
+    const seenGroup = new Set<string>();
+    for (const code of [...completed]) {
+      const c = byCode.get(code);
+      if (!c || (eng102Waived && c.code === 'ENG 102')) {
+        completed.delete(code);
+        removed.push(code);
+        continue;
+      }
+      if (c.choiceGroup) {
+        if (seenGroup.has(c.choiceGroup)) {
+          completed.delete(code);
+          removed.push(code);
+        } else {
+          seenGroup.add(c.choiceGroup);
+        }
+      }
+    }
+
+    // 2. Repeatedly remove any completed course missing prerequisites or credit milestones
+    for (let pass = 0; pass < 20; pass++) {
+      let changed = false;
+      for (const code of [...completed]) {
+        const c = byCode.get(code);
+        if (!c) continue;
+        if (!getMissingRequirements(c).ok) {
+          completed.delete(code);
+          removed.push(code);
+          changed = true;
+        }
+      }
+      if (!changed) break;
+    }
+
+    if (removed.length) saveCompleted();
+    return removed;
+  }
+
+  function tryMarkCourseComplete(c: Course, quiet = false): boolean {
+    if (completed.has(c.code)) return true;
+    const req = getMissingRequirements(c);
+    if (!req.ok) {
+      if (!quiet) showToast(`Cannot complete ${c.code} yet — need ${req.summary} first.`, 'warn');
+      return false;
+    }
+    // Enforce single option per choiceGroup
+    if (c.choiceGroup) {
+      for (const other of [...completed]) {
+        const oc = byCode.get(other);
+        if (oc?.choiceGroup === c.choiceGroup && other !== c.code) {
+          completed.delete(other);
+        }
+      }
+    }
+    completed.add(c.code);
+    saveCompleted();
+    if (!quiet) showToast(`✓ ${c.code} marked completed!`, 'ok');
+    return true;
+  }
+
+  function unmarkCourseWithCascade(c: Course, quiet = false): string[] {
+    if (!completed.has(c.code)) return [];
+    completed.delete(c.code);
+    const cascaded = pruneInvalidCompletions();
+    saveCompleted();
+    if (!quiet) {
+      if (cascaded.length) {
+        showToast(`Unmarked ${c.code} (also unmarked ${cascaded.join(', ')} because prerequisites/credits no longer met)`, 'warn');
+      } else {
+        showToast(`${c.code} marked not completed`);
+      }
+    }
+    return cascaded;
+  }
+
   function isNodeEligible(node: RenderNode, crDone: number): boolean {
     if (isNodeCompleted(node) || isNodeHidden(node)) return false;
+    if (node.isChoice) return node.members.some((m) => getMissingRequirements(m).ok);
     if (node.creditsRequired && crDone < node.creditsRequired) return false;
     for (const grp of node.prereqs) {
       if (!grp.some((req) => isCourseDone(req))) return false;
@@ -640,13 +744,9 @@ if (payloadEl) {
       return;
     }
     if (completed.has(c.code)) {
-      completed.delete(c.code);
-      saveCompleted();
-      showToast(`${c.code} marked not completed`);
+      unmarkCourseWithCascade(c);
     } else {
-      completed.add(c.code);
-      saveCompleted();
-      showToast(`✓ ${c.code} marked completed!`, 'ok');
+      if (!tryMarkCourseComplete(c)) return;
     }
     renderMap();
     renderTrailsAndUnverified();
@@ -1834,21 +1934,32 @@ if (payloadEl) {
 
     appendDrawerQuickActions(drawerContent, nodeId);
 
+    const isDone = completed.has(c.code);
+    const reqCheck = getMissingRequirements(c);
     const chkLabel = document.createElement('label');
     chkLabel.className = 'card';
-    chkLabel.style.cssText = 'display:flex; align-items:center; gap:0.65rem; padding:0.75rem 0.9rem; cursor:pointer;';
+    chkLabel.style.cssText = 'display:flex; align-items:center; gap:0.65rem; padding:0.75rem 0.9rem;' + (!isDone && !reqCheck.ok ? ' opacity:0.68; cursor:not-allowed;' : ' cursor:pointer;');
     const chk = document.createElement('input');
     chk.type = 'checkbox';
-    chk.checked = completed.has(c.code);
+    chk.checked = isDone;
+    chk.disabled = !isDone && !reqCheck.ok;
     chk.addEventListener('change', () => {
-      if (chk.checked) completed.add(c.code);
-      else completed.delete(c.code);
-      saveCompleted();
+      if (chk.checked) {
+        if (!tryMarkCourseComplete(c)) {
+          chk.checked = false;
+          return;
+        }
+      } else {
+        unmarkCourseWithCascade(c);
+      }
       renderMap();
       renderTrailsAndUnverified();
+      openCourseDetail(c, nodeId);
     });
     const chkTxt = document.createElement('strong');
-    chkTxt.textContent = 'Mark this course as completed (or double-click card)';
+    chkTxt.textContent = !isDone && !reqCheck.ok
+      ? `Locked — complete ${reqCheck.summary} first`
+      : 'Mark this course as completed (or double-click card)';
     chkLabel.append(chk, chkTxt);
     drawerContent.appendChild(chkLabel);
 
@@ -1871,31 +1982,16 @@ if (payloadEl) {
     if (c.aliases?.length) appendMetaRow(metaBox, 'Aliases', c.aliases.join(', '));
     drawerContent.appendChild(metaBox);
 
-    if (nodeId) {
-      const node = nodeById.get(nodeId);
-      const crDone = earnedCredits();
-      if (node && !isNodeCompleted(node) && !isNodeEligible(node, crDone)) {
-        const missing: string[] = [];
-        if (node.creditsRequired && crDone < node.creditsRequired) {
-          missing.push(`${Math.round((node.creditsRequired - crDone) * 10) / 10} more credits (need ${node.creditsRequired} cr)`);
-        }
-        for (const grp of node.prereqs) {
-          if (!grp.some((req) => isCourseDone(req))) {
-            missing.push(grp.length > 1 ? `One of: ${grp.join(' or ')}` : grp[0]);
-          }
-        }
-        if (missing.length) {
-          const sec = document.createElement('div');
-          sec.className = 'drawer-section';
-          const h = document.createElement('h4');
-          h.textContent = 'Still Needed Before Taking This Course';
-          const box = document.createElement('div');
-          box.className = 'warn-box';
-          box.textContent = missing.join(' · ');
-          sec.append(h, box);
-          drawerContent.appendChild(sec);
-        }
-      }
+    if (!isDone && !reqCheck.ok) {
+      const sec = document.createElement('div');
+      sec.className = 'drawer-section';
+      const h = document.createElement('h4');
+      h.textContent = 'Still Needed Before Taking This Course';
+      const box = document.createElement('div');
+      box.className = 'warn-box';
+      box.textContent = reqCheck.missing.join(' · ');
+      sec.append(h, box);
+      drawerContent.appendChild(sec);
     }
 
     appendCourseFlags(drawerContent, c);
@@ -1975,21 +2071,38 @@ if (payloadEl) {
       box.style.display = 'grid';
       box.style.gap = '0.5rem';
 
+      const isMemberDone = completed.has(m.code);
+      const mReq = getMissingRequirements(m);
       const lbl = document.createElement('label');
-      lbl.style.cssText = 'display:flex; align-items:center; gap:0.55rem; cursor:pointer;';
+      lbl.style.cssText = 'display:flex; align-items:center; gap:0.55rem;' + (!isMemberDone && !mReq.ok ? ' opacity:0.65; cursor:not-allowed;' : ' cursor:pointer;');
       const chk = document.createElement('input');
       chk.type = 'checkbox';
-      chk.checked = completed.has(m.code);
+      chk.checked = isMemberDone;
+      chk.disabled = !isMemberDone && !mReq.ok;
       chk.addEventListener('change', () => {
-        if (chk.checked) completed.add(m.code);
-        else completed.delete(m.code);
-        saveCompleted();
+        if (chk.checked) {
+          if (!tryMarkCourseComplete(m)) {
+            chk.checked = false;
+            return;
+          }
+        } else {
+          unmarkCourseWithCascade(m);
+        }
         renderMap();
+        renderTrailsAndUnverified();
+        openDrawer(node);
       });
       const st = document.createElement('strong');
       st.textContent = `${m.code}: ${m.title}`;
       lbl.append(chk, st);
       box.appendChild(lbl);
+
+      if (!isMemberDone && !mReq.ok) {
+        const lockNote = document.createElement('span');
+        lockNote.style.cssText = 'font-size:0.78rem; color:var(--warn); font-weight:600;';
+        lockNote.textContent = `Locked — need ${mReq.summary} first`;
+        box.appendChild(lockNote);
+      }
 
       const meta = document.createElement('span');
       meta.style.cssText = 'font-size:0.8rem; color:var(--text-muted);';
@@ -2052,10 +2165,14 @@ if (payloadEl) {
       saveCompleted();
       showToast('ENG 102 waived — ENG 103 is now unlocked (even for Sem 1)!', 'ok');
     } else {
-      // Restore ENG 102 to Sem 1 (or keep ENG 103 at least Sem 2 via recomputeEffectiveSemesters)
       delete customSemOf['ENG 102'];
       if (customSemOf['ENG 103'] === 1) delete customSemOf['ENG 103'];
-      showToast('ENG 102 waiver removed — prerequisite restored.');
+      const pruned = pruneInvalidCompletions();
+      if (pruned.length) {
+        showToast(`ENG 102 waiver removed — also unmarked ${pruned.join(', ')} (needs ENG 102 first).`, 'warn');
+      } else {
+        showToast('ENG 102 waiver removed — prerequisite restored.');
+      }
     }
     saveEng102Waived();
     savePlan();
@@ -2071,25 +2188,53 @@ if (payloadEl) {
       localStorage.removeItem(PLAN_STORAGE_KEY);
       localStorage.removeItem(LEGACY_SEM1_KEY);
     } catch { /* ignore */ }
-    showToast('Restored official Semester 1–12 defaults');
+    const pruned = pruneInvalidCompletions();
+    if (pruned.length) {
+      showToast(`Restored defaults (unmarked ${pruned.join(', ')} — missing prerequisites)`, 'warn');
+    } else {
+      showToast('Restored official Semester 1–12 defaults');
+    }
     renderMap();
+    renderTrailsAndUnverified();
   });
 
   semPlanMarkDoneBtn.addEventListener('click', () => {
+    const semNodes = nodesBySem.get(activePlanSem) || [];
     let added = 0;
     let choicePending = 0;
-    for (const n of nodesBySem.get(activePlanSem) || []) {
+    const skipped: string[] = [];
+
+    // Repeated passes handle credit milestones unlocked within the same semester
+    for (let pass = 0; pass < 4; pass++) {
+      let progress = false;
+      for (const n of semNodes) {
+        if (n.isChoice || isNodeCompleted(n)) continue;
+        if (tryMarkCourseComplete(n.primary, true)) {
+          added++;
+          progress = true;
+        }
+      }
+      if (!progress) break;
+    }
+
+    for (const n of semNodes) {
       if (n.isChoice) {
         if (!isNodeCompleted(n)) choicePending++;
       } else if (!completed.has(n.primary.code)) {
-        completed.add(n.primary.code);
-        added++;
+        const req = getMissingRequirements(n.primary);
+        skipped.push(`${n.primary.code} (needs ${req.summary})`);
       }
     }
-    saveCompleted();
+
     renderMap();
     renderTrailsAndUnverified();
-    if (choicePending > 0) {
+
+    if (skipped.length) {
+      showToast(
+        `Marked ${added} Sem ${activePlanSem} course(s); skipped locked: ${skipped.slice(0, 2).join(', ')}${skipped.length > 2 ? ` +${skipped.length - 2} more` : ''}`,
+        'warn'
+      );
+    } else if (choicePending > 0) {
       showToast(`✓ Marked ${added} Sem ${activePlanSem} course(s) done — click choice group(s) to pick your option!`, 'ok');
     } else {
       showToast(`✓ Marked ${added} Sem ${activePlanSem} course(s) completed!`, 'ok');
@@ -2324,6 +2469,10 @@ if (payloadEl) {
     link.click();
   });
 
+  const healedOnLoad = pruneInvalidCompletions();
   renderMap();
   renderTrailsAndUnverified();
+  if (healedOnLoad.length) {
+    showToast(`Cleaned up ${healedOnLoad.length} saved course(s) missing prerequisites: ${healedOnLoad.slice(0, 4).join(', ')}`, 'warn');
+  }
 }
