@@ -1181,7 +1181,7 @@ if (payloadEl) {
     semPlanSummaryTitle.textContent = `Semester ${activePlanSem}: ${activeNodes.length} course${activeNodes.length === 1 ? '' : 's'} · ${cr} / ${MAX_CREDITS_PER_SEM} cr` + (eng102Waived ? ' (ENG 102 waived)' : '');
     semPlanMarkDoneBtn.textContent = `Mark Sem ${activePlanSem} Done`;
     semPlanCustomTag.hidden = !custom;
-    semPlanResetBtn.hidden = !custom;
+    semPlanResetBtn.hidden = false;
     syncWaiverControls();
 
     // Semester selector pills (1..12)

@@ -317,24 +317,27 @@ a.card:active { transform: translateY(0); }
   gap: 0.4rem;
   padding: 0.44rem 0.85rem;
   border-radius: var(--r-md);
-  border: 1.5px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
-  color: var(--accent-hover);
+  border: 1.5px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
   font-size: 0.83rem;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
   transition: background 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-[data-theme="dark"] .waiver-cta { color: var(--accent); }
 .waiver-cta:hover {
-  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  background: color-mix(in srgb, var(--danger) 18%, var(--surface));
 }
 .waiver-cta:active { transform: scale(0.98); }
 .waiver-cta.is-active {
-  background: var(--ok);
-  border-color: var(--ok);
-  color: var(--toast-ok-fg);
+  background: #22C55E;
+  border-color: #16A34A;
+  color: #052E16;
+}
+.waiver-cta.is-active:hover {
+  background: #4ADE80;
+  border-color: #16A34A;
 }
 .more-tools-panel {
   padding: 0.9rem 1rem;
