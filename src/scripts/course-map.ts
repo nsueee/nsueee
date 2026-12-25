@@ -651,8 +651,8 @@ if (payloadEl) {
   function appendArrowMarkers(svgEl: SVGSVGElement, prefix: string) {
     const cs = getComputedStyle(document.documentElement);
     const idleColor = cs.getPropertyValue('--arrow-idle').trim() || '#7E93B4';
-    const upColor = cs.getPropertyValue('--arrow-upstream').trim() || '#D97706';
-    const downColor = cs.getPropertyValue('--arrow-active').trim() || '#097DB2';
+    const upColor = cs.getPropertyValue('--arrow-upstream').trim() || '#B42318';
+    const downColor = cs.getPropertyValue('--arrow-active').trim() || '#0D7A52';
 
     const defs = document.createElementNS(SVG_NS, 'defs');
     const makeMarker = (id: string, color: string, size: number) => {
@@ -2084,17 +2084,32 @@ if (payloadEl) {
     // Clean Semester move dropdown
     appendDrawerQuickActions(drawerContent, nodeId);
 
-    // Essential prereqs / unlocks summary only
-    const metaBox = document.createElement('div');
-    appendMetaRow(metaBox, 'Requires', formatPrereqShort(c));
-    if (c.aliases?.length) appendMetaRow(metaBox, 'Also listed as', c.aliases.join(', '));
-    drawerContent.appendChild(metaBox);
+    // Essential prereqs (red = required before taking) / unlocks (green = opens next)
+    const prereqShort = formatPrereqShort(c);
+    if (prereqShort !== 'None') {
+      const reqBox = document.createElement('div');
+      reqBox.className = 'impact-box';
+      const lead = document.createElement('strong');
+      lead.textContent = 'Requires: ';
+      reqBox.append(lead, prereqShort);
+      drawerContent.appendChild(reqBox);
+    } else {
+      const metaBox = document.createElement('div');
+      appendMetaRow(metaBox, 'Requires', 'None');
+      drawerContent.appendChild(metaBox);
+    }
+
+    if (c.aliases?.length) {
+      const aliasBox = document.createElement('div');
+      appendMetaRow(aliasBox, 'Also listed as', c.aliases.join(', '));
+      drawerContent.appendChild(aliasBox);
+    }
 
     if (nodeId) {
       const impactIds = downstreamImpact(nodeId);
       if (impactIds.length > 0) {
         const box = document.createElement('div');
-        box.className = 'impact-box';
+        box.className = 'unlock-box';
         const lead = document.createElement('strong');
         lead.textContent = `Unlocks ${impactIds.length}: `;
         box.append(lead, impactIds.map((id) => nodeById.get(id)?.labelCode || id).join(', '));
@@ -2182,7 +2197,7 @@ if (payloadEl) {
     const impactIds = downstreamImpact(node.id);
     if (impactIds.length) {
       const box = document.createElement('div');
-      box.className = 'impact-box';
+      box.className = 'unlock-box';
       const lead = document.createElement('strong');
       lead.textContent = `Unlocks ${impactIds.length}: `;
       box.append(lead, impactIds.map((id) => nodeById.get(id)?.labelCode || id).join(', '));

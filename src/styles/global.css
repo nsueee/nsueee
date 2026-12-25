@@ -1234,9 +1234,20 @@ a.card:active { transform: translateY(0); }
   padding: 0.75rem 0.9rem;
   border-radius: var(--r-md);
   background: var(--danger-soft);
-  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  color: var(--text-body);
   font-size: 0.84rem;
 }
+.impact-box strong { color: var(--danger); }
+.unlock-box {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--r-md);
+  background: var(--ok-soft);
+  border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent);
+  color: var(--text-body);
+  font-size: 0.84rem;
+}
+.unlock-box strong { color: var(--ok); }
 
 /* CGPA Calculator */
 .calc-layout {
