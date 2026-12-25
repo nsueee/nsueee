@@ -174,7 +174,7 @@ if (payloadEl) {
     const rawV2 = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || 'null');
     if (rawV2 && typeof rawV2 === 'object' && !Array.isArray(rawV2)) {
       for (const [id, sem] of Object.entries(rawV2)) {
-        if (nodeById.has(id) && typeof sem === 'number' && Number.isInteger(sem) && sem >= 1 && sem <= 12) {
+        if (nodeById.has(id) && typeof sem === 'number' && Number.isInteger(sem) && sem >= 0 && sem <= 12) {
           customSemOf[id] = sem;
         }
       }
@@ -235,15 +235,16 @@ if (payloadEl) {
     }
 
     // Ensure prerequisite order stays strictly valid (parent.semester < child.semester)
+    // Skip unscheduled courses (semester === 0)
     for (let pass = 0; pass < 14; pass++) {
       let changed = false;
       for (const [toId, pIds] of parentsOf) {
         const child = nodeById.get(toId);
-        if (!child || isNodeHidden(child)) continue;
+        if (!child || isNodeHidden(child) || child.semester === 0) continue;
         let maxParentSem = 0;
         for (const pid of pIds) {
           const parent = nodeById.get(pid);
-          if (!parent || isNodeHidden(parent)) continue;
+          if (!parent || isNodeHidden(parent) || parent.semester === 0) continue;
           if (parent.semester > maxParentSem) maxParentSem = parent.semester;
         }
         if (maxParentSem > 0 && child.semester <= maxParentSem) {
@@ -259,7 +260,7 @@ if (payloadEl) {
 
     for (let s = 1; s <= 12; s++) nodesBySem.set(s, []);
     for (const n of nodeById.values()) {
-      if (isNodeHidden(n)) continue;
+      if (isNodeHidden(n) || n.semester === 0) continue;
       nodesBySem.get(n.semester)?.push(n);
     }
     for (let s = 1; s <= 12; s++) {
@@ -287,7 +288,17 @@ if (payloadEl) {
 
   function checkPlacement(node: RenderNode, targetSem: number): { ok: boolean; reason?: string; type?: 'prereq' | 'credit' | 'cap' } {
     if (isNodeHidden(node)) return { ok: false, reason: 'ENG 102 is waived', type: 'prereq' };
+    if (targetSem === 0) return { ok: true }; // Always allowed to unschedule / take later
     if (node.semester === targetSem) return { ok: true };
+
+    // Keep senior major elective slots (ELECT1-3) in later semesters (Sem 7-12)
+    if (node.categoryKey === 'elective' && targetSem < 7) {
+      return {
+        ok: false,
+        reason: 'Major elective slot (recommended Sem 11–12 after core courses)',
+        type: 'prereq'
+      };
+    }
 
     // 1. Prerequisite check: each prerequisite group must be waived/done OR scheduled strictly before targetSem
     for (const grp of node.prereqs) {
@@ -298,13 +309,17 @@ if (payloadEl) {
         if (!pid) return isCourseDone(req);
         const parent = nodeById.get(pid);
         if (!parent || isNodeHidden(parent)) return true;
+        if (parent.semester === 0) return isNodeCompleted(parent);
         return parent.semester < targetSem;
       });
       if (!satisfied) {
         const label = grp.length > 1 ? grp.join(' or ') : grp[0];
+        const firstPid = codeToNodeId.get(canon(grp[0]));
+        const firstParent = firstPid ? nodeById.get(firstPid) : null;
+        const extra = firstParent?.semester === 0 ? ' (currently removed)' : ' in an earlier semester';
         return {
           ok: false,
-          reason: `Needs ${label} in an earlier semester`,
+          reason: `Needs ${label}${extra}`,
           type: 'prereq'
         };
       }
@@ -335,9 +350,27 @@ if (payloadEl) {
     return { ok: true };
   }
 
+  function unscheduleNode(nodeId: string): boolean {
+    const node = nodeById.get(nodeId);
+    if (!node || node.semester === 0) return false;
+    const prevSem = node.semester;
+    customSemOf[nodeId] = 0;
+    savePlan();
+    recomputeEffectiveSemesters();
+    const depCount = [...(childrenOf.get(nodeId) || [])].filter((id) => {
+      const n = nodeById.get(id);
+      return n && !isNodeHidden(n) && n.semester > 0;
+    }).length;
+    const depNote = depCount > 0 ? ` — re-add before its ${depCount} dependent course(s)` : '';
+    showToast(`Removed ${node.labelCode} from Sem ${prevSem}${depNote}`, depCount > 0 ? 'warn' : 'ok');
+    renderMap();
+    return true;
+  }
+
   function moveNodeToSemester(nodeId: string, targetSem: number): boolean {
     const node = nodeById.get(nodeId);
-    if (!node || targetSem < 1 || targetSem > 12) return false;
+    if (!node || targetSem < 0 || targetSem > 12) return false;
+    if (targetSem === 0) return unscheduleNode(nodeId);
     if (node.semester === targetSem) return true;
 
     const check = checkPlacement(node, targetSem);
@@ -347,17 +380,15 @@ if (payloadEl) {
     }
 
     const prevSem = node.semester;
-    // Snapshot prior semesters to detect cascaded downstream moves
     const before = new Map<string, number>();
     for (const n of nodeById.values()) before.set(n.id, n.semester);
 
     customSemOf[nodeId] = targetSem;
     recomputeEffectiveSemesters();
 
-    // Persist any cascaded dependent shifts so the visual layout stays consistent
     let cascaded = 0;
     for (const n of nodeById.values()) {
-      if (n.id === nodeId || isNodeHidden(n)) continue;
+      if (n.id === nodeId || isNodeHidden(n) || n.semester === 0) continue;
       if (n.semester !== before.get(n.id)) {
         customSemOf[n.id] = n.semester;
         cascaded++;
@@ -365,13 +396,12 @@ if (payloadEl) {
     }
     savePlan();
 
-    // Soft corequisite note (advisory only — doesn't block open-credit moves)
     let coreqNote = '';
     if (node.primary.corequisites?.length) {
       for (const crq of node.primary.corequisites) {
         const cid = codeToNodeId.get(canon(crq));
         const cn = cid ? nodeById.get(cid) : null;
-        if (cn && cn.semester !== node.semester) {
+        if (cn && cn.semester !== 0 && cn.semester !== node.semester) {
           coreqNote = ` (Note: coreq ${crq} is in Sem ${cn.semester})`;
           break;
         }
@@ -379,7 +409,8 @@ if (payloadEl) {
     }
 
     const extra = cascaded > 0 ? ` · shifted ${cascaded} dependent course${cascaded === 1 ? '' : 's'} forward` : '';
-    showToast(`Moved ${node.labelCode}: Sem ${prevSem} → Sem ${targetSem} (${semCredits(targetSem)}/${MAX_CREDITS_PER_SEM} cr)${extra}${coreqNote}`, coreqNote ? 'warn' : 'ok');
+    const fromLabel = prevSem === 0 ? 'Removed' : `Sem ${prevSem}`;
+    showToast(`Moved ${node.labelCode}: ${fromLabel} → Sem ${targetSem} (${semCredits(targetSem)}/${MAX_CREDITS_PER_SEM} cr)${extra}${coreqNote}`, coreqNote ? 'warn' : 'ok');
 
     if (!drawer.hidden && selectedNodeId === nodeId && !node.isChoice) {
       renderMap();
@@ -549,6 +580,8 @@ if (payloadEl) {
   const semPlanLockedGrid = document.getElementById('semPlanLockedGrid')!;
   const semPlanImpactNote = document.getElementById('semPlanImpactNote')!;
   const semPlanDoneBtn = document.getElementById('semPlanDoneBtn')!;
+  const unscheduledBar = document.getElementById('unscheduledBar')!;
+  const unscheduledChips = document.getElementById('unscheduledChips')!;
   const waiveEng102Chk = document.getElementById('waiveEng102Chk') as HTMLInputElement;
   const toastEl = document.getElementById('mapToast')!;
 
@@ -688,6 +721,13 @@ if (payloadEl) {
     const sel = document.createElement('select');
     sel.className = compact ? 'sem-move-select' : 'select';
     sel.setAttribute('aria-label', `Move ${node.labelCode} to semester`);
+
+    const unschedOpt = document.createElement('option');
+    unschedOpt.value = '0';
+    unschedOpt.textContent = compact ? 'Remove (later)' : 'Removed / Take Later';
+    if (node.semester === 0) unschedOpt.selected = true;
+    sel.appendChild(unschedOpt);
+
     for (let s = 1; s <= 12; s++) {
       const opt = document.createElement('option');
       opt.value = String(s);
@@ -707,7 +747,7 @@ if (payloadEl) {
     }
     sel.addEventListener('change', () => {
       const next = parseInt(sel.value, 10);
-      if (next >= 1 && next <= 12 && next !== node.semester) {
+      if (next >= 0 && next <= 12 && next !== node.semester) {
         moveNodeToSemester(node.id, next);
       }
     });
@@ -984,7 +1024,9 @@ if (payloadEl) {
     }
 
     // Left column: courses currently in activePlanSem
-    semPlanChosenLabel.textContent = `Courses in Semester ${activePlanSem}`;
+    semPlanChosenLabel.textContent = activePlanSem === 1
+      ? 'Recommended Courses in Semester 1 (click × to remove)'
+      : `Courses in Semester ${activePlanSem} (click × to remove)`;
     semPlanChosenGrid.replaceChildren();
     if (!activeNodes.length) {
       const emp = document.createElement('div');
@@ -1005,16 +1047,46 @@ if (payloadEl) {
         title.textContent = n.labelTitle;
         left.append(code, title);
 
+        // Warn inline if a prerequisite is removed/unscheduled or later than activePlanSem
+        for (const grp of n.prereqs) {
+          const okGrp = grp.some((req) => {
+            const key = canon(req);
+            if (eng102Waived && key === 'ENG 102') return true;
+            const pid = codeToNodeId.get(key);
+            if (!pid) return isCourseDone(req);
+            const p = nodeById.get(pid);
+            if (!p || isNodeHidden(p)) return true;
+            if (p.semester === 0) return isNodeCompleted(p);
+            return p.semester < activePlanSem;
+          });
+          if (!okGrp) {
+            const w = document.createElement('span');
+            w.style.cssText = 'font-size:0.7rem; color:var(--warn); font-weight:600;';
+            const pLabel = grp.length > 1 ? grp.join(' or ') : grp[0];
+            w.textContent = `⚠ Needs ${pLabel} in an earlier sem`;
+            left.appendChild(w);
+            break;
+          }
+        }
+
         const ctrls = document.createElement('div');
         ctrls.className = 'sem-move-controls';
         ctrls.appendChild(makeMoveSelect(n, true));
+        const rmBtn = document.createElement('button');
+        rmBtn.type = 'button';
+        rmBtn.className = 'sem-remove-btn';
+        rmBtn.textContent = '×';
+        rmBtn.title = `Remove ${n.labelCode} from Semester ${activePlanSem} (take later)`;
+        rmBtn.setAttribute('aria-label', `Remove ${n.labelCode} from Semester ${activePlanSem}`);
+        rmBtn.addEventListener('click', () => unscheduleNode(n.id));
+        ctrls.appendChild(rmBtn);
         row.append(left, ctrls);
         semPlanChosenGrid.appendChild(row);
       }
     }
 
     // Right column: courses NOT in activePlanSem, split into addable vs locked
-    semPlanPoolLabel.textContent = `Available to Move into Semester ${activePlanSem}`;
+    semPlanPoolLabel.textContent = `Available to Add to Semester ${activePlanSem}`;
     semPlanPoolGrid.replaceChildren();
     semPlanLockedGrid.replaceChildren();
 
@@ -1028,8 +1100,18 @@ if (payloadEl) {
       else locked.push({ node: n, reason: chk.reason || 'Prerequisite not met' });
     }
 
-    addable.sort((a, b) => Number(b.ok) - Number(a.ok) || a.node.semester - b.node.semester || a.node.labelCode.localeCompare(b.node.labelCode));
-    locked.sort((a, b) => a.node.semester - b.node.semester || a.node.labelCode.localeCompare(b.node.labelCode));
+    // Show removed/unscheduled courses FIRST so users can immediately add them back to any valid semester
+    addable.sort((a, b) =>
+      Number(b.node.semester === 0) - Number(a.node.semester === 0) ||
+      Number(b.ok) - Number(a.ok) ||
+      a.node.semester - b.node.semester ||
+      a.node.labelCode.localeCompare(b.node.labelCode)
+    );
+    locked.sort((a, b) =>
+      Number(b.node.semester === 0) - Number(a.node.semester === 0) ||
+      a.node.semester - b.node.semester ||
+      a.node.labelCode.localeCompare(b.node.labelCode)
+    );
 
     if (!addable.length) {
       const emp = document.createElement('div');
@@ -1039,15 +1121,16 @@ if (payloadEl) {
     } else {
       for (const item of addable) {
         const n = item.node;
+        const isUnsched = n.semester === 0;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'sem1-item';
+        btn.className = 'sem1-item' + (isUnsched ? ' is-unscheduled' : '');
         btn.disabled = !item.ok;
         const left = document.createElement('span');
         left.className = 'sem1-item-left';
         const code = document.createElement('span');
         code.className = 'sem1-item-code';
-        code.textContent = `${n.labelCode} (from Sem ${n.semester})`;
+        code.textContent = isUnsched ? `${n.labelCode} (Removed — add back)` : `${n.labelCode} (from Sem ${n.semester})`;
         const title = document.createElement('span');
         title.className = 'sem1-item-title';
         title.textContent = n.labelTitle;
@@ -1074,7 +1157,9 @@ if (payloadEl) {
         left.className = 'sem1-item-left';
         const code = document.createElement('span');
         code.className = 'sem1-item-code';
-        code.textContent = `${item.node.labelCode} (Sem ${item.node.semester})`;
+        code.textContent = item.node.semester === 0
+          ? `${item.node.labelCode} (Removed)`
+          : `${item.node.labelCode} (Sem ${item.node.semester})`;
         const reason = document.createElement('span');
         reason.className = 'sem1-item-title';
         reason.textContent = item.reason;
@@ -1086,10 +1171,28 @@ if (payloadEl) {
       semPlanLockedWrap.hidden = true;
     }
 
+    // Show Removed / Take Later tray whenever any course is unscheduled
+    const unschedNodes = [...nodeById.values()].filter((n) => !isNodeHidden(n) && n.semester === 0);
+    unscheduledChips.replaceChildren();
+    if (unschedNodes.length) {
+      unscheduledBar.hidden = false;
+      for (const n of unschedNodes) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip';
+        chip.textContent = `${n.labelCode} (${n.credits} cr) + Add`;
+        chip.title = `Add ${n.labelCode} to Semester ${activePlanSem}`;
+        chip.addEventListener('click', () => moveNodeToSemester(n.id, activePlanSem));
+        unscheduledChips.appendChild(chip);
+      }
+    } else {
+      unscheduledBar.hidden = true;
+    }
+
     const movedCount = Object.keys(customSemOf).length;
     semPlanImpactNote.textContent = movedCount > 0 || eng102Waived
-      ? `Custom plan active (${movedCount} moved course${movedCount === 1 ? '' : 's'}${eng102Waived ? ', ENG 102 waived' : ''}) — prerequisite order automatically enforced.`
-      : 'Showing official default NSU BS-EEE semester layout. Double-click any card on the map to mark it completed.';
+      ? `Custom plan active (${movedCount} moved/removed${eng102Waived ? ', ENG 102 waived' : ''}) — prerequisite order automatically enforced.`
+      : 'Recommended courses are pre-loaded. Click × to remove any course you want to take later, or add courses from the right.';
   }
 
   // ---------- STEP-BY-STEP EXPLORER ----------
@@ -1756,7 +1859,11 @@ if (payloadEl) {
     appendMetaRow(
       metaBox,
       'Planned Semester',
-      plannedNode ? `Sem ${plannedNode.semester}` + (plannedNode.semester !== plannedNode.baseSemester ? ` (default: Sem ${plannedNode.baseSemester})` : '') : (c.semester === null ? 'Elective (Sem 11–12 slot)' : String(c.semester))
+      plannedNode
+        ? (plannedNode.semester === 0
+          ? `Removed / Take Later (default: Sem ${plannedNode.baseSemester})`
+          : `Sem ${plannedNode.semester}` + (plannedNode.semester !== plannedNode.baseSemester ? ` (default: Sem ${plannedNode.baseSemester})` : ''))
+        : (c.semester === null ? 'Elective (Sem 11–12 slot)' : String(c.semester))
     );
     appendMetaRow(metaBox, 'Prerequisite Rule', c.prerequisiteRule || 'None');
     if (c.corequisites?.length) appendMetaRow(metaBox, 'Corequisites', c.corequisites.join(', '));

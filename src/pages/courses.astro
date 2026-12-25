@@ -76,7 +76,7 @@ const payload = {
 
           <div class="sem1-cols">
             <div>
-              <div id="semPlanChosenLabel" class="step-starter-label" style="margin-bottom:0.45rem;">Courses in Semester 1</div>
+              <div id="semPlanChosenLabel" class="step-starter-label" style="margin-bottom:0.45rem;">Recommended Courses in Semester 1 (click × to remove)</div>
               <div id="semPlanChosenGrid" class="sem1-grid"></div>
             </div>
             <div>
@@ -87,6 +87,11 @@ const payload = {
                 <div id="semPlanLockedGrid" class="sem1-grid" style="margin-top:0.5rem;"></div>
               </details>
             </div>
+          </div>
+
+          <div id="unscheduledBar" class="unscheduled-bar" hidden>
+            <span class="step-starter-label">Removed / Take Later:</span>
+            <div id="unscheduledChips" class="chip-row"></div>
           </div>
 
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; padding-top:0.5rem; border-top:1px solid var(--border);">
