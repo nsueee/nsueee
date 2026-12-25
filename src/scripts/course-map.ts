@@ -1884,46 +1884,72 @@ if (payloadEl) {
     }
   }
 
+  function formatPrereqShort(c: Course): string {
+    const groups = c.prerequisites || [];
+    if (!groups.length && !c.creditsRequired) return 'None';
+    const parts = groups.map((g) => (g.length > 1 ? `(${g.join(' or ')})` : g[0]));
+    if (c.creditsRequired) parts.push(`${c.creditsRequired}+ cr`);
+    return parts.join(' & ');
+  }
+
   function appendDrawerQuickActions(container: HTMLElement, nodeId: string | null) {
     if (!nodeId) return;
     const node = nodeById.get(nodeId);
     if (!node || isNodeHidden(node)) return;
 
-    const row = document.createElement('div');
-    row.style.cssText = 'display:flex; flex-wrap:wrap; gap:0.5rem;';
-    const stepBtn = document.createElement('button');
-    stepBtn.type = 'button';
-    stepBtn.className = 'btn btn-primary btn-sm';
-    stepBtn.textContent = 'Explore Step-by-Step →';
-    stepBtn.addEventListener('click', () => {
-      drawer.hidden = true;
-      selectedNodeId = null;
-      startStepCourse(nodeId, true);
-    });
-    row.appendChild(stepBtn);
-
-    if (viewMode === 'step') {
-      const fullBtn = document.createElement('button');
-      fullBtn.type = 'button';
-      fullBtn.className = 'btn btn-sm';
-      fullBtn.textContent = 'Show in Full Tree';
-      fullBtn.addEventListener('click', () => {
-        viewMode = 'full';
-        forceListView = false;
-        selectedNodeId = nodeId;
-        renderMap();
-      });
-      row.appendChild(fullBtn);
-    }
-    container.appendChild(row);
-
-    // Move to any valid semester dropdown (mobile-friendly!)
     const moveSec = document.createElement('div');
     moveSec.className = 'drawer-section';
     const h = document.createElement('h4');
-    h.textContent = 'Move to Semester (Open Credit · Max 14 cr)';
+    h.textContent = 'Semester';
     moveSec.append(h, makeMoveSelect(node, false));
     container.appendChild(moveSec);
+  }
+
+  function appendDrawerFooter(container: HTMLElement, nodeId: string | null) {
+    const foot = document.createElement('div');
+    foot.style.cssText = 'display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-top:auto; padding-top:0.85rem; border-top:1px solid var(--border);';
+
+    const left = document.createElement('div');
+    left.style.cssText = 'display:flex; flex-wrap:wrap; gap:0.45rem;';
+    if (nodeId) {
+      const stepBtn = document.createElement('button');
+      stepBtn.type = 'button';
+      stepBtn.className = 'btn btn-primary btn-sm';
+      stepBtn.textContent = 'Step-by-Step →';
+      stepBtn.addEventListener('click', () => {
+        drawer.hidden = true;
+        selectedNodeId = null;
+        startStepCourse(nodeId, true);
+      });
+      left.appendChild(stepBtn);
+
+      if (viewMode === 'step') {
+        const fullBtn = document.createElement('button');
+        fullBtn.type = 'button';
+        fullBtn.className = 'btn btn-sm';
+        fullBtn.textContent = 'Full Tree';
+        fullBtn.addEventListener('click', () => {
+          viewMode = 'full';
+          forceListView = false;
+          selectedNodeId = nodeId;
+          renderMap();
+        });
+        left.appendChild(fullBtn);
+      }
+    }
+    foot.appendChild(left);
+
+    if (reportOutdatedUrl) {
+      const a = document.createElement('a');
+      a.href = reportOutdatedUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.style.cssText = 'font-size:0.78rem; color:var(--text-muted);';
+      a.textContent = 'Report issue';
+      foot.appendChild(a);
+    }
+
+    if (foot.children.length) container.appendChild(foot);
   }
 
   function openCourseDetail(c: Course, nodeId: string | null) {
@@ -1932,13 +1958,28 @@ if (payloadEl) {
     drawerTitle.textContent = `${c.code}: ${c.title}`;
     drawerContent.replaceChildren();
 
-    appendDrawerQuickActions(drawerContent, nodeId);
+    // Compact stat pills (only show relevant ones)
+    const pills = document.createElement('div');
+    pills.className = 'chip-row';
+    const addPill = (txt: string, cls = 'badge') => {
+      const b = document.createElement('span');
+      b.className = cls;
+      b.textContent = txt;
+      pills.appendChild(b);
+    };
+    addPill(`${c.credits} cr`, 'badge badge-accent');
+    if (c.lab === 'yes') addPill('Lab');
+    if (c.creditsRequired) addPill(`${c.creditsRequired}+ cr req`);
+    if (c.corequisites?.length) addPill(`Coreq: ${c.corequisites.join(', ')}`);
+    if (!nodeId && c.semester === null) addPill('Elective');
+    drawerContent.appendChild(pills);
 
+    // Completion toggle (enforces prereqs & credit milestones)
     const isDone = completed.has(c.code);
     const reqCheck = getMissingRequirements(c);
     const chkLabel = document.createElement('label');
     chkLabel.className = 'card';
-    chkLabel.style.cssText = 'display:flex; align-items:center; gap:0.65rem; padding:0.75rem 0.9rem;' + (!isDone && !reqCheck.ok ? ' opacity:0.68; cursor:not-allowed;' : ' cursor:pointer;');
+    chkLabel.style.cssText = 'display:flex; align-items:center; gap:0.65rem; padding:0.7rem 0.9rem;' + (!isDone && !reqCheck.ok ? ' opacity:0.7; cursor:not-allowed;' : ' cursor:pointer;');
     const chk = document.createElement('input');
     chk.type = 'checkbox';
     chk.checked = isDone;
@@ -1957,92 +1998,39 @@ if (payloadEl) {
       openCourseDetail(c, nodeId);
     });
     const chkTxt = document.createElement('strong');
+    chkTxt.style.fontSize = '0.9rem';
     chkTxt.textContent = !isDone && !reqCheck.ok
-      ? `Locked — complete ${reqCheck.summary} first`
-      : 'Mark this course as completed (or double-click card)';
+      ? `Locked — need ${reqCheck.summary} first`
+      : (isDone ? 'Completed' : 'Mark as completed');
     chkLabel.append(chk, chkTxt);
     drawerContent.appendChild(chkLabel);
 
+    // Clean Semester move dropdown
+    appendDrawerQuickActions(drawerContent, nodeId);
+
+    // Essential prereqs / unlocks summary only
     const metaBox = document.createElement('div');
-    const plannedNode = nodeId ? nodeById.get(nodeId) : null;
-    appendMetaRow(metaBox, 'Credits', String(c.credits));
-    appendMetaRow(metaBox, 'Lab', String(c.lab));
-    appendMetaRow(
-      metaBox,
-      'Planned Semester',
-      plannedNode
-        ? (plannedNode.semester === 0
-          ? `Removed / Take Later (default: Sem ${plannedNode.baseSemester})`
-          : `Sem ${plannedNode.semester}` + (plannedNode.semester !== plannedNode.baseSemester ? ` (default: Sem ${plannedNode.baseSemester})` : ''))
-        : (c.semester === null ? 'Elective (Sem 11–12 slot)' : String(c.semester))
-    );
-    appendMetaRow(metaBox, 'Prerequisite Rule', c.prerequisiteRule || 'None');
-    if (c.corequisites?.length) appendMetaRow(metaBox, 'Corequisites', c.corequisites.join(', '));
-    if (c.creditsRequired) appendMetaRow(metaBox, 'Credit Milestone', `${c.creditsRequired} credits completed`);
-    if (c.aliases?.length) appendMetaRow(metaBox, 'Aliases', c.aliases.join(', '));
+    appendMetaRow(metaBox, 'Requires', formatPrereqShort(c));
+    if (c.aliases?.length) appendMetaRow(metaBox, 'Also listed as', c.aliases.join(', '));
     drawerContent.appendChild(metaBox);
-
-    if (!isDone && !reqCheck.ok) {
-      const sec = document.createElement('div');
-      sec.className = 'drawer-section';
-      const h = document.createElement('h4');
-      h.textContent = 'Still Needed Before Taking This Course';
-      const box = document.createElement('div');
-      box.className = 'warn-box';
-      box.textContent = reqCheck.missing.join(' · ');
-      sec.append(h, box);
-      drawerContent.appendChild(sec);
-    }
-
-    appendCourseFlags(drawerContent, c);
 
     if (nodeId) {
       const impactIds = downstreamImpact(nodeId);
-      const sec = document.createElement('div');
-      sec.className = 'drawer-section';
-      const h = document.createElement('h4');
-      h.textContent = 'What if I drop or delay this course?';
-      sec.appendChild(h);
-      if (impactIds.length === 0) {
-        const p = document.createElement('p');
-        p.style.cssText = 'margin:0; font-size:0.86rem; color:var(--text-muted);';
-        p.textContent = 'No mapped downstream courses directly depend on this course.';
-        sec.appendChild(p);
-      } else {
+      if (impactIds.length > 0) {
         const box = document.createElement('div');
         box.className = 'impact-box';
         const lead = document.createElement('strong');
-        lead.textContent = `Blocks ${impactIds.length} downstream course(s): `;
-        const list = impactIds.map((id) => nodeById.get(id)?.labelCode || id).join(', ');
-        box.append(lead, list);
-        sec.appendChild(box);
+        lead.textContent = `Unlocks ${impactIds.length}: `;
+        box.append(lead, impactIds.map((id) => nodeById.get(id)?.labelCode || id).join(', '));
+        drawerContent.appendChild(box);
       }
-      drawerContent.appendChild(sec);
     }
 
-    if (c.notes) {
-      const p = document.createElement('p');
-      p.style.cssText = 'font-size:0.84rem; color:var(--text-muted); margin:0;';
-      p.textContent = c.notes;
-      drawerContent.appendChild(p);
-    }
+    // Discrepancy & UNVERIFIED flags stay strictly inside the drawer (per AGENTS.md)
+    appendCourseFlags(drawerContent, c);
 
-    if (c.source) {
-      const src = document.createElement('p');
-      src.style.cssText = 'font-size:0.78rem; color:var(--text-muted); margin:0; font-family:var(--font-mono);';
-      src.textContent = `Source: ${c.source}`;
-      drawerContent.appendChild(src);
-    }
-
-    if (reportOutdatedUrl) {
-      const a = document.createElement('a');
-      a.className = 'btn btn-sm';
-      a.href = reportOutdatedUrl;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.textContent = 'Report outdated info';
-      drawerContent.appendChild(a);
-    }
+    // Footer actions
+    appendDrawerFooter(drawerContent, nodeId);
 
     drawer.hidden = false;
     renderMap();
@@ -2054,22 +2042,16 @@ if (payloadEl) {
       return;
     }
     selectedNodeId = node.id;
-    drawerCode.textContent = `Choice Group · Semester ${node.semester} (${node.credits} cr counted once)`;
+    drawerCode.textContent = `Choice Group · ${node.credits} cr (pick 1)`;
     drawerTitle.textContent = node.labelCode;
     drawerContent.replaceChildren();
 
     appendDrawerQuickActions(drawerContent, node.id);
 
-    const p = document.createElement('p');
-    p.style.cssText = 'margin:0; font-size:0.88rem; color:var(--text-muted);';
-    p.textContent = 'Pick ONE course from this group to satisfy your degree requirement. Ticking any option marks the group complete.';
-    drawerContent.appendChild(p);
-
     for (const m of node.members) {
       const box = document.createElement('div');
       box.className = 'card';
-      box.style.display = 'grid';
-      box.style.gap = '0.5rem';
+      box.style.cssText = 'display:grid; gap:0.4rem; padding:0.75rem 0.9rem;';
 
       const isMemberDone = completed.has(m.code);
       const mReq = getMissingRequirements(m);
@@ -2093,6 +2075,7 @@ if (payloadEl) {
         openDrawer(node);
       });
       const st = document.createElement('strong');
+      st.style.fontSize = '0.9rem';
       st.textContent = `${m.code}: ${m.title}`;
       lbl.append(chk, st);
       box.appendChild(lbl);
@@ -2104,10 +2087,16 @@ if (payloadEl) {
         box.appendChild(lockNote);
       }
 
-      const meta = document.createElement('span');
-      meta.style.cssText = 'font-size:0.8rem; color:var(--text-muted);';
-      meta.textContent = `Credits: ${m.credits} · Prereq: ${m.prerequisiteRule}` + (m.aliases?.length ? ` · Aliases: ${m.aliases.join(', ')}` : '');
-      box.appendChild(meta);
+      const prereqTxt = formatPrereqShort(m);
+      if (prereqTxt !== 'None' || m.aliases?.length) {
+        const meta = document.createElement('span');
+        meta.style.cssText = 'font-size:0.78rem; color:var(--text-muted);';
+        const bits: string[] = [];
+        if (prereqTxt !== 'None') bits.push(`Requires: ${prereqTxt}`);
+        if (m.aliases?.length) bits.push(`Also: ${m.aliases.join(', ')}`);
+        meta.textContent = bits.join(' · ');
+        box.appendChild(meta);
+      }
 
       appendCourseFlags(box, m);
       drawerContent.appendChild(box);
@@ -2117,19 +2106,13 @@ if (payloadEl) {
     if (impactIds.length) {
       const box = document.createElement('div');
       box.className = 'impact-box';
-      box.textContent = `What if dropped? Blocks: ${impactIds.map((id) => nodeById.get(id)?.labelCode || id).join(', ')}`;
+      const lead = document.createElement('strong');
+      lead.textContent = `Unlocks ${impactIds.length}: `;
+      box.append(lead, impactIds.map((id) => nodeById.get(id)?.labelCode || id).join(', '));
       drawerContent.appendChild(box);
     }
 
-    if (reportOutdatedUrl) {
-      const a = document.createElement('a');
-      a.className = 'btn btn-sm';
-      a.href = reportOutdatedUrl;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.textContent = 'Report outdated info';
-      drawerContent.appendChild(a);
-    }
+    appendDrawerFooter(drawerContent, node.id);
 
     drawer.hidden = false;
     renderMap();
