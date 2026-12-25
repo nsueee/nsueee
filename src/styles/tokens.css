@@ -32,6 +32,7 @@
   --danger-hover-fg: #FFFFFF;
   --arrow-idle: #7E93B4;
   --arrow-active: #0D7A52;
+  --arrow-done: #109464;
   --arrow-upstream: #B42318;
 
   --shadow-sm: 0 1px 2px rgba(26, 29, 92, 0.05);
@@ -73,6 +74,7 @@
   --danger-hover-fg: #0B0F20;
   --arrow-idle: #5B6B9F;
   --arrow-active: #34D399;
+  --arrow-done: #2DD4A0;
   --arrow-upstream: #F87171;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);

@@ -653,6 +653,7 @@ if (payloadEl) {
     const idleColor = cs.getPropertyValue('--arrow-idle').trim() || '#7E93B4';
     const upColor = cs.getPropertyValue('--arrow-upstream').trim() || '#B42318';
     const downColor = cs.getPropertyValue('--arrow-active').trim() || '#0D7A52';
+    const doneColor = cs.getPropertyValue('--arrow-done').trim() || '#109464';
 
     const defs = document.createElementNS(SVG_NS, 'defs');
     const makeMarker = (id: string, color: string, size: number) => {
@@ -675,7 +676,8 @@ if (payloadEl) {
     defs.append(
       makeMarker('idle', idleColor, 7),
       makeMarker('up', upColor, 9),
-      makeMarker('down', downColor, 9)
+      makeMarker('down', downColor, 9),
+      makeMarker('done', doneColor, 8.5)
     );
     svgEl.appendChild(defs);
   }
@@ -1106,6 +1108,7 @@ if (payloadEl) {
     const upSet = focusId ? parentsOf.get(focusId) : null;
 
     const idleEdges: SVGPathElement[] = [];
+    const doneEdges: SVGPathElement[] = [];
     const activeEdges: SVGPathElement[] = [];
     let idx = 0;
 
@@ -1115,24 +1118,36 @@ if (payloadEl) {
       for (const fromId of pIds) {
         const a = pos.get(fromId);
         if (!a) continue;
+        const fromNode = nodeById.get(fromId);
+        const fromDone = Boolean(fromNode && (isNodeCompleted(fromNode) || isNodeHidden(fromNode)));
         const path = document.createElementNS(SVG_NS, 'path');
         path.setAttribute('d', buildEdgePath(a, b, Math.abs(b.sem - a.sem), idx++));
         path.classList.add('flow-edge');
 
         if (focusId) {
           if (toId === focusId && upSet?.has(fromId)) {
-            path.classList.add('is-upstream');
-            path.setAttribute('marker-end', 'url(#ft-up)');
+            // Already-completed prerequisite arrow stays accomplishing green; missing prerequisite shows red
+            if (fromDone) {
+              path.classList.add('is-done-edge');
+              path.setAttribute('marker-end', 'url(#ft-done)');
+            } else {
+              path.classList.add('is-upstream');
+              path.setAttribute('marker-end', 'url(#ft-up)');
+            }
             activeEdges.push(path);
           } else if ((fromId === focusId || downSet?.has(fromId)) && downSet?.has(toId)) {
-            path.classList.add('is-downstream');
-            path.setAttribute('marker-end', 'url(#ft-down)');
+            path.classList.add(fromDone ? 'is-done-edge' : 'is-downstream');
+            path.setAttribute('marker-end', fromDone ? 'url(#ft-done)' : 'url(#ft-down)');
             activeEdges.push(path);
           } else {
             path.classList.add('is-dim');
             path.setAttribute('marker-end', 'url(#ft-idle)');
             idleEdges.push(path);
           }
+        } else if (fromDone) {
+          path.classList.add('is-done-edge');
+          path.setAttribute('marker-end', 'url(#ft-done)');
+          doneEdges.push(path);
         } else {
           path.setAttribute('marker-end', 'url(#ft-idle)');
           idleEdges.push(path);
@@ -1141,6 +1156,7 @@ if (payloadEl) {
     }
 
     for (const p of idleEdges) svg.appendChild(p);
+    for (const p of doneEdges) svg.appendChild(p);
     for (const p of activeEdges) svg.appendChild(p);
   }
 
@@ -1580,9 +1596,19 @@ if (payloadEl) {
         const dx = Math.max(20, (b.xL - a.xR) * 0.5);
         path.setAttribute('d', `M ${a.xR} ${a.yM} C ${a.xR + dx} ${a.yM}, ${b.xL - dx} ${b.yM}, ${b.xL - 1} ${b.yM}`);
         path.classList.add('flow-edge');
+        const fromNode = nodeById.get(fromId);
+        const fromDone = Boolean(fromNode && (isNodeCompleted(fromNode) || isNodeHidden(fromNode)));
         if (toId === focusId && upSet.has(fromId)) {
-          path.classList.add('is-upstream');
-          path.setAttribute('marker-end', 'url(#st-up)');
+          if (fromDone) {
+            path.classList.add('is-done-edge');
+            path.setAttribute('marker-end', 'url(#st-done)');
+          } else {
+            path.classList.add('is-upstream');
+            path.setAttribute('marker-end', 'url(#st-up)');
+          }
+        } else if (fromDone) {
+          path.classList.add('is-done-edge');
+          path.setAttribute('marker-end', 'url(#st-done)');
         } else {
           path.classList.add('is-downstream');
           path.setAttribute('marker-end', 'url(#st-down)');

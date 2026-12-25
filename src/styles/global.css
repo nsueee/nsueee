@@ -792,6 +792,11 @@ a.card:active { transform: translateY(0); }
   stroke-width: 2.8;
   opacity: 1;
 }
+.flow-edge.is-done-edge {
+  stroke: var(--arrow-done);
+  stroke-width: 2.6;
+  opacity: 0.96;
+}
 .flow-edge.is-dim { opacity: 0.1; stroke-width: 1.4; }
 
 .sem-lane {
