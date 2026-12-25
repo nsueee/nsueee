@@ -688,7 +688,7 @@ if (payloadEl) {
   const trailsGrid = document.getElementById('trailsGrid')!;
   const unverifiedList = document.getElementById('unverifiedList')!;
   const searchInput = document.getElementById('courseSearch') as HTMLInputElement;
-  const filterChips = document.querySelectorAll<HTMLButtonElement>('#filterChips .chip');
+  const filterChips = document.querySelectorAll<HTMLButtonElement>('#filterChips .chip[data-filter]');
   const viewToggleBtn = document.getElementById('viewToggleBtn')!;
   const resetProgressBtn = document.getElementById('resetProgressBtn')!;
   const zoomControls = document.getElementById('zoomControls')!;
@@ -742,9 +742,18 @@ if (payloadEl) {
   const unscheduledBar = document.getElementById('unscheduledBar')!;
   const unscheduledChips = document.getElementById('unscheduledChips')!;
   const waiveEng102Chk = document.getElementById('waiveEng102Chk') as HTMLInputElement;
+  const waiveEng102QuickBtn = document.getElementById('waiveEng102QuickBtn') as HTMLButtonElement | null;
   const toastEl = document.getElementById('mapToast')!;
 
-  waiveEng102Chk.checked = eng102Waived;
+  function syncWaiverControls() {
+    waiveEng102Chk.checked = eng102Waived;
+    if (waiveEng102QuickBtn) {
+      waiveEng102QuickBtn.classList.toggle('is-active', eng102Waived);
+      waiveEng102QuickBtn.setAttribute('aria-pressed', String(eng102Waived));
+      waiveEng102QuickBtn.textContent = eng102Waived ? '✓ ENG 102 Waived' : 'ENG 102 Waived';
+    }
+  }
+  syncWaiverControls();
 
   let activeFilter = 'all';
   let searchQuery = '';
@@ -1146,7 +1155,7 @@ if (payloadEl) {
     semPlanMarkDoneBtn.textContent = `Mark Sem ${activePlanSem} Done`;
     semPlanCustomTag.hidden = !custom;
     semPlanResetBtn.hidden = !custom;
-    waiveEng102Chk.checked = eng102Waived;
+    syncWaiverControls();
 
     // Semester selector pills (1..12)
     semPickerRow.replaceChildren();
@@ -2265,34 +2274,66 @@ if (payloadEl) {
     requestAnimationFrame(drawArrows);
   });
 
-  waiveEng102Chk.addEventListener('change', () => {
-    eng102Waived = waiveEng102Chk.checked;
+  function setEng102Waived(next: boolean) {
+    eng102Waived = next;
+    let msg = '';
+    let tone: 'neutral' | 'ok' | 'warn' = 'neutral';
+
     if (eng102Waived) {
       delete customSemOf['ENG 102'];
       completed.delete('ENG 102');
+      saveEng102Waived();
+      recomputeEffectiveSemesters();
+
+      // Auto-place ENG 103 right into Sem 1 (taking ENG 102's 3-cr slot) if Sem 1 has room under 14 cr
+      let placedEng103 = false;
+      const eng103 = nodeById.get('ENG 103');
+      if (eng103 && eng103.semester !== 1 && semCredits(1, eng103.id) + eng103.credits <= MAX_CREDITS_PER_SEM + 1e-6) {
+        customSemOf['ENG 103'] = 1;
+        placedEng103 = true;
+      }
+
       const pruned = pruneInvalidCompletions();
       saveCompleted();
+      savePlan();
+      recomputeEffectiveSemesters();
+
       if (pruned.length) {
-        showToast(`ENG 102 waived (unmarked ${pruned.join(', ')} because total fell below credit requirement)`, 'warn');
+        msg = `ENG 102 waived${placedEng103 ? ' · ENG 103 moved to Sem 1' : ''} (unmarked ${pruned.join(', ')} — credit requirement dropped)`;
+        tone = 'warn';
+      } else if (placedEng103) {
+        msg = `ENG 102 waived — ENG 103 moved into Sem 1 (${semCredits(1)}/${MAX_CREDITS_PER_SEM} cr)`;
+        tone = 'ok';
       } else {
-        showToast('ENG 102 waived — ENG 103 is now unlocked (even for Sem 1)!', 'ok');
+        msg = `ENG 102 waived — ENG 103 is unlocked (Sem 1 full at ${semCredits(1)}/${MAX_CREDITS_PER_SEM} cr)`;
+        tone = 'ok';
       }
     } else {
       delete customSemOf['ENG 102'];
+      // If ENG 103 was moved into Sem 1, restore it cleanly to Sem 2
       if (customSemOf['ENG 103'] === 1) delete customSemOf['ENG 103'];
+      saveEng102Waived();
       const pruned = pruneInvalidCompletions();
+      savePlan();
+      recomputeEffectiveSemesters();
+
       if (pruned.length) {
-        showToast(`ENG 102 waiver removed — also unmarked ${pruned.join(', ')} (needs ENG 102 first).`, 'warn');
+        msg = `ENG 102 restored to Sem 1 & ENG 103 to Sem 2 (unmarked ${pruned.join(', ')})`;
+        tone = 'warn';
       } else {
-        showToast('ENG 102 waiver removed — prerequisite restored.');
+        msg = 'ENG 102 waiver removed — ENG 102 restored to Sem 1, ENG 103 to Sem 2';
       }
     }
-    saveEng102Waived();
-    savePlan();
+
+    syncWaiverControls();
     if (!drawer.hidden) { drawer.hidden = true; selectedNodeId = null; }
+    showToast(msg, tone);
     renderMap();
     renderTrailsAndUnverified();
-  });
+  }
+
+  waiveEng102Chk.addEventListener('change', () => setEng102Waived(waiveEng102Chk.checked));
+  waiveEng102QuickBtn?.addEventListener('click', () => setEng102Waived(!eng102Waived));
 
   semPlanResetBtn.addEventListener('click', () => {
     eng102Waived = false;

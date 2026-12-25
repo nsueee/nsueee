@@ -300,6 +300,26 @@ a.card:active { transform: translateY(0); }
   border-color: var(--accent);
   color: var(--accent-fg);
 }
+.chip-waiver {
+  margin-left: auto;
+  border-style: dashed;
+  border-color: var(--border-strong);
+  color: var(--text-strong);
+}
+.chip-waiver:hover {
+  border-style: solid;
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.chip-waiver.is-active {
+  border-style: solid;
+  background: var(--ok);
+  border-color: var(--ok);
+  color: var(--toast-ok-fg);
+}
+@media (max-width: 780px) {
+  .chip-waiver { margin-left: 0; }
+}
 
 .tabs {
   display: inline-flex;
