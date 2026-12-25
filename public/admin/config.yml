@@ -1,9 +1,9 @@
-# Replace YOUR_SUBDOMAIN with your deployed sveltia-cms-auth Cloudflare Worker subdomain before first sign-in.
+# Points to the deployed sveltia-cms-auth Cloudflare Worker for GitHub OAuth sign-in.
 backend:
   name: github
   repo: nsueee/nsueee
   branch: main
-  base_url: https://sveltia-cms-auth.YOUR_SUBDOMAIN.workers.dev
+  base_url: https://sveltia-cms-auth.nsueee2009.workers.dev
 
 # Required for Path-Guard PR isolation: every save opens a cms/* branch PR instead of pushing to main.
 publish_mode: editorial_workflow
