@@ -100,22 +100,22 @@
       "slug": "ieee-pes",
       "short": "IEEE PES",
       "name": "IEEE NSU Power & Energy Society SBC",
-      "logo": "",
-      "socialUrl": ""
+      "logo": "/brand/chapters/ieee-pes.webp",
+      "socialUrl": "https://www.facebook.com/ieeensupes"
     },
     {
       "slug": "ieee-wie",
       "short": "IEEE WIE",
       "name": "IEEE NSU Women in Engineering AG",
-      "logo": "",
-      "socialUrl": ""
+      "logo": "/brand/chapters/ieee-wie.webp",
+      "socialUrl": "https://www.facebook.com/ieeewiensu"
     },
     {
       "slug": "ieee-ias",
       "short": "IEEE IAS",
       "name": "IEEE NSU Industry Applications Society SBC",
-      "logo": "",
-      "socialUrl": ""
+      "logo": "/brand/chapters/ieee-ias.webp",
+      "socialUrl": "https://www.facebook.com/ieeensuiassbc"
     },
     {
       "slug": "acm",
