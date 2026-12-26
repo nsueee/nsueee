@@ -208,6 +208,24 @@ if (payloadEl) {
     }
   } catch { /* ignore */ }
 
+  // Keep newly split companion labs (e.g., PHY 107L, PHY 108L, CHE 101L) paired with saved custom semesters
+  let migratedCoreqs = false;
+  for (const n of nodeById.values()) {
+    const parentSem = customSemOf[n.id];
+    if (typeof parentSem !== 'number' || !n.primary.corequisites?.length) continue;
+    for (const crq of n.primary.corequisites) {
+      const cid = codeToNodeId.get(canon(crq));
+      if (!cid || !nodeById.has(cid)) continue;
+      if (customSemOf[cid] === undefined) {
+        customSemOf[cid] = parentSem;
+        migratedCoreqs = true;
+      }
+    }
+  }
+  if (migratedCoreqs) {
+    try { localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(customSemOf)); } catch { /* ignore */ }
+  }
+
   function savePlan() {
     try {
       const compact: Record<string, number> = {};
@@ -2310,14 +2328,50 @@ if (payloadEl) {
   }
 
   // ---------- OPEN-CREDIT ALL-SEMESTER PLANNER ----------
+  function syncMarkSemDoneBtn() {
+    if (activePlanSem > maxSem) activePlanSem = maxSem;
+    if (activePlanSem < 1) activePlanSem = 1;
+    const semNodes = nodesBySem.get(activePlanSem) || [];
+    const allDone = semNodes.length > 0 && semNodes.every((n) => isNodeCompleted(n));
+    semPlanMarkDoneBtn.classList.toggle('is-done', allDone);
+    semPlanMarkDoneBtn.setAttribute('aria-pressed', String(allDone));
+    semPlanMarkDoneBtn.textContent = allDone ? `Sem ${activePlanSem} Done ✓` : `Mark Sem ${activePlanSem} Done`;
+    semPlanMarkDoneBtn.title = allDone
+      ? `All courses in Semester ${activePlanSem} are already completed`
+      : `Mark all eligible courses in Semester ${activePlanSem} as completed`;
+  }
+
+  function syncSelectedSemHighlight() {
+    stage.querySelectorAll<HTMLElement>('.sem-lane').forEach((lane) => {
+      const s = parseInt(lane.dataset.sem || '0', 10);
+      const isSel = s === activePlanSem;
+      lane.classList.toggle('is-selected-sem', isSel);
+      const head = lane.querySelector<HTMLElement>('.sem-head');
+      if (head) {
+        head.classList.toggle('is-selected', isSel);
+        head.setAttribute('aria-pressed', String(isSel));
+      }
+    });
+  }
+
+  function selectSemester(sem: number) {
+    activePlanSem = Math.min(Math.max(1, sem), maxSem);
+    syncSelectedSemHighlight();
+    syncMarkSemDoneBtn();
+    if (!semPlanPanel.hidden) renderSemesterPlanner();
+  }
+
   function renderSemesterPlanner() {
+    if (activePlanSem > maxSem) activePlanSem = maxSem;
+    if (activePlanSem < 1) activePlanSem = 1;
     const activeNodes = nodesBySem.get(activePlanSem) || [];
     const cr = semCredits(activePlanSem);
     const rem = Math.round((MAX_CREDITS_PER_SEM - cr) * 10) / 10;
     const custom = isCustomPlan();
 
     semPlanSummaryTitle.textContent = `Semester ${activePlanSem}: ${activeNodes.length} course${activeNodes.length === 1 ? '' : 's'} · ${cr} / ${MAX_CREDITS_PER_SEM} cr` + (eng102Waived ? ' (ENG 102 waived)' : '');
-    semPlanMarkDoneBtn.textContent = `Mark Sem ${activePlanSem} Done`;
+    syncMarkSemDoneBtn();
+    syncSelectedSemHighlight();
     semPlanCustomTag.hidden = !custom;
     semPlanResetBtn.hidden = false;
     syncWaiverControls();
@@ -2987,16 +3041,30 @@ if (payloadEl) {
       const semCr = semCredits(s);
       const overCap = semCr > MAX_CREDITS_PER_SEM + 1e-6;
 
+      const isSelectedSem = s === activePlanSem;
+      if (isSelectedSem) lane.classList.add('is-selected-sem');
       const head = document.createElement('div');
-      head.className = 'sem-head' + (overCap ? ' is-over-cap' : '');
+      head.className = 'sem-head' + (overCap ? ' is-over-cap' : '') + (isSelectedSem ? ' is-selected' : '');
       head.style.cursor = 'pointer';
-      head.title = `Click to edit Semester ${s}` + (overCap ? ` (over ${MAX_CREDITS_PER_SEM} cr max)` : '');
+      head.setAttribute('role', 'button');
+      head.tabIndex = 0;
+      head.setAttribute('aria-pressed', String(isSelectedSem));
+      head.title = `Click to select Semester ${s} · Double-click to edit in planner` + (overCap ? ` (over ${MAX_CREDITS_PER_SEM} cr max)` : '');
       head.addEventListener('click', () => {
-        activePlanSem = s;
+        selectSemester(s);
+      });
+      head.addEventListener('dblclick', () => {
+        selectSemester(s);
         setPlanPanelOpen(true);
         renderSemesterPlanner();
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         semPlanPanel.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+      });
+      head.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectSemester(s);
+        }
       });
 
       const hTxt = document.createElement('span');
@@ -3020,6 +3088,9 @@ if (payloadEl) {
       const semCr = semCredits(s);
       const overCap = semCr > MAX_CREDITS_PER_SEM + 1e-6;
       const sumEl = document.createElement('summary');
+      sumEl.addEventListener('click', () => {
+        selectSemester(s);
+      });
       const left = document.createElement('span');
       left.textContent = `Semester ${s}`;
       const right = document.createElement('span');
@@ -3553,9 +3624,16 @@ if (payloadEl) {
   });
 
   semPlanMarkDoneBtn.addEventListener('click', () => {
+    if (activePlanSem > maxSem) activePlanSem = maxSem;
+    if (activePlanSem < 1) activePlanSem = 1;
     const semNodes = nodesBySem.get(activePlanSem) || [];
+    if (!semNodes.length) {
+      showToast(`Semester ${activePlanSem} has no courses to mark.`, 'neutral');
+      return;
+    }
+
     let added = 0;
-    let choicePending = 0;
+    const pendingChoices: string[] = [];
     const skipped: string[] = [];
 
     // Repeated passes handle credit milestones unlocked within the same semester
@@ -3573,7 +3651,7 @@ if (payloadEl) {
 
     for (const n of semNodes) {
       if (n.isChoice) {
-        if (!isNodeCompleted(n)) choicePending++;
+        if (!isNodeCompleted(n)) pendingChoices.push(n.labelCode);
       } else if (!completed.has(n.primary.code)) {
         const req = getMissingRequirements(n.primary);
         skipped.push(`${n.primary.code} (needs ${req.summary})`);
@@ -3588,8 +3666,16 @@ if (payloadEl) {
         `Marked ${added} Sem ${activePlanSem} course(s); skipped locked: ${skipped.slice(0, 2).join(', ')}${skipped.length > 2 ? ` +${skipped.length - 2} more` : ''}`,
         'warn'
       );
-    } else if (choicePending > 0) {
-      showToast(`✓ Marked ${added} Sem ${activePlanSem} course(s) done — click choice group(s) to pick your option!`, 'ok');
+    } else if (pendingChoices.length > 0) {
+      const choiceText = pendingChoices.join(', ');
+      showToast(
+        added > 0
+          ? `✓ Marked ${added} Sem ${activePlanSem} course(s) done — click ${choiceText} to pick your option!`
+          : `Click ${choiceText} in Sem ${activePlanSem} to pick your option!`,
+        added > 0 ? 'ok' : 'neutral'
+      );
+    } else if (added === 0) {
+      showToast(`Semester ${activePlanSem} is already completed!`, 'ok');
     } else {
       showToast(`✓ Marked ${added} Sem ${activePlanSem} course(s) completed!`, 'ok');
     }
