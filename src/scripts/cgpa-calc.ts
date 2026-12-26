@@ -90,26 +90,36 @@ if (totEl) {
     }
     let semPts = t;
     let passedRetakeCr = 0;
+    let passedRetakeOldPts = 0;
     let failedRetakeCr = 0;
     for (const k of state.r) {
       const oldIdx = Number(k.o);
+      const newIdx = Number(k.w);
       const oldGp = GP[oldIdx];
-      const newGp = GP[Number(k.w)];
+      const newGp = GP[newIdx];
       t += k.c * Math.max(newGp - oldGp, 0);
       n += k.c;
       semPts += k.c * newGp;
-      // Failed courses (F, index 10) are not included in "Credits passed", so add their credits to denominator
-      if (oldIdx === 10) failedRetakeCr += k.c;
-      else passedRetakeCr += k.c;
+      // Failed courses (F, index 10) are not in "Credits passed", so add their credits only when now passed (F -> non-F)
+      if (oldIdx === 10) {
+        if (newIdx !== 10) failedRetakeCr += k.c;
+      } else {
+        passedRetakeCr += k.c;
+        passedRetakeOldPts += k.c * oldGp;
+      }
     }
 
     const errs: string[] = [];
     [totEl, passEl, curEl, tgtEl].forEach((el) => el?.classList.remove('is-invalid'));
-    if (tot < 0) { errs.push('Degree credits must be a positive number.'); totEl?.classList.add('is-invalid'); }
-    if (pass < 0) { errs.push('Credits passed must be a positive number.'); passEl.classList.add('is-invalid'); }
+    if (tot < 0) { errs.push('Degree credits cannot be negative.'); totEl?.classList.add('is-invalid'); }
+    if (pass < 0) { errs.push('Credits passed cannot be negative.'); passEl.classList.add('is-invalid'); }
     else if (pass < passedRetakeCr) { errs.push(`Credits passed (${pass}) must be at least your non-F retake credits (${passedRetakeCr}).`); passEl.classList.add('is-invalid'); }
     else if (tot > 0 && pass > tot) { errs.push(`Credits passed cannot exceed total degree credits (${tot}).`); passEl.classList.add('is-invalid'); }
     if (cg > 4 || cg < 0) { errs.push('Current CGPA must be between 0.00 and 4.00.'); curEl.classList.add('is-invalid'); }
+    else if (passedRetakeOldPts > 0 && pass >= passedRetakeCr && pass * cg + 1e-6 < passedRetakeOldPts) {
+      errs.push(`Current CGPA (${f2(cg)}) over ${pass} cr is too low to contain those previous retake grade(s).`);
+      curEl.classList.add('is-invalid');
+    }
     if (tg > 4 || tg < 0) { errs.push('Target CGPA must be between 0.00 and 4.00.'); tgtEl.classList.add('is-invalid'); }
 
     resErr.textContent = errs.join(' ');
@@ -135,7 +145,7 @@ if (totEl) {
     const need = left ? (tg * tot - base) / left : 0;
     const ok = tot > pass;
 
-    resSemGpa.textContent = f2(sCr ? semPts / sCr : 0);
+    resSemGpa.textContent = sCr ? f2(semPts / sCr) : (state.c.some((c) => c.g === 'x') ? '—' : '0.00');
     resSemCr.textContent = `${sCr} credits`;
     resCgpa.textContent = f2(cgpa);
     resTotCr.textContent = `${cr} credits`;

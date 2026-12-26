@@ -175,7 +175,10 @@ export function planMoveToSemester(input: MovePlanInput): MovePlanResult {
 
   // Step 1: Move selected bundle directly to targetSem (never moved back out during eviction)
   const startSem = Math.max(1, input.targetSem);
+  let earliestChangedSem = startSem;
   for (const id of selectedSet) {
+    const prev = orig.get(id) || startSem;
+    if (prev < earliestChangedSem) earliestChangedSem = prev;
     sim.set(id, startSem);
   }
 
@@ -237,8 +240,9 @@ export function planMoveToSemester(input: MovePlanInput): MovePlanResult {
 
   const unresolvedOverCap: number[] = [];
 
-  // Step 2: Check semesters one by one starting at targetSem until the whole plan is valid
-  let s = startSem;
+  // Step 2: Check semesters one by one starting after the earliest moved-from semester
+  // so multi-semester jumps (e.g. Sem 1 -> Sem 5 or Sem 12) never skip intermediate prereqs/milestones.
+  let s = Math.min(startSem, earliestChangedSem + 1);
   let safetyCounter = 0;
   while (safetyCounter < 60) {
     safetyCounter++;

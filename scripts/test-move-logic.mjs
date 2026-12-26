@@ -282,4 +282,66 @@ function summarize(name, res) {
   summarize('Test 5: Move EEE 499B (last sem, Sem 12 → Sem 13)', res);
 }
 
+// Test 6: Multi-semester forward jumps (EEE 141 S1 -> S5 and S1 -> S12)
+for (const target of [5, 12]) {
+  const g = buildGraph();
+  const res = planMoveToSemester({
+    nodes: g.nodeList,
+    currentSem: g.currentSem,
+    hiddenIds: new Set(),
+    completedIds: new Set(),
+    codeToNodeId: g.codeToNodeId,
+    canonicalizeCode: g.canon,
+    selectedIds: ['EEE 141'],
+    targetSem: target
+  });
+  assert.equal(res.simSem.get('EEE 141'), target, `EEE 141 must land in Sem ${target}`);
+  assert.equal(res.simSem.get('EEE 141L'), target, `EEE 141L must stay with EEE 141 in Sem ${target}`);
+  assert.equal(res.unresolvedOverCap.length, 0, `No unresolved over-cap for S1->S${target}`);
+  assertInvariants(`Test 6 (EEE 141 S1->S${target})`, g, res.simSem);
+  summarize(`Test 6: Multi-semester jump EEE 141 (Sem 1 → Sem ${target})`, res);
+}
+
+// Test 7: Moving a completed course whose downstream dependent is also completed
+{
+  const g = buildGraph();
+  // Caller unmarks transitive completed dependents (MAT 116 + MAT 120) before planning
+  const res = planMoveToSemester({
+    nodes: g.nodeList,
+    currentSem: g.currentSem,
+    hiddenIds: new Set(),
+    completedIds: new Set(['ENG 102']),
+    codeToNodeId: g.codeToNodeId,
+    canonicalizeCode: g.canon,
+    selectedIds: ['MAT 116'],
+    targetSem: 2
+  });
+  assert.equal(res.simSem.get('MAT 116'), 2, 'MAT 116 must land in Sem 2');
+  assert.ok(res.simSem.get('MAT 120') > 2, 'MAT 120 must shift strictly after MAT 116');
+  assert.equal(res.simSem.get('ENG 102'), 1, 'Unrelated completed ENG 102 must stay in Sem 1');
+  assertInvariants('Test 7 (Completed cascade MAT 116 S1->S2)', g, res.simSem);
+  summarize('Test 7: Completed MAT 116 with completed dependent MAT 120', res);
+}
+
+// Test 8: Replace unresolvedOverCap detection when Sem 8 is locked by completed courses
+{
+  const g = buildGraph();
+  const baseSim = new Map(g.currentSem);
+  baseSim.set('BIO 103', 7);
+  const completedSet = new Set(['EEE 342', 'EEE 342L', 'EEE 363', 'EEE 363L', 'GROUP:POL_101_OR_POL_104']);
+  const res = planMoveToSemester({
+    nodes: g.nodeList,
+    currentSem: baseSim,
+    hiddenIds: new Set(),
+    completedIds: completedSet,
+    codeToNodeId: g.codeToNodeId,
+    canonicalizeCode: g.canon,
+    selectedIds: ['CHE 101'],
+    targetSem: 8,
+    extraPinnedIds: new Set(['BIO 103'])
+  });
+  assert.ok(res.unresolvedOverCap.includes(8), 'Must report Sem 8 as unresolvedOverCap when all remaining courses are completed');
+  console.log(`\nPASS: Test 8: unresolvedOverCap detected honestly (${res.unresolvedOverCap.join(', ')})`);
+}
+
 console.log('\nALL AUTOMATED MOVE LOGIC TESTS PASSED!');

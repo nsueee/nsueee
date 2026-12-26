@@ -184,19 +184,23 @@ if (payloadEl) {
         if (!nodeById.has(id) || typeof sem !== 'number' || !Number.isInteger(sem)) continue;
         if (sem === 0) {
           pendingRestoreIds.push(id);
-        } else if (sem >= 1 && sem <= 30) {
+        } else if (sem >= 1 && sem <= 100) {
           customSemOf[id] = sem;
         }
       }
     } else {
-      // Smoothly migrate any saved v1 Sem 1 plan
+      // Smoothly migrate any valid non-empty saved v1 Sem 1 plan once, then remove legacy key
       const legacy = JSON.parse(localStorage.getItem(LEGACY_SEM1_KEY) || 'null');
       if (Array.isArray(legacy)) {
         const legacySet = new Set(legacy.filter((x) => typeof x === 'string' && nodeById.has(x)));
-        for (const n of nodeById.values()) {
-          if (legacySet.has(n.id)) customSemOf[n.id] = 1;
-          else if (n.baseSemester === 1) customSemOf[n.id] = 2;
+        if (legacySet.size > 0) {
+          for (const n of nodeById.values()) {
+            if (legacySet.has(n.id)) customSemOf[n.id] = 1;
+            else if (n.baseSemester === 1) customSemOf[n.id] = 2;
+          }
+          savePlan();
         }
+        try { localStorage.removeItem(LEGACY_SEM1_KEY); } catch { /* ignore */ }
       }
     }
   } catch { /* ignore */ }
@@ -242,7 +246,9 @@ if (payloadEl) {
   function recomputeEffectiveSemesters() {
     for (const n of nodeById.values()) {
       const saved = customSemOf[n.id];
-      n.semester = (typeof saved === 'number' && saved >= 1) ? saved : n.baseSemester;
+      let s = (typeof saved === 'number' && saved >= 1) ? saved : n.baseSemester;
+      if (n.categoryKey === 'elective' && s < 7) s = 7;
+      n.semester = s;
     }
 
     // Ensure prerequisite order stays strictly valid (parent.semester < child.semester)
@@ -896,6 +902,180 @@ if (payloadEl) {
   let selectedNodeId: string | null = null;
   let hoveredNodeId: string | null = null;
   let draggingNodeId: string | null = null;
+
+  // Drag-and-drop auto-scrolling controller (mouse & touch — registered once)
+  const AUTO_SCROLL_EDGE = 100;
+  const AUTO_SCROLL_OUT = 100;
+  let autoScrollRaf = 0;
+  let lastDragX: number | null = null;
+  let lastDragY: number | null = null;
+  let autoScrollLaneEl: HTMLElement | null = null;
+
+  function clearAllDragHighlights() {
+    stage.querySelectorAll<HTMLElement>('.sem-lane').forEach((lane) => {
+      lane.classList.remove('is-drop-valid', 'is-drop-blocked', 'is-drop-over');
+    });
+    stage.querySelectorAll<HTMLElement>('.c-node.is-dragging').forEach((el) => {
+      el.classList.remove('is-dragging');
+    });
+    autoScrollLaneEl = null;
+  }
+
+  function updateDropTargetAt(clientX: number, clientY: number) {
+    if (!draggingNodeId || flowchartShell.hidden) return;
+    const rect = flowchartShell.getBoundingClientRect();
+    const clampedX = Math.min(Math.max(rect.left + 8, clientX), rect.right - 8);
+    const clampedY = Math.min(Math.max(rect.top + 8, clientY), rect.bottom - 8);
+    const hits = document.elementsFromPoint(clampedX, clampedY);
+    const lane = hits
+      .map((el) => (el instanceof HTMLElement ? el.closest('.sem-lane') as HTMLElement | null : null))
+      .find((el): el is HTMLElement => Boolean(el && stage.contains(el))) || null;
+
+    if (autoScrollLaneEl && autoScrollLaneEl !== lane) {
+      autoScrollLaneEl.classList.remove('is-drop-over');
+    }
+    if (lane && !lane.classList.contains('is-drop-blocked')) {
+      lane.classList.add('is-drop-over');
+      autoScrollLaneEl = lane;
+    } else {
+      autoScrollLaneEl = null;
+    }
+  }
+
+  function calcAutoScrollDelta(clientX: number, clientY: number): number {
+    const rect = flowchartShell.getBoundingClientRect();
+    if (clientY < rect.top - AUTO_SCROLL_OUT || clientY > rect.bottom + AUTO_SCROLL_OUT) return 0;
+    const maxScroll = flowchartShell.scrollWidth - flowchartShell.clientWidth;
+    if (maxScroll <= 0) return 0;
+
+    // Left edge zone (including slightly past left edge)
+    if (clientX < rect.left + AUTO_SCROLL_EDGE && clientX >= rect.left - AUTO_SCROLL_OUT) {
+      if (flowchartShell.scrollLeft <= 0) return 0;
+      const ratio = Math.min(1.4, Math.max(0.05, 1 - (clientX - rect.left) / AUTO_SCROLL_EDGE));
+      return -Math.round(3 + ratio * 18);
+    }
+    // Right edge zone (including slightly past right edge)
+    if (clientX > rect.right - AUTO_SCROLL_EDGE && clientX <= rect.right + AUTO_SCROLL_OUT) {
+      if (flowchartShell.scrollLeft >= maxScroll - 1) return 0;
+      const ratio = Math.min(1.4, Math.max(0.05, (clientX - (rect.right - AUTO_SCROLL_EDGE)) / AUTO_SCROLL_EDGE));
+      return Math.round(3 + ratio * 18);
+    }
+    return 0;
+  }
+
+  function autoScrollStep() {
+    if (!draggingNodeId || lastDragX === null || lastDragY === null || flowchartShell.hidden) {
+      autoScrollRaf = 0;
+      return;
+    }
+    const dx = calcAutoScrollDelta(lastDragX, lastDragY);
+    if (dx !== 0) {
+      const prev = flowchartShell.scrollLeft;
+      flowchartShell.scrollLeft += dx;
+      if (flowchartShell.scrollLeft !== prev) {
+        updateDropTargetAt(lastDragX, lastDragY);
+      } else {
+        autoScrollRaf = 0;
+        return;
+      }
+      autoScrollRaf = requestAnimationFrame(autoScrollStep);
+    } else {
+      autoScrollRaf = 0;
+    }
+  }
+
+  function updateDragPointer(clientX: number, clientY: number) {
+    lastDragX = clientX;
+    lastDragY = clientY;
+    if (!draggingNodeId || flowchartShell.hidden) return;
+    updateDropTargetAt(clientX, clientY);
+    const dx = calcAutoScrollDelta(clientX, clientY);
+    if (dx !== 0 && !autoScrollRaf) {
+      autoScrollRaf = requestAnimationFrame(autoScrollStep);
+    } else if (dx === 0 && autoScrollRaf) {
+      cancelAnimationFrame(autoScrollRaf);
+      autoScrollRaf = 0;
+    }
+  }
+
+  function stopAutoScroll() {
+    if (autoScrollRaf) {
+      cancelAnimationFrame(autoScrollRaf);
+      autoScrollRaf = 0;
+    }
+    lastDragX = null;
+    lastDragY = null;
+  }
+
+  function endDragClean() {
+    stopAutoScroll();
+    draggingNodeId = null;
+    hoveredNodeId = null;
+    clearAllDragHighlights();
+  }
+
+  document.addEventListener('dragover', (e) => {
+    if (!draggingNodeId || flowchartShell.hidden) return;
+    const rect = flowchartShell.getBoundingClientRect();
+    const nearShell =
+      e.clientX >= rect.left - AUTO_SCROLL_OUT &&
+      e.clientX <= rect.right + AUTO_SCROLL_OUT &&
+      e.clientY >= rect.top - AUTO_SCROLL_OUT &&
+      e.clientY <= rect.bottom + AUTO_SCROLL_OUT;
+    if (nearShell) e.preventDefault();
+    updateDragPointer(e.clientX, e.clientY);
+  });
+
+  document.addEventListener('touchmove', (e) => {
+    if (!draggingNodeId || flowchartShell.hidden) return;
+    const t = e.touches[0];
+    if (!t) return;
+    updateDragPointer(t.clientX, t.clientY);
+  }, { passive: true });
+
+  document.addEventListener('pointermove', (e) => {
+    if (!draggingNodeId || flowchartShell.hidden) return;
+    if (e.pointerType === 'touch' || e.buttons > 0) {
+      updateDragPointer(e.clientX, e.clientY);
+    }
+  }, { passive: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && draggingNodeId) {
+      endDragClean();
+    }
+  });
+  document.addEventListener('drop', (e) => {
+    if (!draggingNodeId) return;
+    const lane = autoScrollLaneEl;
+    const targetSem = lane ? parseInt(lane.dataset.sem || '0', 10) : 0;
+    const rect = flowchartShell.getBoundingClientRect();
+    const insideShell =
+      e.clientX >= rect.left &&
+      e.clientX <= rect.right &&
+      e.clientY >= rect.top &&
+      e.clientY <= rect.bottom;
+    const id = e.dataTransfer?.getData('text/plain') || draggingNodeId;
+    endDragClean();
+    if (e.target instanceof Element && e.target.closest('.sem-lane')) return;
+    if (insideShell && id && targetSem >= 1) {
+      e.preventDefault();
+      moveNodeToSemester(id, targetSem);
+    }
+  });
+  document.addEventListener('dragend', endDragClean);
+  document.addEventListener('touchend', () => { if (draggingNodeId) endDragClean(); });
+  document.addEventListener('touchcancel', () => { if (draggingNodeId) endDragClean(); });
+  flowchartShell.addEventListener('drop', (e) => {
+    if (!draggingNodeId) return;
+    if (e.target instanceof Element && e.target.closest('.sem-lane')) return;
+    const lane = autoScrollLaneEl;
+    const targetSem = lane ? parseInt(lane.dataset.sem || '0', 10) : 0;
+    const id = e.dataTransfer?.getData('text/plain') || draggingNodeId;
+    e.preventDefault();
+    endDragClean();
+    if (id && targetSem >= 1) moveNodeToSemester(id, targetSem);
+  });
   let forceListView = window.innerWidth < 900;
   let viewMode: 'full' | 'step' = 'full';
   let activePlanSem = 1;
@@ -909,8 +1089,8 @@ if (payloadEl) {
   interface PlanSnapshot {
     label: string;
     customSemOf: Record<string, number>;
-    eng102Waived: boolean;
-    completed: string[];
+    /** Only the specific course codes unmarked by this action (never wipes unrelated progress) */
+    unmarkedCodes: string[];
   }
   const undoStack: PlanSnapshot[] = [];
 
@@ -923,12 +1103,11 @@ if (payloadEl) {
     }
   }
 
-  function pushUndo(label: string) {
+  function pushUndo(label: string, unmarkedCodes: string[] = []) {
     undoStack.push({
       label,
       customSemOf: { ...customSemOf },
-      eng102Waived,
-      completed: [...completed]
+      unmarkedCodes
     });
     if (undoStack.length > 20) undoStack.shift();
     syncUndoBtn();
@@ -938,14 +1117,14 @@ if (payloadEl) {
     const snap = undoStack.pop();
     if (!snap) return;
     customSemOf = { ...snap.customSemOf };
-    eng102Waived = snap.eng102Waived;
-    completed.clear();
-    for (const c of snap.completed) completed.add(c);
-    saveCompleted();
-    saveEng102Waived();
-    syncWaiverControls();
     savePlan();
     recomputeEffectiveSemesters();
+    if (snap.unmarkedCodes.length) {
+      for (const c of snap.unmarkedCodes) {
+        if (!eng102Waived || c !== 'ENG 102') completed.add(c);
+      }
+      saveCompleted();
+    }
     syncUndoBtn();
     renderMap();
     renderTrailsAndUnverified();
@@ -1162,28 +1341,70 @@ if (payloadEl) {
 
   function getCompletedCodesToUnmark(movedNodes: RenderNode[]): string[] {
     const set = new Set<string>();
-    for (const n of movedNodes) {
+    const visitedNodes = new Set<string>();
+    const queue: RenderNode[] = [...movedNodes];
+    while (queue.length) {
+      const n = queue.shift()!;
+      if (visitedNodes.has(n.id)) continue;
+      visitedNodes.add(n.id);
+      let hadCompleted = false;
       for (const m of n.members) {
-        if (completed.has(m.code)) set.add(m.code);
+        if (completed.has(m.code)) {
+          set.add(m.code);
+          hadCompleted = true;
+        }
+      }
+      if (hadCompleted) {
+        for (const cid of childrenOf.get(n.id) || []) {
+          const child = nodeById.get(cid);
+          if (child && isNodeCompleted(child) && !visitedNodes.has(cid)) {
+            queue.push(child);
+          }
+        }
       }
     }
     return [...set];
+  }
+
+  function getCompletedCascadeNodeIds(startIds: string[]): Set<string> {
+    const out = new Set<string>(startIds);
+    const queue = [...startIds];
+    while (queue.length) {
+      const id = queue.shift()!;
+      const n = nodeById.get(id);
+      if (!n || !isNodeCompleted(n)) continue;
+      for (const cid of childrenOf.get(id) || []) {
+        const cn = nodeById.get(cid);
+        if (cn && isNodeCompleted(cn) && !out.has(cid)) {
+          out.add(cid);
+          queue.push(cid);
+        }
+      }
+    }
+    return out;
   }
 
   function executeMoveLater(node: RenderNode, plan: MovePlanResult, codesToUnmark: string[]) {
     const reqMove = plan.moves.find((m) => m.nodeId === node.id);
     const toSem = reqMove?.toSem ?? node.semester;
     const summaryLabel = `${node.labelCode} → Sem ${toSem}`;
-    pushUndo(`Moved ${summaryLabel}`);
+    const actuallyUnmarked: string[] = [];
 
     if (codesToUnmark.length) {
       for (const code of codesToUnmark) {
         const c = byCode.get(code);
-        if (c && completed.has(code)) unmarkCourseWithCascade(c, true);
+        if (c && completed.has(code)) {
+          const cascade = unmarkCourseWithCascade(c, true);
+          for (const u of cascade) {
+            if (!actuallyUnmarked.includes(u)) actuallyUnmarked.push(u);
+          }
+          if (!actuallyUnmarked.includes(code)) actuallyUnmarked.push(code);
+        }
       }
       saveCompleted();
     }
 
+    pushUndo(`Moved ${summaryLabel}`, actuallyUnmarked);
     applyMovePlan(plan);
     removeModal.hidden = true;
     pendingMoveLater = null;
@@ -1200,8 +1421,8 @@ if (payloadEl) {
     const movedCount = plan.moves.length;
     const extra = movedCount > 1 ? ` (+${movedCount - 1} linked/dependent)` : '';
     const newSemNote = plan.newSems.length ? ` · created Sem ${plan.newSems.join(', ')}` : '';
-    const unmarkNote = codesToUnmark.length ? ` · unmarked completed` : '';
-    showToast(`Moved ${summaryLabel}${extra}${newSemNote}${unmarkNote}`, plan.newSems.length || codesToUnmark.length ? 'warn' : 'ok', true);
+    const unmarkNote = actuallyUnmarked.length ? ` · unmarked completed` : '';
+    showToast(`Moved ${summaryLabel}${extra}${newSemNote}${unmarkNote}`, plan.newSems.length || actuallyUnmarked.length ? 'warn' : 'ok', true);
   }
 
   function startMoveLater(node: RenderNode, explicitTargetSem?: number) {
@@ -1212,7 +1433,8 @@ if (payloadEl) {
       const n = nodeById.get(id);
       return n && !isNodeHidden(n) && n.semester === sem;
     });
-    const plan = computeMoveLaterPlan(pairIds, targetSem, undefined, undefined, new Set(pairIds));
+    const excludeCompleted = getCompletedCascadeNodeIds(pairIds);
+    const plan = computeMoveLaterPlan(pairIds, targetSem, undefined, undefined, excludeCompleted);
     const movedNodes = plan.moves
       .filter((m) => m.reason === 'requested' || m.reason === 'linked')
       .map((m) => nodeById.get(m.nodeId)!)
@@ -1445,7 +1667,8 @@ if (payloadEl) {
     // Move replacement into targetSem first (pinned during ripple of outIds)
     for (const id of inIds) baseSim.set(id, targetSem);
     // Move old course(s) + linked lab to Sem targetSem + 1 using the exact same ripple engine
-    const result = computeMoveLaterPlan(outIds, targetSem + 1, baseSim, inSet, new Set(outIds));
+    const excludeCompleted = getCompletedCascadeNodeIds(outIds);
+    const result = computeMoveLaterPlan(outIds, targetSem + 1, baseSim, inSet, excludeCompleted);
     result.moves = result.moves.filter((m) => !inSet.has(m.nodeId));
     for (const n of cand.nodes) {
       result.simSem.set(n.id, targetSem);
@@ -1481,14 +1704,21 @@ if (payloadEl) {
     if (!replaceState) return;
     const { targetSem, outNodes, outIds } = replaceState;
     const outLabel = outNodes.map((n) => n.labelCode).join(' + ');
-    pushUndo(`Replaced ${outLabel} with ${cand.labelCode} in Sem ${targetSem}`);
+    const actuallyUnmarked: string[] = [];
     if (codesToUnmark.length) {
       for (const code of codesToUnmark) {
         const c = byCode.get(code);
-        if (c && completed.has(code)) unmarkCourseWithCascade(c, true);
+        if (c && completed.has(code)) {
+          const cascade = unmarkCourseWithCascade(c, true);
+          for (const u of cascade) {
+            if (!actuallyUnmarked.includes(u)) actuallyUnmarked.push(u);
+          }
+          if (!actuallyUnmarked.includes(code)) actuallyUnmarked.push(code);
+        }
       }
       saveCompleted();
     }
+    pushUndo(`Replaced ${outLabel} with ${cand.labelCode} in Sem ${targetSem}`, actuallyUnmarked);
     applyMovePlan(plan);
     if (!drawer.hidden && selectedNodeId && outIds.includes(selectedNodeId)) {
       drawer.hidden = true;
@@ -1553,7 +1783,7 @@ if (payloadEl) {
           const plan = computeReplacePlan(cand);
           const codesToUnmark = getCompletedCodesToUnmark(replaceState.outNodes);
           const hasCascade = plan.moves.some((m) => m.reason === 'dependent' || m.reason === 'capacity' || m.reason === 'milestone');
-          if (hasCascade || plan.newSems.length > 0 || codesToUnmark.length > 0) {
+          if (hasCascade || plan.newSems.length > 0 || codesToUnmark.length > 0 || plan.unresolvedOverCap.length > 0) {
             replaceState.selectedCandidate = cand;
             replaceState.selectedPlan = plan;
             replaceState.codesToUnmark = codesToUnmark;
@@ -1561,6 +1791,13 @@ if (payloadEl) {
             const head = document.createElement('strong');
             head.textContent = `Swapping in ${cand.labelCode} moves ${replaceState.outNodes.map((n) => n.labelCode).join(' + ')} to Sem ${replaceState.targetSem + 1} (${plan.moves.length} total move${plan.moves.length === 1 ? '' : 's'}):`;
             replaceWarnBox.appendChild(head);
+            if (plan.unresolvedOverCap.length > 0) {
+              const oc = document.createElement('div');
+              oc.style.marginTop = '0.35rem';
+              oc.style.fontWeight = '600';
+              oc.textContent = `Warning: Sem ${plan.unresolvedOverCap.join(', ')} stays over 14 cr because remaining courses there are completed or pinned.`;
+              replaceWarnBox.appendChild(oc);
+            }
             if (codesToUnmark.length > 0) {
               const cu = document.createElement('div');
               cu.style.marginTop = '0.35rem';
@@ -1767,6 +2004,11 @@ if (payloadEl) {
       if (s === node.semester) {
         opt.textContent = compact ? `Sem ${s}` : `Semester ${s} (current)`;
         opt.selected = true;
+      } else if (s > node.semester && (node.categoryKey !== 'elective' || s >= 7)) {
+        const chk = checkPlacement(node, s);
+        opt.textContent = chk.ok
+          ? (compact ? `→ Sem ${s}` : `Semester ${s} (${semCredits(s) + node.credits}/${MAX_CREDITS_PER_SEM} cr)`)
+          : (compact ? `→ Sem ${s} (shift)` : `Semester ${s} (will shift courses to fit)`);
       } else {
         const chk = checkPlacement(node, s);
         if (chk.ok) {
@@ -1865,6 +2107,8 @@ if (payloadEl) {
         applySpotlightClasses();
         updateEdgeHighlight();
         draggingNodeId = node.id;
+        lastDragX = e.clientX || null;
+        lastDragY = e.clientY || null;
         btn.classList.add('is-dragging');
         e.dataTransfer?.setData('text/plain', node.id);
         if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
@@ -1878,12 +2122,7 @@ if (payloadEl) {
         });
       });
       btn.addEventListener('dragend', () => {
-        draggingNodeId = null;
-        hoveredNodeId = null;
-        btn.classList.remove('is-dragging');
-        stage.querySelectorAll<HTMLElement>('.sem-lane').forEach((lane) => {
-          lane.classList.remove('is-drop-valid', 'is-drop-blocked', 'is-drop-over');
-        });
+        endDragClean();
       });
     }
 
@@ -2115,8 +2354,8 @@ if (payloadEl) {
 
     // Left column: courses currently in activePlanSem
     semPlanChosenLabel.textContent = activePlanSem === 1
-      ? 'Recommended Courses in Semester 1 (click × to remove)'
-      : `Courses in Semester ${activePlanSem} (click × to remove)`;
+      ? 'Recommended Courses in Semester 1 (click → for next sem)'
+      : `Courses in Semester ${activePlanSem} (click → for next sem)`;
     semPlanChosenGrid.replaceChildren();
     if (!activeNodes.length) {
       const emp = document.createElement('div');
@@ -2292,8 +2531,8 @@ if (payloadEl) {
 
     const movedCount = Object.keys(customSemOf).length;
     semPlanImpactNote.textContent = movedCount > 0 || eng102Waived
-      ? `Custom plan active (${movedCount} moved/removed${eng102Waived ? ', ENG 102 waived' : ''}) — prerequisite order automatically enforced.`
-      : 'Recommended courses are pre-loaded. Click × to remove any course you want to take later, or add courses from the right.';
+      ? `Custom plan active (${movedCount} moved${eng102Waived ? ', ENG 102 waived' : ''}) — prerequisite order automatically enforced.`
+      : 'Recommended courses are pre-loaded. Click → to move any course to the next semester, or add courses from the right.';
   }
 
   // ---------- STEP-BY-STEP EXPLORER ----------
@@ -2528,7 +2767,8 @@ if (payloadEl) {
   function renderStepExplorer() {
     const crDone = earnedCredits();
 
-    if (!stepFocusId || isNodeHidden(nodeById.get(stepFocusId)!)) {
+    const focusLookup = stepFocusId ? nodeById.get(stepFocusId) : undefined;
+    if (!focusLookup || isNodeHidden(focusLookup)) {
       stepFocusId = null;
       stepHeading.textContent = 'Pick a starting course to trace what comes next';
       stepSub.textContent = 'Click any course below (or search above) to see its prerequisites and reveal unlocked courses step by step.';
@@ -2543,9 +2783,7 @@ if (payloadEl) {
       return;
     }
 
-    const focusNode = nodeById.get(stepFocusId);
-    if (!focusNode) return;
-
+    const focusNode = focusLookup;
     const layers = computeDownstreamLayers(focusNode.id);
     const maxDepth = layers.length;
     if (maxDepth > 0 && stepDepth > maxDepth) stepDepth = maxDepth;
@@ -2721,19 +2959,24 @@ if (payloadEl) {
       lane.addEventListener('dragover', (e) => {
         if (!draggingNodeId || lane.classList.contains('is-drop-blocked')) return;
         e.preventDefault();
+        if (autoScrollLaneEl && autoScrollLaneEl !== lane) {
+          autoScrollLaneEl.classList.remove('is-drop-over');
+        }
+        autoScrollLaneEl = lane;
         lane.classList.add('is-drop-over');
+        updateDragPointer(e.clientX, e.clientY);
       });
       lane.addEventListener('dragleave', (e) => {
         if (!lane.contains(e.relatedTarget as Node | null)) {
           lane.classList.remove('is-drop-over');
+          if (autoScrollLaneEl === lane) autoScrollLaneEl = null;
         }
       });
       lane.addEventListener('drop', (e) => {
         e.preventDefault();
-        lane.classList.remove('is-drop-over');
+        e.stopPropagation();
         const id = e.dataTransfer?.getData('text/plain') || draggingNodeId;
-        draggingNodeId = null;
-        hoveredNodeId = null;
+        endDragClean();
         if (id) moveNodeToSemester(id, s);
       });
 
@@ -3236,17 +3479,33 @@ if (payloadEl) {
         msg = `ENG 102 waived${placedEng103 ? ' · ENG 103 moved to Sem 1' : ''} (unmarked ${pruned.join(', ')} — credit requirement dropped)`;
         tone = 'warn';
       } else if (placedEng103) {
-        msg = `ENG 102 waived — ENG 103 moved into Sem 1 (${semCredits(1)}/${MAX_CREDITS_PER_SEM} cr)`;
-        tone = 'ok';
+        const e299 = nodeById.get('EEE 299');
+        const prior5 = priorScheduledCredits(e299?.semester || 6);
+        if (e299?.creditsRequired && prior5 < e299.creditsRequired) {
+          msg = `ENG 102 waived — ENG 103 moved to Sem 1 (note: ${prior5} cr before Sem ${e299.semester}, EEE 299 needs 60+ cr)`;
+          tone = 'warn';
+        } else {
+          msg = `ENG 102 waived — ENG 103 moved into Sem 1 (${semCredits(1)}/${MAX_CREDITS_PER_SEM} cr)`;
+          tone = 'ok';
+        }
       } else {
         msg = `ENG 102 waived — ENG 103 is unlocked (Sem 1 full at ${semCredits(1)}/${MAX_CREDITS_PER_SEM} cr)`;
         tone = 'ok';
       }
     } else {
       delete customSemOf['ENG 102'];
-      // If ENG 103 was moved into Sem 1, restore it cleanly to Sem 2
-      if (customSemOf['ENG 103'] === 1) delete customSemOf['ENG 103'];
       saveEng102Waived();
+      recomputeEffectiveSemesters();
+      // If ENG 103 was in Sem 1 and Sem 2 would exceed 14 cr, ripple ENG 103 safely into Sem 2
+      if (customSemOf['ENG 103'] === 1) {
+        const eng103 = nodeById.get('ENG 103');
+        if (eng103 && semCredits(2, eng103.id) + eng103.credits > MAX_CREDITS_PER_SEM + 1e-6) {
+          const plan = computeMoveLaterPlan(['ENG 103'], 2, undefined, new Set(['ENG 102']));
+          applyMovePlan(plan);
+        } else {
+          delete customSemOf['ENG 103'];
+        }
+      }
       const pruned = pruneInvalidCompletions();
       savePlan();
       recomputeEffectiveSemesters();
@@ -3379,6 +3638,10 @@ if (payloadEl) {
   searchInput.addEventListener('input', () => {
     searchQuery = searchInput.value.trim().toLowerCase();
     renderMap();
+    if (searchQuery && viewMode === 'full') {
+      const anyMatch = [...nodeById.values()].some((n) => !isNodeHidden(n) && matchesSearch(n));
+      if (!anyMatch) showToast(`No matching courses for "${searchInput.value.trim()}"`, 'neutral');
+    }
   });
 
   filterChips.forEach((chip) => {
@@ -3499,13 +3762,15 @@ if (payloadEl) {
     viewMode = 'full';
     forceListView = false;
     renderMap();
+    drawArrows();
     window.print();
   });
 
-  // Export PNG (100% client-side Canvas 2D, CSP-safe)
+  // Export PNG (100% client-side Canvas 2D, CSP-safe, includes all dynamic semesters 1..maxSem)
   document.getElementById('exportPngBtn')?.addEventListener('click', () => {
     recomputeEffectiveSemesters();
     const cols = 4;
+    const rows = Math.ceil(maxSem / cols);
     const colW = 300;
     const pad = 28;
     const rowGap = 16;
@@ -3513,15 +3778,17 @@ if (payloadEl) {
     const crDone = earnedCredits();
 
     const rowHeights: number[] = [];
-    for (let r = 0; r < 3; r++) {
+    for (let r = 0; r < rows; r++) {
       let maxItems = 1;
       for (let c = 0; c < cols; c++) {
-        maxItems = Math.max(maxItems, (nodesBySem.get(r * 4 + c + 1) || []).length);
+        const sem = r * cols + c + 1;
+        if (sem > maxSem) continue;
+        maxItems = Math.max(maxItems, (nodesBySem.get(sem) || []).length);
       }
       rowHeights.push(44 + maxItems * (boxH + 8) + 12);
     }
     const width = pad * 2 + cols * colW + (cols - 1) * 18;
-    const height = 100 + rowHeights.reduce((a, b) => a + b, 0) + rowGap * 2 + pad;
+    const height = 100 + rowHeights.reduce((a, b) => a + b, 0) + rowGap * Math.max(0, rows - 1) + pad;
 
     const canvas = document.createElement('canvas');
     canvas.width = width;
@@ -3541,9 +3808,10 @@ if (payloadEl) {
     ctx.fillText(`Completed: ${crDone} / 130 cr  ·  nsueee.com`, pad, 74);
 
     let y = 96;
-    for (let r = 0; r < 3; r++) {
+    for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        const sem = r * 4 + c + 1;
+        const sem = r * cols + c + 1;
+        if (sem > maxSem) continue;
         const x = pad + c * (colW + 18);
         const nodes = nodesBySem.get(sem) || [];
         const semCr = semCredits(sem);
@@ -3592,6 +3860,9 @@ if (payloadEl) {
     link.href = canvas.toDataURL('image/png');
     link.click();
   });
+
+  // Apply existing saved custom semesters BEFORE restoring any legacy semester-0 entries
+  recomputeEffectiveSemesters();
 
   // Restore any courses previously saved at semester 0 (never lose required courses)
   const restoredOnLoad: string[] = [];
