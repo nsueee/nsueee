@@ -47,7 +47,7 @@ document.addEventListener('click', (e) => {
 });
 
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 780 && mobileMenu && !mobileMenu.hidden) {
+  if (window.innerWidth > 900 && mobileMenu && !mobileMenu.hidden) {
     setMobileMenu(false);
   }
 });

@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import grading from '../data/grading-policy.json';
+---
+<BaseLayout
+  title="CGPA & Retake Calculator — NSUEEE"
+  description="In-memory NSU CGPA, semester GPA, retake improvement, target CGPA, and numeric marks-to-grade calculator. Nothing is saved or uploaded."
+  currentPath="/calculator"
+>
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <h1>CGPA &amp; Retake Calculator</h1>
+        <p>Estimate your semester GPA, overall CGPA, best-grade retakes, and target GPA. Everything runs privately in memory — nothing is saved or uploaded.</p>
+      </div>
+    </div>
+
+    <div class="calc-layout">
+      <div style="display:grid; gap:1rem;">
+        <div class="card">
+          <h2 style="font-size:1.15rem; margin-bottom:0.85rem;">Academic Record</h2>
+          <div class="record-grid">
+            <label class="field">
+              <span class="field-label">Degree credits</span>
+              <input id="cgTot" class="input" type="number" inputmode="decimal" min="0" step="any" placeholder="130" />
+            </label>
+            <label class="field">
+              <span class="field-label">Credits passed</span>
+              <input id="cgPass" class="input" type="number" inputmode="decimal" min="0" step="any" placeholder="0" />
+            </label>
+            <label class="field">
+              <span class="field-label">Current CGPA</span>
+              <input id="cgCur" class="input" type="number" inputmode="decimal" min="0" max="4" step="any" placeholder="0.00" />
+            </label>
+            <label class="field">
+              <span class="field-label">Target CGPA</span>
+              <input id="cgTgt" class="input" type="number" inputmode="decimal" min="0" max="4" step="any" placeholder="Optional" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1.15rem; margin-bottom:0.75rem;">Current Semester Courses</h2>
+          <div id="cgCourseList"></div>
+          <p id="cgCourseEmpty" style="font-size:0.86rem; color:var(--text-muted);" hidden>No current courses added yet.</p>
+          <button id="cgAddCourse" class="btn btn-sm" style="width:100%; margin-top:0.75rem;" type="button">+ Add course</button>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1.15rem; margin-bottom:0.35rem;">Retakes (B or lower · best grade counts)</h2>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin:0 0 0.75rem;">Up to 3 retakes allowed normally; 4th requires Vice-Chancellor approval. For an <strong>F</strong> retake, enter <em>Credits passed</em> and <em>Current CGPA</em> from your passed courses.</p>
+          <div id="cgRetakeList"></div>
+          <p id="cgRetakeEmpty" style="font-size:0.86rem; color:var(--text-muted);">No retakes added.</p>
+          <button id="cgAddRetake" class="btn btn-sm" style="width:100%; margin-top:0.75rem;" type="button">+ Add retake</button>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1.15rem; margin-bottom:0.5rem;">Marks to Letter Grade Checker</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+            <label for="marksInput" class="visually-hidden">Numeric marks out of 100</label>
+            <input id="marksInput" class="input" style="max-width:160px;" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 85" />
+            <span id="marksResult" class="badge badge-accent" style="font-size:0.88rem;">Enter 0–100 marks</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="calc-side">
+        <div class="card">
+          <span class="eyebrow">Live Results · Nothing Stored</span>
+          <div style="margin:0.5rem 0 1rem;">
+            <div class="field-label">Semester GPA</div>
+            <div id="resSemGpa" class="metric-mid">0.00</div>
+            <div id="resSemCr" class="field-label num">0 credits</div>
+          </div>
+          <div style="margin:0.5rem 0 1rem;">
+            <div class="field-label">Overall CGPA</div>
+            <div id="resCgpa" class="metric-big">0.00</div>
+            <div id="resTotCr" class="field-label num">0 credits</div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.75rem;">
+            <span id="resStanding" class="badge"></span>
+            <label style="font-size:0.78rem; color:var(--text-muted); display:inline-flex; align-items:center; gap:0.35rem; cursor:pointer;">
+              <input id="toggleStanding" type="checkbox" checked />
+              Standing warning
+            </label>
+          </div>
+          <div id="resMaxRow" class="kv-line" hidden><span>Best possible CGPA</span><strong id="resMax">0.00</strong></div>
+          <div id="resNeedRow" class="kv-line" hidden><span id="resNeedLbl">Needed avg GPA</span><strong id="resNeed"></strong></div>
+          <p id="resErr" class="warn-box" style="margin-top:0.75rem; background:var(--danger-soft); border-color:var(--danger);" role="alert" hidden></p>
+          <button id="cgReset" class="btn btn-primary" style="width:100%; margin-top:0.9rem;" type="button">Reset Calculator</button>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1rem; margin-bottom:0.5rem;">NSU Grading Scale</h3>
+          <table class="scale-table" id="gradeScaleTbl">
+            <thead><tr><th>Score</th><th>Grade</th><th>Points</th></tr></thead>
+            <tbody>
+              {grading.scale.map((row) => (
+                <tr data-min={row.minScore}>
+                  <td>{row.range}</td>
+                  <td>{row.grade}</td>
+                  <td style="font-family:var(--font-mono);">{row.points.toFixed(1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    import '../scripts/cgpa-calc.ts';
+  </script>
+</BaseLayout>

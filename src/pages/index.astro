@@ -34,10 +34,9 @@ const searchIndex = courses.map((c) => ({
 >
   <section class="hero hero-left">
     <div class="container">
-      <p class="eyebrow hero-label">NSU · BS in EEE</p>
       <h1>NSU EEE without the confusion</h1>
       <p class="lead">
-        See which courses unlock what, track what you've finished, and check your CGPA. No login needed.
+        Plan courses, track progress, check CGPA.
       </p>
 
       <div class="hero-search">
@@ -77,7 +76,7 @@ const searchIndex = courses.map((c) => ({
         </p>
       </a>
 
-      <a href="/courses#calculator" class="card feature-sub" style="text-decoration: none;">
+      <a href="/calculator" class="card feature-sub" style="text-decoration: none;">
         <h2>CGPA calculator</h2>
         <p>
           Work out your GPA, see how a retake would change it, and find what you need to reach your target.
@@ -186,6 +185,20 @@ const searchIndex = courses.map((c) => ({
         }
       }
       box.hidden = false;
+    });
+
+    input?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && input.value.trim()) {
+        e.preventDefault();
+        const q = input.value.trim();
+        const ql = q.toLowerCase();
+        const hit = rows.find((r) =>
+          r.code.toLowerCase().includes(ql) ||
+          r.title.toLowerCase().includes(ql) ||
+          r.aliases.some((a) => a.toLowerCase().includes(ql))
+        );
+        window.location.href = `/courses?q=${encodeURIComponent(hit ? hit.code : q)}`;
+      }
     });
 
     document.addEventListener('keydown', (e) => {

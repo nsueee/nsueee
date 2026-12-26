@@ -1,61 +1,51 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import courses from '../data/courses.json';
-import grading from '../data/grading-policy.json';
 import siteConfig from '../data/site-config.json';
 
 const payload = {
   courses,
-  reportOutdatedUrl: siteConfig.forms.reportOutdatedUrl || '',
-  grading
+  reportOutdatedUrl: siteConfig.forms.reportOutdatedUrl || ''
 };
 ---
 <BaseLayout
-  title="BS-EEE Course Map & CGPA Calculator — NSUEEE"
-  description="Interactive 12-semester NSU BS-EEE prerequisite flowchart, completion tracker, elective trail browser, drop-impact checker, roadmap exporter, and CGPA/retake calculator."
+  title="BS-EEE Course Map — NSUEEE"
+  description="Interactive 12-semester NSU BS-EEE prerequisite flowchart, completion tracker, elective trail browser, drop-impact checker, and roadmap exporter."
   currentPath="/courses"
+  wide={true}
 >
-  <div class="container">
-    <div class="page-head">
-      <div>
-        <p class="eyebrow">Feature 01 · 130-Credit Curriculum</p>
-        <h1>BS-EEE Course Map &amp; CGPA Planner</h1>
-        <p>Click any course for details, or <strong>double-click</strong> to mark it completed. Plan any semester (max 14 cr) with automatic prerequisite checks — progress saves only in your browser.</p>
-      </div>
-      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-        <button id="exportPdfBtn" class="btn btn-sm" type="button">Print / PDF</button>
-        <button id="exportPngBtn" class="btn btn-primary btn-sm" type="button">Export PNG</button>
-      </div>
-    </div>
-
-    <div class="tabs no-print" role="tablist" aria-label="Course hub sections">
-      <button id="tabMap" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-map">Prerequisite Map</button>
-      <button id="tabCalc" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-calc">CGPA &amp; Retake Calculator</button>
-    </div>
-
-    <!-- PANEL 1: COURSE MAP -->
-    <section id="panel-map" role="tabpanel" aria-labelledby="tabMap">
+  <div class="container container-wide courses-page">
+    <section id="panel-map">
       <div class="map-toolbar">
-        <!-- Row 1: Minimal Primary Bar -->
+        <!-- Row 1: Heading + Clean Primary Controls -->
         <div class="toolbar-primary">
+          <h1 class="courses-title">BS-EEE Course Map</h1>
           <div class="mode-switch" role="group" aria-label="Map viewing mode">
             <button id="modeFullBtn" class="mode-btn is-active" type="button" aria-pressed="true">Full Tree</button>
             <button id="modeStepBtn" class="mode-btn" type="button" aria-pressed="false">Step-by-Step</button>
           </div>
-          <div class="search-wrap">
+          <div class="search-wrap search-compact">
             <label for="courseSearch" class="visually-hidden">Search courses</label>
-            <input id="courseSearch" class="input" type="search" placeholder="Search course (e.g., EEE 141, ETE 141)..." />
+            <input id="courseSearch" class="input input-compact" type="search" placeholder="Search (e.g., EEE 141)..." />
           </div>
-          <button id="waiveEng102QuickBtn" class="waiver-cta" type="button" aria-pressed="false" title="Admission-test waiver: hides ENG 102 and places ENG 103 in Semester 1">
+          <button id="waiveEng102QuickBtn" class="waiver-cta waiver-compact" type="button" aria-pressed="false" title="Admission-test waiver: hides ENG 102 and places ENG 103 in Semester 1">
             ENG 102 Waived?
           </button>
           <button id="semPlanToggleBtn" class="btn btn-primary btn-sm" type="button" aria-expanded="false" aria-controls="semPlanPanel">Plan Semesters</button>
           <button id="resetProgressBtn" class="btn btn-sm" type="button">Clear Done</button>
           <button id="semPlanResetBtn" class="btn btn-sm" type="button">Reset Plan</button>
+          <div class="export-menu-wrap no-print">
+            <button id="exportMenuBtn" class="btn btn-sm" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="exportMenu">Export ▾</button>
+            <div id="exportMenu" class="export-menu" role="menu" aria-label="Export options" hidden>
+              <button id="exportPdfBtn" class="ctx-menu-item" type="button" role="menuitem">Print / PDF</button>
+              <button id="exportPngBtn" class="ctx-menu-item" type="button" role="menuitem">Export PNG</button>
+            </div>
+          </div>
+          <button id="undoPlanBtn" class="btn btn-sm" type="button" hidden>Undo</button>
           <button id="moreToolsBtn" class="btn btn-sm" type="button" aria-expanded="false" aria-controls="moreToolsPanel">More ▾</button>
         </div>
 
-        <!-- Collapsible Extras Drawer (Filters, Actions, Zoom) -->
+        <!-- Collapsible Extras Drawer (Filters, Actions, Export, Zoom) -->
         <div id="moreToolsPanel" class="more-tools-panel card no-print" hidden>
           <div class="more-tools-row">
             <span class="step-starter-label">Filter</span>
@@ -75,37 +65,40 @@ const payload = {
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
               <button id="semPlanMarkDoneBtn" class="btn btn-sm" type="button">Mark Sem 1 Done</button>
               <button id="viewToggleBtn" class="btn btn-sm" type="button">List View</button>
+              <label class="waiver-toggle" style="padding:0.32rem 0.65rem; font-size:0.78rem;" for="showAllLinesChk">
+                <input id="showAllLinesChk" type="checkbox" />
+                <span>Show all lines</span>
+              </label>
             </div>
             <div id="zoomControls" style="display:inline-flex; align-items:center; gap:0.4rem;">
               <label for="zoomRange" style="font-size:0.78rem; color:var(--text-muted);">Zoom</label>
               <input id="zoomRange" type="range" min="0.45" max="1.2" step="0.05" value="1" />
-              <button id="fitZoomBtn" class="btn btn-sm" type="button" title="Fit all 12 semesters on screen">Fit</button>
+              <button id="fitZoomBtn" class="btn btn-sm" type="button" title="Fit all semesters on screen">Fit</button>
               <button id="resetZoomBtn" class="btn btn-sm" type="button" title="Reset zoom to 100%">100%</button>
             </div>
           </div>
           <div class="legend-row" style="padding-top:0.35rem; border-top:1px solid var(--border);">
-            <span><i class="dot dot-done"></i>Completed</span>
-            <span><i class="dot dot-elig"></i>Eligible Next</span>
+            <span><i class="dot dot-done"></i>Completed (✓)</span>
+            <span><i class="dot dot-elig"></i>Available</span>
             <span><i class="dot dot-lock"></i>Locked</span>
-            <span><i class="dot dot-grp"></i>Choice Group</span>
+            <span><i class="dot dot-grp"></i>Choice</span>
             <span><i class="line-key line-up"></i>Requires</span>
-            <span><i class="line-key line-done"></i>Done path</span>
-            <span><i class="line-key line-down"></i>Unlocks next</span>
-            <span>Double-click: toggle done · Drag: move sem</span>
+            <span><i class="line-key line-down"></i>Unlocks</span>
+            <span>Double-click: done · Right-click/hold: move or replace</span>
           </div>
         </div>
 
-        <!-- Hidden summary hooks kept for dynamic updates -->
-        <div class="progress-summary">
-          <strong id="progressText" class="num" style="color:var(--text-strong); font-family:var(--font-mono);">0 / 130 cr completed</strong>
+        <!-- Row 2: Clean Progress Bar + Milestones + Quick Fit -->
+        <div class="progress-summary progress-compact">
+          <strong id="progressText" class="num" style="color:var(--text-strong); font-family:var(--font-mono); white-space:nowrap;">0 / 130 cr completed</strong>
           <div class="progress-bar" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
           <span id="milestoneBadges" class="chip-row"></span>
-          <span id="semPlanCustomTag" class="badge badge-ok" hidden>Custom Plan</span>
-          <button id="quickFitBtn" class="btn btn-sm no-print" type="button" title="Fit all 12 semesters on screen">Fit</button>
+          <span id="semPlanCustomTag" class="badge badge-ok" hidden>Custom</span>
+          <button id="quickFitBtn" class="btn btn-sm no-print" type="button" title="Fit all semesters on screen">Fit</button>
         </div>
       </div>
 
-      <!-- Collapsible Open-Credit Semester Planner (All Semesters 1-12, Max 14 cr) -->
+      <!-- Collapsible Open-Credit Semester Planner (All Semesters, Max 14 cr) -->
       <section id="semPlanPanel" class="sem1-bar card no-print" aria-label="Open-credit semester planner" hidden>
         <div class="sem1-summary">
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
@@ -119,10 +112,10 @@ const payload = {
         </div>
 
         <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
-          Pick any semester (<strong>Sem 1–12</strong>) to add, remove, or move courses freely up to <strong>14 credits per semester</strong>. Prerequisites and credit milestones update automatically.
+          Pick any semester to add, move, or push courses to a later semester (max <strong>14 credits/sem</strong>). No required course ever disappears; prerequisites and credit milestones update automatically.
         </p>
 
-        <!-- Semester Selector Pills (1..12) -->
+        <!-- Semester Selector Pills (1..N) -->
         <div id="semPickerRow" class="sem-picker-row" role="tablist" aria-label="Choose semester to edit"></div>
 
         <div class="sem1-meter-wrap">
@@ -137,7 +130,7 @@ const payload = {
 
         <div class="sem1-cols">
           <div>
-            <div id="semPlanChosenLabel" class="step-starter-label" style="margin-bottom:0.45rem;">Recommended Courses in Semester 1 (click × to remove)</div>
+            <div id="semPlanChosenLabel" class="step-starter-label" style="margin-bottom:0.45rem;">Courses in Semester 1 (click → to move later)</div>
             <div id="semPlanChosenGrid" class="sem1-grid"></div>
           </div>
           <div>
@@ -151,7 +144,7 @@ const payload = {
         </div>
 
         <div id="unscheduledBar" class="unscheduled-bar" hidden>
-          <span class="step-starter-label">Removed / Take Later:</span>
+          <span class="step-starter-label">Restored / Take Later:</span>
           <div id="unscheduledChips" class="chip-row"></div>
         </div>
 
@@ -183,131 +176,41 @@ const payload = {
         <p id="stepHint" class="step-hint" hidden>Tip: Click any course card to make it your focus and trace its next step, or click <strong>Details</strong> to view prerequisites, completion toggle, and warnings.</p>
       </div>
 
-      <!-- Desktop Horizontal Flowchart -->
-      <div id="flowchartShell" class="flowchart-shell">
-        <div id="flowchartStage" class="flowchart-stage">
-          <svg id="flowSvg" class="flow-svg" aria-hidden="true"></svg>
+      <!-- Desktop Horizontal Flowchart with scroll-edge fade cues -->
+      <div class="flowchart-outer">
+        <div id="flowchartShell" class="flowchart-shell">
+          <div id="flowchartStage" class="flowchart-stage">
+            <svg id="flowSvg" class="flow-svg" aria-hidden="true"></svg>
+          </div>
         </div>
+        <div id="scrollCueLeft" class="scroll-cue is-left" aria-hidden="true" hidden></div>
+        <div id="scrollCueRight" class="scroll-cue is-right" aria-hidden="true" hidden>›</div>
       </div>
 
       <!-- Mobile / Toggle Collapsible List View -->
       <div id="semesterAccordion" class="semester-accordion" hidden></div>
 
       <!-- Electives by Trail -->
-      <section style="margin-top:2rem;">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-bottom:0.85rem;">
-          <h2 style="font-size:1.3rem;">EEE Major Elective Trails (ELECT1–ELECT3)</h2>
-          <span style="font-size:0.86rem; color:var(--text-muted);">Choose min. 2 courses from one trail + 1 from any other trail (verify offerings in RDS).</span>
+      <section class="electives-section">
+        <div class="electives-head">
+          <h2 style="font-size:1.2rem;">EEE Major Elective Trails (ELECT1–ELECT3)</h2>
+          <span class="electives-rule">Choose min. 2 courses from one trail + 1 from any other trail (verify offerings in RDS).</span>
         </div>
-        <div id="trailsGrid" class="grid-2"></div>
+        <div id="trailsGrid" class="trails-grid"></div>
       </section>
 
       <!-- Unverified / Standalone Reference Codes -->
-      <section style="margin-top:1.75rem;" class="no-print">
-        <details class="card">
-          <summary style="cursor:pointer; font-weight:700; color:var(--text-strong);">Unverified &amp; Cross-Referenced Entries (not mapped to a fixed semester)</summary>
-          <p style="font-size:0.86rem; color:var(--text-muted); margin:0.5rem 0 0.85rem;">
-            Entries whose semester placement is marked <code>UNVERIFIED</code> in <code>courses.json</code> or referenced by prerequisites only. Note: Semesters 1–12 sum to <strong>127.0 credits</strong> counting each choice group once — confirm whether an additional 3-credit GED/course completes 130 credits with advising.
-          </p>
-          <div id="unverifiedList" class="grid-3"></div>
+      <section class="unverified-section no-print">
+        <details class="unverified-bar">
+          <summary>Unverified &amp; Cross-Referenced Entries (not mapped to a fixed semester)</summary>
+          <div class="unverified-bar-body">
+            <p class="unverified-note">
+              Entries whose semester placement is marked <code>UNVERIFIED</code> in <code>courses.json</code> or referenced by prerequisites only. Note: Semesters 1–12 sum to <strong>127.0 credits</strong> counting each choice group once — confirm whether an additional 3-credit GED/course completes 130 credits with advising.
+            </p>
+            <div id="unverifiedList" class="grid-3"></div>
+          </div>
         </details>
       </section>
-    </section>
-
-    <!-- PANEL 2: CGPA & RETAKE CALCULATOR -->
-    <section id="panel-calc" role="tabpanel" aria-labelledby="tabCalc" hidden>
-      <div class="calc-layout">
-        <div style="display:grid; gap:1rem;">
-          <div class="card">
-            <h2 style="font-size:1.15rem; margin-bottom:0.85rem;">Academic Record</h2>
-            <div class="record-grid">
-              <label class="field">
-                <span class="field-label">Degree credits</span>
-                <input id="cgTot" class="input" type="number" inputmode="decimal" min="0" step="any" placeholder="130" />
-              </label>
-              <label class="field">
-                <span class="field-label">Credits passed</span>
-                <input id="cgPass" class="input" type="number" inputmode="decimal" min="0" step="any" placeholder="0" />
-              </label>
-              <label class="field">
-                <span class="field-label">Current CGPA</span>
-                <input id="cgCur" class="input" type="number" inputmode="decimal" min="0" max="4" step="any" placeholder="0.00" />
-              </label>
-              <label class="field">
-                <span class="field-label">Target CGPA</span>
-                <input id="cgTgt" class="input" type="number" inputmode="decimal" min="0" max="4" step="any" placeholder="Optional" />
-              </label>
-            </div>
-          </div>
-
-          <div class="card">
-            <h2 style="font-size:1.15rem; margin-bottom:0.75rem;">Current Semester Courses</h2>
-            <div id="cgCourseList"></div>
-            <p id="cgCourseEmpty" style="font-size:0.86rem; color:var(--text-muted);" hidden>No current courses added yet.</p>
-            <button id="cgAddCourse" class="btn btn-sm" style="width:100%; margin-top:0.75rem;" type="button">+ Add course</button>
-          </div>
-
-          <div class="card">
-            <h2 style="font-size:1.15rem; margin-bottom:0.35rem;">Retakes (B or lower · best grade counts)</h2>
-            <p style="font-size:0.82rem; color:var(--text-muted); margin:0 0 0.75rem;">Up to 3 retakes allowed normally; 4th requires Vice-Chancellor approval.</p>
-            <div id="cgRetakeList"></div>
-            <p id="cgRetakeEmpty" style="font-size:0.86rem; color:var(--text-muted);">No retakes added.</p>
-            <button id="cgAddRetake" class="btn btn-sm" style="width:100%; margin-top:0.75rem;" type="button">+ Add retake</button>
-          </div>
-
-          <div class="card">
-            <h2 style="font-size:1.15rem; margin-bottom:0.5rem;">Marks to Letter Grade Checker</h2>
-            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
-              <label for="marksInput" class="visually-hidden">Numeric marks out of 100</label>
-              <input id="marksInput" class="input" style="max-width:160px;" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 85" />
-              <span id="marksResult" class="badge badge-accent" style="font-size:0.88rem;">Enter 0–100 marks</span>
-            </div>
-          </div>
-        </div>
-
-        <aside class="calc-side">
-          <div class="card">
-            <span class="eyebrow">Live Results · Nothing Stored</span>
-            <div style="margin:0.5rem 0 1rem;">
-              <div class="field-label">Semester GPA</div>
-              <div id="resSemGpa" class="metric-mid">0.00</div>
-              <div id="resSemCr" class="field-label num">0 credits</div>
-            </div>
-            <div style="margin:0.5rem 0 1rem;">
-              <div class="field-label">Overall CGPA</div>
-              <div id="resCgpa" class="metric-big">0.00</div>
-              <div id="resTotCr" class="field-label num">0 credits</div>
-            </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.75rem;">
-              <span id="resStanding" class="badge"></span>
-              <label style="font-size:0.78rem; color:var(--text-muted); display:inline-flex; align-items:center; gap:0.35rem; cursor:pointer;">
-                <input id="toggleStanding" type="checkbox" checked />
-                Standing warning
-              </label>
-            </div>
-            <div id="resMaxRow" class="kv-line" hidden><span>Best possible CGPA</span><strong id="resMax">0.00</strong></div>
-            <div id="resNeedRow" class="kv-line" hidden><span id="resNeedLbl">Needed avg GPA</span><strong id="resNeed"></strong></div>
-            <p id="resErr" class="warn-box" style="margin-top:0.75rem; background:var(--danger-soft); border-color:var(--danger);" role="alert" hidden></p>
-            <button id="cgReset" class="btn btn-primary" style="width:100%; margin-top:0.9rem;" type="button">Reset Calculator</button>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size:1rem; margin-bottom:0.5rem;">NSU Grading Scale</h3>
-            <table class="scale-table" id="gradeScaleTbl">
-              <thead><tr><th>Score</th><th>Grade</th><th>Points</th></tr></thead>
-              <tbody>
-                {grading.scale.map((row) => (
-                  <tr data-min={row.minScore}>
-                    <td>{row.range}</td>
-                    <td>{row.grade}</td>
-                    <td style="font-family:var(--font-mono);">{row.points.toFixed(1)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </aside>
-      </div>
     </section>
   </div>
 
@@ -325,12 +228,61 @@ const payload = {
     </div>
   </div>
 
+  <!-- Custom Course Context Menu (right-click / long-press) -->
+  <div id="courseCtxMenu" class="ctx-menu no-print" role="menu" aria-label="Course actions" hidden>
+    <div id="ctxMenuHeader" class="ctx-menu-head"></div>
+    <button id="ctxReplaceBtn" class="ctx-menu-item" type="button" role="menuitem">Replace course</button>
+    <button id="ctxRemoveBtn" class="ctx-menu-item" type="button" role="menuitem">Move to next semester</button>
+  </div>
+
+  <!-- Move to Next Semester Confirmation Modal -->
+  <div id="removeModal" class="modal-backdrop no-print" hidden role="dialog" aria-modal="true" aria-labelledby="removeModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="removeModalTitle" style="font-size:1.12rem;">Move to next semester?</h2>
+        <button id="removeModalClose" class="btn btn-sm" type="button" aria-label="Cancel">Close</button>
+      </div>
+      <div id="removeModalBody" class="modal-body"></div>
+      <div class="modal-foot">
+        <button id="removeModalCancel" class="btn btn-sm" type="button">Cancel</button>
+        <button id="removeModalConfirm" class="btn btn-primary btn-sm" type="button">Move Courses</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Replace Course Modal -->
+  <div id="replaceModal" class="modal-backdrop no-print" hidden role="dialog" aria-modal="true" aria-labelledby="replaceModalTitle">
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-head">
+        <div>
+          <span id="replaceModalEyebrow" class="eyebrow" style="margin-bottom:0.15rem;"></span>
+          <h2 id="replaceModalTitle" style="font-size:1.12rem;">Replace course</h2>
+        </div>
+        <button id="replaceModalClose" class="btn btn-sm" type="button" aria-label="Close replace dialog">Close</button>
+      </div>
+      <div class="modal-body">
+        <p id="replaceModalMeta" class="replace-meta"></p>
+        <label for="replaceSearchInput" class="visually-hidden">Search eligible replacement courses</label>
+        <input id="replaceSearchInput" class="input" type="search" placeholder="Search eligible courses (code or title)..." autocomplete="off" />
+        <div id="replaceWarnBox" class="impact-box" hidden></div>
+        <div id="replaceList" class="replace-list"></div>
+        <p id="replaceCountNote" class="replace-note"></p>
+      </div>
+      <div id="replaceWarnFoot" class="modal-foot" hidden>
+        <button id="replaceWarnCancel" class="btn btn-sm" type="button">Back</button>
+        <button id="replaceWarnConfirm" class="btn btn-primary btn-sm" type="button">Replace Anyway</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating action toast -->
-  <div id="mapToast" class="map-toast" role="status" aria-live="polite" hidden></div>
+  <div id="mapToast" class="map-toast" role="status" aria-live="polite" hidden>
+    <span id="mapToastMsg"></span>
+    <button id="mapToastUndoBtn" class="toast-undo-btn" type="button" hidden>Undo</button>
+  </div>
 
   <script id="coursesPayload" type="application/json" set:html={JSON.stringify(payload).replace(/</g, '\\u003c')}></script>
   <script>
     import '../scripts/course-map.ts';
-    import '../scripts/cgpa-calc.ts';
   </script>
 </BaseLayout>

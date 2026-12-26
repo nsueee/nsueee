@@ -7,16 +7,19 @@ interface Props {
   title: string;
   description: string;
   currentPath?: string;
+  wide?: boolean;
 }
 
-const { title, description, currentPath = '/' } = Astro.props;
+const { title, description, currentPath = '/', wide = false } = Astro.props;
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? `https://${siteConfig.domain}`;
 const canonical = new URL(Astro.url.pathname, siteOrigin).toString();
 const ogImage = `${siteOrigin}/brand/og-card.png`;
+const containerClass = wide ? 'container container-wide' : 'container';
 
 const nav = [
   { href: '/', label: 'Home' },
   { href: '/courses', label: 'Course Map' },
+  { href: '/calculator', label: 'CGPA & Retake Calculator' },
   { href: '/events', label: 'Events' },
   { href: '/notices', label: 'Notices & Rules' }
 ];
@@ -47,11 +50,11 @@ const active = norm(currentPath);
     <meta name="twitter:image" content={ogImage} />
     <script is:inline src="/theme-init.js"></script>
   </head>
-  <body>
+  <body class={wide ? 'is-wide-page' : undefined}>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <header class="site-header">
-      <div class="container nav-row">
+      <div class={`${containerClass} nav-row`}>
         <a href="/" class="brand-link" aria-label="NSUEEE Home">
           <img src="/brand/logo-full-light.webp" alt="NSUEEE" class="brand-lockup logo-light" width="132" height="32" />
           <img src="/brand/logo-full-dark.webp" alt="NSUEEE" class="brand-lockup logo-dark" width="132" height="32" />
@@ -89,7 +92,7 @@ const active = norm(currentPath);
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-row">
+      <div class={`${containerClass} footer-row`}>
         <div class="footer-meta">
           <div>
             <strong class="footer-brand">NSUEEE</strong> · For the NSUers by an NSUEr.
@@ -100,7 +103,7 @@ const active = norm(currentPath);
         </div>
         <div class="footer-links">
           <a href="/courses">Course Map</a>
-          <a href="/courses#calculator">CGPA Calculator</a>
+          <a href="/calculator">CGPA Calculator</a>
           <a href="/events">Events</a>
           <a href="/notices">Notices &amp; Rules</a>
           {siteConfig.forms.reportOutdatedUrl && (
