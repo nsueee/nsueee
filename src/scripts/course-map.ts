@@ -62,11 +62,13 @@ if (payloadEl) {
   }
   const canon = (code: string) => aliasToCode.get(code) || code;
 
-  // Completion & admission-test waiver state (browser-only localStorage)
+  // Completion & admission-test waiver state (browser-only localStorage; migrates renamed aliases like CEE 110 -> EEE 154)
   let completed = new Set<string>();
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    if (Array.isArray(saved)) completed = new Set(saved.filter((x) => typeof x === 'string'));
+    if (Array.isArray(saved)) {
+      completed = new Set(saved.filter((x): x is string => typeof x === 'string').map((x) => canon(x)));
+    }
   } catch { /* ignore */ }
 
   let eng102Waived = false;
@@ -180,7 +182,8 @@ if (payloadEl) {
   try {
     const rawV2 = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || 'null');
     if (rawV2 && typeof rawV2 === 'object' && !Array.isArray(rawV2)) {
-      for (const [id, sem] of Object.entries(rawV2)) {
+      for (const [rawId, sem] of Object.entries(rawV2)) {
+        const id = canon(rawId);
         if (!nodeById.has(id) || typeof sem !== 'number' || !Number.isInteger(sem)) continue;
         if (sem === 0) {
           pendingRestoreIds.push(id);
@@ -3757,8 +3760,41 @@ if (payloadEl) {
   });
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
+  // Combined Export dropdown (Print / PDF + Export PNG)
+  const exportMenuBtn = document.getElementById('exportMenuBtn') as HTMLButtonElement | null;
+  const exportMenu = document.getElementById('exportMenu');
+  function setExportMenuOpen(open: boolean) {
+    if (!exportMenu || !exportMenuBtn) return;
+    exportMenu.hidden = !open;
+    exportMenuBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      exportMenu.classList.remove('is-align-right');
+      const rect = exportMenu.getBoundingClientRect();
+      if (rect.right > window.innerWidth - 8) {
+        exportMenu.classList.add('is-align-right');
+      }
+    }
+  }
+  exportMenuBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setExportMenuOpen(Boolean(exportMenu?.hidden));
+  });
+  document.addEventListener('click', (e) => {
+    if (!exportMenu || exportMenu.hidden) return;
+    if (!exportMenu.contains(e.target as Node) && e.target !== exportMenuBtn) {
+      setExportMenuOpen(false);
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && exportMenu && !exportMenu.hidden) {
+      setExportMenuOpen(false);
+      exportMenuBtn?.focus();
+    }
+  });
+
   // Export PDF
   document.getElementById('exportPdfBtn')?.addEventListener('click', () => {
+    setExportMenuOpen(false);
     viewMode = 'full';
     forceListView = false;
     renderMap();
@@ -3768,6 +3804,7 @@ if (payloadEl) {
 
   // Export PNG (100% client-side Canvas 2D, CSP-safe, includes all dynamic semesters 1..maxSem)
   document.getElementById('exportPngBtn')?.addEventListener('click', () => {
+    setExportMenuOpen(false);
     recomputeEffectiveSemesters();
     const cols = 4;
     const rows = Math.ceil(maxSem / cols);

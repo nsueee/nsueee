@@ -499,8 +499,8 @@
     "aliases": []
   },
   {
-    "code": "CEE 110",
-    "title": "Engineering Drawing (EEE 154)",
+    "code": "EEE 154",
+    "title": "Engineering Drawing (CEE 110)",
     "credits": 1,
     "lab": "UNVERIFIED",
     "semester": 1,
@@ -515,7 +515,7 @@
     "choiceGroup": null,
     "pdfWebDiscrepancy": "PDF pp. 1–3 list as 'EEE154 (CEE110)'; web Tab 3 and Tab 5 list as 'CEE 110 Engineering Drawing (EEE 154)'.",
     "aliases": [
-      "EEE 154"
+      "CEE 110"
     ]
   },
   {

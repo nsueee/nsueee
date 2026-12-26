@@ -32,6 +32,15 @@ const payload = {
             ENG 102 Waived?
           </button>
           <button id="semPlanToggleBtn" class="btn btn-primary btn-sm" type="button" aria-expanded="false" aria-controls="semPlanPanel">Plan Semesters</button>
+          <button id="resetProgressBtn" class="btn btn-sm" type="button">Clear Done</button>
+          <button id="semPlanResetBtn" class="btn btn-sm" type="button">Reset Plan</button>
+          <div class="export-menu-wrap no-print">
+            <button id="exportMenuBtn" class="btn btn-sm" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="exportMenu">Export ▾</button>
+            <div id="exportMenu" class="export-menu" role="menu" aria-label="Export options" hidden>
+              <button id="exportPdfBtn" class="ctx-menu-item" type="button" role="menuitem">Print / PDF</button>
+              <button id="exportPngBtn" class="ctx-menu-item" type="button" role="menuitem">Export PNG</button>
+            </div>
+          </div>
           <button id="undoPlanBtn" class="btn btn-sm" type="button" hidden>Undo</button>
           <button id="moreToolsBtn" class="btn btn-sm" type="button" aria-expanded="false" aria-controls="moreToolsPanel">More ▾</button>
         </div>
@@ -54,10 +63,6 @@ const payload = {
           </div>
           <div class="more-tools-row" style="justify-content:space-between;">
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
-              <button id="exportPdfBtn" class="btn btn-sm" type="button">Print / PDF</button>
-              <button id="exportPngBtn" class="btn btn-primary btn-sm" type="button">Export PNG</button>
-              <button id="resetProgressBtn" class="btn btn-sm" type="button">Clear Done</button>
-              <button id="semPlanResetBtn" class="btn btn-sm" type="button">Reset Plan</button>
               <button id="semPlanMarkDoneBtn" class="btn btn-sm" type="button">Mark Sem 1 Done</button>
               <button id="viewToggleBtn" class="btn btn-sm" type="button">List View</button>
               <label class="waiver-toggle" style="padding:0.32rem 0.65rem; font-size:0.78rem;" for="showAllLinesChk">

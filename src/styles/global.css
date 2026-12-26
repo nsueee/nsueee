@@ -1410,7 +1410,29 @@ a.card:active { transform: translateY(0); }
   color: var(--toast-ok-fg);
 }
 
-/* Custom Context Menu */
+/* Custom Context Menu & Export Dropdown */
+.export-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.export-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 95;
+  min-width: 148px;
+  padding: 0.3rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  gap: 0.12rem;
+}
+.export-menu.is-align-right {
+  left: auto;
+  right: 0;
+}
 .ctx-menu {
   position: fixed;
   z-index: 220;

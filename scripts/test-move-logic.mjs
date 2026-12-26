@@ -167,7 +167,7 @@ function summarize(name, res) {
   summarize('Test 1: Move EEE 141 (Sem 1 → Sem 2)', res);
 }
 
-// Test 2: Course with no dependents (CEE 110, Sem 1 -> Sem 2)
+// Test 2: Course with no dependents (EEE 154, formerly CEE 110, Sem 1 -> Sem 2)
 {
   const g = buildGraph();
   const res = planMoveToSemester({
@@ -177,13 +177,13 @@ function summarize(name, res) {
     completedIds: new Set(),
     codeToNodeId: g.codeToNodeId,
     canonicalizeCode: g.canon,
-    selectedIds: ['CEE 110'],
+    selectedIds: ['EEE 154'],
     targetSem: 2
   });
-  assert.equal(res.simSem.get('CEE 110'), 2, 'CEE 110 must land in Sem 2');
-  assert.equal(res.moves.length, 1, 'Only CEE 110 should move (13 + 1 = 14 cr)');
-  assertInvariants('Test 2 (CEE 110 S1->S2)', g, res.simSem);
-  summarize('Test 2: Move CEE 110 (no dependents, Sem 1 → Sem 2)', res);
+  assert.equal(res.simSem.get('EEE 154'), 2, 'EEE 154 must land in Sem 2');
+  assert.equal(res.moves.length, 1, 'Only EEE 154 should move (13 + 1 = 14 cr)');
+  assertInvariants('Test 2 (EEE 154 S1->S2)', g, res.simSem);
+  summarize('Test 2: Move EEE 154 (no dependents, Sem 1 → Sem 2)', res);
 }
 
 // Test 3: Moving a lab (EEE 141L Sem 1 -> Sem 2, and CSE 115L Sem 3 -> Sem 4)
@@ -244,8 +244,8 @@ function summarize(name, res) {
   summarize('Test 4a: Protected completed courses during EEE 141 move', res);
 
   // 4b: Selected completed course (caller unmarks it before applying)
-  const completed2 = new Set(['ENG 102', 'CEE 110']);
-  const activeCompleted = new Set([...completed2].filter((id) => id !== 'CEE 110'));
+  const completed2 = new Set(['ENG 102', 'EEE 154']);
+  const activeCompleted = new Set([...completed2].filter((id) => id !== 'EEE 154'));
   const resB = planMoveToSemester({
     nodes: g.nodeList,
     currentSem: g.currentSem,
@@ -253,13 +253,13 @@ function summarize(name, res) {
     completedIds: activeCompleted,
     codeToNodeId: g.codeToNodeId,
     canonicalizeCode: g.canon,
-    selectedIds: ['CEE 110'],
+    selectedIds: ['EEE 154'],
     targetSem: 2
   });
   assert.equal(resB.simSem.get('ENG 102'), 1, 'Other completed course ENG 102 stays in Sem 1');
-  assert.equal(resB.simSem.get('CEE 110'), 2, 'Selected CEE 110 moves to Sem 2');
+  assert.equal(resB.simSem.get('EEE 154'), 2, 'Selected EEE 154 moves to Sem 2');
   assertInvariants('Test 4b (Selected completed course moved)', g, resB.simSem);
-  summarize('Test 4b: Move selected completed course CEE 110 (Sem 1 → Sem 2)', resB);
+  summarize('Test 4b: Move selected completed course EEE 154 (Sem 1 → Sem 2)', resB);
 }
 
 // Test 5: Moving a course in the last semester (EEE 499B Sem 12 -> Sem 13)
