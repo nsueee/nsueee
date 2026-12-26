@@ -258,8 +258,8 @@
   {
     "code": "BIO 103",
     "title": "Biology I",
-    "credits": 4,
-    "lab": "yes",
+    "credits": 3,
+    "lab": "no",
     "semester": 9,
     "category": "University Core",
     "prerequisites": [],
