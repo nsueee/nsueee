@@ -1,3 +1,5 @@
+import { planMoveToSemester, getLinkedIds, type MovableNode, type MoveEntry, type MovePlanResult, type SemCreditDelta } from '../utils/course-mover';
+
 interface Course {
   code: string;
   title: string;
@@ -377,203 +379,94 @@ if (payloadEl) {
     return { ok: true };
   }
 
-  // Linked theory <-> lab helper (handles all <CODE> <-> <CODE>L pairs + explicit coreqs)
-  function getLinkedLabPairIds(nodeId: string): string[] {
-    const ids = new Set<string>([nodeId]);
-    if (nodeId.endsWith('L') && nodeById.has(nodeId.slice(0, -1))) {
-      ids.add(nodeId.slice(0, -1));
-    }
-    if (nodeById.has(nodeId + 'L')) {
-      ids.add(nodeId + 'L');
-    }
-    const n = nodeById.get(nodeId);
-    if (n?.primary.corequisites?.length) {
-      for (const crq of n.primary.corequisites) {
-        const cid = codeToNodeId.get(canon(crq));
-        if (cid && nodeById.has(cid)) ids.add(cid);
+  // Build MovableNode array for the shared pure move engine (src/utils/course-mover.ts)
+  function buildMovableInputs(includeCompleted: Set<string> | null = null) {
+    const movableNodes: MovableNode[] = [];
+    const currentSem = new Map<string, number>();
+    const hiddenIds = new Set<string>();
+    const completedIds = new Set<string>();
+    const columnOrder = new Map<string, number>();
+
+    for (const [id, n] of nodeById) {
+      if (isNodeHidden(n)) hiddenIds.add(id);
+      if (includeCompleted ? includeCompleted.has(id) : isNodeCompleted(n)) {
+        completedIds.add(id);
       }
+      currentSem.set(id, n.semester);
+      movableNodes.push({
+        id,
+        baseSemester: n.baseSemester,
+        credits: n.credits,
+        labelCode: n.labelCode,
+        labelTitle: n.labelTitle,
+        categoryKey: n.categoryKey,
+        prereqs: n.prereqs,
+        creditsRequired: n.creditsRequired,
+        corequisites: n.primary.corequisites || [],
+        orderIndex: baseOrder.get(id) || 0
+      });
     }
-    return [...ids];
+
+    // Current vertical position inside each semester column (for tie-breaker: lowest in column)
+    for (let s = 1; s <= maxSem; s++) {
+      const list = nodesBySem.get(s) || [];
+      list.forEach((n, i) => columnOrder.set(n.id, i));
+    }
+
+    return { movableNodes, currentSem, hiddenIds, completedIds, columnOrder };
+  }
+
+  // Linked theory <-> lab helper (delegates to shared pure module)
+  function getLinkedLabPairIds(nodeId: string): string[] {
+    const map = new Map<string, MovableNode>();
+    for (const [id, n] of nodeById) {
+      map.set(id, {
+        id,
+        baseSemester: n.baseSemester,
+        credits: n.credits,
+        labelCode: n.labelCode,
+        labelTitle: n.labelTitle,
+        categoryKey: n.categoryKey,
+        prereqs: n.prereqs,
+        creditsRequired: n.creditsRequired,
+        corequisites: n.primary.corequisites || [],
+        orderIndex: baseOrder.get(id) || 0
+      });
+    }
+    return getLinkedIds(nodeId, map, codeToNodeId, canon);
   }
 
   function round1(v: number): number {
     return Math.round(v * 10) / 10;
   }
 
-  interface MoveEntry {
-    nodeId: string;
-    labelCode: string;
-    title: string;
-    fromSem: number;
-    toSem: number;
-    reason: 'requested' | 'linked' | 'dependent' | 'replaced-in';
-  }
-
-  interface MovePlanResult {
-    simSem: Map<string, number>;
-    moves: MoveEntry[];
-    newSems: number[];
-  }
-
-  // Pure forward planner: moves a bundle to the earliest valid semester >= minTargetSem
-  // (creating a new trailing semester if needed) and cascades all dependents forward.
+  // Shared wrapper around planMoveToSemester (used by Move to next semester, Drag-and-Drop, Replace, and Restore)
   function computeMoveLaterPlan(
     requestedIds: string[],
-    minTargetSem: number,
+    targetSem: number,
     baseSimOverride?: Map<string, number>,
-    extraFixedIds?: Set<string>
+    extraPinnedIds?: Set<string>,
+    excludeCompletedIds?: Set<string>
   ): MovePlanResult {
-    const sim = new Map<string, number>();
-    const orig = new Map<string, number>();
-    for (const n of nodeById.values()) {
-      const s = baseSimOverride ? (baseSimOverride.get(n.id) ?? n.semester) : n.semester;
-      sim.set(n.id, s);
-      orig.set(n.id, n.semester);
+    const { movableNodes, currentSem, hiddenIds, completedIds, columnOrder } = buildMovableInputs();
+    if (excludeCompletedIds) {
+      for (const id of excludeCompletedIds) completedIds.delete(id);
     }
-
-    const reqSet = new Set<string>();
-    const reasonMap = new Map<string, MoveEntry['reason']>();
-    for (const id of requestedIds) {
-      const n = nodeById.get(id);
-      if (!n || isNodeHidden(n)) continue;
-      reqSet.add(id);
-      if (!reasonMap.has(id)) reasonMap.set(id, 'requested');
-      for (const pid of getLinkedLabPairIds(id)) {
-        const pn = nodeById.get(pid);
-        if (!pn || isNodeHidden(pn) || reqSet.has(pid)) continue;
-        if (extraFixedIds?.has(pid)) continue;
-        if (pn.semester === n.semester || (orig.get(pid) ?? 0) === 0) {
-          reqSet.add(pid);
-          reasonMap.set(pid, 'linked');
-        }
-      }
-    }
-
-    const simSemCredits = (sem: number, exclude: Set<string>) => {
-      let tot = 0;
-      for (const n of nodeById.values()) {
-        if (isNodeHidden(n) || exclude.has(n.id)) continue;
-        if (sim.get(n.id) === sem) tot += n.credits;
-      }
-      return round1(tot);
-    };
-
-    const simPriorCredits = (targetSem: number, exclude: Set<string>) => {
-      let tot = 0;
-      for (const n of nodeById.values()) {
-        if (isNodeHidden(n) || exclude.has(n.id)) continue;
-        const s = sim.get(n.id) || 0;
-        if (s >= 1 && s < targetSem) tot += n.credits;
-      }
-      return round1(tot);
-    };
-
-    const prereqsMetInSim = (node: RenderNode, targetSem: number, exclude: Set<string>) => {
-      for (const grp of node.prereqs) {
-        const ok = grp.some((req) => {
-          const rkey = canon(req);
-          if (eng102Waived && rkey === 'ENG 102') return true;
-          const pid = codeToNodeId.get(rkey);
-          if (!pid) return isCourseDone(req);
-          if (exclude.has(pid)) return false;
-          const pn = nodeById.get(pid);
-          if (!pn || isNodeHidden(pn)) return true;
-          const ps = sim.get(pid) || 0;
-          return ps >= 1 && ps < targetSem;
-        });
-        if (!ok) return false;
-      }
-      return true;
-    };
-
-    const findValidSemForBundle = (bundleIds: string[], startSem: number): number => {
-      const bSet = new Set(bundleIds);
-      const bNodes = bundleIds.map((id) => nodeById.get(id)!).filter(Boolean);
-      const bCr = round1(bNodes.reduce((acc, n) => acc + n.credits, 0));
-      const minFloor = Math.max(1, startSem, bNodes.some((n) => n.categoryKey === 'elective') ? 7 : 1);
-      const hardLimit = Math.max(maxSem, ...[...sim.values()]) + 14;
-
-      for (let s = minFloor; s <= hardLimit; s++) {
-        if (simSemCredits(s, bSet) + bCr > MAX_CREDITS_PER_SEM + 1e-6) continue;
-        let ok = true;
-        for (const n of bNodes) {
-          if (!prereqsMetInSim(n, s, bSet)) { ok = false; break; }
-          if (n.creditsRequired && simPriorCredits(s, bSet) < n.creditsRequired) { ok = false; break; }
-        }
-        if (ok) return s;
-      }
-      return Math.max(maxSem, ...[...sim.values()]) + 1;
-    };
-
-    // Step 1: Temporarily park requested bundle so it doesn't block its own credit check
-    const reqArr = [...reqSet];
-    for (const id of reqArr) sim.set(id, 0);
-
-    const destSem = findValidSemForBundle(reqArr, minTargetSem);
-    for (const id of reqArr) sim.set(id, destSem);
-
-    // Step 2: Cascade downstream dependents and credit-milestone violations forward
-    const lockedMoved = new Set<string>([...reqArr, ...(extraFixedIds ? [...extraFixedIds] : [])]);
-    for (let pass = 0; pass < 36; pass++) {
-      let movedAny = false;
-      const ordered = [...nodeById.values()]
-        .filter((n) => !isNodeHidden(n) && !extraFixedIds?.has(n.id))
-        .sort((a, b) => (sim.get(a.id) || 0) - (sim.get(b.id) || 0));
-
-      for (const n of ordered) {
-        const cur = sim.get(n.id) || 0;
-        if (cur < 1) continue;
-        // Find minimum semester required by parents
-        let minReq = cur;
-        for (const pid of parentsOf.get(n.id) || []) {
-          const pn = nodeById.get(pid);
-          if (!pn || isNodeHidden(pn)) continue;
-          const ps = sim.get(pid) || 0;
-          if (ps >= minReq) minReq = ps + 1;
-        }
-        const milestoneBroken = Boolean(n.creditsRequired && simPriorCredits(cur, new Set([n.id])) < n.creditsRequired);
-        if (minReq > cur || milestoneBroken) {
-          const pairIds = getLinkedLabPairIds(n.id).filter((pid) => {
-            const pn = nodeById.get(pid);
-            if (!pn || isNodeHidden(pn) || extraFixedIds?.has(pid)) return false;
-            return pid === n.id || (sim.get(pid) || 0) === cur;
-          });
-          const pSet = new Set(pairIds);
-          for (const pid of pairIds) sim.set(pid, 0);
-          const next = findValidSemForBundle(pairIds, Math.max(minReq, cur + (milestoneBroken ? 1 : 0)));
-          for (const pid of pairIds) {
-            sim.set(pid, next);
-            if (!reqSet.has(pid) && next !== orig.get(pid)) {
-              reasonMap.set(pid, pid === n.id ? 'dependent' : 'linked');
-            }
-            lockedMoved.add(pid);
-          }
-          if (pSet.size > 0) movedAny = true;
-        }
-      }
-      if (!movedAny) break;
-    }
-
-    const moves: MoveEntry[] = [];
-    const newSemSet = new Set<number>();
-    for (const n of nodeById.values()) {
-      if (isNodeHidden(n)) continue;
-      const from = orig.get(n.id) || 0;
-      const to = sim.get(n.id) || 0;
-      if (from !== to || reqSet.has(n.id)) {
-        if (to > maxSem) newSemSet.add(to);
-        moves.push({
-          nodeId: n.id,
-          labelCode: n.labelCode,
-          title: n.labelTitle,
-          fromSem: from,
-          toSem: to,
-          reason: reasonMap.get(n.id) || 'dependent'
-        });
-      }
-    }
-    moves.sort((a, b) => a.toSem - b.toSem || a.fromSem - b.fromSem || a.labelCode.localeCompare(b.labelCode));
-    return { simSem: sim, moves, newSems: [...newSemSet].sort((a, b) => a - b) };
+    return planMoveToSemester({
+      nodes: movableNodes,
+      currentSem: baseSimOverride ?? currentSem,
+      hiddenIds,
+      completedIds,
+      codeToNodeId,
+      canonicalizeCode: canon,
+      selectedIds: requestedIds,
+      targetSem,
+      maxCredits: MAX_CREDITS_PER_SEM,
+      eng102Waived,
+      extraPinnedIds,
+      prevMaxSem: maxSem,
+      columnOrder
+    });
   }
 
   function applyMovePlan(result: MovePlanResult) {
@@ -597,6 +490,12 @@ if (payloadEl) {
     const node = nodeById.get(nodeId);
     if (!node || targetSem < 1) return false;
     if (node.semester === targetSem) return true;
+
+    // Dragging/moving to a LATER semester uses the exact same ripple engine (even if target sem is full!)
+    if (targetSem > node.semester) {
+      startMoveLater(node, targetSem);
+      return true;
+    }
 
     const check = checkPlacement(node, targetSem);
     if (!check.ok) {
@@ -1200,6 +1099,22 @@ if (payloadEl) {
     lastTriggerEl?.focus({ preventScroll: true });
   }
 
+  function appendSemCreditsSummary(container: HTMLElement, deltas: SemCreditDelta[]) {
+    if (!deltas.length) return;
+    const strip = document.createElement('div');
+    strip.className = 'chip-row';
+    strip.style.marginBottom = '0.45rem';
+    for (const d of deltas) {
+      const b = document.createElement('span');
+      b.className = d.isNew ? 'badge badge-accent' : (d.newCr > MAX_CREDITS_PER_SEM + 1e-6 ? 'badge badge-warn' : 'badge');
+      b.textContent = d.isNew
+        ? `S${d.sem}: ${d.newCr} cr (new)`
+        : `S${d.sem}: ${d.oldCr} → ${d.newCr} cr`;
+      strip.appendChild(b);
+    }
+    container.appendChild(strip);
+  }
+
   function appendMovePlanList(container: HTMLElement, moves: MoveEntry[], newSems: number[]) {
     const ul = document.createElement('ul');
     ul.className = 'move-plan-list';
@@ -1217,13 +1132,23 @@ if (payloadEl) {
       if (m.reason === 'linked') {
         const lt = document.createElement('span');
         lt.className = 'move-tag';
-        lt.textContent = 'Linked lab/theory';
+        lt.textContent = 'Linked lab';
         li.appendChild(lt);
       } else if (m.reason === 'dependent') {
         const dt = document.createElement('span');
         dt.className = 'move-tag';
-        dt.textContent = 'Dependent';
+        dt.textContent = 'Prereq shift';
         li.appendChild(dt);
+      } else if (m.reason === 'capacity') {
+        const ct = document.createElement('span');
+        ct.className = 'move-tag';
+        ct.textContent = '14 cr shift';
+        li.appendChild(ct);
+      } else if (m.reason === 'milestone') {
+        const mt = document.createElement('span');
+        mt.className = 'move-tag';
+        mt.textContent = 'Credit rule';
+        li.appendChild(mt);
       } else if (m.reason === 'replaced-in') {
         const rt = document.createElement('span');
         rt.className = 'move-tag is-new';
@@ -1279,22 +1204,23 @@ if (payloadEl) {
     showToast(`Moved ${summaryLabel}${extra}${newSemNote}${unmarkNote}`, plan.newSems.length || codesToUnmark.length ? 'warn' : 'ok', true);
   }
 
-  function startMoveLater(node: RenderNode) {
+  function startMoveLater(node: RenderNode, explicitTargetSem?: number) {
     const sem = node.semester;
     if (sem < 1) return;
+    const targetSem = explicitTargetSem ?? (sem + 1);
     const pairIds = getLinkedLabPairIds(node.id).filter((id) => {
       const n = nodeById.get(id);
       return n && !isNodeHidden(n) && n.semester === sem;
     });
-    const plan = computeMoveLaterPlan(pairIds, sem + 1);
+    const plan = computeMoveLaterPlan(pairIds, targetSem, undefined, undefined, new Set(pairIds));
     const movedNodes = plan.moves
       .filter((m) => m.reason === 'requested' || m.reason === 'linked')
       .map((m) => nodeById.get(m.nodeId)!)
       .filter(Boolean);
     const codesToUnmark = getCompletedCodesToUnmark(movedNodes);
 
-    const hasCascade = plan.moves.some((m) => m.reason === 'dependent');
-    const needsConfirm = hasCascade || plan.newSems.length > 0 || codesToUnmark.length > 0;
+    const hasCascade = plan.moves.some((m) => m.reason === 'dependent' || m.reason === 'capacity' || m.reason === 'milestone');
+    const needsConfirm = hasCascade || plan.newSems.length > 0 || codesToUnmark.length > 0 || plan.unresolvedOverCap.length > 0;
 
     if (!needsConfirm) {
       executeMoveLater(node, plan, codesToUnmark);
@@ -1302,14 +1228,14 @@ if (payloadEl) {
     }
 
     const reqMove = plan.moves.find((m) => m.nodeId === node.id);
-    removeModalTitle.textContent = `Move ${node.labelCode} to Sem ${reqMove?.toSem ?? sem + 1}?`;
+    removeModalTitle.textContent = `Move ${node.labelCode} to Sem ${reqMove?.toSem ?? targetSem}?`;
     removeModalBody.replaceChildren();
 
     const intro = document.createElement('p');
     intro.style.margin = '0';
     intro.style.fontSize = '0.85rem';
     intro.style.color = 'var(--text-body)';
-    intro.textContent = 'No course is removed from your plan. Here are the automatic adjustments to keep prerequisites, credit rules, and the 14-credit limit valid:';
+    intro.textContent = 'No course is removed or duplicated. Review the semester credits and course moves before applying:';
     removeModalBody.appendChild(intro);
 
     if (codesToUnmark.length > 0) {
@@ -1321,13 +1247,33 @@ if (payloadEl) {
       removeModalBody.appendChild(warn);
     }
 
+    if (plan.unresolvedOverCap.length > 0) {
+      const warn = document.createElement('div');
+      warn.className = 'warn-box';
+      const st = document.createElement('strong');
+      st.textContent = 'Cannot push completed courses: ';
+      warn.append(st, `Sem ${plan.unresolvedOverCap.join(', ')} stays over 14 cr because remaining courses there are completed or pinned.`);
+      removeModalBody.appendChild(warn);
+    }
+
     if (plan.newSems.length > 0) {
       const note = document.createElement('div');
       note.className = 'unlock-box';
       const st = document.createElement('strong');
-      st.textContent = `New semester created: `;
-      note.append(st, `No existing later semester had room under 14 cr, so Sem ${plan.newSems.join(', ')} will be added at the end.`);
+      st.textContent = 'New semester created: ';
+      note.append(st, `Sem ${plan.newSems.join(', ')} will be added at the end so every course stays valid.`);
       removeModalBody.appendChild(note);
+    }
+
+    if (plan.changedSemesters.length > 0) {
+      const crWrap = document.createElement('div');
+      const crHead = document.createElement('div');
+      crHead.className = 'step-starter-label';
+      crHead.style.marginBottom = '0.35rem';
+      crHead.textContent = 'Semester credits (old → new)';
+      crWrap.appendChild(crHead);
+      appendSemCreditsSummary(crWrap, plan.changedSemesters);
+      removeModalBody.appendChild(crWrap);
     }
 
     const box = document.createElement('div');
@@ -1496,10 +1442,10 @@ if (payloadEl) {
     const inSet = new Set(inIds);
     const baseSim = new Map<string, number>();
     for (const n of nodeById.values()) baseSim.set(n.id, n.semester);
-    // Move replacement into targetSem first (fixed during cascade of outIds)
+    // Move replacement into targetSem first (pinned during ripple of outIds)
     for (const id of inIds) baseSim.set(id, targetSem);
-    // Move old course(s) + linked lab + dependents to earliest valid semester >= targetSem + 1
-    const result = computeMoveLaterPlan(outIds, targetSem + 1, baseSim, inSet);
+    // Move old course(s) + linked lab to Sem targetSem + 1 using the exact same ripple engine
+    const result = computeMoveLaterPlan(outIds, targetSem + 1, baseSim, inSet, new Set(outIds));
     result.moves = result.moves.filter((m) => !inSet.has(m.nodeId));
     for (const n of cand.nodes) {
       result.simSem.set(n.id, targetSem);
@@ -1512,6 +1458,22 @@ if (payloadEl) {
         reason: 'replaced-in'
       });
     }
+    // Recompute exact old -> new semester credits against the real pre-replace plan
+    const touched = new Set<number>();
+    for (const m of result.moves) {
+      if (m.fromSem >= 1) touched.add(m.fromSem);
+      if (m.toSem >= 1) touched.add(m.toSem);
+    }
+    result.changedSemesters = [...touched].sort((a, b) => a - b).map((sem) => {
+      let oldCr = 0;
+      let newCr = 0;
+      for (const n of nodeById.values()) {
+        if (isNodeHidden(n)) continue;
+        if (n.semester === sem) oldCr += n.credits;
+        if (result.simSem.get(n.id) === sem) newCr += n.credits;
+      }
+      return { sem, oldCr: round1(oldCr), newCr: round1(newCr), isNew: sem > maxSem };
+    });
     return result;
   }
 
@@ -1590,14 +1552,14 @@ if (payloadEl) {
           if (!replaceState) return;
           const plan = computeReplacePlan(cand);
           const codesToUnmark = getCompletedCodesToUnmark(replaceState.outNodes);
-          const hasCascade = plan.moves.some((m) => m.reason === 'dependent');
+          const hasCascade = plan.moves.some((m) => m.reason === 'dependent' || m.reason === 'capacity' || m.reason === 'milestone');
           if (hasCascade || plan.newSems.length > 0 || codesToUnmark.length > 0) {
             replaceState.selectedCandidate = cand;
             replaceState.selectedPlan = plan;
             replaceState.codesToUnmark = codesToUnmark;
             replaceWarnBox.replaceChildren();
             const head = document.createElement('strong');
-            head.textContent = `Swapping in ${cand.labelCode} moves ${replaceState.outNodes.map((n) => n.labelCode).join(' + ')} (and ${plan.moves.filter((m) => m.reason === 'dependent').length} dependent course(s)) forward:`;
+            head.textContent = `Swapping in ${cand.labelCode} moves ${replaceState.outNodes.map((n) => n.labelCode).join(' + ')} to Sem ${replaceState.targetSem + 1} (${plan.moves.length} total move${plan.moves.length === 1 ? '' : 's'}):`;
             replaceWarnBox.appendChild(head);
             if (codesToUnmark.length > 0) {
               const cu = document.createElement('div');
@@ -1605,6 +1567,12 @@ if (payloadEl) {
               cu.style.fontWeight = '600';
               cu.textContent = `Note: ${codesToUnmark.join(', ')} is completed and will be unmarked.`;
               replaceWarnBox.appendChild(cu);
+            }
+            if (plan.changedSemesters.length > 0) {
+              const crDiv = document.createElement('div');
+              crDiv.style.marginTop = '0.45rem';
+              appendSemCreditsSummary(crDiv, plan.changedSemesters);
+              replaceWarnBox.appendChild(crDiv);
             }
             appendMovePlanList(replaceWarnBox, plan.moves, plan.newSems);
             replaceWarnBox.hidden = false;
@@ -1790,7 +1758,7 @@ if (payloadEl) {
 
     const laterOpt = document.createElement('option');
     laterOpt.value = 'later';
-    laterOpt.textContent = compact ? 'Move later…' : 'Move to later semester…';
+    laterOpt.textContent = compact ? 'Next sem…' : 'Move to next semester…';
     sel.appendChild(laterOpt);
 
     for (let s = 1; s <= maxSem; s++) {
@@ -1903,7 +1871,8 @@ if (payloadEl) {
         stage.querySelectorAll<HTMLElement>('.sem-lane').forEach((lane) => {
           const targetSem = parseInt(lane.dataset.sem || '0', 10);
           if (!targetSem || targetSem === node.semester) return;
-          const res = checkPlacement(node, targetSem);
+          // Dragging later is always allowed via ripple-shift (even if the lane is full!)
+          const res = targetSem > node.semester ? { ok: true } : checkPlacement(node, targetSem);
           lane.classList.toggle('is-drop-valid', res.ok);
           lane.classList.toggle('is-drop-blocked', !res.ok);
         });
@@ -2208,8 +2177,8 @@ if (payloadEl) {
         rmBtn.type = 'button';
         rmBtn.className = 'sem-remove-btn';
         rmBtn.textContent = '→';
-        rmBtn.title = `Move ${n.labelCode} to a later valid semester`;
-        rmBtn.setAttribute('aria-label', `Move ${n.labelCode} to a later semester`);
+        rmBtn.title = `Move ${n.labelCode} to next semester (Sem ${activePlanSem + 1})`;
+        rmBtn.setAttribute('aria-label', `Move ${n.labelCode} to next semester`);
         rmBtn.addEventListener('click', () => startMoveLater(n));
         ctrls.appendChild(rmBtn);
         row.append(left, ctrls);
