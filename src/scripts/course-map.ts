@@ -944,6 +944,7 @@ if (payloadEl) {
   const moreToolsBtn = document.getElementById('moreToolsBtn');
   const moreToolsPanel = document.getElementById('moreToolsPanel');
   const quickFitBtn = document.getElementById('quickFitBtn');
+  const showAllLinesChk = document.getElementById('showAllLinesChk') as HTMLInputElement | null;
   const scrollCueLeft = document.getElementById('scrollCueLeft');
   const scrollCueRight = document.getElementById('scrollCueRight');
   const toastEl = document.getElementById('mapToast')!;
@@ -1843,55 +1844,44 @@ if (payloadEl) {
     if (!matchF || !matchS) btn.classList.add('is-dim');
     else if (searchQuery) btn.classList.add('is-match');
 
-    // Line 1: [state glyph] [CODE]   [L / 60+ / CH] [3 cr]
+    // Line 1: [optional ✓] [CODE]     [3 cr]
     const top = document.createElement('div');
     top.className = 'c-code-row';
-    const left = document.createElement('span');
-    left.className = 'c-code-left';
-    const glyph = document.createElement('span');
-    glyph.className = 'c-state-glyph';
-    glyph.setAttribute('aria-hidden', 'true');
-    glyph.textContent = selectedNodeId === node.id ? '▣' : done ? '✓' : elig ? '◆' : '○';
     const codeEl = document.createElement('span');
     codeEl.className = 'c-code';
-    codeEl.textContent = node.labelCode;
-    left.append(glyph, codeEl);
-
-    const right = document.createElement('span');
-    right.className = 'c-inline-badges';
-    if (node.hasLab) {
-      const t = document.createElement('span');
-      t.className = 'mini-tag';
-      t.title = 'Includes lab component';
-      t.textContent = 'L';
-      right.appendChild(t);
-    }
-    if (node.creditsRequired) {
-      const t = document.createElement('span');
-      t.className = 'mini-tag';
-      t.title = `Requires ${node.creditsRequired}+ credits earned`;
-      t.textContent = `${node.creditsRequired}+`;
-      right.appendChild(t);
-    }
-    if (node.isChoice) {
-      const t = document.createElement('span');
-      t.className = 'mini-tag';
-      t.title = 'Choice group (pick one)';
-      t.textContent = 'CH';
-      right.appendChild(t);
-    }
+    codeEl.textContent = (done ? '✓ ' : '') + node.labelCode;
     const crEl = document.createElement('span');
     crEl.className = 'c-cr';
     crEl.textContent = `${node.credits} cr`;
-    right.appendChild(crEl);
-
-    top.append(left, right);
+    top.append(codeEl, crEl);
 
     const titleEl = document.createElement('span');
     titleEl.className = 'c-title';
     titleEl.textContent = node.labelTitle;
 
+    const meta = document.createElement('div');
+    meta.className = 'c-meta';
+    if (node.hasLab) {
+      const t = document.createElement('span');
+      t.className = 'mini-tag';
+      t.textContent = 'LAB';
+      meta.appendChild(t);
+    }
+    if (node.creditsRequired) {
+      const t = document.createElement('span');
+      t.className = 'mini-tag';
+      t.textContent = `${node.creditsRequired}+ cr`;
+      meta.appendChild(t);
+    }
+    if (node.isChoice) {
+      const t = document.createElement('span');
+      t.className = 'mini-tag';
+      t.textContent = 'CHOICE';
+      meta.appendChild(t);
+    }
+
     btn.append(top, titleEl);
+    if (meta.children.length) btn.appendChild(meta);
 
     wireCardClicks(
       btn,
@@ -1979,89 +1969,33 @@ if (payloadEl) {
     fromDone: boolean;
   }
   let edgeCache: CachedEdge[] = [];
+  let showAllLines = false;
 
-  function findGapY(
-    fromSem: number,
-    toSem: number,
-    idealY: number,
-    laneIntervals: Map<number, Array<{ top: number; bot: number }>>,
-    fallbackTop: number,
-    fallbackBot: number,
-    slotOffset: number
-  ): number {
-    // Collect candidate gap midpoints from intervening columns
-    const candidates: number[] = [];
-    const lo = Math.min(fromSem, toSem) + 1;
-    const hi = Math.max(fromSem, toSem) - 1;
-    const step = 6;
-    for (let y = fallbackTop + 6; y <= fallbackBot - 6; y += step) {
-      let clear = true;
-      for (let s = lo; s <= hi; s++) {
-        const list = laneIntervals.get(s);
-        if (!list) continue;
-        for (const iv of list) {
-          if (y >= iv.top - 2 && y <= iv.bot + 2) {
-            clear = false;
-            break;
-          }
-        }
-        if (!clear) break;
-      }
-      if (clear) candidates.push(y);
-    }
-    if (candidates.length > 0) {
-      candidates.sort((a, b) => Math.abs(a - idealY) - Math.abs(b - idealY));
-      return candidates[0] + slotOffset;
-    }
-    // Fallback cleanly outside card stack (bottom/top rail)
-    return idealY > (fallbackTop + fallbackBot) / 2
-      ? fallbackBot + 8 + Math.abs(slotOffset)
-      : fallbackTop - 8 - Math.abs(slotOffset);
-  }
+  showAllLinesChk?.addEventListener('change', () => {
+    showAllLines = showAllLinesChk.checked;
+    updateEdgeHighlight();
+  });
 
   function buildEdgePath(
     a: { xL: number; xR: number; yM: number; sem: number },
     b: { xL: number; xR: number; yM: number; sem: number },
-    laneIntervals: Map<number, Array<{ top: number; bot: number }>>,
-    fallbackTop: number,
-    fallbackBot: number,
     edgeIdx: number
   ): string {
     const startX = a.xR;
     const endX = b.xL - 1;
+    const dist = endX - startX;
     const semSpan = Math.abs(b.sem - a.sem);
-    if (semSpan <= 1) {
-      const dx = Math.max(10, (endX - startX) * 0.52);
+    if (semSpan <= 1 || dist < 260) {
+      const dx = Math.max(20, dist * 0.48);
       return `M ${startX} ${a.yM} C ${startX + dx} ${a.yM}, ${endX - dx} ${b.yM}, ${endX} ${b.yM}`;
     }
-    // Multi-semester jump: route strictly through horizontal card gaps via vertical gutter rails
-    const stagger = ((edgeIdx % 5) - 2) * 2.2;
-    const outX = startX + 8 + (edgeIdx % 4) * 3.2;
-    const inX = endX - 8 - (edgeIdx % 4) * 3.2;
-    const gapY = findGapY(a.sem, b.sem, (a.yM + b.yM) * 0.5, laneIntervals, fallbackTop, fallbackBot, stagger);
-    const r = 5;
-    const dir1 = gapY >= a.yM ? 1 : -1;
-    const dir2 = b.yM >= gapY ? 1 : -1;
-    const v1 = Math.abs(gapY - a.yM);
-    const v2 = Math.abs(b.yM - gapY);
-    const r1 = Math.min(r, v1 * 0.45);
-    const r2 = Math.min(r, v2 * 0.45);
-
-    if (v1 < 2 && v2 < 2) {
-      return `M ${startX} ${a.yM} L ${endX} ${b.yM}`;
-    }
-    return [
-      `M ${startX} ${a.yM}`,
-      `L ${outX - r1} ${a.yM}`,
-      `Q ${outX} ${a.yM} ${outX} ${a.yM + dir1 * r1}`,
-      `L ${outX} ${gapY - dir1 * r1}`,
-      `Q ${outX} ${gapY} ${outX + r1} ${gapY}`,
-      `L ${inX - r2} ${gapY}`,
-      `Q ${inX} ${gapY} ${inX} ${gapY + dir2 * r2}`,
-      `L ${inX} ${b.yM - dir2 * r2}`,
-      `Q ${inX} ${b.yM} ${inX + r2} ${b.yM}`,
-      `L ${endX} ${b.yM}`
-    ].join(' ');
+    // Gentle smooth curve for multi-semester links (no right angles)
+    const arc = ((edgeIdx % 5) - 2) * 16;
+    const midX = startX + dist * 0.5;
+    const midY = (a.yM + b.yM) * 0.5 + arc;
+    const c1x = startX + dist * 0.25;
+    const c2x = endX - dist * 0.25;
+    return `M ${startX} ${a.yM} C ${c1x} ${a.yM + arc * 0.35}, ${midX - 42} ${midY}, ${midX} ${midY} S ${c2x} ${b.yM + arc * 0.35}, ${endX} ${b.yM}`;
   }
 
   function updateEdgeHighlight() {
@@ -2072,7 +2006,7 @@ if (payloadEl) {
     const promote: SVGPathElement[] = [];
 
     for (const edge of edgeCache) {
-      edge.el.classList.remove('is-upstream', 'is-downstream', 'is-done-edge', 'is-dim');
+      edge.el.classList.remove('is-upstream', 'is-downstream', 'is-done-edge', 'is-dim', 'is-faint');
       if (focusId) {
         if (edge.toId === focusId && upSet?.has(edge.fromId)) {
           edge.el.classList.add('is-upstream');
@@ -2082,15 +2016,24 @@ if (payloadEl) {
           edge.el.classList.add('is-downstream');
           edge.el.setAttribute('marker-end', 'url(#ft-down)');
           promote.push(edge.el);
+        } else if (showAllLines) {
+          edge.el.classList.add('is-faint');
+          edge.el.setAttribute('marker-end', 'url(#ft-idle)');
         } else {
           edge.el.classList.add('is-dim');
+          edge.el.removeAttribute('marker-end');
+        }
+      } else if (showAllLines) {
+        if (edge.fromDone) {
+          edge.el.classList.add('is-done-edge', 'is-faint');
+          edge.el.setAttribute('marker-end', 'url(#ft-done)');
+        } else {
+          edge.el.classList.add('is-faint');
           edge.el.setAttribute('marker-end', 'url(#ft-idle)');
         }
-      } else if (edge.fromDone) {
-        edge.el.classList.add('is-done-edge');
-        edge.el.setAttribute('marker-end', 'url(#ft-done)');
       } else {
-        edge.el.setAttribute('marker-end', 'url(#ft-idle)');
+        edge.el.classList.add('is-dim');
+        edge.el.removeAttribute('marker-end');
       }
     }
     for (const el of promote) svg.appendChild(el);
@@ -2121,25 +2064,12 @@ if (payloadEl) {
     appendArrowMarkers(svg, 'ft');
     edgeCache = [];
 
-    const pos = new Map<string, { xL: number; xR: number; yM: number; top: number; bot: number; sem: number }>();
-    const laneIntervals = new Map<number, Array<{ top: number; bot: number }>>();
-    let fallbackTop = Infinity;
-    let fallbackBot = 0;
-
+    const pos = new Map<string, { xL: number; xR: number; yM: number; sem: number }>();
     stage.querySelectorAll<HTMLElement>('.c-node').forEach((el) => {
       const id = el.dataset.nodeId!;
       const node = nodeById.get(id);
-      const sem = node?.semester || 1;
-      const box = getOffsetBox(el, stage);
-      const top = box.yM - el.offsetHeight / 2;
-      const bot = box.yM + el.offsetHeight / 2;
-      pos.set(id, { ...box, top, bot, sem });
-      if (!laneIntervals.has(sem)) laneIntervals.set(sem, []);
-      laneIntervals.get(sem)!.push({ top, bot });
-      if (top < fallbackTop) fallbackTop = top;
-      if (bot > fallbackBot) fallbackBot = bot;
+      pos.set(id, { ...getOffsetBox(el, stage), sem: node?.semester || 1 });
     });
-    if (!Number.isFinite(fallbackTop)) fallbackTop = 36;
 
     const idleEdges: SVGPathElement[] = [];
     const doneEdges: SVGPathElement[] = [];
@@ -2154,7 +2084,7 @@ if (payloadEl) {
         const fromNode = nodeById.get(fromId);
         const fromDone = Boolean(fromNode && (isNodeCompleted(fromNode) || isNodeHidden(fromNode)));
         const path = document.createElementNS(SVG_NS, 'path');
-        path.setAttribute('d', buildEdgePath(a, b, laneIntervals, fallbackTop, fallbackBot, idx++));
+        path.setAttribute('d', buildEdgePath(a, b, idx++));
         path.classList.add('flow-edge');
         edgeCache.push({ el: path, fromId, toId, fromDone });
         if (fromDone) doneEdges.push(path);
@@ -2812,7 +2742,7 @@ if (payloadEl) {
     }
 
     // Desktop stage with dynamic columns (1..maxSem) & Drag & Drop lanes
-    stage.style.gridTemplateColumns = `repeat(${maxSem}, var(--lane-w, 152px))`;
+    stage.style.gridTemplateColumns = `repeat(${maxSem}, var(--lane-w, 186px))`;
     stage.querySelectorAll('.sem-lane').forEach((el) => el.remove());
     for (let s = 1; s <= maxSem; s++) {
       const lane = document.createElement('div');
