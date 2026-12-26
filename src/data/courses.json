@@ -420,7 +420,31 @@
   {
     "code": "PHY 107",
     "title": "Physics I",
-    "credits": 4,
+    "credits": 3,
+    "lab": "no",
+    "semester": 3,
+    "category": "SEPS Core",
+    "prerequisites": [
+      [
+        "MAT 120"
+      ]
+    ],
+    "prerequisiteRule": "MAT120",
+    "corequisites": [
+      "PHY 107L"
+    ],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3; split into 3 cr lecture + 1 cr lab (PHY 107L)",
+    "choiceGroup": null,
+    "aliases": [],
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'MAT 120 and Physics in HSC/A Level.'; PDF p. 2 lists 'MAT120'."
+  },
+  {
+    "code": "PHY 107L",
+    "title": "Physics I Lab",
+    "credits": 1,
     "lab": "yes",
     "semester": 3,
     "category": "SEPS Core",
@@ -434,15 +458,41 @@
     "creditsRequired": null,
     "trail": null,
     "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
-    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "source": "NSU PHY 107L (1 cr companion lab for PHY 107); split from combined 4 cr PHY 107 entry",
     "choiceGroup": null,
-    "aliases": [],
-    "pdfWebDiscrepancy": "Web Tab 5 lists 'MAT 120 and Physics in HSC/A Level.'; PDF p. 2 lists 'MAT120'."
+    "aliases": []
   },
   {
     "code": "PHY 108",
     "title": "Physics II",
-    "credits": 4,
+    "credits": 3,
+    "lab": "no",
+    "semester": 4,
+    "category": "SEPS Core",
+    "prerequisites": [
+      [
+        "MAT 130"
+      ],
+      [
+        "PHY 107"
+      ]
+    ],
+    "prerequisiteRule": "MAT130 and PHY107",
+    "corequisites": [
+      "PHY 108L"
+    ],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3; split into 3 cr lecture + 1 cr lab (PHY 108L)",
+    "choiceGroup": null,
+    "pdfWebDiscrepancy": "Web Tab 5 lists 'MAT 240, PHY 107'; PDF p. 2 lists 'MAT130 and PHY107' (also shown on PDF p. 3 flowchart).",
+    "aliases": []
+  },
+  {
+    "code": "PHY 108L",
+    "title": "Physics II Lab",
+    "credits": 1,
     "lab": "yes",
     "semester": 4,
     "category": "SEPS Core",
@@ -459,15 +509,33 @@
     "creditsRequired": null,
     "trail": null,
     "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
-    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "source": "NSU PHY 108L (1 cr companion lab for PHY 108); split from combined 4 cr PHY 108 entry",
     "choiceGroup": null,
-    "pdfWebDiscrepancy": "Web Tab 5 lists 'MAT 240, PHY 107'; PDF p. 2 lists 'MAT130 and PHY107' (also shown on PDF p. 3 flowchart).",
     "aliases": []
   },
   {
     "code": "CHE 101",
     "title": "Chemistry I",
-    "credits": 4,
+    "credits": 3,
+    "lab": "no",
+    "semester": 7,
+    "category": "SEPS Core",
+    "prerequisites": [],
+    "prerequisiteRule": "None",
+    "corequisites": [
+      "CHE 101L"
+    ],
+    "creditsRequired": null,
+    "trail": null,
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3; split into 3 cr lecture + 1 cr lab (CHE 101L)",
+    "choiceGroup": null,
+    "aliases": []
+  },
+  {
+    "code": "CHE 101L",
+    "title": "Chemistry I Lab",
+    "credits": 1,
     "lab": "yes",
     "semester": 7,
     "category": "SEPS Core",
@@ -477,7 +545,7 @@
     "creditsRequired": null,
     "trail": null,
     "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
-    "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - SEPS Core Courses; BSEEE_130_semester_year.pdf, pp. 1–3",
+    "source": "NSU CHE 101L (1 cr companion lab for CHE 101); split from combined 4 cr CHE 101 entry",
     "choiceGroup": null,
     "aliases": []
   },
