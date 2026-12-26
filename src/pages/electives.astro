@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import courses from '../data/courses.json';
+
+const electives = courses.filter((c) => c.category === 'EEE Major Elective');
+
+const trailMap = new Map<string, typeof electives>();
+for (const c of electives) {
+  const key = c.trail || 'Other Electives';
+  const list = trailMap.get(key) ?? [];
+  list.push(c);
+  trailMap.set(key, list);
+}
+const trails = [...trailMap.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+---
+<BaseLayout
+  title="Major Electives & Trails — NSUEEE"
+  description="Browse all North South University BS-EEE major elective courses organized by trail."
+  currentPath="/electives"
+>
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow"><a href="/" style="color:inherit; text-decoration:none;">← Home</a> · Specialization Trails</p>
+        <h1>{electives.length} Major Electives in {trails.length} Trails</h1>
+        <p>Explore every EEE major elective grouped by trail. Click any course to view its place and prerequisites on the course map.</p>
+      </div>
+      <a href="/courses" class="btn btn-primary btn-sm">Open course map</a>
+    </div>
+
+    <div class="card" style="margin-bottom:1.25rem;">
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; justify-content:space-between;">
+        <div class="chip-row" id="trailChips">
+          <button class="chip is-active" type="button" data-trail="all">All trails ({electives.length})</button>
+          {trails.map(([name, list]) => (
+            <button class="chip" type="button" data-trail={name}>{name} ({list.length})</button>
+          ))}
+        </div>
+        <div style="min-width:220px; flex:1; max-width:320px;">
+          <label for="electiveSearch" class="visually-hidden">Search electives</label>
+          <input id="electiveSearch" class="input input-compact" type="search" placeholder="Search code or title..." autocomplete="off" />
+        </div>
+      </div>
+    </div>
+
+    <div id="trailSections" style="display:grid; gap:1.25rem;">
+      {trails.map(([name, list]) => (
+        <section class="card" data-trail-section={name}>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+            <h2 style="margin:0; font-size:1.15rem;">{name}</h2>
+            <span class="badge badge-accent">{list.length} courses</span>
+          </div>
+          <div class="rule-list">
+            {list.sort((a, b) => a.code.localeCompare(b.code)).map((c) => (
+              <a
+                href={`/courses?q=${encodeURIComponent(c.code)}`}
+                class="rule-item"
+                data-trail={name}
+                data-search={`${c.code} ${c.title} ${name}`.toLowerCase()}
+                style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; text-decoration:none;"
+              >
+                <div>
+                  <strong style="color:var(--text-strong); font-family:var(--font-mono);">{c.code}</strong>
+                  <span style="color:var(--text-strong); font-weight:600; margin-left:0.4rem;">{c.title}</span>
+                  {c.prerequisiteRule && c.prerequisiteRule !== 'None' && (
+                    <div style="font-size:0.82rem; color:var(--text-muted); margin-top:0.2rem;">
+                      Prereq: {c.prerequisiteRule}
+                    </div>
+                  )}
+                </div>
+                <div style="display:flex; gap:0.35rem; align-items:center;">
+                  {c.lab === 'yes' && <span class="badge">Lab</span>}
+                  <span class="badge">{c.credits} cr</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <p id="electiveEmpty" class="empty-state" hidden>No electives match your search or selected trail.</p>
+  </div>
+
+  <script>
+    const chips = document.querySelectorAll<HTMLButtonElement>('#trailChips .chip');
+    const search = document.getElementById('electiveSearch') as HTMLInputElement | null;
+    const sections = document.querySelectorAll<HTMLElement>('#trailSections [data-trail-section]');
+    const empty = document.getElementById('electiveEmpty');
+    let activeTrail = 'all';
+
+    function applyFilter() {
+      const q = (search?.value || '').trim().toLowerCase();
+      let totalShown = 0;
+      for (const sec of sections) {
+        const secTrail = sec.dataset.trailSection || '';
+        const trailMatch = activeTrail === 'all' || secTrail === activeTrail;
+        let secShown = 0;
+        const items = sec.querySelectorAll<HTMLAnchorElement>('.rule-item');
+        for (const item of items) {
+          const hay = item.dataset.search || '';
+          const visible = trailMatch && (!q || hay.includes(q));
+          item.hidden = !visible;
+          if (visible) secShown += 1;
+        }
+        sec.hidden = secShown === 0;
+        totalShown += secShown;
+      }
+      if (empty) empty.hidden = totalShown > 0;
+    }
+
+    chips.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTrail = btn.dataset.trail || 'all';
+        chips.forEach((b) => b.classList.toggle('is-active', b === btn));
+        applyFilter();
+      });
+    });
+
+    search?.addEventListener('input', applyFilter);
+  </script>
+</BaseLayout>

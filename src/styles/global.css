@@ -632,10 +632,19 @@ a.card:active { transform: translateY(0); }
   margin: 2rem 0;
 }
 .stat-card {
+  display: block;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   padding: 1rem 1.15rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+a.stat-card:hover,
+a.stat-card:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-2px);
 }
 .stat-card strong {
   display: block;

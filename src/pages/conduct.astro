@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import conduct from '../data/code-of-conduct.json';
+
+const totalRules = conduct.categories.reduce((acc, g) => acc + g.rules.length, 0);
+---
+<BaseLayout
+  title="Code of Conduct Rules — NSUEEE"
+  description="Searchable list of all 67 North South University Code of Conduct rules and maximum penalties."
+  currentPath="/conduct"
+>
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow"><a href="/" style="color:inherit; text-decoration:none;">← Home</a> · Student Reference</p>
+        <h1>{totalRules} Code of Conduct Rules</h1>
+        <p>{conduct.disclaimer}</p>
+      </div>
+      <a href="/notices" class="btn btn-sm">Notices &amp; grading rules</a>
+    </div>
+
+    <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">
+      Source: {conduct.sourceTitle} · Last updated {conduct.lastUpdated}.
+    </p>
+
+    <div class="card" style="margin-bottom:1.25rem;">
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; justify-content:space-between;">
+        <div class="chip-row" id="conductChips">
+          <button class="chip is-active" type="button" data-cat="all">All ({totalRules})</button>
+          {conduct.categories.map((g) => (
+            <button class="chip" type="button" data-cat={g.category}>{g.category} ({g.rules.length})</button>
+          ))}
+        </div>
+        <div style="min-width:220px; flex:1; max-width:320px;">
+          <label for="conductSearch" class="visually-hidden">Search conduct rules</label>
+          <input id="conductSearch" class="input input-compact" type="search" placeholder="Search offense or penalty..." autocomplete="off" />
+        </div>
+      </div>
+    </div>
+
+    <div id="conductGroups" style="display:grid; gap:1.25rem;">
+      {conduct.categories.map((g) => (
+        <section class="card" data-group={g.category}>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+            <h2 style="margin:0; font-size:1.15rem;">{g.category}</h2>
+            <span class="badge">{g.rules.length} rules</span>
+          </div>
+          <div class="rule-list">
+            {g.rules.map((r) => (
+              <article
+                class="rule-item"
+                data-search={`${g.category} ${r.offense} ${r.penalties.map((p) => `${p.occurrence} ${p.penalty}`).join(' ')}`.toLowerCase()}
+              >
+                <div style="font-weight:600; color:var(--text-strong); margin-bottom:0.4rem;">{r.offense}</div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+                  {r.penalties.map((p) => (
+                    <span class={`badge${p.severity === 'expulsion' || p.severity === 'suspension' ? ' badge-warn' : ''}`}>
+                      <strong>{p.occurrence}:</strong>&nbsp;{p.penalty}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <p id="conductEmpty" class="empty-state" hidden>No conduct rules match your search or category.</p>
+  </div>
+
+  <script>
+    const chips = document.querySelectorAll<HTMLButtonElement>('#conductChips .chip');
+    const search = document.getElementById('conductSearch') as HTMLInputElement | null;
+    const groups = document.querySelectorAll<HTMLElement>('#conductGroups [data-group]');
+    const empty = document.getElementById('conductEmpty');
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const q = (search?.value || '').trim().toLowerCase();
+      let totalShown = 0;
+      for (const group of groups) {
+        const cat = group.dataset.group || '';
+        const catMatch = activeCat === 'all' || cat === activeCat;
+        let groupShown = 0;
+        const items = group.querySelectorAll<HTMLElement>('.rule-item');
+        for (const item of items) {
+          const hay = item.dataset.search || '';
+          const visible = catMatch && (!q || hay.includes(q));
+          item.hidden = !visible;
+          if (visible) groupShown += 1;
+        }
+        group.hidden = groupShown === 0;
+        totalShown += groupShown;
+      }
+      if (empty) empty.hidden = totalShown > 0;
+    }
+
+    chips.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat || 'all';
+        chips.forEach((b) => b.classList.toggle('is-active', b === btn));
+        applyFilter();
+      });
+    });
+
+    search?.addEventListener('input', applyFilter);
+  </script>
+</BaseLayout>

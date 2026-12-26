@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import courses from '../data/courses.json';
+
+type Course = (typeof courses)[number];
+
+const semesterCourses = courses.filter((c): c is Course & { semester: number } => typeof c.semester === 'number');
+
+// Count choiceGroup slots once using the first course's credits in each group
+const seenGroups = new Set<string>();
+const countedEntries: Course[] = [];
+for (const c of semesterCourses) {
+  if (c.choiceGroup) {
+    if (seenGroups.has(c.choiceGroup)) continue;
+    seenGroups.add(c.choiceGroup);
+  }
+  countedEntries.push(c);
+}
+
+const totalCredits = countedEntries.reduce((sum, c) => sum + c.credits, 0);
+const targetCredits = 130;
+const diff = targetCredits - totalCredits;
+
+// Group by category
+const catMap = new Map<string, { count: number; credits: number }>();
+for (const c of countedEntries) {
+  const prev = catMap.get(c.category) ?? { count: 0, credits: 0 };
+  catMap.set(c.category, { count: prev.count + 1, credits: prev.credits + c.credits });
+}
+const categoryRows = [...catMap.entries()].sort((a, b) => b[1].credits - a[1].credits);
+
+// Group by semester 1–12
+const semesters = Array.from({ length: 12 }, (_, i) => i + 1).map((sem) => {
+  const list = semesterCourses.filter((c) => c.semester === sem);
+  const semSeen = new Set<string>();
+  let cr = 0;
+  for (const c of list) {
+    if (c.choiceGroup) {
+      if (semSeen.has(c.choiceGroup)) continue;
+      semSeen.add(c.choiceGroup);
+    }
+    cr += c.credits;
+  }
+  return { sem, list, credits: cr };
+});
+---
+<BaseLayout
+  title="130 Credits Breakdown — NSUEEE"
+  description="Full breakdown of North South University BS-EEE credits to graduate by category and semester."
+  currentPath="/credits"
+>
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow"><a href="/" style="color:inherit; text-decoration:none;">← Home</a> · Graduation Requirement</p>
+        <h1>{targetCredits} Credits to Graduate</h1>
+        <p>Category and semester breakdown built directly from the verified NSU BS-EEE course list in this repo.</p>
+      </div>
+      <a href="/courses" class="btn btn-primary btn-sm">Open course map</a>
+    </div>
+
+    {diff !== 0 && (
+      <div class="card" style="margin-bottom:1.25rem; border-color:var(--accent);">
+        <strong style="color:var(--text-strong);">Note on the credit total</strong>
+        <p style="margin:0.35rem 0 0; font-size:0.9rem; color:var(--text-muted);">
+          The official BS-EEE curriculum target is <strong>{targetCredits} credits</strong>. Counting each choice-group slot once, the courses currently assigned to Semesters 1–12 in our dataset sum to <strong>{totalCredits} credits</strong> ({Math.abs(diff)} cr {diff > 0 ? 'difference pending verification' : 'above target'}). Any unverified or open slots will be updated once confirmed.
+        </p>
+      </div>
+    )}
+
+    <section class="card" style="margin-bottom:1.5rem;">
+      <h2 style="font-size:1.15rem; margin-bottom:0.75rem;">Breakdown by Category</h2>
+      <div style="overflow-x:auto;">
+        <table class="scale-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Course Slots</th>
+              <th>Credits</th>
+            </tr>
+          </thead>
+          <tbody>
+            {categoryRows.map(([cat, info]) => (
+              <tr>
+                <td>{cat}</td>
+                <td>{info.count}</td>
+                <td style="font-family:var(--font-mono);">{info.credits} cr</td>
+              </tr>
+            ))}
+            <tr>
+              <td><strong>Sum of Semesters 1–12 (current data)</strong></td>
+              <td><strong>{countedEntries.length}</strong></td>
+              <td style="font-family:var(--font-mono);"><strong>{totalCredits} cr</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.15rem; margin-bottom:0.75rem;">Semester-by-Semester Breakdown</h2>
+      <div class="grid-2" style="align-items:start;">
+        {semesters.map(({ sem, list, credits }) => (
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
+              <h3 style="margin:0; font-size:1rem;">Semester {sem}</h3>
+              <span class="badge badge-accent">{credits} cr</span>
+            </div>
+            <div style="display:grid; gap:0.4rem;">
+              {list.map((c) => (
+                <a
+                  href={`/courses?q=${encodeURIComponent(c.code)}`}
+                  style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding:0.4rem 0.55rem; border:1px solid var(--border); border-radius:var(--r-md); text-decoration:none; font-size:0.86rem;"
+                >
+                  <span>
+                    <strong style="color:var(--text-strong);">{c.code}</strong> — {c.title}
+                    {c.choiceGroup && <span class="badge" style="margin-left:0.35rem;">Choice</span>}
+                    {c.lab === 'yes' && <span class="badge" style="margin-left:0.35rem;">Lab</span>}
+                  </span>
+                  <span style="font-family:var(--font-mono); color:var(--text-muted); white-space:nowrap;">{c.credits} cr</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
