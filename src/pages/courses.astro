@@ -40,6 +40,7 @@ const payload = {
           </button>
           <button id="semPlanToggleBtn" class="btn btn-primary btn-sm" type="button" aria-expanded="false" aria-controls="semPlanPanel">Plan Semesters</button>
           <button id="resetProgressBtn" class="btn btn-sm" type="button">Clear Done</button>
+          <button id="undoPlanBtn" class="btn btn-sm" type="button" hidden>Undo</button>
           <button id="semPlanResetBtn" class="btn btn-sm" type="button">Reset Plan</button>
           <button id="moreToolsBtn" class="btn btn-sm" type="button" aria-expanded="false" aria-controls="moreToolsPanel">More ▾</button>
         </div>
@@ -220,8 +221,58 @@ const payload = {
     </div>
   </div>
 
+  <!-- Custom Course Context Menu (right-click / long-press) -->
+  <div id="courseCtxMenu" class="ctx-menu no-print" role="menu" aria-label="Course actions" hidden>
+    <div id="ctxMenuHeader" class="ctx-menu-head"></div>
+    <button id="ctxReplaceBtn" class="ctx-menu-item" type="button" role="menuitem">Replace course</button>
+    <button id="ctxRemoveBtn" class="ctx-menu-item is-danger" type="button" role="menuitem">Remove course</button>
+  </div>
+
+  <!-- Remove Course Confirmation Modal -->
+  <div id="removeModal" class="modal-backdrop no-print" hidden role="dialog" aria-modal="true" aria-labelledby="removeModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="removeModalTitle" style="font-size:1.12rem;">Remove course?</h2>
+        <button id="removeModalClose" class="btn btn-sm" type="button" aria-label="Cancel">Close</button>
+      </div>
+      <div id="removeModalBody" class="modal-body"></div>
+      <div class="modal-foot">
+        <button id="removeModalCancel" class="btn btn-sm" type="button">Cancel</button>
+        <button id="removeModalConfirm" class="btn btn-danger btn-sm" type="button">Remove course</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Replace Course Modal -->
+  <div id="replaceModal" class="modal-backdrop no-print" hidden role="dialog" aria-modal="true" aria-labelledby="replaceModalTitle">
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-head">
+        <div>
+          <span id="replaceModalEyebrow" class="eyebrow" style="margin-bottom:0.15rem;"></span>
+          <h2 id="replaceModalTitle" style="font-size:1.12rem;">Replace course</h2>
+        </div>
+        <button id="replaceModalClose" class="btn btn-sm" type="button" aria-label="Close replace dialog">Close</button>
+      </div>
+      <div class="modal-body">
+        <p id="replaceModalMeta" class="replace-meta"></p>
+        <label for="replaceSearchInput" class="visually-hidden">Search eligible replacement courses</label>
+        <input id="replaceSearchInput" class="input" type="search" placeholder="Search eligible courses (code or title)..." autocomplete="off" />
+        <div id="replaceWarnBox" class="impact-box" hidden></div>
+        <div id="replaceList" class="replace-list"></div>
+        <p id="replaceCountNote" class="replace-note"></p>
+      </div>
+      <div id="replaceWarnFoot" class="modal-foot" hidden>
+        <button id="replaceWarnCancel" class="btn btn-sm" type="button">Back</button>
+        <button id="replaceWarnConfirm" class="btn btn-primary btn-sm" type="button">Replace Anyway</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating action toast -->
-  <div id="mapToast" class="map-toast" role="status" aria-live="polite" hidden></div>
+  <div id="mapToast" class="map-toast" role="status" aria-live="polite" hidden>
+    <span id="mapToastMsg"></span>
+    <button id="mapToastUndoBtn" class="toast-undo-btn" type="button" hidden>Undo</button>
+  </div>
 
   <script id="coursesPayload" type="application/json" set:html={JSON.stringify(payload).replace(/</g, '\\u003c')}></script>
   <script>

@@ -752,6 +752,31 @@ if (payloadEl) {
   const moreToolsPanel = document.getElementById('moreToolsPanel');
   const quickFitBtn = document.getElementById('quickFitBtn');
   const toastEl = document.getElementById('mapToast')!;
+  const toastMsgEl = document.getElementById('mapToastMsg')!;
+  const toastUndoBtn = document.getElementById('mapToastUndoBtn') as HTMLButtonElement;
+  const undoPlanBtn = document.getElementById('undoPlanBtn') as HTMLButtonElement;
+  const ctxMenu = document.getElementById('courseCtxMenu')!;
+  const ctxMenuHeader = document.getElementById('ctxMenuHeader')!;
+  const ctxReplaceBtn = document.getElementById('ctxReplaceBtn') as HTMLButtonElement;
+  const ctxRemoveBtn = document.getElementById('ctxRemoveBtn') as HTMLButtonElement;
+  const removeModal = document.getElementById('removeModal')!;
+  const removeModalTitle = document.getElementById('removeModalTitle')!;
+  const removeModalBody = document.getElementById('removeModalBody')!;
+  const removeModalClose = document.getElementById('removeModalClose') as HTMLButtonElement;
+  const removeModalCancel = document.getElementById('removeModalCancel') as HTMLButtonElement;
+  const removeModalConfirm = document.getElementById('removeModalConfirm') as HTMLButtonElement;
+  const replaceModal = document.getElementById('replaceModal')!;
+  const replaceModalEyebrow = document.getElementById('replaceModalEyebrow')!;
+  const replaceModalTitle = document.getElementById('replaceModalTitle')!;
+  const replaceModalMeta = document.getElementById('replaceModalMeta')!;
+  const replaceSearchInput = document.getElementById('replaceSearchInput') as HTMLInputElement;
+  const replaceWarnBox = document.getElementById('replaceWarnBox')!;
+  const replaceList = document.getElementById('replaceList')!;
+  const replaceCountNote = document.getElementById('replaceCountNote')!;
+  const replaceWarnFoot = document.getElementById('replaceWarnFoot')!;
+  const replaceWarnCancel = document.getElementById('replaceWarnCancel') as HTMLButtonElement;
+  const replaceWarnConfirm = document.getElementById('replaceWarnConfirm') as HTMLButtonElement;
+  const replaceModalClose = document.getElementById('replaceModalClose') as HTMLButtonElement;
 
   function syncWaiverControls() {
     waiveEng102Chk.checked = eng102Waived;
@@ -786,22 +811,74 @@ if (payloadEl) {
   let stepTrail: string[] = [];
   let lastRevealedDepth = 0;
 
+  interface PlanSnapshot {
+    label: string;
+    customSemOf: Record<string, number>;
+    eng102Waived: boolean;
+  }
+  const undoStack: PlanSnapshot[] = [];
+
+  function syncUndoBtn() {
+    const top = undoStack[undoStack.length - 1];
+    undoPlanBtn.hidden = !top;
+    if (top) {
+      undoPlanBtn.title = `Undo: ${top.label}`;
+      undoPlanBtn.textContent = 'Undo';
+    }
+  }
+
+  function pushUndo(label: string) {
+    undoStack.push({
+      label,
+      customSemOf: { ...customSemOf },
+      eng102Waived
+    });
+    if (undoStack.length > 20) undoStack.shift();
+    syncUndoBtn();
+  }
+
+  function performUndo() {
+    const snap = undoStack.pop();
+    if (!snap) return;
+    customSemOf = { ...snap.customSemOf };
+    eng102Waived = snap.eng102Waived;
+    saveEng102Waived();
+    syncWaiverControls();
+    savePlan();
+    recomputeEffectiveSemesters();
+    syncUndoBtn();
+    renderMap();
+    renderTrailsAndUnverified();
+    showToast(`Undid: ${snap.label}`, 'ok');
+  }
+
+  undoPlanBtn.addEventListener('click', performUndo);
+  toastUndoBtn.addEventListener('click', performUndo);
+
   let toastTimer: number | null = null;
-  function showToast(msg: string, tone: 'neutral' | 'ok' | 'warn' = 'neutral') {
-    toastEl.textContent = msg;
+  function showToast(msg: string, tone: 'neutral' | 'ok' | 'warn' = 'neutral', showUndo = false) {
+    toastMsgEl.textContent = msg;
+    toastUndoBtn.hidden = !showUndo || undoStack.length === 0;
     toastEl.className = 'map-toast' + (tone === 'ok' ? ' is-ok' : tone === 'warn' ? ' is-warn' : '');
     toastEl.hidden = false;
     if (toastTimer !== null) window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => {
       toastEl.hidden = true;
+      toastUndoBtn.hidden = true;
       toastTimer = null;
-    }, 2800);
+    }, showUndo ? 7500 : 2800);
   }
 
   // Double-click helper (debounces single click so drawer doesn't flash open on double-click)
   let clickTimer: number | null = null;
+  let suppressCardClickUntil = 0;
   function wireCardClicks(el: HTMLElement, onSingle: () => void, onDouble: () => void) {
-    el.addEventListener('click', () => {
+    el.addEventListener('click', (e) => {
+      if (Date.now() < suppressCardClickUntil) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
       if (clickTimer !== null) window.clearTimeout(clickTimer);
       clickTimer = window.setTimeout(() => {
         clickTimer = null;
@@ -817,6 +894,557 @@ if (payloadEl) {
       onDouble();
     });
   }
+
+  // ---------------------------------------------------------------------------
+  // Custom Right-Click / Long-Press Context Menu, Remove, Replace & Undo
+  // ---------------------------------------------------------------------------
+  function getLinkedLabPairIds(nodeId: string): string[] {
+    const ids = new Set<string>([nodeId]);
+    if (nodeId.endsWith('L') && nodeById.has(nodeId.slice(0, -1))) {
+      ids.add(nodeId.slice(0, -1));
+    }
+    if (nodeById.has(nodeId + 'L')) {
+      ids.add(nodeId + 'L');
+    }
+    const n = nodeById.get(nodeId);
+    if (n?.primary.corequisites?.length) {
+      for (const crq of n.primary.corequisites) {
+        const cid = codeToNodeId.get(canon(crq));
+        if (cid && nodeById.has(cid)) ids.add(cid);
+      }
+    }
+    return [...ids];
+  }
+
+  function getScheduledDependents(sourceIds: string[], minSem: number, excludeIds: Set<string>): RenderNode[] {
+    const found = new Set<string>();
+    for (const sid of sourceIds) {
+      for (const did of downstreamImpact(sid)) {
+        if (excludeIds.has(did)) continue;
+        const dn = nodeById.get(did);
+        if (!dn || isNodeHidden(dn) || dn.semester <= 0) continue;
+        if (dn.semester > minSem) found.add(did);
+      }
+    }
+    return [...found]
+      .map((id) => nodeById.get(id)!)
+      .sort((a, b) => a.semester - b.semester || a.labelCode.localeCompare(b.labelCode));
+  }
+
+  function round1(v: number): number {
+    return Math.round(v * 10) / 10;
+  }
+
+  let ctxTargetNodeId: string | null = null;
+  let lastTriggerEl: HTMLElement | null = null;
+
+  function closeCtxMenu() {
+    ctxMenu.hidden = true;
+    ctxTargetNodeId = null;
+  }
+
+  function openCtxMenu(node: RenderNode, clientX: number, clientY: number, triggerEl?: HTMLElement | null) {
+    if (clickTimer !== null) {
+      window.clearTimeout(clickTimer);
+      clickTimer = null;
+    }
+    hoveredNodeId = null;
+    applySpotlightClasses();
+    drawArrows();
+    ctxTargetNodeId = node.id;
+    lastTriggerEl = triggerEl || null;
+    ctxMenuHeader.textContent = `${node.labelCode} · Sem ${node.semester}`;
+    ctxMenu.hidden = false;
+    ctxMenu.style.left = '0px';
+    ctxMenu.style.top = '0px';
+    const rect = ctxMenu.getBoundingClientRect();
+    const pad = 8;
+    const x = Math.min(Math.max(pad, clientX), window.innerWidth - rect.width - pad);
+    const y = Math.min(Math.max(pad, clientY), window.innerHeight - rect.height - pad);
+    ctxMenu.style.left = `${Math.round(x)}px`;
+    ctxMenu.style.top = `${Math.round(y)}px`;
+    ctxReplaceBtn.focus({ preventScroll: true });
+  }
+
+  function attachCardContextMenu(btn: HTMLElement, node: RenderNode) {
+    btn.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openCtxMenu(node, e.clientX, e.clientY, btn);
+    });
+
+    let lpTimer: number | null = null;
+    let startX = 0;
+    let startY = 0;
+    const clearLp = () => {
+      if (lpTimer !== null) {
+        window.clearTimeout(lpTimer);
+        lpTimer = null;
+      }
+    };
+
+    btn.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch') return;
+      startX = e.clientX;
+      startY = e.clientY;
+      clearLp();
+      lpTimer = window.setTimeout(() => {
+        lpTimer = null;
+        suppressCardClickUntil = Date.now() + 700;
+        try { navigator.vibrate?.(12); } catch { /* ignore */ }
+        openCtxMenu(node, startX, startY, btn);
+      }, 500);
+    });
+    btn.addEventListener('pointermove', (e) => {
+      if (lpTimer === null) return;
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) clearLp();
+    });
+    btn.addEventListener('pointerup', clearLp);
+    btn.addEventListener('pointercancel', clearLp);
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    if (!ctxMenu.hidden && !ctxMenu.contains(e.target as Node)) {
+      closeCtxMenu();
+    }
+  });
+  window.addEventListener('scroll', () => { if (!ctxMenu.hidden) closeCtxMenu(); }, { passive: true });
+  flowchartShell.addEventListener('scroll', () => { if (!ctxMenu.hidden) closeCtxMenu(); }, { passive: true });
+  window.addEventListener('resize', () => { if (!ctxMenu.hidden) closeCtxMenu(); });
+
+  // Remove Course Flow
+  let pendingRemove: { node: RenderNode; pairedNodes: RenderNode[]; removePairedChk: HTMLInputElement | null } | null = null;
+
+  function closeRemoveModal() {
+    removeModal.hidden = true;
+    pendingRemove = null;
+    lastTriggerEl?.focus({ preventScroll: true });
+  }
+
+  function executeRemove(node: RenderNode, idsToRemove: string[]) {
+    const sem = node.semester;
+    const labels = idsToRemove.map((id) => nodeById.get(id)?.labelCode || id);
+    const labelText = labels.join(' + ');
+    pushUndo(`Removed ${labelText} from Sem ${sem}`);
+    for (const id of idsToRemove) customSemOf[id] = 0;
+    savePlan();
+    recomputeEffectiveSemesters();
+    if (!drawer.hidden && selectedNodeId && idsToRemove.includes(selectedNodeId)) {
+      drawer.hidden = true;
+      selectedNodeId = null;
+    }
+    removeModal.hidden = true;
+    pendingRemove = null;
+    renderMap();
+    renderTrailsAndUnverified();
+    showToast(`Removed ${labelText} from Sem ${sem} (still in curriculum — add back anytime)`, 'ok', true);
+  }
+
+  function startRemoveCourse(node: RenderNode) {
+    const sem = node.semester;
+    if (sem <= 0) return;
+    const pairedNodes = getLinkedLabPairIds(node.id)
+      .filter((id) => id !== node.id)
+      .map((id) => nodeById.get(id)!)
+      .filter((n) => n && !isNodeHidden(n) && n.semester === sem);
+
+    const checkIds = [node.id, ...pairedNodes.map((p) => p.id)];
+    const excludeSet = new Set(checkIds);
+    const deps = getScheduledDependents(checkIds, sem, excludeSet);
+    const isDone = isNodeCompleted(node) || pairedNodes.some(isNodeCompleted);
+
+    if (deps.length === 0 && !isDone && pairedNodes.length === 0) {
+      executeRemove(node, [node.id]);
+      return;
+    }
+
+    removeModalTitle.textContent = `Remove ${node.labelCode} from Sem ${sem}?`;
+    removeModalBody.replaceChildren();
+
+    const intro = document.createElement('p');
+    intro.style.margin = '0';
+    intro.style.fontSize = '0.86rem';
+    intro.style.color = 'var(--text-body)';
+    intro.textContent = 'This only removes it from your semester plan (not the curriculum). You can add it back anytime from Plan Semesters or Undo.';
+    removeModalBody.appendChild(intro);
+
+    if (isDone) {
+      const warn = document.createElement('div');
+      warn.className = 'warn-box';
+      const st = document.createElement('strong');
+      st.textContent = 'Marked completed: ';
+      warn.append(st, `${node.labelCode} is checked off as finished. Confirm if you want to remove it from Semester ${sem} in your plan (your completed checkmark stays saved).`);
+      removeModalBody.appendChild(warn);
+    }
+
+    let removePairedChk: HTMLInputElement | null = null;
+    if (pairedNodes.length > 0) {
+      const row = document.createElement('label');
+      row.className = 'modal-check-row';
+      removePairedChk = document.createElement('input');
+      removePairedChk.type = 'checkbox';
+      removePairedChk.checked = true;
+      const txt = document.createElement('span');
+      txt.textContent = `Also remove linked ${pairedNodes.map((p) => `${p.labelCode} (${p.credits} cr)`).join(', ')}`;
+      row.append(removePairedChk, txt);
+      removeModalBody.appendChild(row);
+    }
+
+    if (deps.length > 0) {
+      const box = document.createElement('div');
+      box.className = 'impact-box';
+      const head = document.createElement('strong');
+      head.textContent = `${deps.length} later course${deps.length === 1 ? '' : 's'} depend on this:`;
+      const ul = document.createElement('ul');
+      ul.className = 'dep-list';
+      for (const d of deps) {
+        const li = document.createElement('li');
+        li.textContent = `Sem ${d.semester}: ${d.labelCode} — ${d.labelTitle}`;
+        ul.appendChild(li);
+      }
+      box.append(head, ul);
+      removeModalBody.appendChild(box);
+    }
+
+    removeModalConfirm.textContent = `Remove from Sem ${sem}`;
+    pendingRemove = { node, pairedNodes, removePairedChk };
+    removeModal.hidden = false;
+    removeModalCancel.focus({ preventScroll: true });
+  }
+
+  removeModalClose.addEventListener('click', closeRemoveModal);
+  removeModalCancel.addEventListener('click', closeRemoveModal);
+  removeModal.addEventListener('click', (e) => { if (e.target === removeModal) closeRemoveModal(); });
+  removeModalConfirm.addEventListener('click', () => {
+    if (!pendingRemove) return;
+    const ids = [pendingRemove.node.id];
+    if (pendingRemove.removePairedChk?.checked) {
+      for (const p of pendingRemove.pairedNodes) ids.push(p.id);
+    }
+    executeRemove(pendingRemove.node, ids);
+  });
+
+  // Replace Course Flow
+  interface ReplaceCandidate {
+    key: string;
+    nodes: RenderNode[];
+    credits: number;
+    labelCode: string;
+    title: string;
+    fromSem: number;
+    searchText: string;
+  }
+
+  let replaceState: {
+    targetSem: number;
+    outNodes: RenderNode[];
+    outIds: string[];
+    outIdSet: Set<string>;
+    outCredits: number;
+    semBaseCr: number;
+    candidates: ReplaceCandidate[];
+    unavailableCount: number;
+    affectedDeps: RenderNode[];
+    selectedCandidate: ReplaceCandidate | null;
+  } | null = null;
+
+  function closeReplaceModal() {
+    replaceModal.hidden = true;
+    replaceState = null;
+    replaceWarnBox.hidden = true;
+    replaceWarnFoot.hidden = true;
+    lastTriggerEl?.focus({ preventScroll: true });
+  }
+
+  function buildReplaceCandidates(targetSem: number, outIdSet: Set<string>, semBaseCr: number): { candidates: ReplaceCandidate[]; unavailableCount: number } {
+    const seen = new Set<string>();
+    const candidates: ReplaceCandidate[] = [];
+    let unavailableCount = 0;
+
+    // Prior scheduled credits strictly before targetSem (excludes outIdSet which are in targetSem anyway)
+    let priorCr = 0;
+    for (let s = 1; s < targetSem; s++) priorCr += semCredits(s);
+    priorCr = round1(priorCr);
+
+    downstreamDepthMemo.clear();
+
+    for (const cand of nodeById.values()) {
+      if (isNodeHidden(cand) || outIdSet.has(cand.id)) continue;
+      if (isNodeCompleted(cand)) continue;
+      if (cand.semester > 0 && cand.semester <= targetSem) continue;
+
+      // Determine linked lab/theory bundle
+      const rawPairIds = getLinkedLabPairIds(cand.id);
+      const bundleIds: string[] = [];
+      let blockedByPartner = false;
+      for (const pid of rawPairIds) {
+        const pn = nodeById.get(pid);
+        if (!pn || isNodeHidden(pn) || outIdSet.has(pn.id)) continue;
+        if (pid === cand.id) {
+          bundleIds.push(pid);
+          continue;
+        }
+        if (isNodeCompleted(pn) || (pn.semester > 0 && pn.semester < targetSem)) continue;
+        if (pn.semester === targetSem) {
+          blockedByPartner = true;
+          break;
+        }
+        bundleIds.push(pid);
+      }
+      if (blockedByPartner) { unavailableCount++; continue; }
+
+      const sortedIds = [...new Set(bundleIds)].sort();
+      const key = sortedIds.join('+');
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      const bundleNodes = sortedIds
+        .map((id) => nodeById.get(id)!)
+        .sort((a, b) => Number(a.id.endsWith('L')) - Number(b.id.endsWith('L')) || a.labelCode.localeCompare(b.labelCode));
+      const bundleIdSet = new Set(sortedIds);
+      const totalCr = round1(bundleNodes.reduce((acc, n) => acc + n.credits, 0));
+
+      let ok = true;
+      // 14-credit cap
+      if (round1(semBaseCr + totalCr) > MAX_CREDITS_PER_SEM + 1e-6) ok = false;
+
+      // Per-node eligibility rules
+      if (ok) {
+        for (const x of bundleNodes) {
+          if (x.categoryKey === 'elective' && targetSem < 7) { ok = false; break; }
+          if (x.creditsRequired && priorCr < x.creditsRequired) { ok = false; break; }
+          const maxSem = 12 - longestDownstreamDepth(x.id);
+          if (targetSem > maxSem) { ok = false; break; }
+          for (const grp of x.prereqs) {
+            const satisfied = grp.some((req) => {
+              const rkey = canon(req);
+              if (eng102Waived && rkey === 'ENG 102') return true;
+              const pid = codeToNodeId.get(rkey);
+              if (!pid) return isCourseDone(req);
+              if (outIdSet.has(pid) || bundleIdSet.has(pid)) return false;
+              const parent = nodeById.get(pid);
+              if (!parent || isNodeHidden(parent)) return true;
+              if (isNodeCompleted(parent)) return true;
+              return parent.semester > 0 && parent.semester < targetSem;
+            });
+            if (!satisfied) { ok = false; break; }
+          }
+          if (!ok) break;
+        }
+      }
+
+      if (!ok) {
+        unavailableCount++;
+        continue;
+      }
+
+      const fromSem = bundleNodes.every((n) => n.semester === 0)
+        ? 0
+        : Math.min(...bundleNodes.filter((n) => n.semester > 0).map((n) => n.semester));
+
+      candidates.push({
+        key,
+        nodes: bundleNodes,
+        credits: totalCr,
+        labelCode: bundleNodes.map((n) => n.labelCode).join(' + '),
+        title: bundleNodes.map((n) => n.labelTitle).join(' + '),
+        fromSem,
+        searchText: bundleNodes.map((n) => `${n.labelCode} ${n.labelTitle} ${(n.primary.aliases || []).join(' ')}`).join(' ').toLowerCase()
+      });
+    }
+
+    candidates.sort((a, b) => {
+      if ((a.fromSem === 0) !== (b.fromSem === 0)) return a.fromSem === 0 ? -1 : 1;
+      if (a.fromSem !== b.fromSem) return a.fromSem - b.fromSem;
+      return a.labelCode.localeCompare(b.labelCode);
+    });
+    return { candidates, unavailableCount };
+  }
+
+  function executeReplace(cand: ReplaceCandidate) {
+    if (!replaceState) return;
+    const { targetSem, outIds, outNodes } = replaceState;
+    const outLabel = outNodes.map((n) => n.labelCode).join(' + ');
+    const inIds = cand.nodes.map((n) => n.id);
+    pushUndo(`Replaced ${outLabel} with ${cand.labelCode} in Sem ${targetSem}`);
+    for (const id of outIds) customSemOf[id] = 0;
+    for (const id of inIds) customSemOf[id] = targetSem;
+    savePlan();
+    recomputeEffectiveSemesters();
+    if (!drawer.hidden && selectedNodeId && outIds.includes(selectedNodeId)) {
+      drawer.hidden = true;
+      selectedNodeId = null;
+    }
+    replaceModal.hidden = true;
+    replaceWarnBox.hidden = true;
+    replaceWarnFoot.hidden = true;
+    replaceState = null;
+    renderMap();
+    renderTrailsAndUnverified();
+    const movedNote = cand.fromSem > 0 ? ` (moved from Sem ${cand.fromSem})` : '';
+    showToast(`Replaced ${outLabel} → ${cand.labelCode} in Sem ${targetSem}${movedNote}`, 'ok', true);
+  }
+
+  function renderReplaceList() {
+    if (!replaceState) return;
+    const q = replaceSearchInput.value.trim().toLowerCase();
+    const shown = q ? replaceState.candidates.filter((c) => c.searchText.includes(q)) : replaceState.candidates;
+    replaceList.replaceChildren();
+
+    if (shown.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.style.padding = '1.1rem';
+      empty.textContent = q
+        ? `No eligible replacement matches "${replaceSearchInput.value.trim()}".`
+        : 'No other courses are eligible for this semester slot right now.';
+      replaceList.appendChild(empty);
+    } else {
+      for (const cand of shown) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'replace-item';
+        if (replaceState.selectedCandidate?.key === cand.key) btn.classList.add('is-selected');
+
+        const left = document.createElement('span');
+        left.className = 'replace-item-left';
+        const codeEl = document.createElement('span');
+        codeEl.className = 'replace-item-code';
+        codeEl.textContent = cand.labelCode;
+        const titleEl = document.createElement('span');
+        titleEl.className = 'replace-item-title';
+        titleEl.textContent = cand.title;
+        left.append(codeEl, titleEl);
+
+        const right = document.createElement('span');
+        right.className = 'replace-item-right';
+        const crBadge = document.createElement('span');
+        crBadge.className = 'badge';
+        crBadge.textContent = `${cand.credits} cr`;
+        const srcBadge = document.createElement('span');
+        srcBadge.className = cand.fromSem === 0 ? 'badge badge-ok' : 'badge badge-accent';
+        srcBadge.textContent = cand.fromSem === 0 ? 'Removed' : `Move from Sem ${cand.fromSem}`;
+        right.append(crBadge, srcBadge);
+
+        btn.append(left, right);
+        btn.addEventListener('click', () => {
+          if (!replaceState) return;
+          const inSet = new Set(cand.nodes.map((n) => n.id));
+          const deps = replaceState.affectedDeps.filter((d) => !inSet.has(d.id));
+          if (deps.length > 0) {
+            replaceState.selectedCandidate = cand;
+            replaceWarnBox.replaceChildren();
+            const head = document.createElement('strong');
+            head.textContent = `Replacing ${replaceState.outNodes.map((n) => n.labelCode).join(' + ')} with ${cand.labelCode} affects ${deps.length} later course${deps.length === 1 ? '' : 's'}:`;
+            const ul = document.createElement('ul');
+            ul.className = 'dep-list';
+            for (const d of deps) {
+              const li = document.createElement('li');
+              li.textContent = `Sem ${d.semester}: ${d.labelCode} — ${d.labelTitle}`;
+              ul.appendChild(li);
+            }
+            replaceWarnBox.append(head, ul);
+            replaceWarnBox.hidden = false;
+            replaceWarnFoot.hidden = false;
+            renderReplaceList();
+            replaceWarnConfirm.focus({ preventScroll: true });
+          } else {
+            executeReplace(cand);
+          }
+        });
+        replaceList.appendChild(btn);
+      }
+    }
+
+    const extra = replaceState.unavailableCount > 0
+      ? ` · ${replaceState.unavailableCount} unavailable (unmet prereqs, credit rules, or >14 cr)`
+      : '';
+    replaceCountNote.textContent = `${shown.length} eligible option${shown.length === 1 ? '' : 's'}${extra}`;
+  }
+
+  function startReplaceCourse(node: RenderNode) {
+    const targetSem = node.semester;
+    if (targetSem <= 0) return;
+
+    const outIds = getLinkedLabPairIds(node.id).filter((id) => {
+      const n = nodeById.get(id);
+      return n && !isNodeHidden(n) && n.semester === targetSem;
+    });
+    const outNodes = outIds
+      .map((id) => nodeById.get(id)!)
+      .sort((a, b) => Number(a.id.endsWith('L')) - Number(b.id.endsWith('L')) || a.labelCode.localeCompare(b.labelCode));
+    const outIdSet = new Set(outIds);
+    const outCredits = round1(outNodes.reduce((acc, n) => acc + n.credits, 0));
+    const semBaseCr = round1(semCredits(targetSem) - outCredits);
+    const budgetCr = round1(MAX_CREDITS_PER_SEM - semBaseCr);
+
+    const { candidates, unavailableCount } = buildReplaceCandidates(targetSem, outIdSet, semBaseCr);
+    const affectedDeps = getScheduledDependents(outIds, targetSem, outIdSet);
+
+    replaceState = {
+      targetSem,
+      outNodes,
+      outIds,
+      outIdSet,
+      outCredits,
+      semBaseCr,
+      candidates,
+      unavailableCount,
+      affectedDeps,
+      selectedCandidate: null
+    };
+
+    const outLabel = outNodes.map((n) => n.labelCode).join(' + ');
+    replaceModalEyebrow.textContent = `Semester ${targetSem} · Max ${budgetCr} cr available`;
+    replaceModalTitle.textContent = `Replace ${outLabel}`;
+    const pairNote = outNodes.length > 1 ? ` Linked lab/theory bundled together (${outCredits} cr).` : ` Frees ${outCredits} cr.`;
+    const depNote = affectedDeps.length > 0 ? ` ${affectedDeps.length} later course(s) depend on it.` : '';
+    replaceModalMeta.textContent = `Sem ${targetSem} has ${semBaseCr}/${MAX_CREDITS_PER_SEM} cr without this slot.${pairNote}${depNote}`;
+    replaceSearchInput.value = '';
+    replaceWarnBox.hidden = true;
+    replaceWarnFoot.hidden = true;
+    renderReplaceList();
+    replaceModal.hidden = false;
+    replaceSearchInput.focus({ preventScroll: true });
+  }
+
+  replaceSearchInput.addEventListener('input', () => {
+    if (replaceState) {
+      replaceState.selectedCandidate = null;
+      replaceWarnBox.hidden = true;
+      replaceWarnFoot.hidden = true;
+    }
+    renderReplaceList();
+  });
+  replaceModalClose.addEventListener('click', closeReplaceModal);
+  replaceModal.addEventListener('click', (e) => { if (e.target === replaceModal) closeReplaceModal(); });
+  replaceWarnCancel.addEventListener('click', () => {
+    if (replaceState) replaceState.selectedCandidate = null;
+    replaceWarnBox.hidden = true;
+    replaceWarnFoot.hidden = true;
+    renderReplaceList();
+  });
+  replaceWarnConfirm.addEventListener('click', () => {
+    if (replaceState?.selectedCandidate) executeReplace(replaceState.selectedCandidate);
+  });
+
+  ctxRemoveBtn.addEventListener('click', () => {
+    const node = ctxTargetNodeId ? nodeById.get(ctxTargetNodeId) : null;
+    closeCtxMenu();
+    if (node) startRemoveCourse(node);
+  });
+  ctxReplaceBtn.addEventListener('click', () => {
+    const node = ctxTargetNodeId ? nodeById.get(ctxTargetNodeId) : null;
+    closeCtxMenu();
+    if (node) startReplaceCourse(node);
+  });
+  ctxMenu.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const next = document.activeElement === ctxReplaceBtn ? ctxRemoveBtn : ctxReplaceBtn;
+      next.focus();
+    }
+  });
 
   function toggleCourseCompleteDirect(c: Course) {
     if (eng102Waived && c.code === 'ENG 102') {
@@ -1007,6 +1635,7 @@ if (payloadEl) {
       () => openDrawer(node),
       () => toggleNodeCompleteDirect(node)
     );
+    attachCardContextMenu(btn, node);
 
     if (enableDrag) {
       btn.draggable = true;
@@ -2277,6 +2906,11 @@ if (payloadEl) {
   drawerClose.addEventListener('click', closeDrawer);
   drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!ctxMenu.hidden) { closeCtxMenu(); lastTriggerEl?.focus({ preventScroll: true }); return; }
+      if (!replaceModal.hidden) { closeReplaceModal(); return; }
+      if (!removeModal.hidden) { closeRemoveModal(); return; }
+    }
     if (drawer.hidden) return;
     if (e.key === 'Escape') {
       closeDrawer();
@@ -2371,6 +3005,8 @@ if (payloadEl) {
   waiveEng102QuickBtn?.addEventListener('click', () => setEng102Waived(!eng102Waived));
 
   semPlanResetBtn.addEventListener('click', () => {
+    undoStack.length = 0;
+    syncUndoBtn();
     eng102Waived = false;
     saveEng102Waived();
     customSemOf = {};
