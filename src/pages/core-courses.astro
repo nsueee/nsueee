@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import courses from '../data/courses.json';
+
+const coreCategories = [
+  'EEE Major Core',
+  'SEPS Core',
+  'University Core',
+  'EEE Major Capstone Design',
+  'Intern/Co-op/Directed Research'
+];
+
+const coreCourses = courses
+  .filter((c) => coreCategories.includes(c.category))
+  .sort((a, b) => {
+    const sa = typeof a.semester === 'number' ? a.semester : 99;
+    const sb = typeof b.semester === 'number' ? b.semester : 99;
+    if (sa !== sb) return sa - sb;
+    return a.code.localeCompare(b.code);
+  });
+
+const filters = [
+  { key: 'all', label: `All (${coreCourses.length})` },
+  { key: 'EEE Major Core', label: 'EEE Core' },
+  { key: 'SEPS Core', label: 'SEPS Core' },
+  { key: 'University Core', label: 'University Core / GED' },
+  { key: 'EEE Major Capstone Design', label: 'Capstone' },
+  { key: 'Intern/Co-op/Directed Research', label: 'Intern / Research' },
+  { key: '__lab__', label: 'Labs only' }
+];
+---
+<BaseLayout
+  title="Core, GED, Lab & Capstone Courses — NSUEEE"
+  description="Complete list of all North South University BS-EEE core, GED, lab, and capstone courses."
+  currentPath="/core-courses"
+>
+  <div class="container">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow"><a href="/" style="color:inherit; text-decoration:none;">← Home</a> · Required Curriculum</p>
+        <h1>{coreCourses.length} Core, GED, Lab &amp; Capstone Courses</h1>
+        <p>Every required non-elective course in the NSU BS-EEE dataset. Click any course to inspect it on the interactive flowchart.</p>
+      </div>
+      <a href="/courses" class="btn btn-primary btn-sm">Open course map</a>
+    </div>
+
+    <div class="card" style="margin-bottom:1.25rem;">
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; justify-content:space-between;">
+        <div class="chip-row" id="coreFilterChips">
+          {filters.map((f, idx) => (
+            <button class={`chip${idx === 0 ? ' is-active' : ''}`} type="button" data-cat={f.key}>{f.label}</button>
+          ))}
+        </div>
+        <div style="min-width:220px; flex:1; max-width:320px;">
+          <label for="coreSearch" class="visually-hidden">Search core courses</label>
+          <input id="coreSearch" class="input input-compact" type="search" placeholder="Search code or title..." autocomplete="off" />
+        </div>
+      </div>
+    </div>
+
+    <div id="coreList" class="rule-list">
+      {coreCourses.map((c) => (
+        <a
+          href={`/courses?q=${encodeURIComponent(c.code)}`}
+          class="rule-item"
+          data-cat={c.category}
+          data-lab={c.lab === 'yes' ? 'yes' : 'no'}
+          data-search={`${c.code} ${c.title} ${c.category}`.toLowerCase()}
+          style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; text-decoration:none;"
+        >
+          <div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+              <strong style="color:var(--text-strong); font-family:var(--font-mono);">{c.code}</strong>
+              <span style="color:var(--text-strong); font-weight:600;">{c.title}</span>
+            </div>
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:0.2rem;">
+              {c.category}
+              {typeof c.semester === 'number' ? ` · Sem ${c.semester}` : ''}
+              {c.prerequisiteRule && c.prerequisiteRule !== 'None' ? ` · Prereq: ${c.prerequisiteRule}` : ''}
+            </div>
+          </div>
+          <div style="display:flex; gap:0.35rem; align-items:center;">
+            {c.lab === 'yes' && <span class="badge">Lab</span>}
+            {c.choiceGroup && <span class="badge">Choice</span>}
+            <span class="badge badge-accent">{c.credits} cr</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <p id="coreEmpty" class="empty-state" hidden>No courses match your search or filter.</p>
+  </div>
+
+  <script>
+    const chips = document.querySelectorAll<HTMLButtonElement>('#coreFilterChips .chip');
+    const search = document.getElementById('coreSearch') as HTMLInputElement | null;
+    const items = document.querySelectorAll<HTMLAnchorElement>('#coreList .rule-item');
+    const empty = document.getElementById('coreEmpty');
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const q = (search?.value || '').trim().toLowerCase();
+      let shown = 0;
+      for (const el of items) {
+        const cat = el.dataset.cat || '';
+        const isLab = el.dataset.lab === 'yes';
+        const hay = el.dataset.search || '';
+        const matchCat =
+          activeCat === 'all' ||
+          (activeCat === '__lab__' ? isLab : cat === activeCat);
+        const matchQ = !q || hay.includes(q);
+        const visible = matchCat && matchQ;
+        el.hidden = !visible;
+        if (visible) shown += 1;
+      }
+      if (empty) empty.hidden = shown > 0;
+    }
+
+    chips.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat || 'all';
+        chips.forEach((b) => b.classList.toggle('is-active', b === btn));
+        applyFilter();
+      });
+    });
+
+    search?.addEventListener('input', applyFilter);
+  </script>
+</BaseLayout>
