@@ -44,6 +44,9 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const payloadEl = document.getElementById('coursesPayload');
 
 if (payloadEl) {
+  if (window.location.hash === '#calculator') {
+    window.location.replace('/calculator');
+  }
   const payload = JSON.parse(payloadEl.textContent || '{}');
   const courses: Course[] = payload.courses || [];
   const reportOutdatedUrl: string = payload.reportOutdatedUrl || '';
@@ -1907,31 +1910,35 @@ if (payloadEl) {
     trailsGrid.replaceChildren();
     for (const [trailName, list] of trailGroups) {
       const card = document.createElement('div');
-      card.className = 'card';
+      card.className = 'card trail-card';
       const h = document.createElement('h3');
-      h.style.fontSize = '1.02rem';
-      h.style.marginBottom = '0.6rem';
+      h.className = 'trail-heading';
       h.textContent = trailName;
       card.appendChild(h);
 
       const wrap = document.createElement('div');
-      wrap.style.display = 'grid';
-      wrap.style.gap = '0.45rem';
+      wrap.className = 'trail-list';
       for (const c of list) {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'c-node';
+        btn.className = 'c-node trail-item';
         btn.title = 'Click for details · Double-click to mark completed';
         if (completed.has(c.code)) btn.classList.add('is-done');
         const row = document.createElement('div');
-        row.className = 'c-code-row';
-        const ce = document.createElement('span');
-        ce.className = 'c-code';
-        ce.textContent = (completed.has(c.code) ? '✓ ' : '') + `${c.code} — ${c.title}`;
+        row.className = 'trail-row';
+        const info = document.createElement('span');
+        info.className = 'trail-info';
+        const codeEl = document.createElement('span');
+        codeEl.className = 'trail-code';
+        codeEl.textContent = (completed.has(c.code) ? '✓ ' : '') + c.code;
+        const nameEl = document.createElement('span');
+        nameEl.className = 'trail-name';
+        nameEl.textContent = c.title;
+        info.append(codeEl, nameEl);
         const cr = document.createElement('span');
-        cr.className = 'c-cr';
+        cr.className = 'c-cr trail-cr';
         cr.textContent = `${c.credits} cr`;
-        row.append(ce, cr);
+        row.append(info, cr);
         btn.appendChild(row);
         wireCardClicks(
           btn,
@@ -2497,7 +2504,31 @@ if (payloadEl) {
     renderTrailsAndUnverified();
   });
 
-  function setZoom(z: number) {
+  function syncFlowchartHeight() {
+    if (flowchartShell.hidden || viewMode !== 'full') return;
+    if (window.matchMedia('(max-width: 780px)').matches) {
+      flowchartShell.style.height = '';
+      return;
+    }
+    const top = flowchartShell.getBoundingClientRect().top + window.scrollY;
+    const target = Math.max(460, Math.floor(window.innerHeight - Math.min(top, 280) - 18));
+    flowchartShell.style.height = `${target}px`;
+  }
+
+  let isFitMode = false;
+
+  function fitFlowchartToWidth() {
+    if (forceListView || viewMode !== 'full') return;
+    isFitMode = true;
+    const cs = getComputedStyle(flowchartShell);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const avail = Math.max(200, flowchartShell.clientWidth - padX - 4);
+    const fullW = stage.scrollWidth;
+    if (fullW > 0) setZoom(avail / fullW, true);
+  }
+
+  function setZoom(z: number, keepFitFlag = false) {
+    if (!keepFitFlag) isFitMode = false;
     const clamped = Math.min(1.2, Math.max(0.45, Math.round(z * 100) / 100));
     zoomRange.value = String(clamped);
     stage.style.transform = `scale(${clamped})`;
@@ -2506,39 +2537,52 @@ if (payloadEl) {
     } else {
       stage.style.marginBottom = '';
     }
-    if (quickFitBtn) quickFitBtn.textContent = clamped < 0.8 ? '100%' : 'Fit';
+    flowchartShell.classList.toggle('is-fitted', keepFitFlag && clamped > 0.45);
+    if (quickFitBtn) quickFitBtn.textContent = (keepFitFlag || clamped < 0.8) ? '100%' : 'Fit';
     requestAnimationFrame(drawArrows);
   }
 
   zoomRange.addEventListener('input', () => setZoom(parseFloat(zoomRange.value) || 1));
 
-  fitZoomBtn.addEventListener('click', () => {
-    if (forceListView || viewMode !== 'full') return;
-    const avail = flowchartShell.clientWidth - 36;
-    const fullW = stage.scrollWidth;
-    if (fullW > 0) setZoom(avail / fullW);
-  });
+  fitZoomBtn.addEventListener('click', fitFlowchartToWidth);
   quickFitBtn?.addEventListener('click', () => {
     if (forceListView || viewMode !== 'full') return;
     const cur = parseFloat(zoomRange.value) || 1;
-    if (cur < 0.8) {
+    if (isFitMode || cur < 0.8) {
       setZoom(1);
-      quickFitBtn.textContent = 'Fit';
     } else {
-      const avail = flowchartShell.clientWidth - 36;
-      const fullW = stage.scrollWidth;
-      if (fullW > 0) {
-        setZoom(avail / fullW);
-        quickFitBtn.textContent = '100%';
-      }
+      fitFlowchartToWidth();
     }
   });
 
   resetZoomBtn.addEventListener('click', () => setZoom(1));
 
-  window.addEventListener('resize', () => {
-    if (viewMode === 'step') renderStepExplorer();
-    else requestAnimationFrame(drawArrows);
+  let resizeRaf = 0;
+  function handleMapResize() {
+    if (resizeRaf) cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => {
+      resizeRaf = 0;
+      if (viewMode === 'step') {
+        renderStepExplorer();
+        return;
+      }
+      if (flowchartShell.hidden) return;
+      syncFlowchartHeight();
+      if (isFitMode && !forceListView) fitFlowchartToWidth();
+      else drawArrows();
+    });
+  }
+
+  window.addEventListener('resize', handleMapResize);
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(handleMapResize);
+    ro.observe(flowchartShell);
+  }
+
+  requestAnimationFrame(() => {
+    syncFlowchartHeight();
+    requestAnimationFrame(drawArrows);
   });
 
   const themeObserver = new MutationObserver(() => {
@@ -2547,49 +2591,10 @@ if (payloadEl) {
   });
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-  // Tab switching (Course Map vs CGPA Calculator)
-  const tabMap = document.getElementById('tabMap')!;
-  const tabCalc = document.getElementById('tabCalc')!;
-  const panelMap = document.getElementById('panel-map')!;
-  const panelCalc = document.getElementById('panel-calc')!;
-
-  function showTab(which: 'map' | 'calc') {
-    const isMap = which === 'map';
-    tabMap.classList.toggle('is-active', isMap);
-    tabCalc.classList.toggle('is-active', !isMap);
-    tabMap.setAttribute('aria-selected', String(isMap));
-    tabCalc.setAttribute('aria-selected', String(!isMap));
-    panelMap.hidden = !isMap;
-    panelCalc.hidden = isMap;
-    if (isMap) {
-      if (viewMode === 'step') renderStepExplorer();
-      else requestAnimationFrame(drawArrows);
-    }
-  }
-  tabMap.addEventListener('click', () => showTab('map'));
-  tabCalc.addEventListener('click', () => showTab('calc'));
-  [tabMap, tabCalc].forEach((tb, idx, list) => {
-    tb.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
-        e.preventDefault();
-        const nextIdx = e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1 : (idx + 1) % list.length;
-        showTab(nextIdx === 0 ? 'map' : 'calc');
-        list[nextIdx].focus();
-      }
-    });
-  });
-  function syncCourseHash() {
-    if (window.location.hash === '#calculator') showTab('calc');
-    else showTab('map');
-  }
-  window.addEventListener('hashchange', syncCourseHash);
-  if (window.location.hash === '#calculator') showTab('calc');
-
   // Export PDF
   document.getElementById('exportPdfBtn')?.addEventListener('click', () => {
     viewMode = 'full';
     forceListView = false;
-    showTab('map');
     renderMap();
     window.print();
   });

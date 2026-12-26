@@ -69,6 +69,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   margin: 0 auto;
   padding: 0 1.25rem;
 }
+.container-wide {
+  max-width: none;
+  padding: 0 clamp(16px, 1.5vw, 24px);
+}
 
 /* Header & Navigation */
 .site-header {
@@ -107,11 +111,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
   gap: 0.25rem;
 }
 .nav-link {
-  padding: 0.45rem 0.85rem;
+  padding: 0.45rem 0.8rem;
   border-radius: var(--r-md);
   color: var(--text-muted);
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
   transition: background 140ms ease, color 140ms ease;
 }
 .nav-link:hover {
@@ -144,11 +149,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
 .menu-btn { display: none; }
 
-@media (max-width: 780px) {
+@media (max-width: 900px) {
   .nav-links { display: none; }
   .menu-btn { display: inline-flex; }
 }
-@media (min-width: 781px) {
+@media (min-width: 901px) {
   .mobile-menu { display: none !important; }
 }
 
@@ -210,6 +215,28 @@ a.card:active { transform: translateY(0); }
 }
 .page-head h1 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
 .page-head p { margin: 0.4rem 0 0; color: var(--text-muted); max-width: 68ch; font-size: 0.96rem; }
+
+/* Compact full-width Course Map header */
+.courses-page-head {
+  padding: 0.65rem 0 0.5rem;
+  margin-bottom: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.courses-page-head h1 {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.2;
+}
+.courses-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
 
 .btn {
   display: inline-flex;
@@ -571,8 +598,8 @@ a.card:active { transform: translateY(0); }
 /* Course Map Flowchart */
 .map-toolbar {
   display: grid;
-  gap: 0.85rem;
-  margin-bottom: 1rem;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
 }
 .toolbar-top {
   display: flex;
@@ -592,6 +619,11 @@ a.card:active { transform: translateY(0); }
   background: var(--surface-elevated);
   border: 1px solid var(--border);
   font-size: 0.85rem;
+}
+.progress-summary.progress-compact {
+  padding: 0.38rem 0.75rem;
+  gap: 0.55rem;
+  font-size: 0.8rem;
 }
 .progress-bar {
   flex: 1 1 140px;
@@ -881,21 +913,30 @@ a.card:active { transform: translateY(0); }
 }
 
 .flowchart-shell {
-  overflow-x: auto;
-  overflow-y: visible;
+  overflow: auto;
+  height: clamp(460px, calc(100dvh - 198px), 92dvh);
   border: 1px solid var(--border);
   border-radius: var(--r-xl);
   background: var(--surface);
-  padding: 1rem;
+  padding: 0.75rem;
   box-shadow: var(--shadow-sm);
+}
+.flowchart-shell.is-fitted {
+  overflow-x: hidden;
 }
 .flowchart-stage {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(12, 174px);
-  gap: 36px;
+  grid-template-columns: repeat(12, 166px);
+  gap: 28px;
   min-width: max-content;
   transform-origin: top left;
+}
+@media (max-width: 780px) {
+  .flowchart-shell {
+    height: auto;
+    max-height: 75dvh;
+  }
 }
 .flow-svg {
   position: absolute;
@@ -935,7 +976,7 @@ a.card:active { transform: translateY(0); }
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 9px;
 }
 .sem-head {
   padding: 0.45rem 0.65rem;
@@ -1229,10 +1270,10 @@ a.card:active { transform: translateY(0); }
 .c-node {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.22rem;
   text-align: left;
   width: 100%;
-  padding: 0.6rem 0.7rem;
+  padding: 0.5rem 0.6rem;
   border-radius: var(--r-md);
   border: 1.5px solid var(--border);
   background: var(--surface);
@@ -1276,7 +1317,7 @@ a.card:active { transform: translateY(0); }
 .c-code-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.35rem;
   width: 100%;
 }
@@ -1285,12 +1326,15 @@ a.card:active { transform: translateY(0); }
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--text-strong);
+  min-width: 0;
 }
 .c-cr {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .c-title {
   font-size: 0.76rem;
@@ -1319,6 +1363,118 @@ a.card:active { transform: translateY(0); }
 
 /* Mobile Collapsible Semester List */
 .semester-accordion { display: grid; gap: 0.65rem; }
+
+/* Elective Trails (5 side-by-side on wide screens) */
+.electives-section {
+  margin-top: 1.4rem;
+}
+.electives-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.65rem;
+}
+.electives-rule {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+.trails-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.7rem;
+  align-items: start;
+}
+@media (max-width: 1280px) {
+  .trails-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .trails-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .trails-grid { grid-template-columns: 1fr; }
+}
+.trail-card {
+  padding: 0.75rem;
+}
+.trail-heading {
+  font-size: 0.92rem;
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+}
+.trail-list {
+  display: grid;
+  gap: 0.32rem;
+}
+.trail-item {
+  padding: 0.42rem 0.55rem;
+  gap: 0;
+}
+.trail-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.45rem;
+  width: 100%;
+}
+.trail-info {
+  display: grid;
+  gap: 0.08rem;
+  min-width: 0;
+  text-align: left;
+}
+.trail-code {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-strong);
+}
+.trail-name {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 400;
+  line-height: 1.28;
+  color: var(--text-body);
+  overflow-wrap: break-word;
+}
+.trail-cr {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-top: 0.04rem;
+}
+
+/* Slim full-width collapsible bar for Unverified entries */
+.unverified-section {
+  margin-top: 0.9rem;
+}
+.unverified-bar {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+}
+.unverified-bar > summary {
+  padding: 0.52rem 0.9rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  cursor: pointer;
+}
+.unverified-bar > summary:hover {
+  color: var(--accent);
+}
+.unverified-bar-body {
+  padding: 0 0.9rem 0.85rem;
+  border-top: 1px solid var(--border);
+}
+.unverified-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0.65rem 0 0.75rem;
+}
 .semester-accordion details {
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
@@ -1626,6 +1782,8 @@ details.rule-item summary:hover { color: var(--accent); }
   }
   body { background: #fff !important; color: #000 !important; }
   .flowchart-shell {
+    height: auto !important;
+    max-height: none !important;
     overflow: visible !important;
     border: 0 !important;
     box-shadow: none !important;
