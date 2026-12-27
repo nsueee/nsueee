@@ -160,6 +160,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       color: var(--text-primary);
     }
 
+    .gc-name-input {
+      width: 118px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-family: inherit;
+      padding: 0.15rem 0.35rem;
+      margin-left: -0.35rem;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .gc-name-input::placeholder {
+      color: var(--text-primary);
+      opacity: 0.9;
+    }
+
+    .gc-name-input:hover,
+    .gc-name-input:focus {
+      border-color: var(--border);
+      background: var(--bg);
+    }
+
     .gc-cr-select {
       border: 1px solid transparent;
       border-radius: 8px;

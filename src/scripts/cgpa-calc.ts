@@ -4,17 +4,17 @@ const GP = [4, 3.7, 3.3, 3, 2.7, 2.3, 2, 1.7, 1.3, 1, 0];
 const CR = [0, 1, 1.5, 2, 2.5, 3, 3.5, 4];
 const TOTAL_DEGREE_CREDITS = 130;
 
-// Clear retake dropdown options: first time vs. explicitly replacing F or B–D
+// Clear, concise retake dropdown options (no repetitive wording)
 const RETAKE_OPTIONS: Array<{ value: string; label: string }> = [
   { value: 'none', label: 'No (first time)' },
-  { value: '10', label: 'Yes — replacing F (0.0)' },
-  { value: '3', label: 'Yes — replacing B (3.0)' },
-  { value: '4', label: 'Yes — replacing B- (2.7)' },
-  { value: '5', label: 'Yes — replacing C+ (2.3)' },
-  { value: '6', label: 'Yes — replacing C (2.0)' },
-  { value: '7', label: 'Yes — replacing C- (1.7)' },
-  { value: '8', label: 'Yes — replacing D+ (1.3)' },
-  { value: '9', label: 'Yes — replacing D (1.0)' },
+  { value: '10', label: 'F (0.0)' },
+  { value: '3', label: 'B (3.0)' },
+  { value: '4', label: 'B- (2.7)' },
+  { value: '5', label: 'C+ (2.3)' },
+  { value: '6', label: 'C (2.0)' },
+  { value: '7', label: 'C- (1.7)' },
+  { value: '8', label: 'D+ (1.3)' },
+  { value: '9', label: 'D (1.0)' },
 ];
 
 const curEl = document.getElementById('cgCur') as HTMLInputElement | null;
@@ -28,6 +28,7 @@ if (curEl) {
   const resErr = document.getElementById('resErr')!;
 
   interface CourseRow {
+    name: string;
     c: number;
     g: number;       // index into G / GP (0 = A .. 10 = F)
     retake: string;  // 'none' or previous grade index ('10' = F, '3'..'9' = B..D)
@@ -38,9 +39,9 @@ if (curEl) {
     cg: '3.00',
     tg: '3.30',
     courses: [
-      { c: 3, g: 0, retake: 'none' }, // A
-      { c: 3, g: 2, retake: 'none' }, // B+
-      { c: 3, g: 1, retake: 'none' }, // A-
+      { name: '', c: 3, g: 0, retake: 'none' }, // A
+      { name: '', c: 3, g: 2, retake: 'none' }, // B+
+      { name: '', c: 3, g: 1, retake: 'none' }, // A-
     ] as CourseRow[],
   });
 
@@ -165,11 +166,21 @@ if (curEl) {
       const head = document.createElement('div');
       head.className = 'gc-course-head';
 
-      // Left: Course # · credits dropdown
+      // Left: editable course name · credits dropdown
       const titleWrap = document.createElement('div');
       titleWrap.className = 'gc-course-title-wrap';
-      const titleText = document.createElement('span');
-      titleText.textContent = `Course ${idx + 1} ·`;
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.className = 'gc-name-input';
+      nameInput.maxLength = 24;
+      nameInput.placeholder = `Course ${idx + 1}`;
+      nameInput.value = row.name;
+      nameInput.setAttribute('aria-label', `Course ${idx + 1} name`);
+      nameInput.addEventListener('input', () => {
+        row.name = nameInput.value;
+      });
+      const dot = document.createElement('span');
+      dot.textContent = '·';
 
       const crSel = document.createElement('select');
       crSel.className = 'gc-cr-select';
@@ -185,7 +196,7 @@ if (curEl) {
         row.c = Number(crSel.value);
         calc();
       });
-      titleWrap.append(titleText, crSel);
+      titleWrap.append(nameInput, dot, crSel);
 
       // Right: clear Retaking? dropdown + remove button
       const actions = document.createElement('div');
@@ -267,7 +278,7 @@ if (curEl) {
   tgtEl.addEventListener('input', () => { state.tg = tgtEl.value; calc(); });
 
   document.getElementById('cgAddCourse')?.addEventListener('click', () => {
-    state.courses.push({ c: 3, g: 0, retake: 'none' });
+    state.courses.push({ name: '', c: 3, g: 0, retake: 'none' });
     draw();
     calc();
   });
