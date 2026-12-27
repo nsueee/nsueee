@@ -14,9 +14,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
     <header class="page-head cp-head no-print">
       <div>
-        <p class="eyebrow">NSU ECE Lab Report</p>
         <h1>Lab Cover Page Generator</h1>
-        <p>Fill in your course, faculty, experiment, and group details. Every SL. number starts auto-numbered (1, 2, 3...) and can be changed to any value.</p>
       </div>
     </header>
 
@@ -30,6 +28,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </button>
       </div>
 
+      <div class="cp-mode-tabs" role="tablist" aria-label="Editor view mode">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" id="cpTabPreview" data-mode="preview">
+          Live A4 Preview
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="cpTabForm" data-mode="form">
+          Quick Edit Form
+        </button>
+      </div>
+
       <div class="cp-toolbar-right">
         <div class="cp-rows-ctrl">
           <span class="cp-ctrl-label">Student rows</span>
@@ -39,15 +46,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </div>
         <button type="button" class="btn btn-sm" id="cpClearBtn">Clear all</button>
       </div>
-    </div>
-
-    <div class="cp-mode-tabs no-print" role="tablist" aria-label="Editor view mode">
-      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" id="cpTabPreview" data-mode="preview">
-        Live A4 Preview
-      </button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" id="cpTabForm" data-mode="form">
-        Quick Edit Form
-      </button>
     </div>
 
     <p class="cp-status no-print" id="cpStatus" role="status" aria-live="polite"></p>
@@ -129,10 +127,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
     <!-- Live A4 Paper Preview -->
     <div id="cpPreviewPanel" class="cp-preview-panel">
-      <p class="cp-hint no-print">
-        Click any blue-tinted box directly on the page to edit it. Press <strong>Enter</strong> to jump to the next field. Your entries auto-save in this browser.
-      </p>
-
       <div class="cp-stage">
         <div id="cpScaleBox">
           <div id="cpScaler">
@@ -297,13 +291,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
   .cp-mode-tabs {
     display: inline-flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-    padding: 0.3rem;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
     border-radius: var(--r-lg);
     background: var(--surface-elevated);
     border: 1px solid var(--border);
-    margin-bottom: 0.75rem;
+    margin: 0;
   }
   .cp-status {
     min-height: 1.4rem;
