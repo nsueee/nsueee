@@ -1,0 +1,710 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Lab Cover Page Generator | NSUEEE"
+  description="Create a formatted NSU Department of Electrical & Computer Engineering lab report cover page. Mobile-friendly form, dynamic SL. numbers, instant PDF print and PNG download."
+  currentPath="/tools/lab-cover-page"
+>
+  <section class="container cp-page">
+    <div class="cp-breadcrumb no-print">
+      <a href="/tools">&larr; Back to Tools</a>
+    </div>
+
+    <header class="page-head cp-head no-print">
+      <div>
+        <p class="eyebrow">NSU ECE Lab Report</p>
+        <h1>Lab Cover Page Generator</h1>
+        <p>Fill in your course, faculty, experiment, and group details. Every SL. number starts auto-numbered (1, 2, 3...) and can be changed to any value.</p>
+      </div>
+    </header>
+
+    <div class="cp-toolbar card no-print" role="toolbar" aria-label="Cover page actions">
+      <div class="cp-toolbar-left">
+        <button type="button" class="btn btn-primary" id="cpPrintBtn">
+          Print / Save PDF
+        </button>
+        <button type="button" class="btn" id="cpPngBtn">
+          Download PNG
+        </button>
+      </div>
+
+      <div class="cp-toolbar-right">
+        <div class="cp-rows-ctrl">
+          <span class="cp-ctrl-label">Student rows</span>
+          <button type="button" class="btn btn-sm cp-sq-btn" id="cpRemRow" aria-label="Remove a student row">&minus;</button>
+          <span class="cp-rows-count num" id="cpRowCount" aria-live="polite">5</span>
+          <button type="button" class="btn btn-sm cp-sq-btn" id="cpAddRow" aria-label="Add a student row">+</button>
+        </div>
+        <button type="button" class="btn btn-sm" id="cpClearBtn">Clear all</button>
+      </div>
+    </div>
+
+    <div class="cp-mode-tabs no-print" role="tablist" aria-label="Editor view mode">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" id="cpTabPreview" data-mode="preview">
+        Live A4 Preview
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" id="cpTabForm" data-mode="form">
+        Quick Edit Form
+      </button>
+    </div>
+
+    <p class="cp-status no-print" id="cpStatus" role="status" aria-live="polite"></p>
+
+    <!-- Mobile-friendly Form View -->
+    <div id="cpFormPanel" class="cp-form-panel no-print" hidden>
+      <div class="card cp-form-card">
+        <h2>Course &amp; Faculty</h2>
+        <div class="cp-form-grid">
+          <label class="cp-field">
+            <span>Semester &amp; Year</span>
+            <input class="input" type="text" data-cp-input="semester" placeholder="e.g. Spring 2026" />
+          </label>
+          <label class="cp-field">
+            <span>Section</span>
+            <input class="input" type="text" data-cp-input="section" placeholder="e.g. 01" />
+          </label>
+          <label class="cp-field cp-span-2">
+            <span>Course Title</span>
+            <input class="input" type="text" data-cp-input="courseTitle" placeholder="e.g. Electrical Circuits I Lab" />
+          </label>
+          <label class="cp-field">
+            <span>Course Code</span>
+            <input class="input" type="text" data-cp-input="courseCode" placeholder="e.g. EEE 141L" />
+          </label>
+          <label class="cp-field">
+            <span>Faculty Name / Initial</span>
+            <input class="input" type="text" data-cp-input="facultyName" placeholder="e.g. Dr. Jane Doe (JDO)" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card cp-form-card">
+        <h2>Experiment Details</h2>
+        <div class="cp-form-grid">
+          <label class="cp-field">
+            <span>Experiment Number</span>
+            <input class="input" type="text" data-cp-input="expNumber" placeholder="e.g. 01" />
+          </label>
+          <label class="cp-field">
+            <span>Group Number</span>
+            <input class="input" type="text" data-cp-input="groupNumber" placeholder="e.g. 04" />
+          </label>
+          <label class="cp-field cp-span-2">
+            <span>Experiment Name</span>
+            <textarea class="input cp-textarea" rows="2" data-cp-input="expName" placeholder="e.g. Verification of Ohm's Law and Kirchhoff's Laws"></textarea>
+          </label>
+          <label class="cp-field">
+            <span>Experiment Date</span>
+            <input class="input" type="text" data-cp-input="expDate" placeholder="DD-MM-YY" />
+          </label>
+          <label class="cp-field">
+            <span>Date of Submission</span>
+            <input class="input" type="text" data-cp-input="subDate" placeholder="DD-MM-YY" />
+          </label>
+          <label class="cp-field">
+            <span>Submitted To</span>
+            <input class="input" type="text" data-cp-input="submittedTo" placeholder="Teacher name" />
+          </label>
+          <label class="cp-field">
+            <span>Submitted By</span>
+            <input class="input" type="text" data-cp-input="submittedBy" placeholder="Your name or Group" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card cp-form-card">
+        <div class="cp-form-card-head">
+          <h2>Student Table</h2>
+          <span class="cp-hint-inline">SL. is editable — type any number or leave blank</span>
+        </div>
+        <div id="cpFormStudents" class="cp-student-form-list"></div>
+      </div>
+
+      <div class="cp-form-actions">
+        <button type="button" class="btn btn-primary" id="cpJumpPreview">See A4 Preview &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Live A4 Paper Preview -->
+    <div id="cpPreviewPanel" class="cp-preview-panel">
+      <p class="cp-hint no-print">
+        Click any blue-tinted box directly on the page to edit it. Press <strong>Enter</strong> to jump to the next field. Your entries auto-save in this browser.
+      </p>
+
+      <div class="cp-stage">
+        <div id="cpScaleBox">
+          <div id="cpScaler">
+            <div id="cpPaper" aria-label="A4 lab report cover page">
+              <div class="cp-frame">
+                <div class="cp-logo-wrap">
+                  <img id="cpLogoImg" src="/brand/nsu-logo.png" alt="North South University logo" width="122" height="148" />
+                </div>
+
+                <div class="cp-uni">North South University</div>
+                <div class="cp-dept">Department of Electrical &amp; Computer Engineering</div>
+
+                <div class="cp-sem-wrap">
+                  <input class="cp-fld cp-center cp-sem" type="text" data-cp-paper="semester" placeholder="Semester &amp; year" aria-label="Semester and year" />
+                </div>
+
+                <div class="cp-meta-rows">
+                  <div class="cp-row cp-row-split">
+                    <div class="cp-inline">
+                      <span class="cp-k">Course Title:</span>
+                      <input class="cp-fld cp-w-course" type="text" data-cp-paper="courseTitle" placeholder="Course title" aria-label="Course title" />
+                    </div>
+                    <div class="cp-inline cp-sec-inline">
+                      <span class="cp-k">Section:</span>
+                      <input class="cp-fld cp-w-sec" type="text" data-cp-paper="section" placeholder="Sec." aria-label="Section" />
+                    </div>
+                  </div>
+
+                  <div class="cp-row">
+                    <span class="cp-k">Course Code:</span>
+                    <input class="cp-fld cp-w-code" type="text" data-cp-paper="courseCode" placeholder="Course code" aria-label="Course code" />
+                  </div>
+
+                  <div class="cp-row">
+                    <span class="cp-k">Faculty Name:</span>
+                    <input class="cp-fld cp-w-faculty" type="text" data-cp-paper="facultyName" placeholder="Faculty name or initial" aria-label="Faculty name" />
+                  </div>
+
+                  <div class="cp-row">
+                    <span class="cp-k">Experiment Number:</span>
+                    <input class="cp-fld cp-w-num" type="text" data-cp-paper="expNumber" placeholder="No." aria-label="Experiment number" />
+                  </div>
+
+                  <div class="cp-row">
+                    <span class="cp-k">Experiment Name:</span>
+                  </div>
+                </div>
+
+                <div class="cp-exp-box">
+                  <textarea class="cp-fld cp-exp-title" rows="2" data-cp-paper="expName" placeholder="Experiment name" aria-label="Experiment name"></textarea>
+                </div>
+
+                <div class="cp-meta-rows cp-meta-after">
+                  <div class="cp-row">
+                    <span class="cp-k">Experiment Date:</span>
+                    <input class="cp-fld cp-w-date" type="text" data-cp-paper="expDate" placeholder="DD-MM-YY" aria-label="Experiment date" />
+                  </div>
+
+                  <div class="cp-row">
+                    <span class="cp-k">Date of Submission:</span>
+                    <input class="cp-fld cp-w-date" type="text" data-cp-paper="subDate" placeholder="DD-MM-YY" aria-label="Date of submission" />
+                  </div>
+
+                  <div class="cp-row">
+                    <span class="cp-k">Group Number:</span>
+                    <input class="cp-fld cp-w-num" type="text" data-cp-paper="groupNumber" placeholder="No." aria-label="Group number" />
+                  </div>
+
+                  <div class="cp-row">
+                    <span class="cp-k">Submitted To:</span>
+                    <input class="cp-fld cp-w-sub" type="text" data-cp-paper="submittedTo" placeholder="Teacher name" aria-label="Submitted to" />
+                  </div>
+                </div>
+
+                <table class="cp-table">
+                  <colgroup>
+                    <col class="col-sl" />
+                    <col class="col-name" />
+                    <col class="col-id" />
+                    <col class="col-score" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th colspan="3" class="th-subby">
+                        <div class="cp-subby-inner">
+                          <span class="cp-k-normal">Submitted By:</span>
+                          <input class="cp-fld cp-w-subby" type="text" data-cp-paper="submittedBy" placeholder="Your name" aria-label="Submitted by" />
+                        </div>
+                      </th>
+                      <th class="th-score">Score</th>
+                    </tr>
+                    <tr>
+                      <th class="th-col">SL.</th>
+                      <th class="th-col">Student Name</th>
+                      <th class="th-col">ID</th>
+                      <td class="td-score-blank" id="cpScoreSpan" rowspan="6"></td>
+                    </tr>
+                  </thead>
+                  <tbody id="cpPaperStudents"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="cp-tip no-print">
+        <strong>Tip for PDF:</strong> When printing, turn off <em>Headers and footers</em> and keep scale at <em>100%</em> (or <em>Fit to page</em>) for an exact A4 cover page.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../../scripts/lab-cover-page.ts';
+</script>
+
+<style>
+  .cp-page {
+    padding-bottom: 3rem;
+  }
+  .cp-breadcrumb {
+    padding-top: 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .cp-head {
+    padding-top: 0.75rem;
+  }
+  .cp-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+    border-top: 3px solid var(--accent);
+  }
+  .cp-toolbar-left,
+  .cp-toolbar-right,
+  .cp-rows-ctrl {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .cp-ctrl-label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .cp-sq-btn {
+    min-width: 2.15rem;
+    padding: 0.35rem 0.55rem;
+  }
+  .cp-rows-count {
+    min-width: 1.5rem;
+    text-align: center;
+    font-weight: 700;
+    color: var(--text-strong);
+  }
+  .cp-mode-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    padding: 0.3rem;
+    border-radius: var(--r-lg);
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    margin-bottom: 0.75rem;
+  }
+  .cp-status {
+    min-height: 1.4rem;
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .cp-status.is-error {
+    color: var(--danger);
+  }
+  .cp-hint {
+    margin: 0 0 0.85rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+  .cp-tip {
+    margin: 0.9rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+
+  /* Quick Edit Form */
+  .cp-form-panel {
+    display: grid;
+    gap: 1rem;
+  }
+  .cp-form-card {
+    padding: 1.15rem 1.25rem;
+  }
+  .cp-form-card h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.85rem;
+  }
+  .cp-form-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+  }
+  .cp-form-card-head h2 {
+    margin: 0;
+  }
+  .cp-hint-inline {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .cp-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+  .cp-span-2 {
+    grid-column: span 2;
+  }
+  .cp-field {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-body);
+  }
+  .cp-field .input {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+  .cp-textarea {
+    resize: vertical;
+    min-height: 68px;
+  }
+  .cp-student-form-list {
+    display: grid;
+    gap: 0.65rem;
+  }
+  :global(.cp-student-form-row) {
+    display: grid;
+    grid-template-columns: 74px 1fr 145px;
+    gap: 0.5rem;
+    align-items: end;
+  }
+  :global(.cp-student-form-row label) {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  :global(.cp-student-form-row input) {
+    min-height: 44px;
+    font-size: 0.95rem;
+  }
+  .cp-form-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* A4 Preview Stage */
+  .cp-stage {
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: clamp(0.5rem, 2vw, 1.5rem);
+  }
+  #cpScaleBox {
+    position: relative;
+    width: 100%;
+    max-width: 793.7px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  #cpScaler {
+    width: 595.28pt;
+    height: 841.89pt;
+    transform-origin: 0 0;
+  }
+
+  /* Printable A4 Sheet */
+  #cpPaper {
+    position: relative;
+    width: 595.28pt;
+    height: 841.89pt;
+    background: #ffffff;
+    color: #000000;
+    box-shadow: var(--shadow-lg);
+    font-family: "Times New Roman", "Liberation Serif", Georgia, Times, serif;
+    overflow: hidden;
+    padding: 38pt 46pt 42pt;
+    box-sizing: border-box;
+  }
+  .cp-frame {
+    border: 0.9pt solid #000000;
+    width: 100%;
+    height: 100%;
+    padding: 18pt 18pt 20pt;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+  .cp-logo-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10pt;
+  }
+  #cpLogoImg {
+    width: 106pt;
+    height: auto;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+  }
+  .cp-uni {
+    text-align: center;
+    font-size: 16pt;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #000000;
+  }
+  .cp-dept {
+    text-align: center;
+    font-size: 14pt;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #000000;
+    margin-bottom: 12pt;
+  }
+  .cp-sem-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 14pt;
+  }
+  .cp-meta-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10pt;
+    padding: 0 8pt;
+  }
+  .cp-meta-after {
+    margin-top: 10pt;
+  }
+  .cp-row {
+    display: flex;
+    align-items: baseline;
+    gap: 5pt;
+    font-size: 13pt;
+    line-height: 1.2;
+  }
+  .cp-row-split {
+    justify-content: space-between;
+    gap: 8pt;
+  }
+  .cp-inline {
+    display: flex;
+    align-items: baseline;
+    gap: 4pt;
+    min-width: 0;
+  }
+  .cp-k {
+    font-weight: 700;
+    white-space: nowrap;
+    color: #000000;
+  }
+  .cp-k-normal {
+    font-weight: 400;
+    white-space: nowrap;
+    color: #000000;
+  }
+
+  /* Editable paper inputs (NSUEEE blue highlight, removed on print) */
+  #cpPaper .cp-fld {
+    all: unset;
+    box-sizing: border-box;
+    font-family: "Times New Roman", "Liberation Serif", Georgia, Times, serif;
+    font-size: 13pt;
+    line-height: 1.2;
+    color: #000000;
+    background: rgba(9, 125, 178, 0.10);
+    outline: 1px dashed #097DB2;
+    padding: 1pt 3pt;
+    cursor: text;
+    caret-color: #07638E;
+    min-height: 18pt;
+  }
+  #cpPaper .cp-fld::placeholder {
+    color: #3f6f8a;
+    font-style: italic;
+    font-weight: 400;
+    opacity: 1;
+  }
+  #cpPaper .cp-fld:hover {
+    background: rgba(9, 125, 178, 0.18);
+  }
+  #cpPaper .cp-fld:focus {
+    background: #dff1fa;
+    outline: 1.5pt solid #097DB2;
+  }
+  #cpPaper .cp-center {
+    text-align: center;
+  }
+  .cp-sem {
+    width: 140pt;
+    font-weight: 400;
+  }
+  .cp-w-course { width: 205pt; }
+  .cp-w-sec { width: 58pt; }
+  .cp-w-code { width: 165pt; }
+  .cp-w-faculty { width: 255pt; }
+  .cp-w-num { width: 70pt; }
+  .cp-w-date { width: 120pt; }
+  .cp-w-sub { width: 215pt; }
+  .cp-w-subby { width: 210pt; }
+
+  .cp-exp-box {
+    border: 0.9pt solid #000000;
+    margin: 8pt 8pt 2pt;
+    padding: 8pt 10pt;
+    min-height: 52pt;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #cpPaper .cp-exp-title {
+    width: 100%;
+    text-align: center;
+    font-size: 15pt;
+    line-height: 1.25;
+    resize: none;
+    overflow: hidden;
+    min-height: 36pt;
+  }
+
+  /* Student Table */
+  .cp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16pt;
+    table-layout: fixed;
+    font-size: 12pt;
+    color: #000000;
+  }
+  .cp-table .col-sl { width: 10%; }
+  .cp-table .col-name { width: 51%; }
+  .cp-table .col-id { width: 24%; }
+  .cp-table .col-score { width: 15%; }
+  .cp-table th,
+  .cp-table td {
+    border: 0.9pt solid #000000;
+    padding: 4pt 5pt;
+    vertical-align: middle;
+    font-weight: 400;
+    color: #000000;
+  }
+  .th-subby {
+    text-align: left;
+  }
+  .cp-subby-inner {
+    display: flex;
+    align-items: baseline;
+    gap: 5pt;
+  }
+  .th-score,
+  .th-col {
+    text-align: center;
+  }
+  .td-score-blank {
+    background: #ffffff;
+  }
+  :global(#cpPaper .cp-cell-input) {
+    width: 100%;
+    min-height: 17pt;
+    font-size: 11.5pt;
+    display: block;
+    text-align: center;
+  }
+  :global(#cpPaper .cp-cell-sl) {
+    text-align: center;
+    font-size: 11.5pt;
+  }
+
+  @media (max-width: 640px) {
+    .cp-form-grid {
+      grid-template-columns: 1fr;
+    }
+    .cp-span-2 {
+      grid-column: span 1;
+    }
+    :global(.cp-student-form-row) {
+      grid-template-columns: 62px 1fr;
+    }
+    :global(.cp-student-form-row label:last-child) {
+      grid-column: span 2;
+    }
+    .cp-toolbar-left,
+    .cp-toolbar-right {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .cp-toolbar-left .btn {
+      flex: 1;
+    }
+  }
+
+  /* Print ONLY the exact A4 cover page */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    :global(body) {
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    :global(.site-header),
+    :global(.site-footer),
+    :global(.exam-banner),
+    :global(.skip-link),
+    .no-print {
+      display: none !important;
+    }
+    .container.cp-page {
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    #cpFormPanel {
+      display: none !important;
+    }
+    #cpPreviewPanel {
+      display: block !important;
+    }
+    .cp-stage {
+      background: none !important;
+      border: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    #cpScaleBox {
+      width: 210mm !important;
+      height: 297mm !important;
+      max-width: none !important;
+      margin: 0 !important;
+      overflow: visible !important;
+    }
+    #cpScaler {
+      transform: none !important;
+      width: 210mm !important;
+      height: 297mm !important;
+    }
+    #cpPaper {
+      box-shadow: none !important;
+      width: 210mm !important;
+      height: 297mm !important;
+    }
+    #cpPaper .cp-fld {
+      background: transparent !important;
+      outline: none !important;
+    }
+    #cpPaper .cp-fld::placeholder {
+      color: transparent !important;
+    }
+  }
+</style>

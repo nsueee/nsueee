@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Tools | NSUEEE"
+  description="Free browser-only student tools for North South University (NSU) BS-EEE students."
+  currentPath="/tools"
+>
+  <section class="container">
+    <header class="page-head">
+      <div>
+        <p class="eyebrow">Student Utilities</p>
+        <h1>Tools</h1>
+        <p>Free, fast, browser-only tools built for NSU EEE students. Everything runs locally on your device.</p>
+      </div>
+    </header>
+
+    <div class="grid-2 tools-grid">
+      <a href="/tools/lab-cover-page" class="card tool-card">
+        <div class="tool-card-top">
+          <span class="badge badge-accent">Live</span>
+          <span class="badge">A4 PDF &amp; PNG</span>
+        </div>
+        <h2>Lab Cover Page Generator</h2>
+        <p>Create a formatted NSU ECE lab report cover page in seconds. Edit directly on the page or use the mobile-friendly form, customize SL. numbers, and print or save as PDF/PNG.</p>
+        <span class="tool-card-cta">Open generator &rarr;</span>
+      </a>
+
+      <a href="/tools/assignment-maker" class="card tool-card">
+        <div class="tool-card-top">
+          <span class="badge badge-accent">Live</span>
+          <span class="badge">PDF, DOCX &amp; PNG</span>
+        </div>
+        <h2>Assignment Maker</h2>
+        <p>Generate a clean, modern NSU assignment cover page with live preview. Supports custom departments and exports as A4 PDF, DOCX, or PNG.</p>
+        <span class="tool-card-cta">Open generator &rarr;</span>
+      </a>
+
+      <div class="card tool-card tool-card-soon" aria-disabled="true">
+        <div class="tool-card-top">
+          <span class="badge">Planned</span>
+        </div>
+        <h2>More tools coming soon</h2>
+        <p>We are adding more student utilities over time. Need a specific tool? Let us know using the feedback link in the footer.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tools-grid {
+    margin: 1.5rem 0 3rem;
+  }
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.5rem;
+  }
+  .tool-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .tool-card h2 {
+    font-size: 1.3rem;
+    color: var(--text-strong);
+  }
+  .tool-card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    line-height: 1.55;
+    flex: 1;
+  }
+  .tool-card-cta {
+    margin-top: 0.35rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+  .tool-card-soon {
+    border-style: dashed;
+    background: var(--surface-elevated);
+    box-shadow: none;
+  }
+</style>
