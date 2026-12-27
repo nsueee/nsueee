@@ -16,33 +16,48 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </div>
     </header>
 
-    <div class="grid-2 tools-grid">
+    <div class="tools-grid">
       <a href="/tools/lab-cover-page" class="card tool-card">
-        <div class="tool-card-top">
-          <span class="badge badge-accent">Live</span>
-          <span class="badge">A4 PDF &amp; PNG</span>
+        <div class="tool-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
         </div>
         <h2>Lab Cover Page Generator</h2>
-        <p>Create a formatted NSU ECE lab report cover page in seconds. Edit directly on the page or use the mobile-friendly form, customize SL. numbers, and print or save as PDF/PNG.</p>
-        <span class="tool-card-cta">Open generator &rarr;</span>
+        <p>NSU ECE lab report cover with editable SL. numbers.</p>
+        <div class="tool-card-foot">
+          <span class="badge">PDF &middot; PNG</span>
+          <span class="tool-card-cta">Open &rarr;</span>
+        </div>
       </a>
 
       <a href="/tools/assignment-maker" class="card tool-card">
-        <div class="tool-card-top">
-          <span class="badge badge-accent">Live</span>
-          <span class="badge">PDF, DOCX &amp; PNG</span>
+        <div class="tool-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
         </div>
-        <h2>Assignment Maker</h2>
-        <p>Generate a clean, modern NSU assignment cover page with live preview. Supports custom departments and exports as A4 PDF, DOCX, or PNG.</p>
-        <span class="tool-card-cta">Open generator &rarr;</span>
+        <h2>Assignment Cover Page Maker</h2>
+        <p>Clean A4 assignment cover for any NSU department.</p>
+        <div class="tool-card-foot">
+          <span class="badge">PDF &middot; DOCX &middot; PNG</span>
+          <span class="tool-card-cta">Open &rarr;</span>
+        </div>
       </a>
 
       <div class="card tool-card tool-card-soon" aria-disabled="true">
-        <div class="tool-card-top">
-          <span class="badge">Planned</span>
+        <div class="tool-icon tool-icon-muted" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
         </div>
-        <h2>More tools coming soon</h2>
-        <p>We are adding more student utilities over time. Need a specific tool? Let us know using the feedback link in the footer.</p>
+        <h2>More tools soon</h2>
+        <p>New student utilities are on the way.</p>
       </div>
     </div>
   </section>
@@ -50,38 +65,67 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 <style>
   .tools-grid {
-    margin: 1.5rem 0 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.15rem;
+    margin: 1.75rem 0 3rem;
   }
   .tool-card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.7rem;
     padding: 1.5rem;
+    border-top: 3px solid var(--accent);
+    overflow: hidden;
   }
-  .tool-card-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
+  .tool-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-md);
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    margin-bottom: 0.2rem;
+  }
+  .tool-icon-muted {
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 1px dashed var(--border-strong);
   }
   .tool-card h2 {
-    font-size: 1.3rem;
+    font-size: 1.18rem;
+    line-height: 1.3;
     color: var(--text-strong);
   }
   .tool-card p {
     margin: 0;
     color: var(--text-muted);
-    font-size: 0.94rem;
-    line-height: 1.55;
+    font-size: 0.92rem;
+    line-height: 1.5;
     flex: 1;
   }
+  .tool-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
   .tool-card-cta {
-    margin-top: 0.35rem;
     font-weight: 700;
     font-size: 0.9rem;
     color: var(--accent);
+    transition: transform 160ms ease;
+  }
+  a.tool-card:hover .tool-card-cta {
+    transform: translateX(3px);
   }
   .tool-card-soon {
+    border-top: 1px dashed var(--border-strong);
     border-style: dashed;
     background: var(--surface-elevated);
     box-shadow: none;

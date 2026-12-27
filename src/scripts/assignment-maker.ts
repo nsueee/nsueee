@@ -487,7 +487,7 @@ function initAssignmentMaker() {
     setText('pvDate', formatDate(state.submissionDate) || '[DD Month YYYY]');
   }
 
-  function validate(): boolean {
+  function confirmProceed(actionLabel: string): boolean {
     const missing: string[] = [];
     for (const f of REQUIRED_FIELDS) {
       const input = document.querySelector(`[data-am-field="${f.key}"]`) as HTMLInputElement | null;
@@ -496,10 +496,14 @@ function initAssignmentMaker() {
       if (!ok) missing.push(f.label);
     }
     if (missing.length > 0) {
-      const shown = missing.slice(0, 4).join(', ');
-      const extra = missing.length > 4 ? ` (+${missing.length - 4} more)` : '';
-      setStatus(`Please fill in: ${shown}${extra}.`, true);
-      return false;
+      const list = missing.join(', ');
+      const ok = window.confirm(
+        `These fields are not filled yet:\n${list}\n\nDo you want to ${actionLabel} without them?`
+      );
+      if (!ok) {
+        setStatus(`Cancelled — fill in missing fields if needed.`, true);
+        return false;
+      }
     }
     return true;
   }
@@ -520,14 +524,14 @@ function initAssignmentMaker() {
 
   // Download PDF
   pdfBtn?.addEventListener('click', () => {
-    if (!validate()) return;
+    if (!confirmProceed('print / save PDF')) return;
     setStatus('Opening print dialog — select "Save as PDF" (scale 100%, margins None).');
     setTimeout(() => window.print(), 80);
   });
 
   // Download DOCX
   docxBtn?.addEventListener('click', async () => {
-    if (!validate() || !docxBtn) return;
+    if (!confirmProceed('download DOCX') || !docxBtn) return;
     docxBtn.disabled = true;
     setStatus('Generating DOCX...');
     try {
@@ -549,7 +553,7 @@ function initAssignmentMaker() {
 
   // Download PNG
   pngBtn?.addEventListener('click', () => {
-    if (!validate() || !pngBtn) return;
+    if (!confirmProceed('download PNG') || !pngBtn) return;
     pngBtn.disabled = true;
     setStatus('Generating PNG...');
     try {
