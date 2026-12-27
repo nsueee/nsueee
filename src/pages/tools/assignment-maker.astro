@@ -476,14 +476,43 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   @media (max-width: 960px) {
     .am-workspace {
       grid-template-columns: 1fr;
+      gap: 1.15rem;
     }
     .am-stage {
       position: static;
+      padding: 0.5rem;
     }
   }
-  @media (max-width: 520px) {
+  @media (max-width: 640px) {
+    .am-page {
+      padding-bottom: 2rem;
+    }
+    .am-group {
+      padding: 0.9rem;
+    }
     .am-grid-2 {
       grid-template-columns: 1fr;
+    }
+    .am-field .input {
+      font-size: 16px;
+      min-height: 46px;
+    }
+    .am-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .am-btn-row .btn:first-child {
+      grid-column: span 2;
+      min-height: 46px;
+    }
+    .am-btn-row .btn {
+      min-height: 44px;
+    }
+    .am-clear-btn {
+      width: 100%;
+      min-height: 42px;
+      justify-self: stretch;
     }
   }
 

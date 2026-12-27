@@ -619,25 +619,71 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   @media (max-width: 640px) {
+    .cp-page {
+      padding-bottom: 2rem;
+    }
+    .cp-toolbar {
+      padding: 0.75rem;
+      gap: 0.65rem;
+    }
+    .cp-mode-tabs {
+      width: 100%;
+      order: -1;
+    }
+    .cp-mode-tabs .tab-btn {
+      flex: 1;
+      min-height: 42px;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+    .cp-toolbar-left {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .cp-toolbar-left .btn {
+      min-height: 44px;
+      width: 100%;
+    }
+    .cp-toolbar-right {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .cp-sq-btn {
+      min-width: 40px;
+      min-height: 40px;
+    }
+    #cpClearBtn {
+      min-height: 40px;
+    }
+    .cp-form-card {
+      padding: 1rem;
+    }
     .cp-form-grid {
       grid-template-columns: 1fr;
     }
     .cp-span-2 {
       grid-column: span 1;
     }
+    .cp-field .input,
+    :global(.cp-student-form-row input) {
+      font-size: 16px;
+      min-height: 46px;
+    }
     :global(.cp-student-form-row) {
-      grid-template-columns: 62px 1fr;
+      grid-template-columns: 68px 1fr;
+      padding: 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      background: var(--surface-elevated);
     }
     :global(.cp-student-form-row label:last-child) {
       grid-column: span 2;
     }
-    .cp-toolbar-left,
-    .cp-toolbar-right {
+    .cp-form-actions .btn {
       width: 100%;
-      justify-content: space-between;
-    }
-    .cp-toolbar-left .btn {
-      flex: 1;
+      min-height: 46px;
     }
   }
 
