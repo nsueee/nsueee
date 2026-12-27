@@ -21,10 +21,15 @@ const nav = [
   { href: '/courses', label: 'Course Map' },
   { href: '/calculator', label: 'CGPA' },
   { href: '/events', label: 'Events' },
-  { href: '/notices', label: 'Notices & Rules' }
+  { href: '/notices', label: 'Notices & Rules' },
+  { href: '/tools', label: 'Tools' }
 ];
 const norm = (p: string) => p.replace(/\/$/, '') || '/';
 const active = norm(currentPath);
+const isNavActive = (href: string) => {
+  const target = norm(href);
+  return active === target || (target !== '/' && active.startsWith(`${target}/`));
+};
 const isHome = active === '/';
 const banner = siteConfig.examBanner;
 const dhakaToday = new Intl.DateTimeFormat('en-CA', { timeZone: siteConfig.timezone || 'Asia/Dhaka' }).format(new Date());
@@ -82,7 +87,7 @@ const bodyClasses = [wide ? 'is-wide-page' : '', isHome ? 'is-home-page' : ''].f
 
         <nav class="nav-links" aria-label="Primary navigation">
           {nav.map((item) => (
-            <a href={item.href} class="nav-link" aria-current={active === norm(item.href) ? 'page' : undefined}>
+            <a href={item.href} class="nav-link" aria-current={isNavActive(item.href) ? 'page' : undefined}>
               {item.label}
             </a>
           ))}
@@ -100,7 +105,7 @@ const bodyClasses = [wide ? 'is-wide-page' : '', isHome ? 'is-home-page' : ''].f
 
       <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile navigation" hidden>
         {nav.map((item) => (
-          <a href={item.href} aria-current={active === norm(item.href) ? 'page' : undefined}>
+          <a href={item.href} aria-current={isNavActive(item.href) ? 'page' : undefined}>
             {item.label}
           </a>
         ))}
@@ -128,6 +133,7 @@ const bodyClasses = [wide ? 'is-wide-page' : '', isHome ? 'is-home-page' : ''].f
             <a href="/calculator">CGPA Calculator</a>
             <a href="/events">Events</a>
             <a href="/notices">Notices &amp; Rules</a>
+            <a href="/tools">Tools</a>
             {siteConfig.forms.reportOutdatedUrl && (
               <a href={siteConfig.forms.reportOutdatedUrl} target="_blank" rel="noopener noreferrer">Report outdated info</a>
             )}

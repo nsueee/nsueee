@@ -1,0 +1,543 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Assignment Maker | NSUEEE"
+  description="Build an NSU assignment cover page with live A4 preview. Download as PDF, DOCX, or PNG directly in your browser."
+  currentPath="/tools/assignment-maker"
+  wide={true}
+>
+  <section class="container container-wide am-page">
+    <div class="am-breadcrumb no-print">
+      <a href="/tools">&larr; Back to Tools</a>
+    </div>
+
+    <header class="page-head am-head no-print">
+      <div>
+        <p class="eyebrow">NSU Assignment Cover Page</p>
+        <h1>Assignment Maker</h1>
+        <p>Fill in the form to see a live A4 preview, then download as PDF, DOCX, or PNG. Everything runs locally in your browser.</p>
+      </div>
+    </header>
+
+    <div class="am-workspace">
+      <!-- Left: Form Panel -->
+      <aside class="am-form-col no-print" aria-label="Assignment cover page form">
+        <form id="amForm" class="am-form" novalidate>
+          <fieldset class="card am-group">
+            <legend>Header</legend>
+            <label class="am-field">
+              <span>Department name <abbr title="required">*</abbr></span>
+              <input class="input" type="text" name="headerDept" data-am-field="headerDept" value="Electrical & Computer Engineering" placeholder="Electrical & Computer Engineering" required />
+              <small class="am-help">Shown as: <em>Department of {`{name}`}</em></small>
+            </label>
+          </fieldset>
+
+          <fieldset class="card am-group">
+            <legend>Assignment</legend>
+            <div class="am-grid-2">
+              <label class="am-field">
+                <span>Semester &amp; year <abbr title="required">*</abbr></span>
+                <input class="input" type="text" name="semester" data-am-field="semester" placeholder="e.g. Spring 2026" required />
+              </label>
+              <label class="am-field">
+                <span>Assignment no. <abbr title="required">*</abbr></span>
+                <input class="input" type="text" name="assignmentNo" data-am-field="assignmentNo" placeholder="e.g. 01" required />
+              </label>
+            </div>
+            <label class="am-field">
+              <span>Assignment topic <abbr title="required">*</abbr></span>
+              <input class="input" type="text" name="assignmentTopic" data-am-field="assignmentTopic" placeholder="e.g. Analysis of RC Circuits" required />
+            </label>
+            <label class="am-field">
+              <span>Date of submission <abbr title="required">*</abbr></span>
+              <input class="input" type="date" name="submissionDate" data-am-field="submissionDate" required />
+            </label>
+          </fieldset>
+
+          <fieldset class="card am-group">
+            <legend>Course</legend>
+            <div class="am-grid-2">
+              <label class="am-field">
+                <span>Course code <abbr title="required">*</abbr></span>
+                <input class="input" type="text" name="courseCode" data-am-field="courseCode" placeholder="e.g. EEE 141" required />
+              </label>
+              <label class="am-field">
+                <span>Section <abbr title="required">*</abbr></span>
+                <input class="input" type="text" name="section" data-am-field="section" placeholder="e.g. 01" required />
+              </label>
+            </div>
+            <label class="am-field">
+              <span>Course title <abbr title="required">*</abbr></span>
+              <input class="input" type="text" name="courseTitle" data-am-field="courseTitle" placeholder="e.g. Electrical Circuits I" required />
+            </label>
+          </fieldset>
+
+          <fieldset class="card am-group">
+            <legend>Submitted by</legend>
+            <label class="am-field">
+              <span>Name <abbr title="required">*</abbr></span>
+              <input class="input" type="text" name="studentName" data-am-field="studentName" placeholder="Your full name" required />
+            </label>
+            <div class="am-grid-2">
+              <label class="am-field">
+                <span>Student ID <abbr title="required">*</abbr></span>
+                <input class="input" type="text" name="studentId" data-am-field="studentId" placeholder="e.g. 2212345642" required />
+              </label>
+              <label class="am-field">
+                <span>Department <abbr title="required">*</abbr></span>
+                <input class="input" type="text" name="studentDept" data-am-field="studentDept" placeholder="e.g. Electrical & Computer Engineering" required />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="card am-group">
+            <legend>Submitted to</legend>
+            <label class="am-field">
+              <span>Faculty name <abbr title="required">*</abbr></span>
+              <input class="input" type="text" name="facultyName" data-am-field="facultyName" placeholder="e.g. Dr. Jane Doe" required />
+            </label>
+            <div class="am-grid-2">
+              <label class="am-field">
+                <span>Faculty initial <abbr title="required">*</abbr></span>
+                <input class="input" type="text" name="facultyInitial" data-am-field="facultyInitial" placeholder="e.g. JDO" required />
+              </label>
+              <label class="am-field">
+                <span>Department <abbr title="required">*</abbr></span>
+                <input class="input" type="text" name="facultyDept" data-am-field="facultyDept" placeholder="e.g. Electrical & Computer Engineering" required />
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="am-actions card">
+            <p class="am-status" id="amStatus" role="status" aria-live="polite"></p>
+            <div class="am-btn-row">
+              <button type="button" class="btn btn-primary" id="amDownloadPdf">Download PDF</button>
+              <button type="button" class="btn" id="amDownloadDocx">Download DOCX</button>
+              <button type="button" class="btn" id="amDownloadPng">Download PNG</button>
+            </div>
+            <button type="button" class="btn btn-sm am-clear-btn" id="amClearBtn">Clear form</button>
+          </div>
+        </form>
+      </aside>
+
+      <!-- Right: Live A4 Preview -->
+      <div class="am-preview-col">
+        <div class="am-stage">
+          <div id="amScaleBox">
+            <div id="amScaler">
+              <div id="amPaper" aria-label="A4 assignment cover page preview">
+                <!-- 1. Centered header -->
+                <div class="am-p-header">
+                  <img id="amLogoImg" src="/brand/nsu-logo.png" alt="North South University logo" width="100" height="121" />
+                  <div class="am-p-uni">North South University</div>
+                  <div class="am-p-dept" id="pvHeaderDept">Department of Electrical &amp; Computer Engineering</div>
+                </div>
+
+                <!-- 2. Centered title -->
+                <div class="am-p-title-block">
+                  <div class="am-p-rule" aria-hidden="true"></div>
+                  <div class="am-p-title" id="pvTitle">Assignment [No.]</div>
+                  <div class="am-p-topic" id="pvTopic">[Assignment topic]</div>
+                </div>
+
+                <!-- 3. Details table -->
+                <table class="am-p-table">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Course code</th>
+                      <td id="pvCourseCode">[Course code]</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Course title</th>
+                      <td id="pvCourseTitle">[Course title]</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Section</th>
+                      <td id="pvSection">[Section]</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Semester</th>
+                      <td id="pvSemester">[Semester &amp; year]</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <!-- 4. Two equal cards -->
+                <div class="am-p-cards">
+                  <div class="am-p-card">
+                    <div class="am-p-card-head">Submitted by</div>
+                    <div class="am-p-card-name" id="pvStudentName">[Your name]</div>
+                    <div class="am-p-card-line" id="pvStudentId">ID: [Student ID]</div>
+                    <div class="am-p-card-line" id="pvStudentDept">Department of [Student department]</div>
+                  </div>
+                  <div class="am-p-card">
+                    <div class="am-p-card-head">Submitted to</div>
+                    <div class="am-p-card-name" id="pvFacultyName">[Faculty name]</div>
+                    <div class="am-p-card-line" id="pvFacultyInitial">[Faculty initial]</div>
+                    <div class="am-p-card-line" id="pvFacultyDept">Department of [Faculty department]</div>
+                  </div>
+                </div>
+
+                <!-- 5. Footer pinned to bottom -->
+                <div class="am-p-footer">
+                  <span class="am-p-footer-label">Date of submission</span>
+                  <span class="am-p-footer-date" id="pvDate">[DD Month YYYY]</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../../scripts/assignment-maker.ts';
+</script>
+
+<style>
+  .am-page {
+    padding-bottom: 3rem;
+  }
+  .am-breadcrumb {
+    padding-top: 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .am-head {
+    padding-top: 0.6rem;
+    margin-bottom: 1.25rem;
+  }
+  .am-workspace {
+    display: grid;
+    grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .am-form {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .am-group {
+    border: 1px solid var(--border);
+    margin: 0;
+    padding: 1rem 1.1rem 1.1rem;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .am-group legend {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0 0.35rem;
+  }
+  .am-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .am-field {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-body);
+  }
+  .am-field abbr {
+    color: var(--danger);
+    text-decoration: none;
+  }
+  .am-field .input {
+    min-height: 42px;
+    font-size: 0.95rem;
+  }
+  .am-help {
+    font-size: 0.76rem;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+  .am-actions {
+    display: grid;
+    gap: 0.65rem;
+    padding: 1rem 1.1rem;
+  }
+  .am-status {
+    margin: 0;
+    min-height: 1.2rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .am-status.is-error {
+    color: var(--danger);
+  }
+  .am-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .am-btn-row .btn {
+    flex: 1 1 auto;
+  }
+  .am-clear-btn {
+    justify-self: start;
+  }
+
+  /* Preview Stage */
+  .am-stage {
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: clamp(0.5rem, 1.5vw, 1.25rem);
+    position: sticky;
+    top: 64px;
+  }
+  #amScaleBox {
+    position: relative;
+    width: 100%;
+    max-width: 794px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  #amScaler {
+    width: 794px;
+    height: 1123px;
+    transform-origin: 0 0;
+  }
+
+  /* Exact A4 Design Spec */
+  #amPaper {
+    width: 794px;
+    height: 1123px;
+    background: #FFFFFF;
+    color: #171A35;
+    padding: 64px 80px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-sans), "Inter", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  /* 1. Header */
+  .am-p-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  #amLogoImg {
+    width: 100px;
+    height: 121px;
+    object-fit: contain;
+    display: block;
+  }
+  .am-p-uni {
+    font-family: var(--font-serif), "Source Serif 4", Georgia, serif;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 1.2;
+    color: #201B4E;
+    margin-top: 14px;
+  }
+  .am-p-dept {
+    font-size: 16px;
+    color: #5B6070;
+    margin-top: 6px;
+    word-break: break-word;
+  }
+
+  /* 2. Title */
+  .am-p-title-block {
+    margin-top: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .am-p-rule {
+    width: 56px;
+    height: 3px;
+    background: #2A9FD8;
+    margin-bottom: 32px;
+  }
+  .am-p-title {
+    font-family: var(--font-serif), "Source Serif 4", Georgia, serif;
+    font-weight: 600;
+    font-size: 54px;
+    line-height: 1.1;
+    color: #201B4E;
+    word-break: break-word;
+  }
+  .am-p-topic {
+    font-family: var(--font-serif), "Source Serif 4", Georgia, serif;
+    font-size: 24px;
+    line-height: 1.3;
+    color: #5B6070;
+    margin-top: 12px;
+    word-break: break-word;
+    max-width: 100%;
+  }
+
+  /* 3. Details Table */
+  .am-p-table {
+    width: 100%;
+    margin-top: 52px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #DFE2EC;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 17px;
+    table-layout: fixed;
+  }
+  .am-p-table tr + tr th,
+  .am-p-table tr + tr td {
+    border-top: 1px solid #DFE2EC;
+  }
+  .am-p-table th {
+    width: 190px;
+    background: #F4F6FB;
+    color: #4D5263;
+    font-weight: 400;
+    text-align: left;
+    padding: 14px 20px;
+    vertical-align: top;
+  }
+  .am-p-table td {
+    color: #171A35;
+    font-weight: 500;
+    padding: 14px 20px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  /* 4. Two Equal Cards */
+  .am-p-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .am-p-card {
+    border: 1px solid #DFE2EC;
+    border-radius: 10px;
+    padding: 18px 20px;
+    min-width: 0;
+    background: #FFFFFF;
+  }
+  .am-p-card-head {
+    font-size: 14px;
+    font-weight: 600;
+    color: #201B4E;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #DFE2EC;
+  }
+  .am-p-card-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: #171A35;
+    margin-top: 14px;
+    word-break: break-word;
+  }
+  .am-p-card-line {
+    font-size: 15px;
+    color: #5B6070;
+    line-height: 1.7;
+    word-break: break-word;
+  }
+
+  /* 5. Footer pinned to bottom */
+  .am-p-footer {
+    margin-top: auto;
+    border-top: 1px solid #DFE2EC;
+    padding-top: 20px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .am-p-footer-label {
+    color: #5B6070;
+    font-size: 16px;
+  }
+  .am-p-footer-date {
+    color: #171A35;
+    font-weight: 600;
+    font-size: 19px;
+  }
+
+  @media (max-width: 960px) {
+    .am-workspace {
+      grid-template-columns: 1fr;
+    }
+    .am-stage {
+      position: static;
+    }
+  }
+  @media (max-width: 520px) {
+    .am-grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Exact A4 PDF Print */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    :global(body) {
+      background: #FFFFFF !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    :global(.site-header),
+    :global(.site-footer),
+    :global(.exam-banner),
+    :global(.skip-link),
+    .no-print {
+      display: none !important;
+    }
+    .container.am-page {
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .am-workspace {
+      display: block !important;
+    }
+    .am-stage {
+      background: none !important;
+      border: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      position: static !important;
+    }
+    #amScaleBox {
+      width: 210mm !important;
+      height: 297mm !important;
+      max-width: none !important;
+      margin: 0 !important;
+      overflow: visible !important;
+    }
+    #amScaler {
+      transform: none !important;
+      width: 210mm !important;
+      height: 297mm !important;
+    }
+    #amPaper {
+      width: 210mm !important;
+      height: 297mm !important;
+      box-shadow: none !important;
+    }
+  }
+</style>
