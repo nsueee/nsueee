@@ -139,14 +139,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 <div class="am-p-header">
                   <img id="amLogoImg" src="/brand/nsu-logo.png" alt="North South University logo" width="100" height="121" />
                   <div class="am-p-uni">North South University</div>
-                  <div class="am-p-dept am-p-editable" id="pvHeaderDept" data-am-target="headerDept" title="Click to edit">Department of Electrical &amp; Computer Engineering</div>
+                  <div class="am-p-dept">
+                    Department of <input class="am-fld am-fld-inline" type="text" data-am-paper="headerDept" placeholder="Department" aria-label="Header department name" />
+                  </div>
                 </div>
 
                 <!-- 2. Centered title -->
                 <div class="am-p-title-block">
                   <div class="am-p-rule" aria-hidden="true"></div>
-                  <div class="am-p-title am-p-editable" id="pvTitle" data-am-target="assignmentNo" title="Click to edit">Assignment [No.]</div>
-                  <div class="am-p-topic am-p-editable" id="pvTopic" data-am-target="assignmentTopic" title="Click to edit">[Assignment topic]</div>
+                  <div class="am-p-title">
+                    Assignment <input class="am-fld am-fld-inline" style="width: 110px; text-align: center;" type="text" data-am-paper="assignmentNo" placeholder="No." aria-label="Assignment number" />
+                  </div>
+                  <div class="am-p-topic" style="width: 100%;">
+                    <input class="am-fld" style="text-align: center;" type="text" data-am-paper="assignmentTopic" placeholder="Assignment topic" aria-label="Assignment topic" />
+                  </div>
                 </div>
 
                 <!-- 3. Details table -->
@@ -154,19 +160,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                   <tbody>
                     <tr>
                       <th scope="row">Course code</th>
-                      <td class="am-p-editable" id="pvCourseCode" data-am-target="courseCode" title="Click to edit">[Course code]</td>
+                      <td><input class="am-fld" type="text" data-am-paper="courseCode" placeholder="Course code" aria-label="Course code" /></td>
                     </tr>
                     <tr>
                       <th scope="row">Course title</th>
-                      <td class="am-p-editable" id="pvCourseTitle" data-am-target="courseTitle" title="Click to edit">[Course title]</td>
+                      <td><input class="am-fld" type="text" data-am-paper="courseTitle" placeholder="Course title" aria-label="Course title" /></td>
                     </tr>
                     <tr>
                       <th scope="row">Section</th>
-                      <td class="am-p-editable" id="pvSection" data-am-target="section" title="Click to edit">[Section]</td>
+                      <td><input class="am-fld" type="text" data-am-paper="section" placeholder="Section" aria-label="Section" /></td>
                     </tr>
                     <tr>
                       <th scope="row">Semester</th>
-                      <td class="am-p-editable" id="pvSemester" data-am-target="semester" title="Click to edit">[Semester &amp; year]</td>
+                      <td><input class="am-fld" type="text" data-am-paper="semester" placeholder="Semester & year" aria-label="Semester and year" /></td>
                     </tr>
                   </tbody>
                 </table>
@@ -175,22 +181,22 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 <div class="am-p-cards">
                   <div class="am-p-card">
                     <div class="am-p-card-head">Submitted by</div>
-                    <div class="am-p-card-name am-p-editable" id="pvStudentName" data-am-target="studentName" title="Click to edit">[Your name]</div>
-                    <div class="am-p-card-line am-p-editable" id="pvStudentId" data-am-target="studentId" title="Click to edit">ID: [Student ID]</div>
-                    <div class="am-p-card-line am-p-editable" id="pvStudentDept" data-am-target="studentDept" title="Click to edit">Department of [Student department]</div>
+                    <div class="am-p-card-name"><input class="am-fld" type="text" data-am-paper="studentName" placeholder="Your name" aria-label="Student name" /></div>
+                    <div class="am-p-card-line">ID: <input class="am-fld am-fld-inline" style="width: 170px;" type="text" data-am-paper="studentId" placeholder="Student ID" aria-label="Student ID" /></div>
+                    <div class="am-p-card-line">Department of <input class="am-fld am-fld-inline" style="width: 150px;" type="text" data-am-paper="studentDept" placeholder="Student dept." aria-label="Student department" /></div>
                   </div>
                   <div class="am-p-card">
                     <div class="am-p-card-head">Submitted to</div>
-                    <div class="am-p-card-name am-p-editable" id="pvFacultyName" data-am-target="facultyName" title="Click to edit">[Faculty name]</div>
-                    <div class="am-p-card-line am-p-editable" id="pvFacultyInitial" data-am-target="facultyInitial" title="Click to edit">[Faculty initial]</div>
-                    <div class="am-p-card-line am-p-editable" id="pvFacultyDept" data-am-target="facultyDept" title="Click to edit">Department of [Faculty department]</div>
+                    <div class="am-p-card-name"><input class="am-fld" type="text" data-am-paper="facultyName" placeholder="Faculty name" aria-label="Faculty name" /></div>
+                    <div class="am-p-card-line"><input class="am-fld" type="text" data-am-paper="facultyInitial" placeholder="Faculty initial" aria-label="Faculty initial" /></div>
+                    <div class="am-p-card-line">Department of <input class="am-fld am-fld-inline" style="width: 150px;" type="text" data-am-paper="facultyDept" placeholder="Faculty dept." aria-label="Faculty department" /></div>
                   </div>
                 </div>
 
                 <!-- 5. Footer pinned to bottom -->
                 <div class="am-p-footer">
                   <span class="am-p-footer-label">Date of submission</span>
-                  <span class="am-p-footer-date am-p-editable" id="pvDate" data-am-target="submissionDate" title="Click to edit">[DD Month YYYY]</span>
+                  <span class="am-p-footer-date" id="pvDate">[DD Month YYYY]</span>
                 </div>
               </div>
             </div>
@@ -317,22 +323,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     transform-origin: 0 0;
   }
 
-  /* Click-to-edit cue on preview fields */
-  .am-p-editable {
-    cursor: pointer;
-    border-radius: 4px;
-    transition: background 140ms ease, box-shadow 140ms ease;
-  }
-  .am-p-editable:hover {
-    background: rgba(42, 159, 216, 0.10);
-    box-shadow: 0 0 0 2px rgba(42, 159, 216, 0.25);
-  }
-  @media print {
-    .am-p-editable:hover {
-      background: transparent !important;
-      box-shadow: none !important;
-    }
-  }
+  /* Exact A4 Design Spec (matching Lab Cover Page font) */
   #amPaper {
     width: 794px;
     height: 1123px;
@@ -342,11 +333,57 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    font-family: var(--font-sans), "Inter", Arial, sans-serif;
+    font-family: "Times New Roman", "Liberation Serif", Georgia, Times, serif;
     font-size: 16px;
     line-height: 1.4;
     box-shadow: var(--shadow-lg);
     overflow: hidden;
+  }
+
+  /* Inline editable preview inputs (hidden on print) */
+  #amPaper .am-fld {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-block;
+    width: 100%;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    line-height: inherit;
+    text-align: inherit;
+    background: rgba(9, 125, 178, 0.10);
+    outline: 1px dashed #097DB2;
+    padding: 2px 6px;
+    cursor: text;
+    caret-color: #07638E;
+  }
+  #amPaper .am-fld::placeholder {
+    color: #3f6f8a;
+    font-style: italic;
+    font-weight: 400;
+    opacity: 1;
+  }
+  #amPaper .am-fld:hover {
+    background: rgba(9, 125, 178, 0.18);
+  }
+  #amPaper .am-fld:focus {
+    background: #dff1fa;
+    outline: 1.5px solid #097DB2;
+  }
+  #amPaper .am-fld-inline {
+    width: auto;
+    min-width: 90px;
+  }
+  @media print {
+    #amPaper .am-fld {
+      background: transparent !important;
+      outline: none !important;
+      padding: 0 !important;
+    }
+    #amPaper .am-fld::placeholder {
+      color: transparent !important;
+    }
   }
 
   /* 1. Header */
@@ -363,8 +400,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     display: block;
   }
   .am-p-uni {
-    font-family: var(--font-serif), "Source Serif 4", Georgia, serif;
-    font-weight: 600;
+    font-family: "Times New Roman", "Liberation Serif", Georgia, Times, serif;
+    font-weight: 700;
     font-size: 32px;
     line-height: 1.2;
     color: #201B4E;
@@ -392,15 +429,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     margin-bottom: 32px;
   }
   .am-p-title {
-    font-family: var(--font-serif), "Source Serif 4", Georgia, serif;
-    font-weight: 600;
+    font-family: "Times New Roman", "Liberation Serif", Georgia, Times, serif;
+    font-weight: 700;
     font-size: 54px;
     line-height: 1.1;
     color: #201B4E;
     word-break: break-word;
   }
   .am-p-topic {
-    font-family: var(--font-serif), "Source Serif 4", Georgia, serif;
+    font-family: "Times New Roman", "Liberation Serif", Georgia, Times, serif;
     font-size: 24px;
     line-height: 1.3;
     color: #5B6070;

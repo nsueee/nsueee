@@ -123,6 +123,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </div>
 
       <div class="cp-form-actions">
+        <button type="button" class="btn btn-sm" id="cpClearFormBtn">Clear form</button>
         <button type="button" class="btn btn-primary" id="cpJumpPreview">See A4 Preview &rarr;</button>
       </div>
     </div>
@@ -711,6 +712,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     }
     :global(.cp-student-form-row label:last-child) {
       grid-column: span 2;
+    }
+    .cp-form-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
     }
     .cp-form-actions .btn {
       width: 100%;

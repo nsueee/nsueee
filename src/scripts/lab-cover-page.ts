@@ -385,8 +385,8 @@ function initCoverPage() {
     renderStudents();
   });
 
-  // Clear all
-  clearBtn?.addEventListener('click', () => {
+  // Clear all (toolbar + side form button)
+  const handleClearAll = () => {
     const ok = window.confirm('Clear all fields and reset SL. numbers to 1–5?');
     if (!ok) return;
     const fresh = defaultState();
@@ -395,7 +395,9 @@ function initCoverPage() {
     syncTextFields();
     renderStudents();
     setStatus('All fields cleared.');
-  });
+  };
+  clearBtn?.addEventListener('click', handleClearAll);
+  document.getElementById('cpClearFormBtn')?.addEventListener('click', handleClearAll);
 
   // View mode toggle
   tabPreview?.addEventListener('click', () => setMode('preview'));
