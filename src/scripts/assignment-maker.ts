@@ -479,29 +479,14 @@ function initAssignmentMaker() {
     scaleBox.style.height = `${Math.round(1123 * scale)}px`;
   }
 
-  function renderPreview() {
-    setText(
-      'pvHeaderDept',
-      `Department of ${state.headerDept.trim() || '[Department]'}`
-    );
-    setText('pvTitle', `Assignment ${state.assignmentNo.trim() || '[No.]'}`);
-    setText('pvTopic', state.assignmentTopic.trim() || '[Assignment topic]');
-    setText('pvCourseCode', state.courseCode.trim() || '[Course code]');
-    setText('pvCourseTitle', state.courseTitle.trim() || '[Course title]');
-    setText('pvSection', state.section.trim() || '[Section]');
-    setText('pvSemester', state.semester.trim() || '[Semester & year]');
-    setText('pvStudentName', state.studentName.trim() || '[Your name]');
-    setText('pvStudentId', `ID: ${state.studentId.trim() || '[Student ID]'}`);
-    setText(
-      'pvStudentDept',
-      `Department of ${state.studentDept.trim() || '[Student department]'}`
-    );
-    setText('pvFacultyName', state.facultyName.trim() || '[Faculty name]');
-    setText('pvFacultyInitial', state.facultyInitial.trim() || '[Faculty initial]');
-    setText(
-      'pvFacultyDept',
-      `Department of ${state.facultyDept.trim() || '[Faculty department]'}`
-    );
+  function renderPreview(skipEl?: HTMLElement) {
+    for (const f of REQUIRED_FIELDS) {
+      if (f.key === 'submissionDate') continue;
+      const paperInput = document.querySelector(`[data-am-paper="${f.key}"]`) as HTMLInputElement | null;
+      if (paperInput && paperInput !== skipEl) {
+        paperInput.value = state[f.key];
+      }
+    }
     setText('pvDate', formatDate(state.submissionDate) || '[DD Month YYYY]');
   }
 
@@ -532,18 +517,34 @@ function initAssignmentMaker() {
     return true;
   }
 
-  // Bind inputs
+  // Bind inputs (two-way sync between side form and inline A4 preview)
   for (const f of REQUIRED_FIELDS) {
     const input = document.querySelector(`[data-am-field="${f.key}"]`) as HTMLInputElement | null;
-    if (!input) continue;
-    input.value = state[f.key];
-    input.addEventListener('input', () => {
-      state[f.key] = input.value;
-      input.classList.remove('is-invalid');
-      saveState(state);
-      renderPreview();
-      if (statusEl?.classList.contains('is-error')) setStatus('');
-    });
+    if (input) {
+      input.value = state[f.key];
+      input.addEventListener('input', () => {
+        state[f.key] = input.value;
+        input.classList.remove('is-invalid');
+        saveState(state);
+        renderPreview();
+        if (statusEl?.classList.contains('is-error')) setStatus('');
+      });
+    }
+
+    const paperInput = document.querySelector(`[data-am-paper="${f.key}"]`) as HTMLInputElement | null;
+    if (paperInput) {
+      paperInput.value = state[f.key];
+      paperInput.addEventListener('input', () => {
+        state[f.key] = paperInput.value;
+        saveState(state);
+        if (input) {
+          input.value = paperInput.value;
+          input.classList.remove('is-invalid');
+        }
+        renderPreview(paperInput);
+        if (statusEl?.classList.contains('is-error')) setStatus('');
+      });
+    }
   }
 
   // Download PDF
