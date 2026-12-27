@@ -481,13 +481,11 @@ function initAssignmentMaker() {
 
   function renderPreview(skipEl?: HTMLElement) {
     for (const f of REQUIRED_FIELDS) {
-      if (f.key === 'submissionDate') continue;
       const paperInput = document.querySelector(`[data-am-paper="${f.key}"]`) as HTMLInputElement | null;
       if (paperInput && paperInput !== skipEl) {
         paperInput.value = state[f.key];
       }
     }
-    setText('pvDate', formatDate(state.submissionDate) || '[DD Month YYYY]');
   }
 
   function confirmProceed(actionLabel: string): boolean {

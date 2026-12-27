@@ -140,7 +140,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                   <img id="amLogoImg" src="/brand/nsu-logo.png" alt="North South University logo" width="100" height="121" />
                   <div class="am-p-uni">North South University</div>
                   <div class="am-p-dept">
-                    Department of <input class="am-fld am-fld-inline" type="text" data-am-paper="headerDept" placeholder="Department" aria-label="Header department name" />
+                    Department of <input class="am-fld am-fld-inline" style="width: 255px;" type="text" data-am-paper="headerDept" placeholder="Department" aria-label="Header department name" />
                   </div>
                 </div>
 
@@ -196,7 +196,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 <!-- 5. Footer pinned to bottom -->
                 <div class="am-p-footer">
                   <span class="am-p-footer-label">Date of submission</span>
-                  <span class="am-p-footer-date am-p-editable" id="pvDate" data-am-target="submissionDate" title="Click to edit">[DD Month YYYY]</span>
+                  <input class="am-fld am-fld-inline am-p-footer-date" style="width: 175px; text-align: right;" type="date" data-am-paper="submissionDate" aria-label="Date of submission" />
                 </div>
               </div>
             </div>
