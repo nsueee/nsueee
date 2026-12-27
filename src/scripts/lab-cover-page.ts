@@ -404,9 +404,32 @@ function initCoverPage() {
 
   // Print / Save PDF
   printBtn?.addEventListener('click', () => {
-    setMode('preview');
+    if (window.innerWidth <= 960) {
+      setMode('preview');
+    }
+    // Temporarily match Score cell rowspan to visible (filled) rows for clean PDF border
+    const visibleStudents = state.students.slice(0, state.rowCount);
+    const filledCount = visibleStudents.filter((s) => s.name.trim() || s.id.trim()).length;
+    if (scoreSpanEl && filledCount > 0) {
+      scoreSpanEl.rowSpan = filledCount + 1;
+    }
     setStatus('Opening print dialog — choose "Save as PDF" to download.');
-    setTimeout(() => window.print(), 80);
+    setTimeout(() => {
+      window.print();
+      if (scoreSpanEl) scoreSpanEl.rowSpan = state.rowCount + 1;
+    }, 80);
+  });
+
+  // Restore rowspan if user triggers Ctrl+P directly and closes print preview
+  window.addEventListener('beforeprint', () => {
+    const visibleStudents = state.students.slice(0, state.rowCount);
+    const filledCount = visibleStudents.filter((s) => s.name.trim() || s.id.trim()).length;
+    if (scoreSpanEl && filledCount > 0) {
+      scoreSpanEl.rowSpan = filledCount + 1;
+    }
+  });
+  window.addEventListener('afterprint', () => {
+    if (scoreSpanEl) scoreSpanEl.rowSpan = state.rowCount + 1;
   });
 
   // Download crisp PNG via Canvas (zero external dependencies, CSP-safe)
@@ -415,6 +438,9 @@ function initCoverPage() {
     pngBtn.disabled = true;
     setStatus('Generating high-resolution PNG...');
     try {
+      if (document.fonts?.ready) {
+        await document.fonts.ready;
+      }
       const W = 1588; // A4 @ ~192 DPI (2x 794)
       const H = 2245;
       const canvas = document.createElement('canvas');
@@ -470,18 +496,27 @@ function initCoverPage() {
       y += px(28);
 
       const leftX = fx + px(26);
-      const drawKV = (label: string, value: string, x: number, rowY: number) => {
+      const drawKV = (
+        label: string,
+        value: string,
+        x: number,
+        rowY: number,
+        maxRightX = fx + fw - px(24)
+      ) => {
         ctx.textAlign = 'left';
         ctx.font = font(13, true);
         ctx.fillText(label, x, rowY);
         const labelW = ctx.measureText(label).width;
+        const valX = x + labelW + px(6);
+        const maxW = Math.max(20, maxRightX - valX);
         ctx.font = font(13, false);
-        ctx.fillText(value, x + labelW + px(6), rowY);
+        ctx.fillText(value, valX, rowY, maxW);
       };
 
       const lineGap = px(25);
-      drawKV('Course Title:', state.courseTitle, leftX, y);
-      drawKV('Section:', state.section, fx + fw - px(145), y);
+      const sectionX = fx + fw - px(145);
+      drawKV('Course Title:', state.courseTitle, leftX, y, sectionX - px(14));
+      drawKV('Section:', state.section, sectionX, y);
       y += lineGap;
 
       drawKV('Course Code:', state.courseCode, leftX, y);
@@ -581,9 +616,9 @@ function initCoverPage() {
         ctx.strokeRect(tx + colSl + colName, y, colId, rowH);
 
         ctx.textAlign = 'center';
-        ctx.fillText(stu.sl, tx + colSl / 2, y + rowH / 2);
-        ctx.fillText(stu.name, tx + colSl + colName / 2, y + rowH / 2);
-        ctx.fillText(stu.id, tx + colSl + colName + colId / 2, y + rowH / 2);
+        ctx.fillText(stu.sl, tx + colSl / 2, y + rowH / 2, colSl - px(8));
+        ctx.fillText(stu.name, tx + colSl + colName / 2, y + rowH / 2, colName - px(12));
+        ctx.fillText(stu.id, tx + colSl + colName + colId / 2, y + rowH / 2, colId - px(10));
         y += rowH;
       }
 
@@ -612,7 +647,7 @@ function initCoverPage() {
   }
 
   window.addEventListener('resize', () => {
-    if (previewPanel && !previewPanel.hidden) {
+    if (window.innerWidth > 960 || (previewPanel && !previewPanel.hidden)) {
       updateScale();
     }
   });

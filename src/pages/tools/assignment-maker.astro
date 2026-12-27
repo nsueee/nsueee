@@ -19,9 +19,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </div>
     </header>
 
+    <div class="am-mode-tabs no-print" role="tablist" aria-label="Editor view mode">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" id="amTabForm" data-mode="form">
+        Quick Edit Form
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" id="amTabPreview" data-mode="preview">
+        Live A4 Preview
+      </button>
+    </div>
+
     <div class="am-workspace">
       <!-- Left: Form Panel -->
-      <aside class="am-form-col no-print" aria-label="Assignment cover page form">
+      <aside id="amFormPanel" class="am-form-col no-print" aria-label="Assignment cover page form">
         <form id="amForm" class="am-form" novalidate>
           <fieldset class="card am-group">
             <legend>Header</legend>
@@ -121,7 +130,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </aside>
 
       <!-- Right: Live A4 Preview -->
-      <div class="am-preview-col">
+      <div id="amPreviewPanel" class="am-preview-col">
         <div class="am-stage">
           <div id="amScaleBox">
             <div id="amScaler">
@@ -130,14 +139,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 <div class="am-p-header">
                   <img id="amLogoImg" src="/brand/nsu-logo.png" alt="North South University logo" width="100" height="121" />
                   <div class="am-p-uni">North South University</div>
-                  <div class="am-p-dept" id="pvHeaderDept">Department of Electrical &amp; Computer Engineering</div>
+                  <div class="am-p-dept am-p-editable" id="pvHeaderDept" data-am-target="headerDept" title="Click to edit">Department of Electrical &amp; Computer Engineering</div>
                 </div>
 
                 <!-- 2. Centered title -->
                 <div class="am-p-title-block">
                   <div class="am-p-rule" aria-hidden="true"></div>
-                  <div class="am-p-title" id="pvTitle">Assignment [No.]</div>
-                  <div class="am-p-topic" id="pvTopic">[Assignment topic]</div>
+                  <div class="am-p-title am-p-editable" id="pvTitle" data-am-target="assignmentNo" title="Click to edit">Assignment [No.]</div>
+                  <div class="am-p-topic am-p-editable" id="pvTopic" data-am-target="assignmentTopic" title="Click to edit">[Assignment topic]</div>
                 </div>
 
                 <!-- 3. Details table -->
@@ -145,19 +154,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                   <tbody>
                     <tr>
                       <th scope="row">Course code</th>
-                      <td id="pvCourseCode">[Course code]</td>
+                      <td class="am-p-editable" id="pvCourseCode" data-am-target="courseCode" title="Click to edit">[Course code]</td>
                     </tr>
                     <tr>
                       <th scope="row">Course title</th>
-                      <td id="pvCourseTitle">[Course title]</td>
+                      <td class="am-p-editable" id="pvCourseTitle" data-am-target="courseTitle" title="Click to edit">[Course title]</td>
                     </tr>
                     <tr>
                       <th scope="row">Section</th>
-                      <td id="pvSection">[Section]</td>
+                      <td class="am-p-editable" id="pvSection" data-am-target="section" title="Click to edit">[Section]</td>
                     </tr>
                     <tr>
                       <th scope="row">Semester</th>
-                      <td id="pvSemester">[Semester &amp; year]</td>
+                      <td class="am-p-editable" id="pvSemester" data-am-target="semester" title="Click to edit">[Semester &amp; year]</td>
                     </tr>
                   </tbody>
                 </table>
@@ -166,22 +175,22 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 <div class="am-p-cards">
                   <div class="am-p-card">
                     <div class="am-p-card-head">Submitted by</div>
-                    <div class="am-p-card-name" id="pvStudentName">[Your name]</div>
-                    <div class="am-p-card-line" id="pvStudentId">ID: [Student ID]</div>
-                    <div class="am-p-card-line" id="pvStudentDept">Department of [Student department]</div>
+                    <div class="am-p-card-name am-p-editable" id="pvStudentName" data-am-target="studentName" title="Click to edit">[Your name]</div>
+                    <div class="am-p-card-line am-p-editable" id="pvStudentId" data-am-target="studentId" title="Click to edit">ID: [Student ID]</div>
+                    <div class="am-p-card-line am-p-editable" id="pvStudentDept" data-am-target="studentDept" title="Click to edit">Department of [Student department]</div>
                   </div>
                   <div class="am-p-card">
                     <div class="am-p-card-head">Submitted to</div>
-                    <div class="am-p-card-name" id="pvFacultyName">[Faculty name]</div>
-                    <div class="am-p-card-line" id="pvFacultyInitial">[Faculty initial]</div>
-                    <div class="am-p-card-line" id="pvFacultyDept">Department of [Faculty department]</div>
+                    <div class="am-p-card-name am-p-editable" id="pvFacultyName" data-am-target="facultyName" title="Click to edit">[Faculty name]</div>
+                    <div class="am-p-card-line am-p-editable" id="pvFacultyInitial" data-am-target="facultyInitial" title="Click to edit">[Faculty initial]</div>
+                    <div class="am-p-card-line am-p-editable" id="pvFacultyDept" data-am-target="facultyDept" title="Click to edit">Department of [Faculty department]</div>
                   </div>
                 </div>
 
                 <!-- 5. Footer pinned to bottom -->
                 <div class="am-p-footer">
                   <span class="am-p-footer-label">Date of submission</span>
-                  <span class="am-p-footer-date" id="pvDate">[DD Month YYYY]</span>
+                  <span class="am-p-footer-date am-p-editable" id="pvDate" data-am-target="submissionDate" title="Click to edit">[DD Month YYYY]</span>
                 </div>
               </div>
             </div>
@@ -308,7 +317,22 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     transform-origin: 0 0;
   }
 
-  /* Exact A4 Design Spec */
+  /* Click-to-edit cue on preview fields */
+  .am-p-editable {
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 140ms ease, box-shadow 140ms ease;
+  }
+  .am-p-editable:hover {
+    background: rgba(42, 159, 216, 0.10);
+    box-shadow: 0 0 0 2px rgba(42, 159, 216, 0.25);
+  }
+  @media print {
+    .am-p-editable:hover {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+  }
   #amPaper {
     width: 794px;
     height: 1123px;
@@ -473,10 +497,34 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     font-size: 19px;
   }
 
+  .am-mode-tabs {
+    display: none;
+  }
+  @media (min-width: 961px) {
+    #amFormPanel,
+    #amPreviewPanel {
+      display: block !important;
+    }
+  }
   @media (max-width: 960px) {
+    .am-mode-tabs {
+      display: inline-flex;
+      width: 100%;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      margin-bottom: 0.9rem;
+      border-radius: var(--r-lg);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+    .am-mode-tabs .tab-btn {
+      flex: 1;
+      min-height: 42px;
+      text-align: center;
+      font-size: 0.88rem;
+    }
     .am-workspace {
-      grid-template-columns: 1fr;
-      gap: 1.15rem;
+      display: block;
     }
     .am-stage {
       position: static;
@@ -540,6 +588,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       padding: 0 !important;
     }
     .am-workspace {
+      display: block !important;
+    }
+    #amFormPanel {
+      display: none !important;
+    }
+    #amPreviewPanel {
       display: block !important;
     }
     .am-stage {

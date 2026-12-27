@@ -207,6 +207,7 @@ async function generateDocx(state: AssignmentState): Promise<Blob> {
   const dateLabel = formatDate(state.submissionDate);
 
   const logoResp = await fetch('/brand/nsu-logo.png');
+  if (!logoResp.ok) throw new Error('Could not load NSU logo');
   const logoBytes = new Uint8Array(await logoResp.arrayBuffer());
 
   const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -440,6 +441,23 @@ function initAssignmentMaker() {
   const docxBtn = document.getElementById('amDownloadDocx') as HTMLButtonElement | null;
   const pngBtn = document.getElementById('amDownloadPng') as HTMLButtonElement | null;
   const clearBtn = document.getElementById('amClearBtn');
+  const tabForm = document.getElementById('amTabForm');
+  const tabPreview = document.getElementById('amTabPreview');
+  const formPanel = document.getElementById('amFormPanel');
+  const previewPanel = document.getElementById('amPreviewPanel');
+
+  function setMode(mode: 'form' | 'preview') {
+    const isForm = mode === 'form';
+    if (formPanel) formPanel.hidden = !isForm;
+    if (previewPanel) previewPanel.hidden = isForm;
+    tabForm?.classList.toggle('is-active', isForm);
+    tabForm?.setAttribute('aria-selected', String(isForm));
+    tabPreview?.classList.toggle('is-active', !isForm);
+    tabPreview?.setAttribute('aria-selected', String(!isForm));
+    if (!isForm) {
+      requestAnimationFrame(updateScale);
+    }
+  }
 
   const setText = (id: string, val: string) => {
     const el = document.getElementById(id);
@@ -488,20 +506,26 @@ function initAssignmentMaker() {
   }
 
   function confirmProceed(actionLabel: string): boolean {
-    const missing: string[] = [];
+    const missing: Array<{ key: keyof AssignmentState; label: string }> = [];
     for (const f of REQUIRED_FIELDS) {
       const input = document.querySelector(`[data-am-field="${f.key}"]`) as HTMLInputElement | null;
       const ok = state[f.key].trim().length > 0;
       input?.classList.toggle('is-invalid', !ok);
-      if (!ok) missing.push(f.label);
+      if (!ok) missing.push(f);
     }
     if (missing.length > 0) {
-      const list = missing.join(', ');
+      const list = missing.map((m) => m.label).join(', ');
       const ok = window.confirm(
         `These fields are not filled yet:\n${list}\n\nDo you want to ${actionLabel} without them?`
       );
       if (!ok) {
-        setStatus(`Cancelled — fill in missing fields if needed.`, true);
+        if (window.innerWidth <= 960) setMode('form');
+        const firstInput = document.querySelector(
+          `[data-am-field="${missing[0].key}"]`
+        ) as HTMLInputElement | null;
+        firstInput?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstInput?.focus();
+        setStatus('Cancelled — please fill in the highlighted fields.', true);
         return false;
       }
     }
@@ -525,6 +549,7 @@ function initAssignmentMaker() {
   // Download PDF
   pdfBtn?.addEventListener('click', () => {
     if (!confirmProceed('print / save PDF')) return;
+    if (window.innerWidth <= 960) setMode('preview');
     setStatus('Opening print dialog — select "Save as PDF" (scale 100%, margins None).');
     setTimeout(() => window.print(), 80);
   });
@@ -552,11 +577,14 @@ function initAssignmentMaker() {
   });
 
   // Download PNG
-  pngBtn?.addEventListener('click', () => {
+  pngBtn?.addEventListener('click', async () => {
     if (!confirmProceed('download PNG') || !pngBtn) return;
     pngBtn.disabled = true;
     setStatus('Generating PNG...');
     try {
+      if (document.fonts?.ready) {
+        await document.fonts.ready;
+      }
       const scale = 2;
       const W = 794 * scale;
       const H = 1123 * scale;
@@ -735,7 +763,7 @@ function initAssignmentMaker() {
 
   // Clear form
   clearBtn?.addEventListener('click', () => {
-    if (!window.confirm('Clear all fields in the Assignment Maker?')) return;
+    if (!window.confirm('Clear all fields in the Assignment Cover Page Maker?')) return;
     const fresh = defaultState();
     Object.assign(state, fresh);
     saveState(state);
@@ -750,9 +778,37 @@ function initAssignmentMaker() {
     setStatus('Form cleared.');
   });
 
+  // Mobile view toggle
+  tabForm?.addEventListener('click', () => setMode('form'));
+  tabPreview?.addEventListener('click', () => setMode('preview'));
+
+  // Click any preview field to jump directly to its form input
+  paper.querySelectorAll('[data-am-target]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const key = el.getAttribute('data-am-target');
+      if (!key) return;
+      if (window.innerWidth <= 960) setMode('form');
+      const input = document.querySelector(`[data-am-field="${key}"]`) as HTMLInputElement | null;
+      if (!input) return;
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      input.focus();
+      if (input.type !== 'date') {
+        input.select?.();
+      }
+    });
+  });
+
   renderPreview();
-  updateScale();
-  window.addEventListener('resize', updateScale);
+  if (window.innerWidth <= 960) {
+    setMode('form');
+  } else {
+    updateScale();
+  }
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 960 || (previewPanel && !previewPanel.hidden)) {
+      updateScale();
+    }
+  });
 }
 
 initAssignmentMaker();
