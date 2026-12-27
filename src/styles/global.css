@@ -103,19 +103,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 0 clamp(12px, 1.2vw, 20px);
 }
 .is-wide-page {
-  --header-h: 48px;
-}
-.is-wide-page .brand-lockup {
-  height: 26px;
-}
-.is-wide-page .nav-link {
-  padding: 0.32rem 0.65rem;
-  font-size: 0.85rem;
-}
-.is-wide-page .icon-btn {
-  height: 30px;
-  padding: 0 0.6rem;
-  font-size: 0.8rem;
+  --header-h: 64px;
 }
 
 /* Exam Season Banner */
@@ -172,29 +160,24 @@ button, input, select, textarea { font: inherit; color: inherit; }
   }
 }
 
-/* Header & Navigation */
+/* Header & Navigation (consistent height & centered nav across all pages) */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 80;
-  min-height: 72px;
+  height: 64px;
   background: var(--hf-header-bg);
   border-bottom: 1px solid var(--hf-line);
 }
-.is-wide-page .site-header {
-  min-height: var(--header-h);
-  height: var(--header-h);
-}
-.nav-row {
-  min-height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 32px;
-}
+.nav-row,
 .is-wide-page .nav-row {
-  min-height: 0;
   height: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   gap: 1rem;
 }
 .brand-link {
@@ -205,20 +188,22 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: var(--hf-text);
   font-weight: 800;
   flex-shrink: 0;
+  justify-self: start;
 }
 .brand-link:hover { text-decoration: none; }
-.brand-lockup { height: 32px; width: auto; }
+.brand-lockup { height: 30px; width: auto; }
 [data-theme="light"] .logo-dark { display: none; }
 [data-theme="dark"] .logo-light { display: none; }
 
 .nav-links {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
-  flex: 1;
+  justify-self: center;
 }
 .nav-link {
-  padding: 12px;
+  padding: 8px 14px;
   border-radius: 8px;
   color: var(--hf-text);
   font-weight: 600;
@@ -237,19 +222,25 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: var(--hf-text);
 }
 
-.nav-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  justify-self: end;
+}
 .icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  height: 44px;
-  padding: 0 18px;
+  height: 38px;
+  padding: 0 16px;
   border-radius: 22px;
   border: 1px solid var(--hf-line);
   background: var(--hf-header-bg);
   color: var(--hf-text);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -258,8 +249,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .menu-btn { display: none; }
 
 @media (max-width: 900px) {
-  .site-header { min-height: 60px; }
-  .nav-row { min-height: 60px; gap: 0.5rem; }
+  .site-header { height: 60px; }
+  .nav-row,
+  .is-wide-page .nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
   .brand-lockup { height: 28px; }
   .nav-links { display: none; }
   .menu-btn { display: inline-flex; }
