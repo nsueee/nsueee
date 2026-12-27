@@ -1962,12 +1962,20 @@ if (payloadEl) {
     toggleCourseCompleteDirect(node.primary);
   }
 
-  // Apply URL query (?q=EEE+141)
-  const urlQ = new URLSearchParams(window.location.search).get('q');
+  // Apply URL query (?q=EEE+141 and/or ?sem=3 for 1..12)
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlQ = urlParams.get('q');
   if (urlQ) {
     searchQuery = urlQ.trim().toLowerCase();
     searchInput.value = urlQ;
   }
+  const rawSem = urlParams.get('sem');
+  const urlSem = rawSem && /^\d+$/.test(rawSem.trim())
+    ? (() => {
+        const n = parseInt(rawSem.trim(), 10);
+        return n >= 1 && n <= 12 ? n : null;
+      })()
+    : null;
 
   function matchesFilter(node: RenderNode, crDone: number): boolean {
     if (activeFilter === 'all') return true;
@@ -4002,6 +4010,20 @@ if (payloadEl) {
   const healedOnLoad = pruneInvalidCompletions();
   renderMap();
   renderTrailsAndUnverified();
+  if (urlSem !== null) {
+    selectSemester(urlSem);
+    requestAnimationFrame(() => {
+      const targetLane = stage.querySelector<HTMLElement>(`.sem-lane[data-sem="${urlSem}"]`);
+      if (targetLane && targetLane.offsetParent !== null) {
+        targetLane.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+      const mobileAcc = document.querySelector<HTMLDetailsElement>(`#mobileList details[data-sem="${urlSem}"]`);
+      if (mobileAcc && mobileAcc.offsetParent !== null) {
+        mobileAcc.open = true;
+        mobileAcc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
   if (restoredOnLoad.length) {
     showToast(`Restored ${restoredOnLoad.length} missing course(s) to valid semesters: ${restoredOnLoad.slice(0, 4).join(', ')}`, 'ok');
   } else if (healedOnLoad.length) {

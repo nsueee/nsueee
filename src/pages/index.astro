@@ -3,215 +3,670 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import courses from '../data/courses.json';
 import conduct from '../data/code-of-conduct.json';
+import gradingPolicy from '../data/grading-policy.json';
 import siteConfig from '../data/site-config.json';
 
 const events = await getCollection('events');
 const notices = await getCollection('notices');
 
-const chapterMap = new Map(siteConfig.chapters.map((c) => [c.slug, c]));
-const sortedEvents = [...events].sort((a, b) => b.data.startAt.localeCompare(a.data.startAt)).slice(0, 3);
-const sortedNotices = [...notices].sort((a, b) => {
-  if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
-  return b.data.publishedAt.getTime() - a.data.publishedAt.getTime();
-}).slice(0, 4);
+const tz = siteConfig.timezone || 'Asia/Dhaka';
+const dayFmt = new Intl.DateTimeFormat('en-GB', { day: '2-digit', timeZone: tz });
+const monthFmt = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: tz });
 
-const coreCount = courses.filter((c) => ['EEE Major Core', 'SEPS Core', 'University Core', 'EEE Major Capstone Design', 'Intern/Co-op/Directed Research'].includes(c.category)).length;
-const electiveCount = courses.filter((c) => c.category === 'EEE Major Elective').length;
+const chapterMap = new Map(siteConfig.chapters.map((c) => [c.slug, c]));
+
+const sortedNotices = [...notices]
+  .sort((a, b) => {
+    if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
+    return b.data.publishedAt.getTime() - a.data.publishedAt.getTime();
+  })
+  .slice(0, 4);
+
+const sortedEvents = [...events]
+  .sort((a, b) => b.data.startAt.localeCompare(a.data.startAt))
+  .slice(0, 4);
+
 const conductCount = conduct.categories.reduce((acc, g) => acc + g.rules.length, 0);
+const degreeCredits = gradingPolicy.defaultDegreeCredits || 130;
 
 const searchIndex = courses.map((c) => ({
   code: c.code,
   title: c.title,
-  cat: c.category,
-  sem: typeof c.semester === 'number' ? `Sem ${c.semester}` : (c.trail || 'Unverified'),
+  semNum: typeof c.semester === 'number' && c.semester >= 1 && c.semester <= 12 ? c.semester : null,
+  semLabel: typeof c.semester === 'number' ? `Sem ${c.semester}` : (c.trail || 'Course Map'),
   aliases: c.aliases || []
 }));
+
+// Quick chip answers grounded in src/data/grading-policy.json & real notices
+const scaleSummary = gradingPolicy.scale
+  .slice(0, 5)
+  .map((row) => {
+    const label = row.grade.replace('-', '−');
+    const score = row.minScore === 93
+      ? '93+'
+      : row.range.replace(' to ', '–');
+    return `${label} ${score} (${row.points.toFixed(1)})`;
+  })
+  .join(' · ');
+
+const quickAnswers = [
+  `Yes, if you got ${gradingPolicy.retakeEligibilityMaxGrade} or lower. Your best grade counts. Up to ${gradingPolicy.retakeMaxAttempts} retakes are allowed; a 4th needs Vice-Chancellor approval.`,
+  scaleSummary,
+  'More than 3 exams on one day? Tell your instructors so they can be rescheduled.'
+];
+
+const roadmapNodes = [
+  { sem: 1, x: 60, y: 60, label: 'Foundations' },
+  { sem: 2, x: 190, y: 60, label: 'Circuits I' },
+  { sem: 3, x: 320, y: 60, label: 'Circuits II' },
+  { sem: 4, x: 450, y: 60, label: 'Analog I' },
+  { sem: 5, x: 450, y: 210, label: 'Physics & Code' },
+  { sem: 6, x: 320, y: 210, label: 'Analog II' },
+  { sem: 7, x: 190, y: 210, label: 'Signals & Logic' },
+  { sem: 8, x: 60, y: 210, label: 'Control' }
+];
 ---
 <BaseLayout
   title="NSUEEE — NSU EEE Course Map, CGPA Calculator, Events & Notices"
   description="Student-built hub for North South University EEE: interactive 12-semester prerequisite flowchart, CGPA & retake calculator, IEEE/ACM chapter events, and NSU policies."
   currentPath="/"
 >
-  <section class="hero hero-left">
-    <div class="container">
-      <h1>NSU EEE without the confusion</h1>
-      <p class="lead">
-        Plan courses, track progress, check CGPA.
-      </p>
+  <div class="home-page">
+    <section class="home-hero">
+      <div class="home-inner home-hero-grid">
+        <div class="home-hero-left">
+          <h1>NSU EEE without the confusion</h1>
+          <p class="home-hero-sub">Find a course, see what it unlocks and plan your next semester.</p>
 
-      <div class="hero-search">
-        <label for="homeSearch" class="visually-hidden">Search courses</label>
-        <input id="homeSearch" class="input" type="search" placeholder="Search a course, like EEE 141 or Signals" autocomplete="off" />
-        <a href="/courses" class="btn btn-primary">View course map</a>
+          <div class="home-search-wrap">
+            <div class="home-search-box">
+              <label for="homeSearch" class="visually-hidden">Search courses</label>
+              <input
+                id="homeSearch"
+                class="home-search-input"
+                type="text"
+                autocomplete="off"
+                placeholder="Try “EEE 141” or “Signals”"
+                aria-label="Search courses"
+              />
+              <button id="homeSearchClear" class="home-clear-btn" type="button" hidden>Clear</button>
+            </div>
+            <div
+              id="homeSearchResults"
+              class="home-search-results"
+              role="region"
+              aria-label="Course search suggestions"
+              aria-live="polite"
+              hidden
+            ></div>
+          </div>
+
+          <div class="home-chips" role="group" aria-label="Quick rule answers">
+            <button class="home-chip" type="button" data-i="0" aria-pressed="false">Can I retake?</button>
+            <button class="home-chip" type="button" data-i="1" aria-pressed="false">Grading scale</button>
+            <button class="home-chip" type="button" data-i="2" aria-pressed="false">Exam clash</button>
+          </div>
+          <div id="homeChipAnswer" class="home-answer" role="status" hidden></div>
+        </div>
+
+        <div class="home-hero-right">
+          <div class="home-roadmap-title">The EEE roadmap</div>
+          <div class="home-roadmap-sub">12 semesters · {degreeCredits} credits</div>
+          <svg
+            class="home-roadmap-svg"
+            viewBox="-10 20 540 460"
+            role="group"
+            aria-label={`EEE roadmap: foundations, circuits, analog, signals and control, then five elective trails, capstone and graduation at ${degreeCredits} credits`}
+          >
+            <g class="rm-track" fill="none" stroke-linecap="round">
+              <path d="M60 60H450C530 60 530 210 450 210H60C-20 210-20 370 60 370" stroke-width="14" opacity="0.18" />
+              <path d="M60 60H450C530 60 530 210 450 210H60C-20 210-20 370 60 370" stroke-width="4" />
+              <path class="rm-flow" d="M60 60H450C530 60 530 210 450 210H60C-20 210-20 370 60 370" stroke-width="4" stroke-dasharray="2 26" />
+              <g stroke-width="3">
+                <path d="M60 370C130 370 130 320 200 320S270 370 340 370" opacity="0.55" />
+                <path d="M60 370C130 370 130 345 200 345S270 370 340 370" opacity="0.8" />
+                <path d="M60 370C130 370 130 370 200 370S270 370 340 370" opacity="1" />
+                <path d="M60 370C130 370 130 395 200 395S270 370 340 370" opacity="0.8" />
+                <path d="M60 370C130 370 130 420 200 420S270 370 340 370" opacity="0.55" />
+              </g>
+              <path d="M340 370H450" stroke-width="4" />
+            </g>
+
+            {roadmapNodes.map((n) => (
+              <g>
+                <a class="rm-node" href={`/courses?sem=${n.sem}`} aria-label={`Open Semester ${n.sem} in Course Map`}>
+                  <circle cx={n.x} cy={n.y} r="19" class="rm-nc" stroke-width="3" />
+                  <text x={n.x} y={n.y + 5} text-anchor="middle" font-size="14" font-weight="800" class="rm-nn">{n.sem}</text>
+                </a>
+                <text x={n.x} y={n.y + 40} text-anchor="middle" font-size="11" letter-spacing="1" class="rm-lm">{`SEM ${n.sem}`}</text>
+                <text x={n.x} y={n.y + 57} text-anchor="middle" font-size="13" font-weight="600" class="rm-ln">{n.label}</text>
+              </g>
+            ))}
+
+            <circle cx="60" cy="370" r="10" class="rm-solid" />
+            <text x="200" y="448" text-anchor="middle" font-size="11" letter-spacing="1" class="rm-lm">SEM 9–12</text>
+            <text x="200" y="465" text-anchor="middle" font-size="13" font-weight="600" class="rm-ln">5 elective trails</text>
+
+            <circle cx="340" cy="370" r="19" class="rm-nc" stroke-width="3" />
+            <text x="340" y="375" text-anchor="middle" font-size="14" font-weight="800" class="rm-nn">★</text>
+            <text x="340" y="410" text-anchor="middle" font-size="11" letter-spacing="1" class="rm-lm">FINAL</text>
+            <text x="340" y="427" text-anchor="middle" font-size="13" font-weight="600" class="rm-ln">Capstone</text>
+
+            <circle cx="450" cy="370" r="34" class="rm-solid" opacity="0.25" />
+            <circle cx="450" cy="370" r="19" class="rm-solid rm-grad" stroke-width="3" />
+            <text x="450" y="375" text-anchor="middle" font-size="14" font-weight="800" class="rm-on">✓</text>
+            <text x="450" y="410" text-anchor="middle" font-size="11" letter-spacing="1" class="rm-lm">{`${degreeCredits} CR`}</text>
+            <text x="450" y="427" text-anchor="middle" font-size="13" font-weight="600" class="rm-ln">Graduate</text>
+          </svg>
+        </div>
       </div>
-      <div id="homeSearchResults" class="quick-results" role="region" aria-label="Course search suggestions" aria-live="polite" hidden></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="container">
-    <div class="stat-strip">
-      <a href="/credits" class="stat-card">
-        <strong>130 cr</strong>
-        <span>credits to graduate</span>
-      </a>
-      <a href="/core-courses" class="stat-card">
-        <strong>{coreCount}</strong>
-        <span>core, GED, lab and capstone courses</span>
-      </a>
-      <a href="/electives" class="stat-card">
-        <strong>{electiveCount}</strong>
-        <span>major electives in 5 trails</span>
-      </a>
-      <a href="/conduct" class="stat-card">
-        <strong>{conductCount}</strong>
-        <span>conduct rules you can search</span>
-      </a>
-    </div>
+    <section class="home-tasks">
+      <div class="home-inner">
+        <h2 class="home-section-h2">What do you need today?</h2>
+        <div class="home-cards">
+          <a href="/courses" class="home-card">
+            <div class="home-card-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h6v5H4zM14 13h6v5h-6zM10 8h7v5" />
+              </svg>
+            </div>
+            <strong class="home-card-title">Plan my courses</strong>
+            <span class="home-card-desc">All 12 semesters, prerequisites and what a drop delays.</span>
+            <strong class="home-card-cta">Open Course Map →</strong>
+          </a>
 
-    <div class="home-features" style="margin-bottom: 2rem;">
-      <a href="/courses" class="card feature-main" style="text-decoration: none;">
-        <h2>Course map</h2>
-        <p>
-          All 12 semesters and their prerequisites. Check what gets delayed if you drop a course, or save your plan as a PDF or image.
-        </p>
-      </a>
+          <a href="/calculator" class="home-card">
+            <div class="home-card-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 20V10M10 20V4M16 20v-7M2 20h20" />
+              </svg>
+            </div>
+            <strong class="home-card-title">Check my CGPA</strong>
+            <span class="home-card-desc">Retakes and the average you need for your target.</span>
+            <strong class="home-card-cta">Open calculator →</strong>
+          </a>
 
-      <a href="/calculator" class="card feature-sub" style="text-decoration: none;">
-        <h2>CGPA calculator</h2>
-        <p>
-          Work out your GPA, see how a retake would change it, and find what you need to reach your target.
-        </p>
-      </a>
-
-      <a href="/notices" class="card feature-sub" style="text-decoration: none;">
-        <h2>Notices and rules</h2>
-        <p>
-          NSU notices, plus the rules on grading, retakes, drops and conduct.
-        </p>
-      </a>
-    </div>
-
-    <div class="grid-2">
-      <section class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.85rem;">
-          <h2 style="font-size:1.15rem;">Latest IEEE &amp; ACM Events</h2>
-          <a href="/events" class="btn btn-sm">View all</a>
+          <a href="/notices" class="home-card">
+            <div class="home-card-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M5 4h14v16H5zM9 9h6M9 13h6" />
+              </svg>
+            </div>
+            <strong class="home-card-title">Understand a rule</strong>
+            <span class="home-card-desc">Grading, retakes, drops and {conductCount} conduct rules.</span>
+            <strong class="home-card-cta">Browse rules →</strong>
+          </a>
         </div>
-        {sortedEvents.length === 0 ? (
-          <div class="empty-state">
-            <strong>No events published yet</strong>
-            Publish events via /admin for {siteConfig.chapters.map((c) => c.short).join(', ')}.
-          </div>
-        ) : (
-          <div style="display:grid; gap:0.65rem;">
-            {sortedEvents.map((ev) => (
-              <a href="/events" style="display:flex; justify-content:space-between; gap:0.75rem; padding:0.65rem; border:1px solid var(--border); border-radius:var(--r-md); text-decoration:none;">
-                <div>
-                  <div style="font-weight:600; color:var(--text-strong);">{ev.data.title}</div>
-                  <div style="font-size:0.82rem; color:var(--text-muted);">{ev.data.venue} · {ev.data.startAt.slice(0, 10)}</div>
-                </div>
-                <span class="chapter-pill">{chapterMap.get(ev.data.chapter)?.logo && <img src={chapterMap.get(ev.data.chapter)!.logo} alt="" class="chapter-badge-img" width="24" height="24" loading="lazy" />}<span class="badge badge-accent">{chapterMap.get(ev.data.chapter)?.short || ev.data.chapter.toUpperCase()}</span></span>
-              </a>
-            ))}
-          </div>
-        )}
-      </section>
+      </div>
+    </section>
 
-      <section class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.85rem;">
-          <h2 style="font-size:1.15rem;">Important Notices</h2>
-          <a href="/notices" class="btn btn-sm">View all</a>
+    <section class="home-feed">
+      <div class="home-inner">
+        <div class="home-feed-grid">
+          <div class="home-feed-col">
+            <h2 class="home-section-h2">Notices</h2>
+            {sortedNotices.length === 0 ? (
+              <div class="home-empty">No notices posted yet.</div>
+            ) : (
+              sortedNotices.map((n) => (
+                <a href="/notices" class="home-row">
+                  <div class="home-row-date">
+                    <strong>{dayFmt.format(n.data.publishedAt)}</strong>
+                    <span>{monthFmt.format(n.data.publishedAt)}</span>
+                  </div>
+                  <div class="home-row-body">
+                    <strong>{n.data.title}</strong>
+                    <div class="home-row-meta">{n.data.pinned ? `Pinned · ${n.data.category}` : n.data.category}</div>
+                  </div>
+                </a>
+              ))
+            )}
+          </div>
+
+          <div class="home-feed-col">
+            <h2 class="home-section-h2">Recent events</h2>
+            {sortedEvents.length === 0 ? (
+              <div class="home-empty">No events published yet.</div>
+            ) : (
+              sortedEvents.map((ev) => {
+                const startDate = new Date(ev.data.startAt);
+                const ch = chapterMap.get(ev.data.chapter);
+                return (
+                  <a href="/events" class="home-row">
+                    <div class="home-row-date">
+                      <strong>{dayFmt.format(startDate)}</strong>
+                      <span>{monthFmt.format(startDate)}</span>
+                    </div>
+                    <div class="home-row-body">
+                      <strong>{ev.data.title}</strong>
+                      <div class="home-row-meta">{`${ch?.short || ev.data.chapter.toUpperCase()} · ${ev.data.venue}`}</div>
+                    </div>
+                  </a>
+                );
+              })
+            )}
+          </div>
         </div>
-        {sortedNotices.length === 0 ? (
-          <div class="empty-state">
-            <strong>No notices posted yet</strong>
-            Ready for Batch 2 official NSU notices. Meanwhile, the searchable 2026 Grading Policy &amp; Code of Conduct are live on Notices &amp; Rules.
-          </div>
-        ) : (
-          <div style="display:grid; gap:0.65rem;">
-            {sortedNotices.map((n) => (
-              <a href="/notices" style="display:block; padding:0.65rem; border:1px solid var(--border); border-radius:var(--r-md); text-decoration:none;">
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
-                  <span style="font-weight:600; color:var(--text-strong);">{n.data.title}</span>
-                  <span class="badge">{n.data.category}</span>
-                </div>
-                <div style="font-size:0.82rem; color:var(--text-muted); margin-top:0.2rem;">{n.data.summary}</div>
-              </a>
-            ))}
-          </div>
-        )}
-      </section>
-    </div>
-  </section>
+      </div>
+    </section>
+  </div>
 
-  <script id="homeSearchData" type="application/json" set:html={JSON.stringify(searchIndex).replace(/</g, '\\u003c')}></script>
+  <script
+    id="homePayload"
+    type="application/json"
+    set:html={JSON.stringify({ courses: searchIndex, answers: quickAnswers }).replace(/</g, '\\u003c')}
+  ></script>
+
   <script>
-    const dataEl = document.getElementById('homeSearchData');
+    const payloadEl = document.getElementById('homePayload');
     const input = document.getElementById('homeSearch') as HTMLInputElement | null;
+    const clearBtn = document.getElementById('homeSearchClear') as HTMLButtonElement | null;
     const box = document.getElementById('homeSearchResults');
-    const rows: Array<{ code: string; title: string; cat: string; sem: string; aliases: string[] }> =
-      dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+    const answerBox = document.getElementById('homeChipAnswer');
 
-    input?.addEventListener('input', () => {
-      if (!box) return;
-      const q = input.value.trim().toLowerCase();
-      if (!q) { box.hidden = true; box.replaceChildren(); return; }
-      const hits = rows.filter((r) =>
-        r.code.toLowerCase().includes(q) ||
-        r.title.toLowerCase().includes(q) ||
-        r.aliases.some((a) => a.toLowerCase().includes(q))
-      ).slice(0, 6);
+    interface SearchCourse {
+      code: string;
+      title: string;
+      semNum: number | null;
+      semLabel: string;
+      aliases: string[];
+    }
 
+    const payload: { courses: SearchCourse[]; answers: string[] } = payloadEl
+      ? JSON.parse(payloadEl.textContent || '{"courses":[],"answers":[]}')
+      : { courses: [], answers: [] };
+
+    const norm = (t: string) => t.toLowerCase().replace(/\s+/g, '');
+
+    function runSearch() {
+      if (!input || !box || !clearBtn) return;
+      const n = norm(input.value.trim());
+      clearBtn.hidden = !n;
+      box.hidden = !n;
       box.replaceChildren();
+      if (!n) return;
+
+      const hits = payload.courses
+        .filter((c) => norm(c.code + c.title + c.aliases.join('')).includes(n))
+        .slice(0, 3);
+
       if (!hits.length) {
         const empty = document.createElement('div');
-        empty.className = 'qr-item';
-        empty.textContent = 'No matching courses found.';
+        empty.className = 'home-hit-empty';
+        empty.append('No match. ');
+        const browse = document.createElement('a');
+        browse.href = '/courses';
+        browse.textContent = 'Browse the full course map →';
+        empty.append(browse);
         box.appendChild(empty);
-      } else {
-        for (const h of hits) {
-          const a = document.createElement('a');
-          a.className = 'qr-item';
-          a.href = `/courses?q=${encodeURIComponent(h.code)}`;
-          const left = document.createElement('span');
-          const strong = document.createElement('strong');
-          strong.textContent = h.code;
-          left.append(strong, ` — ${h.title}`);
-          const badge = document.createElement('span');
-          badge.className = 'badge';
-          badge.textContent = h.sem;
-          a.append(left, badge);
-          box.appendChild(a);
-        }
+        return;
       }
-      box.hidden = false;
-    });
 
+      for (const h of hits) {
+        const a = document.createElement('a');
+        a.className = 'home-hit';
+        a.href = h.semNum ? `/courses?sem=${h.semNum}` : `/courses?q=${encodeURIComponent(h.code)}`;
+        const left = document.createElement('span');
+        const b = document.createElement('strong');
+        b.textContent = h.code;
+        left.append(b, ` ${h.title}`);
+        const right = document.createElement('span');
+        right.className = 'home-hit-sem';
+        right.textContent = `${h.semLabel} →`;
+        a.append(left, right);
+        box.appendChild(a);
+      }
+    }
+
+    input?.addEventListener('input', runSearch);
     input?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && input.value.trim()) {
-        e.preventDefault();
-        const q = input.value.trim();
-        const ql = q.toLowerCase();
-        const hit = rows.find((r) =>
-          r.code.toLowerCase().includes(ql) ||
-          r.title.toLowerCase().includes(ql) ||
-          r.aliases.some((a) => a.toLowerCase().includes(ql))
-        );
-        window.location.href = `/courses?q=${encodeURIComponent(hit ? hit.code : q)}`;
+      if (e.key === 'Escape') {
+        input.value = '';
+        runSearch();
       }
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && box && !box.hidden) {
-        box.hidden = true;
-        input?.focus();
-      }
+    clearBtn?.addEventListener('click', () => {
+      if (!input) return;
+      input.value = '';
+      runSearch();
+      input.focus();
     });
+
     document.addEventListener('click', (e) => {
       if (!box || box.hidden) return;
-      if (e.target !== input && !box.contains(e.target as Node)) {
+      if (e.target !== input && e.target !== clearBtn && !box.contains(e.target as Node)) {
         box.hidden = true;
       }
     });
+
+    const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.home-chip'));
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const open = chip.getAttribute('aria-pressed') !== 'true';
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(open && c === chip)));
+        if (!answerBox) return;
+        const idx = Number(chip.dataset.i || '0');
+        answerBox.hidden = !open;
+        answerBox.textContent = open ? (payload.answers[idx] || '') : '';
+      });
+    });
   </script>
+
+  <style>
+    .home-page {
+      background: var(--home-bg);
+      color: var(--home-text);
+      font-family: var(--font-sans);
+    }
+    .home-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .home-hero {
+      background: var(--home-hero);
+      color: var(--home-hero-text);
+      padding: 72px 24px;
+    }
+    .home-hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 56px;
+      align-items: center;
+    }
+    .home-hero-left {
+      flex: 1 1 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+    .home-hero-left h1 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--home-hero-text);
+    }
+    .home-hero-sub {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--home-hero-sub);
+    }
+    .home-search-wrap { position: relative; }
+    .home-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--home-field);
+      border: 1px solid var(--home-field-line);
+      border-radius: 14px;
+      padding: 8px;
+    }
+    .home-search-input {
+      flex: 1;
+      min-width: 0;
+      height: 48px;
+      border: 0;
+      padding: 0 12px;
+      font-size: 17px;
+      background: transparent;
+      color: var(--home-text);
+    }
+    .home-search-input::placeholder { color: var(--home-muted); }
+    .home-clear-btn {
+      height: 48px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--home-pale);
+      color: var(--home-text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .home-search-results {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 74px;
+      z-index: 10;
+      background: var(--home-surface);
+      color: var(--home-text);
+      border: 1px solid var(--home-line);
+      border-radius: 12px;
+      padding: 4px 8px;
+      box-shadow: 0 16px 40px var(--home-shadow);
+    }
+    .home-search-results :global(.home-hit) {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      text-decoration: none;
+      color: var(--home-text);
+      border-bottom: 1px solid var(--home-line);
+    }
+    .home-search-results :global(.home-hit:last-child) { border-bottom: 0; }
+    .home-search-results :global(.home-hit:hover) { opacity: 0.85; text-decoration: none; }
+    .home-search-results :global(.home-hit-sem) {
+      color: var(--home-accent);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .home-search-results :global(.home-hit-empty) {
+      padding: 12px;
+      color: var(--home-muted);
+    }
+    .home-search-results :global(.home-hit-empty a) {
+      color: var(--home-accent);
+      font-weight: 600;
+    }
+    .home-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .home-chip {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 22px;
+      border: 1px solid var(--home-chip-line);
+      background: transparent;
+      color: var(--home-hero-text);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .home-chip[aria-pressed="true"] {
+      background: var(--home-chip-on);
+      color: var(--home-chip-on-text);
+    }
+    .home-answer {
+      background: var(--home-surface);
+      color: var(--home-text);
+      border: 1px solid var(--home-line);
+      border-radius: 12px;
+      padding: 16px;
+      line-height: 1.6;
+    }
+    .home-hero-right {
+      flex: 1 1 440px;
+      min-width: 0;
+    }
+    .home-roadmap-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--home-hero-text);
+    }
+    .home-roadmap-sub {
+      font-size: 14px;
+      color: var(--home-hero-muted);
+      margin: 4px 0 20px;
+    }
+    .home-roadmap-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      display: block;
+    }
+    .rm-track { stroke: var(--home-bright); }
+    .rm-flow {
+      stroke: var(--home-flow);
+      animation: home-flow 2.4s linear infinite;
+    }
+    @keyframes home-flow { to { stroke-dashoffset: -56; } }
+    @media (prefers-reduced-motion: reduce) {
+      .rm-flow { animation: none; }
+    }
+    .rm-nc { fill: var(--home-node); stroke: var(--home-bright); }
+    .rm-nn { fill: var(--home-node-num); }
+    .rm-lm { fill: var(--home-hero-muted); }
+    .rm-ln { fill: var(--home-hero-text); }
+    .rm-solid { fill: var(--home-bright); }
+    .rm-grad { stroke: var(--home-bright); }
+    .rm-on { fill: var(--home-on-bright); }
+    .rm-node { cursor: pointer; }
+    .rm-node:hover .rm-nc,
+    .rm-node:focus-visible .rm-nc { fill: #08719F; }
+    .rm-node:hover .rm-nn,
+    .rm-node:focus-visible .rm-nn { fill: #FFFFFF; }
+    .rm-node:focus-visible { outline: 3px solid var(--home-bright); outline-offset: 2px; }
+
+    .home-tasks {
+      background: var(--home-bg);
+      padding: 56px 24px;
+    }
+    .home-section-h2 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0;
+      margin: 0 0 24px;
+      color: var(--home-text);
+    }
+    .home-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .home-card {
+      flex: 1 1 280px;
+      text-decoration: none;
+      color: var(--home-text);
+      background: var(--home-surface);
+      border: 1px solid var(--home-line);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 24px var(--home-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+    .home-card:hover {
+      border-color: var(--home-accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+      color: var(--home-text);
+    }
+    .home-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--home-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .home-card-icon svg { stroke: var(--home-accent); }
+    .home-card-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--home-text);
+    }
+    .home-card-desc {
+      color: var(--home-muted);
+      line-height: 1.6;
+    }
+    .home-card-cta {
+      color: var(--home-accent);
+      font-weight: 600;
+    }
+
+    .home-feed {
+      background: var(--home-alt);
+      padding: 56px 24px;
+    }
+    .home-feed-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .home-feed-col {
+      flex: 1 1 420px;
+      min-width: 0;
+    }
+    .home-row {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      background: var(--home-surface);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      text-decoration: none;
+      color: var(--home-text);
+    }
+    .home-row:last-child { margin-bottom: 0; }
+    .home-row:hover { opacity: 0.88; text-decoration: none; color: var(--home-text); }
+    .home-row-date {
+      width: 56px;
+      text-align: center;
+      flex: none;
+      line-height: 1.2;
+    }
+    .home-row-date strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--home-text);
+      font-variant-numeric: tabular-nums;
+    }
+    .home-row-date span {
+      display: block;
+      font-size: 13px;
+      color: var(--home-accent);
+      margin-top: 2px;
+    }
+    .home-row-body { min-width: 0; }
+    .home-row-body strong {
+      display: block;
+      color: var(--home-text);
+      font-weight: 600;
+    }
+    .home-row-meta {
+      font-size: 14px;
+      color: var(--home-muted);
+      margin-top: 2px;
+    }
+    .home-empty {
+      background: var(--home-surface);
+      border-radius: 14px;
+      padding: 18px;
+      color: var(--home-muted);
+    }
+    @media (max-width: 640px) {
+      .home-hero { padding: 48px 20px; }
+      .home-tasks, .home-feed { padding: 40px 20px; }
+      .home-hero-grid { gap: 36px; }
+    }
+  </style>
 </BaseLayout>
