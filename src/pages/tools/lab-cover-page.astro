@@ -746,5 +746,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     #cpPaper .cp-fld::placeholder {
       color: transparent !important;
     }
+    :global(#cpPaper tr.is-empty-row) {
+      display: none !important;
+    }
   }
 </style>

@@ -185,6 +185,23 @@ function initCoverPage() {
     }
   }
 
+  function updateEmptyRowClasses() {
+    if (!paperBody) return;
+    const rows = Array.from(paperBody.querySelectorAll('tr'));
+    let anyFilled = false;
+    for (let i = 0; i < state.rowCount; i++) {
+      if (state.students[i].name.trim() || state.students[i].id.trim()) {
+        anyFilled = true;
+        break;
+      }
+    }
+    rows.forEach((tr, i) => {
+      const s = state.students[i];
+      const isEmpty = !s.name.trim() && !s.id.trim();
+      tr.classList.toggle('is-empty-row', anyFilled && isEmpty);
+    });
+  }
+
   function renderStudents() {
     if (rowCountEl) rowCountEl.textContent = String(state.rowCount);
     if (remBtn) remBtn.disabled = state.rowCount <= MIN_ROWS;
@@ -223,6 +240,7 @@ function initCoverPage() {
         inName.addEventListener('input', () => {
           state.students[i].name = inName.value;
           saveState(state);
+          updateEmptyRowClasses();
           const f = formBody?.querySelector(`[data-stu-name="${i}"]`) as HTMLInputElement | null;
           if (f && f !== inName) f.value = inName.value;
         });
@@ -238,6 +256,7 @@ function initCoverPage() {
         inId.addEventListener('input', () => {
           state.students[i].id = inId.value;
           saveState(state);
+          updateEmptyRowClasses();
           const f = formBody?.querySelector(`[data-stu-id="${i}"]`) as HTMLInputElement | null;
           if (f && f !== inId) f.value = inId.value;
         });
@@ -285,6 +304,7 @@ function initCoverPage() {
         iName.addEventListener('input', () => {
           state.students[i].name = iName.value;
           saveState(state);
+          updateEmptyRowClasses();
           const p = paperBody?.querySelectorAll('tr')[i]?.querySelectorAll('input')[1] as HTMLInputElement | undefined;
           if (p) p.value = iName.value;
         });
@@ -301,6 +321,7 @@ function initCoverPage() {
         iId.addEventListener('input', () => {
           state.students[i].id = iId.value;
           saveState(state);
+          updateEmptyRowClasses();
           const p = paperBody?.querySelectorAll('tr')[i]?.querySelectorAll('input')[2] as HTMLInputElement | undefined;
           if (p) p.value = iId.value;
         });
@@ -312,6 +333,7 @@ function initCoverPage() {
         formBody.appendChild(row);
       }
     }
+    updateEmptyRowClasses();
   }
 
   // Bind text fields for two-way sync
@@ -535,11 +557,16 @@ function initCoverPage() {
       ctx.fillText('Score', tx + colSl + colName + colId + colScore / 2, y + rowH / 2);
       y += rowH;
 
+      // Only include filled rows on PNG export (unless all rows are blank)
+      const visibleStudents = state.students.slice(0, state.rowCount);
+      const filledStudents = visibleStudents.filter((s) => s.name.trim() || s.id.trim());
+      const rowsToDraw = filledStudents.length > 0 ? filledStudents : visibleStudents;
+
       // Header row 2: SL. | Student Name | ID | Score area
       ctx.strokeRect(tx, y, colSl, rowH);
       ctx.strokeRect(tx + colSl, y, colName, rowH);
       ctx.strokeRect(tx + colSl + colName, y, colId, rowH);
-      ctx.strokeRect(tx + colSl + colName + colId, y, colScore, rowH * (state.rowCount + 1));
+      ctx.strokeRect(tx + colSl + colName + colId, y, colScore, rowH * (rowsToDraw.length + 1));
 
       ctx.fillText('SL.', tx + colSl / 2, y + rowH / 2);
       ctx.fillText('Student Name', tx + colSl + colName / 2, y + rowH / 2);
@@ -548,8 +575,7 @@ function initCoverPage() {
 
       // Student rows
       ctx.font = font(11.5, false);
-      for (let i = 0; i < state.rowCount; i++) {
-        const stu = state.students[i];
+      for (const stu of rowsToDraw) {
         ctx.strokeRect(tx, y, colSl, rowH);
         ctx.strokeRect(tx + colSl, y, colName, rowH);
         ctx.strokeRect(tx + colSl + colName, y, colId, rowH);
