@@ -97,3 +97,83 @@
   --container: 1240px;
   --header-h: 64px;
 }
+
+/* Dedicated theme variables for shared Header, Footer, Exam Banner (--hf-*)
+   and Homepage-only palette (--home-*). Existing variables above are unchanged
+   so other pages' content colors remain identical. */
+:root,
+[data-theme="light"] {
+  --hf-header-bg: #FFFFFF;
+  --hf-line: #D8E2EF;
+  --hf-text: #211A50;
+  --hf-accent: #08719F;
+  --hf-pale: #EAF4FB;
+  --hf-bright: #2CA0DB;
+  --hf-on-bright: #211A50;
+  --hf-footer-bg: #211A50;
+  --hf-footer-text: #FFFFFF;
+
+  --home-bg: #FFFFFF;
+  --home-surface: #FFFFFF;
+  --home-alt: #EDF3FA;
+  --home-pale: #EAF4FB;
+  --home-line: #D8E2EF;
+  --home-text: #211A50;
+  --home-muted: #555A75;
+  --home-accent: #08719F;
+  --home-bright: #2CA0DB;
+  --home-on-bright: #211A50;
+  --home-hero: #EAF4FB;
+  --home-hero-text: #211A50;
+  --home-hero-sub: #474372;
+  --home-hero-muted: #555A75;
+  --home-field: #FFFFFF;
+  --home-field-line: #B9CDE3;
+  --home-chip-line: #6E6A9E;
+  --home-chip-on: #211A50;
+  --home-chip-on-text: #FFFFFF;
+  --home-node: #FFFFFF;
+  --home-node-num: #211A50;
+  --home-flow: #FFFFFF;
+  --home-shadow: rgba(33, 26, 80, 0.08);
+}
+
+[data-theme="dark"] {
+  --hf-header-bg: #151136;
+  --hf-line: #38317A;
+  --hf-text: #F1F3FF;
+  --hf-accent: #62C0EE;
+  --hf-pale: #282261;
+  --hf-bright: #2CA0DB;
+  --hf-on-bright: #211A50;
+  --hf-footer-bg: #09071C;
+  --hf-footer-text: #FFFFFF;
+
+  --home-bg: #0F0C29;
+  --home-surface: #1C1746;
+  --home-alt: #151136;
+  --home-pale: #282261;
+  --home-line: #38317A;
+  --home-text: #F1F3FF;
+  --home-muted: #B5BBDD;
+  --home-accent: #62C0EE;
+  --home-bright: #2CA0DB;
+  --home-on-bright: #211A50;
+  --home-hero: #211A50;
+  --home-hero-text: #FFFFFF;
+  --home-hero-sub: #D5DAF0;
+  --home-hero-muted: #B9C3E6;
+  --home-field: #151136;
+  --home-field-line: #57509E;
+  --home-chip-line: #8A87C4;
+  --home-chip-on: #FFFFFF;
+  --home-chip-on-text: #211A50;
+  --home-node: #211A50;
+  --home-node-num: #FFFFFF;
+  --home-flow: #FFFFFF;
+  --home-shadow: rgba(0, 0, 0, 0.35);
+}
+
+:root {
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}

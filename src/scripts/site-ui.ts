@@ -5,7 +5,7 @@ const themeLabel = document.getElementById('themeLabel');
 
 function syncThemeLabel() {
   const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  if (themeLabel) themeLabel.textContent = current === 'dark' ? 'Light' : 'Dark';
+  if (themeLabel) themeLabel.textContent = current === 'dark' ? 'Light mode' : 'Dark mode';
 }
 syncThemeLabel();
 
@@ -14,6 +14,24 @@ themeBtn?.addEventListener('click', () => {
   root.setAttribute('data-theme', next);
   try { localStorage.setItem(KEY, next); } catch { /* ignore storage errors */ }
   syncThemeLabel();
+});
+
+// Seasonal exam banner visibility (Asia/Dhaka time) + dismiss
+const examBanner = document.getElementById('examBanner');
+const examBannerDismiss = document.getElementById('examBannerDismiss');
+if (examBanner) {
+  const start = examBanner.dataset.start || '';
+  const end = examBanner.dataset.end || '';
+  const tz = examBanner.dataset.tz || 'Asia/Dhaka';
+  if (start && end) {
+    try {
+      const todayDhaka = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date());
+      examBanner.hidden = !(todayDhaka >= start && todayDhaka <= end);
+    } catch { /* keep build-time visibility */ }
+  }
+}
+examBannerDismiss?.addEventListener('click', () => {
+  if (examBanner) examBanner.hidden = true;
 });
 
 const menuBtn = document.getElementById('menuToggle');

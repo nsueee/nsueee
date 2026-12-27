@@ -19,12 +19,17 @@ const containerClass = wide ? 'container container-wide' : 'container';
 const nav = [
   { href: '/', label: 'Home' },
   { href: '/courses', label: 'Course Map' },
-  { href: '/calculator', label: 'CGPA & Retake Calculator' },
+  { href: '/calculator', label: 'CGPA' },
   { href: '/events', label: 'Events' },
   { href: '/notices', label: 'Notices & Rules' }
 ];
 const norm = (p: string) => p.replace(/\/$/, '') || '/';
 const active = norm(currentPath);
+const isHome = active === '/';
+const banner = siteConfig.examBanner;
+const dhakaToday = new Intl.DateTimeFormat('en-CA', { timeZone: siteConfig.timezone || 'Asia/Dhaka' }).format(new Date());
+const showBannerAtBuild = Boolean(banner && dhakaToday >= banner.startDate && dhakaToday <= banner.endDate);
+const bodyClasses = [wide ? 'is-wide-page' : '', isHome ? 'is-home-page' : ''].filter(Boolean).join(' ') || undefined;
 ---
 <!doctype html>
 <html lang="en" data-theme="light">
@@ -50,8 +55,23 @@ const active = norm(currentPath);
     <meta name="twitter:image" content={ogImage} />
     <script is:inline src="/theme-init.js"></script>
   </head>
-  <body class={wide ? 'is-wide-page' : undefined}>
+  <body class={bodyClasses}>
     <a class="skip-link" href="#main-content">Skip to content</a>
+
+    {banner && (
+      <div
+        id="examBanner"
+        class="exam-banner"
+        data-start={banner.startDate}
+        data-end={banner.endDate}
+        data-tz={siteConfig.timezone || 'Asia/Dhaka'}
+        hidden={!showBannerAtBuild}
+      >
+        <span>{banner.text}</span>
+        <a href={banner.href}>{banner.linkLabel}</a>
+        <button id="examBannerDismiss" class="exam-banner-close" type="button" aria-label="Dismiss finals notice">×</button>
+      </div>
+    )}
 
     <header class="site-header">
       <div class={`${containerClass} nav-row`}>
@@ -70,7 +90,7 @@ const active = norm(currentPath);
 
         <div class="nav-actions">
           <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light or dark mode">
-            <span id="themeLabel">Dark</span>
+            <span id="themeLabel">Dark mode</span>
           </button>
           <button id="menuToggle" class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
             Menu
@@ -94,24 +114,28 @@ const active = norm(currentPath);
     <footer class="site-footer">
       <div class={`${containerClass} footer-row`}>
         <div class="footer-meta">
-          <div>
-            <strong class="footer-brand">NSUEEE</strong> · For NSUers by NSUers.
-          </div>
+          <a href="/" class="footer-brand-link" aria-label="NSUEEE Home">
+            <img src="/brand/logo-full-dark.webp" alt="NSUEEE" class="footer-logo" width="124" height="30" loading="lazy" />
+          </a>
+          <div>For NSUers by NSUers.</div>
           <div class="footer-credit">
-            Vibe Coders - <a href="https://www.facebook.com/mahathirjneloy" target="_blank" rel="noopener noreferrer">Mahathir Neloy</a>, <a href="https://www.facebook.com/anamul.munshi.311" target="_blank" rel="noopener noreferrer">Enamul Munshi</a>
+            Built by <a href="https://www.facebook.com/mahathirjneloy" target="_blank" rel="noopener noreferrer">Mahathir Neloy</a> and <a href="https://www.facebook.com/anamul.munshi.311" target="_blank" rel="noopener noreferrer">Enamul Munshi</a>.
           </div>
         </div>
-        <div class="footer-links">
-          <a href="/courses">Course Map</a>
-          <a href="/calculator">CGPA Calculator</a>
-          <a href="/events">Events</a>
-          <a href="/notices">Notices &amp; Rules</a>
-          {siteConfig.forms.reportOutdatedUrl && (
-            <a href={siteConfig.forms.reportOutdatedUrl} target="_blank" rel="noopener noreferrer">Report outdated info</a>
-          )}
-          {siteConfig.forms.submitResourceUrl && (
-            <a href={siteConfig.forms.submitResourceUrl} target="_blank" rel="noopener noreferrer">Submit resource</a>
-          )}
+        <div class="footer-right">
+          <div>Student-built, not an official NSU site</div>
+          <div class="footer-links">
+            <a href="/courses">Course Map</a>
+            <a href="/calculator">CGPA Calculator</a>
+            <a href="/events">Events</a>
+            <a href="/notices">Notices &amp; Rules</a>
+            {siteConfig.forms.reportOutdatedUrl && (
+              <a href={siteConfig.forms.reportOutdatedUrl} target="_blank" rel="noopener noreferrer">Report outdated info</a>
+            )}
+            {siteConfig.forms.submitResourceUrl && (
+              <a href={siteConfig.forms.submitResourceUrl} target="_blank" rel="noopener noreferrer">Submit resource</a>
+            )}
+          </div>
         </div>
       </div>
     </footer>
