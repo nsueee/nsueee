@@ -17,6 +17,7 @@ const sortedNotices = await Promise.all(
       const { Content } = await render(n);
       return {
         ...n.data,
+        id: n.id,
         hasBody: Boolean(n.body?.trim()),
         Content,
         dateStr: n.data.publishedAt.toISOString().slice(0, 10),
@@ -25,107 +26,182 @@ const sortedNotices = await Promise.all(
     })
 );
 
-const categories = ['All', 'Academic Calendar', 'Advising & Registration', 'Exams & Rooms', 'EEE Department', 'General Policy'];
-const evergreen = siteConfig.evergreenLinks.filter((l: { url: string }) => sanitizeHref(l.url));
+const fallExamNotice = sortedNotices.find((n) =>
+  n.title.toLowerCase().includes('final examination schedule, fall 2026')
+);
+const otherNotices = sortedNotices.filter((n) => n !== fallExamNotice);
+
+const shortLinkLabels: Record<string, string> = {
+  'RDS Student Portal': 'RDS Portal',
+  'NSU Canvas LMS': 'Canvas LMS',
+  'Academic Calendar': 'Academic Calendar',
+  'NSU Library': 'NSU Library',
+  'ECE Department': 'ECE Department',
+  'NSU Announcements': 'Announcements',
+  'NSU Admissions': 'Admissions',
+  'UG Admission Requirements': 'UG Requirements'
+};
+
+const quickLinks = siteConfig.evergreenLinks
+  .map((l: { label: string; url: string; note?: string }) => ({
+    label: shortLinkLabels[l.label] || l.label,
+    fullLabel: l.label,
+    url: sanitizeHref(l.url) || ''
+  }))
+  .filter((l) => Boolean(l.url));
+
+const rdsUrl = sanitizeHref('https://rds3.northsouth.edu/') || '';
+const calendarUrl = sanitizeHref('https://www.northsouth.edu/academic/academic-calendar/') || '';
 ---
 <BaseLayout
-  title="NSU Notices, Grading Rules & Code of Conduct — NSUEEE"
-  description="Official North South University notices alongside searchable 2026 grading, retake, probation, drop deadlines, and Code of Conduct rules."
+  title="After Finals · Notices & Rules — NSUEEE"
+  description="What's done and what's next after Fall 2026 finals, plus archived exam schedule, quick NSU links, grading policies, and Code of Conduct."
   currentPath="/notices"
 >
-  <div class="container">
-    <div class="page-head">
-      <div>
-        <p class="eyebrow">Feature 03 · Verified Student Reference</p>
-        <h1>Notices &amp; Important NSU Rules</h1>
-      </div>
+  <div class="container notices-page">
+    <div class="notices-hero">
+      <h1>After finals</h1>
+      <p class="notices-subtitle">What&rsquo;s done and what&rsquo;s next</p>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="Notices and policies">
-      <button id="ntab-notices" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="npanel-notices">Notices Feed</button>
-      <button id="ntab-grading" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="npanel-grading">Grading &amp; Policies</button>
-      <button id="ntab-conduct" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="npanel-conduct">Code of Conduct</button>
+    <div class="notices-tabs" role="tablist" aria-label="Notices and policies">
+      <button id="ntab-notices" class="ntab-pill is-active" type="button" role="tab" aria-selected="true" aria-controls="npanel-notices">Notices</button>
+      <button id="ntab-grading" class="ntab-pill" type="button" role="tab" aria-selected="false" aria-controls="npanel-grading">Grading &amp; Policies</button>
+      <button id="ntab-conduct" class="ntab-pill" type="button" role="tab" aria-selected="false" aria-controls="npanel-conduct">Code of Conduct</button>
     </div>
 
     <!-- Tab 1: Notices -->
     <section id="npanel-notices" role="tabpanel" aria-labelledby="ntab-notices">
-      <div class="chip-row" id="noticeCats" style="margin-bottom:1rem;">
-        {categories.map((cat, idx) => (
-          <button class={`chip${idx === 0 ? ' is-active' : ''}`} type="button" data-ncat={cat}>{cat}</button>
-        ))}
-      </div>
-
-      {sortedNotices.length === 0 ? (
-        <div class="empty-state">
-          <strong>No NSU notices posted yet</strong>
-          Publish official notices via <code>/admin</code> as maintainer. Check Grading &amp; Policies or Code of Conduct above for live reference rules.
-        </div>
-      ) : (
-        <div id="noticesList" class="rule-list">
-          {sortedNotices.map((n) => (
-            <article class="rule-item" data-ncat={n.category}>
-              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; margin-bottom:0.35rem;">
-                <div style="display:flex; gap:0.4rem; align-items:center;">
-                  {n.pinned && <span class="badge badge-warn">Pinned</span>}
-                  <span class="badge badge-accent">{n.category}</span>
-                </div>
-                <time style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted);">{n.dateStr}</time>
+      <div class="notices-hub-layout">
+        <div class="timeline-col">
+          <div class="timeline-list">
+            <div class="timeline-card is-done">
+              <div class="timeline-date">22–28 Dec</div>
+              <div class="timeline-body">
+                <strong class="timeline-title">Final exams</strong>
+                <span class="timeline-desc">All class slots completed</span>
               </div>
-              <h2 style="font-size:1.05rem; margin-bottom:0.3rem;">{n.title}</h2>
-              <p style="margin:0 0 0.55rem; font-size:0.88rem; color:var(--text-muted);">{n.summary}</p>
-              {n.hasBody && (
-                <details class="md-details" open={n.pinned}>
-                  <summary>View full schedule &amp; details</summary>
-                  <div class="md-body"><n.Content /></div>
-                </details>
-              )}
-              {n.officialUrl && (
-                <div style="margin-top:0.7rem;">
-                  <a href={n.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">Official source: {n.sourceLabel} →</a>
+              <span class="timeline-status">DONE</span>
+            </div>
+
+            <div class="timeline-card is-next">
+              <div class="timeline-date">Thu 31 Dec</div>
+              <div class="timeline-body">
+                <strong class="timeline-title">Grade submission deadline</strong>
+                <span class="timeline-desc">Fall 2026</span>
+              </div>
+              <span class="timeline-status">NEXT</span>
+            </div>
+
+            <a href={rdsUrl} class="timeline-card is-link" target="_blank" rel="noopener noreferrer">
+              <div class="timeline-date">After that</div>
+              <div class="timeline-body">
+                <strong class="timeline-title">Check your grades</strong>
+                <span class="timeline-desc">RDS Student Portal</span>
+              </div>
+              <span class="timeline-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a href={calendarUrl} class="timeline-card is-link" target="_blank" rel="noopener noreferrer">
+              <div class="timeline-date">Next term</div>
+              <div class="timeline-body">
+                <strong class="timeline-title">Advising and registration</strong>
+                <span class="timeline-desc">Dates on the Academic Calendar</span>
+              </div>
+              <span class="timeline-arrow" aria-hidden="true">→</span>
+            </a>
+
+            {fallExamNotice && (
+              <details class="archive-card">
+                <summary class="archive-summary">
+                  <span class="archive-caret" aria-hidden="true">▸</span>
+                  <span>Archived: Fall 2026 final exam schedule</span>
+                </summary>
+                <div class="archive-content">
+                  <p class="archive-meta">
+                    <span class="badge badge-accent">{fallExamNotice.category}</span>
+                    <time>{fallExamNotice.dateStr}</time>
+                  </p>
+                  <p class="archive-lead">{fallExamNotice.summary}</p>
+                  {fallExamNotice.hasBody && (
+                    <div class="md-body"><fallExamNotice.Content /></div>
+                  )}
+                  {fallExamNotice.officialUrl && (
+                    <div class="archive-actions">
+                      <a href={fallExamNotice.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">
+                        Official source: {fallExamNotice.sourceLabel} →
+                      </a>
+                    </div>
+                  )}
                 </div>
-              )}
-            </article>
-          ))}
-        </div>
-      )}
+              </details>
+            )}
 
-      {sortedNotices.length > 0 && (
-        <p id="noticesEmptyFiltered" class="empty-state" hidden>No notices in this category yet.</p>
-      )}
-
-      {evergreen.length > 0 && (
-        <section style="margin-top:1.75rem;">
-          <h2 style="font-size:1.2rem; margin-bottom:0.75rem;">Evergreen NSU Links</h2>
-          <div class="grid-3">
-            {evergreen.map((item: { label: string; url: string; note?: string }) => (
-              <a href={item.url} class="card" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
-                <strong style="color:var(--text-strong);">{item.label}</strong>
-                {item.note && <p style="margin:0.25rem 0 0; font-size:0.84rem; color:var(--text-muted);">{item.note}</p>}
-              </a>
+            {otherNotices.map((n) => (
+              <details class="archive-card">
+                <summary class="archive-summary">
+                  <span class="archive-caret" aria-hidden="true">▸</span>
+                  <span>{n.title}</span>
+                </summary>
+                <div class="archive-content">
+                  <p class="archive-meta">
+                    {n.pinned && <span class="badge badge-warn">Pinned</span>}
+                    <span class="badge badge-accent">{n.category}</span>
+                    <time>{n.dateStr}</time>
+                  </p>
+                  <p class="archive-lead">{n.summary}</p>
+                  {n.hasBody && (
+                    <div class="md-body"><n.Content /></div>
+                  )}
+                  {n.officialUrl && (
+                    <div class="archive-actions">
+                      <a href={n.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">
+                        Official source: {n.sourceLabel} →
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </details>
             ))}
           </div>
-        </section>
-      )}
+        </div>
+
+        {quickLinks.length > 0 && (
+          <aside class="quick-links-col" aria-label="Quick links">
+            <h2 class="quick-links-heading">Quick links</h2>
+            <div class="quick-links-list">
+              {quickLinks.map((item) => (
+                <a href={item.url} class="quick-link-card" target="_blank" rel="noopener noreferrer" title={item.fullLabel}>
+                  <span>{item.label}</span>
+                  <span class="quick-link-arrow" aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
+          </aside>
+        )}
+      </div>
     </section>
 
     <!-- Tab 2: Grading & Policies -->
     <section id="npanel-grading" role="tabpanel" aria-labelledby="ntab-grading" hidden>
-      <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">Source: {grading.sourceTitle} · Last updated {grading.lastUpdated}.</p>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">Source: {grading.sourceTitle} · Last updated {grading.lastUpdated}.</p>
       <div class="grid-2" style="align-items:start;">
         <div class="card">
           <h2 style="font-size:1.15rem; margin-bottom:0.6rem;">NSU Grading Scale</h2>
-          <table class="scale-table">
-            <thead><tr><th>Marks</th><th>Grade</th><th>Points</th></tr></thead>
-            <tbody>
-              {grading.scale.map((row) => (
-                <tr>
-                  <td>{row.range}</td>
-                  <td>{row.grade}</td>
-                  <td style="font-family:var(--font-mono);">{row.points.toFixed(1)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div class="table-scroll">
+            <table class="scale-table">
+              <thead><tr><th>Marks</th><th>Grade</th><th>Points</th></tr></thead>
+              <tbody>
+                {grading.scale.map((row) => (
+                  <tr>
+                    <td>{row.range}</td>
+                    <td>{row.grade}</td>
+                    <td style="font-family:var(--font-mono);">{row.points.toFixed(1)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <div style="margin-top:0.85rem; display:grid; gap:0.4rem;">
             {grading.notes.map((n) => <p class="warn-box" style="margin:0; font-size:0.8rem;">{n}</p>)}
           </div>
@@ -144,11 +220,11 @@ const evergreen = siteConfig.evergreenLinks.filter((l: { url: string }) => sanit
 
     <!-- Tab 3: Code of Conduct -->
     <section id="npanel-conduct" role="tabpanel" aria-labelledby="ntab-conduct" hidden>
-      <p style="font-size:0.84rem; color:var(--text-muted); margin-top:0;">
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
         {conduct.disclaimer} Source: {conduct.sourceTitle}.
       </p>
-      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem; align-items:center;">
-        <input id="conductSearch" class="input" style="max-width:380px;" type="search" aria-label="Search Code of Conduct rules" placeholder="Search offence: smoking, proxy, ID, cheating..." />
+      <div class="conduct-toolbar">
+        <input id="conductSearch" class="input conduct-search" type="search" aria-label="Search Code of Conduct rules" placeholder="Search offence: smoking, proxy, ID, cheating..." />
         <div class="chip-row">
           {['smoking', 'proxy', 'ID', 'cheating', 'social media', 'parking', 'club'].map((term) => (
             <button class="chip" type="button" data-cquick={term}>{term}</button>
