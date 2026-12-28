@@ -49,111 +49,137 @@ const quickLinks = siteConfig.evergreenLinks
   .filter((l) => Boolean(l.url));
 
 const rdsUrl = sanitizeHref('https://rds3.northsouth.edu/') || '';
-const calendarUrl = sanitizeHref('https://www.northsouth.edu/academic/academic-calendar/') || '';
+const announcementsUrl = sanitizeHref('https://www.northsouth.edu/nsu-announcements/') || '';
 ---
 <BaseLayout
-  title="After Finals · Notices — NSUEEE"
-  description="What's done and what's next after Fall 2026 finals, archived exam schedule, and quick NSU links."
+  title="Notices & Key Dates — NSUEEE"
+  description="Upcoming NSU deadlines, Spring 2027 advising dates, official notices, and archived exam schedules."
   currentPath="/notices"
 >
   <div class="container notices-page">
     <div class="notices-hero">
-      <h1>After finals</h1>
-      <p class="notices-subtitle">What&rsquo;s done and what&rsquo;s next</p>
+      <h1>Notices &amp; Key Dates</h1>
+      <p class="notices-subtitle">Upcoming deadlines and advising dates first, followed by official notices.</p>
     </div>
 
     <div class="notices-hub-layout notices-hub-standalone">
       <div class="timeline-col">
-        <div class="timeline-list">
-          <div class="timeline-card is-done">
-            <div class="timeline-date">22–28 Dec</div>
-            <div class="timeline-body">
-              <strong class="timeline-title">Final exams</strong>
-              <span class="timeline-desc">All class slots completed</span>
-            </div>
-            <span class="timeline-status">DONE</span>
-          </div>
-
-          <div class="timeline-card is-next">
-            <div class="timeline-date">Thu 31 Dec</div>
-            <div class="timeline-body">
-              <strong class="timeline-title">Grade submission deadline</strong>
-              <span class="timeline-desc">Fall 2026</span>
-            </div>
-            <span class="timeline-status">NEXT</span>
-          </div>
-
-          <a href={rdsUrl} class="timeline-card is-link" target="_blank" rel="noopener noreferrer">
-            <div class="timeline-date">After that</div>
-            <div class="timeline-body">
-              <strong class="timeline-title">Check your grades</strong>
-              <span class="timeline-desc">RDS Student Portal</span>
-            </div>
-            <span class="timeline-arrow" aria-hidden="true">→</span>
-          </a>
-
-          <a href={calendarUrl} class="timeline-card is-link" target="_blank" rel="noopener noreferrer">
-            <div class="timeline-date">Next term</div>
-            <div class="timeline-body">
-              <strong class="timeline-title">Advising and registration</strong>
-              <span class="timeline-desc">Dates on the Academic Calendar</span>
-            </div>
-            <span class="timeline-arrow" aria-hidden="true">→</span>
-          </a>
-
-          {fallExamNotice && (
-            <details class="archive-card">
-              <summary class="archive-summary">
-                <span class="archive-caret" aria-hidden="true">▸</span>
-                <span>Archived: Fall 2026 final exam schedule</span>
-              </summary>
-              <div class="archive-content">
-                <p class="archive-meta">
-                  <span class="badge badge-accent">{fallExamNotice.category}</span>
-                  <time>{fallExamNotice.dateStr}</time>
-                </p>
-                <p class="archive-lead">{fallExamNotice.summary}</p>
-                {fallExamNotice.hasBody && (
-                  <div class="md-body"><fallExamNotice.Content /></div>
-                )}
-                {fallExamNotice.officialUrl && (
-                  <div class="archive-actions">
-                    <a href={fallExamNotice.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">
-                      Official source: {fallExamNotice.sourceLabel} →
-                    </a>
-                  </div>
-                )}
+        <section class="notices-group" aria-labelledby="upcomingHeading">
+          <h2 id="upcomingHeading" class="notices-group-heading">Upcoming dates</h2>
+          <div class="timeline-list">
+            <div class="timeline-card is-next">
+              <div class="timeline-date">Thu 31 Dec</div>
+              <div class="timeline-body">
+                <strong class="timeline-title">Grade submission deadline</strong>
+                <span class="timeline-desc">Fall 2026</span>
               </div>
-            </details>
-          )}
+              <span class="timeline-status">NEXT</span>
+            </div>
 
-          {otherNotices.map((n) => (
-            <details class="archive-card">
-              <summary class="archive-summary">
-                <span class="archive-caret" aria-hidden="true">▸</span>
-                <span>{n.title}</span>
-              </summary>
-              <div class="archive-content">
-                <p class="archive-meta">
-                  {n.pinned && <span class="badge badge-warn">Pinned</span>}
-                  <span class="badge badge-accent">{n.category}</span>
-                  <time>{n.dateStr}</time>
-                </p>
-                <p class="archive-lead">{n.summary}</p>
-                {n.hasBody && (
-                  <div class="md-body"><n.Content /></div>
-                )}
-                {n.officialUrl && (
-                  <div class="archive-actions">
-                    <a href={n.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">
-                      Official source: {n.sourceLabel} →
-                    </a>
-                  </div>
-                )}
+            <a href={announcementsUrl} class="timeline-card is-upcoming is-link" target="_blank" rel="noopener noreferrer">
+              <div class="timeline-date">5–7 Jan</div>
+              <div class="timeline-body">
+                <strong class="timeline-title">Spring 2027 Phase-2 Advising</strong>
+                <span class="timeline-desc">Online · Add, drop, or change courses based on Fall 2026 results</span>
               </div>
-            </details>
-          ))}
-        </div>
+              <span class="timeline-status">UPCOMING</span>
+            </a>
+
+            <a href={announcementsUrl} class="timeline-card is-upcoming is-link" target="_blank" rel="noopener noreferrer">
+              <div class="timeline-date">20–26 Jan</div>
+              <div class="timeline-body">
+                <strong class="timeline-title">Spring 2027 Phase-3 Advising</strong>
+                <span class="timeline-desc">Through your Department Chair</span>
+              </div>
+              <span class="timeline-status">UPCOMING</span>
+            </a>
+
+            <a href={rdsUrl} class="timeline-card is-link" target="_blank" rel="noopener noreferrer">
+              <div class="timeline-date">After grades</div>
+              <div class="timeline-body">
+                <strong class="timeline-title">Check your grades</strong>
+                <span class="timeline-desc">RDS Student Portal</span>
+              </div>
+              <span class="timeline-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </section>
+
+        {otherNotices.length > 0 && (
+          <section class="notices-group" aria-labelledby="officialNoticesHeading">
+            <h2 id="officialNoticesHeading" class="notices-group-heading">Official notices</h2>
+            <div class="timeline-list">
+              {otherNotices.map((n) => (
+                <details class="archive-card">
+                  <summary class="archive-summary">
+                    <span class="archive-caret" aria-hidden="true">▸</span>
+                    <span class="archive-title">{n.title}</span>
+                    <time class="archive-date-chip">{n.dateStr}</time>
+                  </summary>
+                  <div class="archive-content">
+                    <p class="archive-meta">
+                      {n.pinned && <span class="badge badge-warn">Pinned</span>}
+                      <span class="badge badge-accent">{n.category}</span>
+                      <time>{n.dateStr}</time>
+                    </p>
+                    <p class="archive-lead">{n.summary}</p>
+                    {n.hasBody && (
+                      <div class="md-body"><n.Content /></div>
+                    )}
+                    {n.officialUrl && (
+                      <div class="archive-actions">
+                        <a href={n.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">
+                          Official source: {n.sourceLabel} →
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section class="notices-group" aria-labelledby="pastHeading">
+          <h2 id="pastHeading" class="notices-group-heading is-muted">Past &amp; archived</h2>
+          <div class="timeline-list">
+            <div class="timeline-card is-done">
+              <div class="timeline-date">22–28 Dec</div>
+              <div class="timeline-body">
+                <strong class="timeline-title">Final exams</strong>
+                <span class="timeline-desc">Fall 2026 · All class slots completed</span>
+              </div>
+              <span class="timeline-status">DONE</span>
+            </div>
+
+            {fallExamNotice && (
+              <details class="archive-card">
+                <summary class="archive-summary">
+                  <span class="archive-caret" aria-hidden="true">▸</span>
+                  <span class="archive-title">Archived: Fall 2026 final exam schedule</span>
+                  <time class="archive-date-chip">{fallExamNotice.dateStr}</time>
+                </summary>
+                <div class="archive-content">
+                  <p class="archive-meta">
+                    <span class="badge badge-accent">{fallExamNotice.category}</span>
+                    <time>{fallExamNotice.dateStr}</time>
+                  </p>
+                  <p class="archive-lead">{fallExamNotice.summary}</p>
+                  {fallExamNotice.hasBody && (
+                    <div class="md-body"><fallExamNotice.Content /></div>
+                  )}
+                  {fallExamNotice.officialUrl && (
+                    <div class="archive-actions">
+                      <a href={fallExamNotice.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">
+                        Official source: {fallExamNotice.sourceLabel} →
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </details>
+            )}
+          </div>
+        </section>
       </div>
 
       {quickLinks.length > 0 && (

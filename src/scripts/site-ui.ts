@@ -1,11 +1,14 @@
 const KEY = 'nsueee-theme';
 const root = document.documentElement;
 const themeBtn = document.getElementById('themeToggle');
-const themeLabel = document.getElementById('themeLabel');
 
 function syncThemeLabel() {
   const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  if (themeLabel) themeLabel.textContent = current === 'dark' ? 'Light mode' : 'Dark mode';
+  const label = current === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  if (themeBtn) {
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.setAttribute('title', label);
+  }
 }
 syncThemeLabel();
 
