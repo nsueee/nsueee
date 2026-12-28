@@ -42,4 +42,4 @@
 - IEEE PES, IEEE WIE, and IEEE IAS logos and social URLs.
 - My personal GitHub login (if different from `nsueee`) and chapter reps' GitHub usernames (2FA required) for `.github/chapter-editors.json`.
 - Deploying `sveltia-cms-auth` Worker and replacing `YOUR_SUBDOMAIN` in `public/admin/config.yml`.
-- Purchasing `nsueee.com` later and setting `PUBLIC_SITE_URL=https://nsueee.com`.
+- Purchasing `nsueee.com` later and setting `PUBLIC_SITE_URL` to the `nsueee.com` HTTPS origin.
