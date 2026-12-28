@@ -40,10 +40,44 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <!-- Sticky summary card -->
       <aside class="gc-side">
         <div class="gc-summary" aria-live="polite">
-          <div class="gc-summary-eyebrow">Your new CGPA</div>
-          <div id="resCgpa" class="gc-summary-big">3.09</div>
-          <div class="gc-summary-sem">Semester GPA <span id="resSemGpa">3.67</span></div>
+          <div class="gc-stat-block">
+            <h2 class="gc-stat-heading">Current semester</h2>
+            <table class="gc-stat-table">
+              <thead>
+                <tr>
+                  <th scope="col">Credit</th>
+                  <th scope="col">GPA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td id="resSemCr" class="gc-stat-val">9</td>
+                  <td id="resSemGpa" class="gc-stat-val">3.67</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="gc-stat-block">
+            <h2 class="gc-stat-heading">In total</h2>
+            <table class="gc-stat-table">
+              <thead>
+                <tr>
+                  <th scope="col">Credit</th>
+                  <th scope="col">CGPA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td id="resTotCr" class="gc-stat-val">69</td>
+                  <td id="resCgpa" class="gc-stat-val gc-stat-val-main">3.09</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
           <p id="resTargetMsg" class="gc-summary-target"></p>
+          <p id="resBestMsg" class="gc-summary-best"></p>
           <p class="gc-summary-note">Starts with example numbers. Nothing is saved.</p>
           <button id="cgReset" class="gc-reset-btn" type="button">Reset example</button>
         </div>
@@ -336,8 +370,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       background: #161547;
       color: #FFFFFF;
       border-radius: 18px;
-      padding: 1.6rem 1.5rem 1.5rem;
+      padding: 1.4rem 1.35rem 1.35rem;
       box-shadow: 0 10px 28px rgba(22, 21, 71, 0.14);
+      display: grid;
+      gap: 1.15rem;
     }
 
     [data-theme="dark"] .gc-summary {
@@ -345,53 +381,94 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       border: 1px solid var(--border);
     }
 
-    .gc-summary-eyebrow {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.88);
-      margin-bottom: 0.45rem;
+    .gc-stat-block {
+      display: grid;
+      gap: 0.45rem;
     }
 
-    .gc-summary-big {
-      font-size: clamp(3rem, 5vw, 3.85rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 0.7rem;
-    }
-
-    .gc-summary-sem {
-      font-size: 0.96rem;
-      font-weight: 500;
+    .gc-stat-heading {
+      font-size: 0.94rem;
+      font-weight: 600;
       color: rgba(255, 255, 255, 0.92);
-      margin-bottom: 1rem;
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .gc-stat-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      table-layout: fixed;
+    }
+
+    .gc-stat-table th {
+      background: rgba(56, 189, 248, 0.22);
+      color: #E0F2FE;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 0.45rem 0.5rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .gc-stat-table th + th,
+    .gc-stat-table td + td {
+      border-left: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .gc-stat-val {
+      padding: 0.72rem 0.5rem 0.78rem;
+      text-align: center;
+      font-size: 1.95rem;
+      font-weight: 800;
+      line-height: 1.05;
       font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+    }
+
+    .gc-stat-val-main {
+      color: #7DD3FC;
     }
 
     .gc-summary-target {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
-      color: #38BDF8;
+      color: rgba(255, 255, 255, 0.92);
       line-height: 1.45;
-      margin: 0 0 1rem;
+      margin: 0;
     }
 
     .gc-summary-target:empty {
       display: none;
     }
 
+    .gc-summary-best {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #38BDF8;
+      line-height: 1.4;
+      margin: -0.45rem 0 0;
+    }
+
+    .gc-summary-best:empty {
+      display: none;
+    }
+
     .gc-summary-note {
-      font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.72);
       margin: 0;
       line-height: 1.4;
     }
 
     .gc-reset-btn {
-      margin-top: 1.05rem;
       width: 100%;
-      padding: 0.5rem 0.75rem;
+      padding: 0.52rem 0.75rem;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08);

@@ -22,9 +22,12 @@ if (curEl) {
   const passEl = document.getElementById('cgPass') as HTMLInputElement;
   const tgtEl = document.getElementById('cgTgt') as HTMLInputElement;
   const cList = document.getElementById('cgCourseList')!;
-  const resCgpa = document.getElementById('resCgpa')!;
+  const resSemCr = document.getElementById('resSemCr')!;
   const resSemGpa = document.getElementById('resSemGpa')!;
+  const resTotCr = document.getElementById('resTotCr')!;
+  const resCgpa = document.getElementById('resCgpa')!;
   const resTargetMsg = document.getElementById('resTargetMsg')!;
+  const resBestMsg = document.getElementById('resBestMsg')!;
   const resErr = document.getElementById('resErr')!;
 
   interface CourseRow {
@@ -51,6 +54,10 @@ if (curEl) {
     return Number.isFinite(x) ? x : 0;
   };
   const f2 = (v: number) => (Number.isFinite(v) ? v : 0).toFixed(2);
+  const fCr = (v: number) => {
+    const r = Math.round(v * 100) / 100;
+    return Number.isInteger(r) ? String(r) : r.toFixed(1);
+  };
 
   function calc() {
     const tot = TOTAL_DEGREE_CREDITS;
@@ -58,13 +65,12 @@ if (curEl) {
     const cg = num(state.cg);
     const tg = num(state.tg);
 
-    let newCr = 0;            // credits from non-retake courses
-    let deltaPts = 0;         // net quality points added to existing record
-    let semCr = 0;            // total credits taken this semester
-    let semPts = 0;           // total quality points earned this semester
-    let passedRetakeCr = 0;   // credits from retakes of B–D (already in pass)
-    let passedRetakeOldPts = 0;
-    let failedRetakeCr = 0;   // credits from F retakes that are now passed
+    let newCr = 0;          // credits from non-retake courses
+    let deltaPts = 0;       // net quality points added to existing record
+    let semCr = 0;          // total credits taken this semester
+    let semPts = 0;         // total quality points earned this semester
+    let retakeCr = 0;       // credits from all retake courses (already in pass)
+    let retakeOldPts = 0;   // old quality points of retaken courses
 
     for (const row of state.courses) {
       const newGp = GP[row.g];
@@ -77,16 +83,11 @@ if (curEl) {
       } else {
         const oldIdx = Number(row.retake);
         const oldGp = GP[oldIdx];
+        // Retake credits (including F) are already part of the starting credit
+        // total used for Current CGPA, so only the net grade gain is added.
         deltaPts += row.c * Math.max(newGp - oldGp, 0);
-
-        // Failed courses (F, index 10) are not in "Credits passed",
-        // so add their credits only when now passed (F -> non-F).
-        if (oldIdx === 10) {
-          if (row.g !== 10) failedRetakeCr += row.c;
-        } else {
-          passedRetakeCr += row.c;
-          passedRetakeOldPts += row.c * oldGp;
-        }
+        retakeCr += row.c;
+        retakeOldPts += row.c * oldGp;
       }
     }
 
@@ -96,8 +97,8 @@ if (curEl) {
     if (pass < 0) {
       errs.push('Credits passed cannot be negative.');
       passEl.classList.add('is-invalid');
-    } else if (pass < passedRetakeCr) {
-      errs.push(`Credits passed (${pass}) must be at least your non-F retake credits (${passedRetakeCr}).`);
+    } else if (pass < retakeCr) {
+      errs.push(`Credits passed (${fCr(pass)}) must be at least your retake credits (${fCr(retakeCr)}).`);
       passEl.classList.add('is-invalid');
     } else if (tot > 0 && pass > tot) {
       errs.push(`Credits passed cannot exceed total degree credits (${tot}).`);
@@ -107,8 +108,8 @@ if (curEl) {
     if (cg > 4 || cg < 0) {
       errs.push('Current CGPA must be between 0.00 and 4.00.');
       curEl.classList.add('is-invalid');
-    } else if (passedRetakeOldPts > 0 && pass >= passedRetakeCr && pass * cg + 1e-6 < passedRetakeOldPts) {
-      errs.push(`Current CGPA (${f2(cg)}) over ${pass} cr is too low to contain those previous retake grade(s).`);
+    } else if (retakeOldPts > 0 && pass >= retakeCr && pass * cg + 1e-6 < retakeOldPts) {
+      errs.push(`Current CGPA (${f2(cg)}) over ${fCr(pass)} cr is too low to contain those previous retake grade(s).`);
       curEl.classList.add('is-invalid');
     }
 
@@ -121,21 +122,26 @@ if (curEl) {
     resErr.hidden = errs.length === 0;
 
     if (errs.length > 0) {
-      resCgpa.textContent = '—';
+      resSemCr.textContent = '—';
       resSemGpa.textContent = '—';
+      resTotCr.textContent = '—';
+      resCgpa.textContent = '—';
       resTargetMsg.textContent = '';
+      resBestMsg.textContent = '';
       return;
     }
 
-    const cr = pass + newCr + failedRetakeCr;
+    const cr = pass + newCr;
     const base = pass * cg + deltaPts;
     const cgpa = cr ? base / cr : 0;
     const left = Math.max(0, tot - cr);
-    const hi = tot ? (cr * cgpa + left * 4) / Math.max(tot, cr) : 0;
+    const hi = tot ? (base + left * 4) / Math.max(tot, cr) : 0;
     const need = left ? (tg * tot - base) / left : 0;
 
-    resCgpa.textContent = f2(cgpa);
+    resSemCr.textContent = fCr(semCr);
     resSemGpa.textContent = semCr ? f2(semPts / semCr) : '0.00';
+    resTotCr.textContent = fCr(cr);
+    resCgpa.textContent = f2(cgpa);
 
     if (tg > 0 && tot > pass) {
       if (left <= 0) {
@@ -145,10 +151,16 @@ if (curEl) {
       } else if (need <= 0) {
         resTargetMsg.textContent = `You’ve already reached your ${f2(tg)} target!`;
       } else {
-        resTargetMsg.textContent = `To finish at ${f2(tg)}, average ${f2(need)} over your last ${left} credits.`;
+        resTargetMsg.textContent = `To attain a CGPA of ${f2(tg)}, maintain an average GPA of ${f2(need)} over your remaining ${fCr(left)} credits.`;
       }
     } else {
       resTargetMsg.textContent = '';
+    }
+
+    if (cr > 0) {
+      resBestMsg.textContent = `Highest possible CGPA without retakes: ${f2(hi)}`;
+    } else {
+      resBestMsg.textContent = '';
     }
   }
 
