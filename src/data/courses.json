@@ -270,7 +270,8 @@
     "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
     "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - University Core Course; BSEEE_130_semester_year.pdf, pp. 1–3",
     "choiceGroup": null,
-    "aliases": []
+    "aliases": [],
+    "notes": "3 cr lecture only; 1-credit lab (BIO 103L) is not required for ECE department students (removed from curriculum)."
   },
   {
     "code": "MAT 116",
@@ -1982,5 +1983,23 @@
     "choiceGroup": null,
     "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
     "source": "BSEEE_130_semester_year.pdf, pp. 1–3; Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 3 (Requirements)"
+  },
+  {
+    "code": "OPEN ELECT",
+    "title": "Open Elective (Slot)",
+    "credits": 3,
+    "lab": "no",
+    "semester": 12,
+    "category": "Open Elective",
+    "prerequisites": [],
+    "prerequisiteRule": "Any 3-credit course from any EEE trail or any other NSU department.",
+    "corequisites": [],
+    "creditsRequired": null,
+    "trail": null,
+    "aliases": [],
+    "choiceGroup": null,
+    "notes": "Open Elective slot (3 cr): students may choose any course from any EEE trail or another department.",
+    "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
+    "source": "NSU BS-EEE official credit breakdown (Open Electives: 3 credits)"
   }
 ]

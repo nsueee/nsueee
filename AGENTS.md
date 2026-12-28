@@ -30,7 +30,7 @@
    - CGPA calculator runs purely in memory (never saved to `localStorage`).
    - Events compute Upcoming / Ongoing / Past using `Asia/Dhaka` (`+06:00`), show chapter logos, crop/full toggle + modal, and `.ics` download.
 6. **Verified data already inside this repo:**
-   - `src/data/courses.json`: 94 entries (0 cycles, 0 missing prereqs). Semesters 1–12 sum to 127.0 cr counting choice groups once (`PHI 101`, `LBA 101`, `LBA 102` remain `UNVERIFIED`).
+   - `src/data/courses.json`: 98 entries (0 cycles, 0 missing prereqs). Semesters 1–12 sum to 129.0 cr counting choice groups once (`OPEN ELECT` 3 cr added in Sem 12; `BIO 103` is 3 cr with no lab required for ECE; `PHI 101`, `LBA 101`, `LBA 102` remain `UNVERIFIED`).
    - `src/data/grading-policy.json`: NSU grading scale + 2026 policy FAQs (note: `ENG 105` vs BS-EEE `ENG 102/103/111` flagged).
    - `src/data/code-of-conduct.json`: 67 searchable rules across 7 categories.
    - `src/content/events/`: 2 archived Fall 2026 events (`ieee-sb`, `acm`) with EXIF-stripped WebP posters.
@@ -42,4 +42,4 @@
 - IEEE PES, IEEE WIE, and IEEE IAS logos and social URLs.
 - My personal GitHub login (if different from `nsueee`) and chapter reps' GitHub usernames (2FA required) for `.github/chapter-editors.json`.
 - Deploying `sveltia-cms-auth` Worker and replacing `YOUR_SUBDOMAIN` in `public/admin/config.yml`.
-- Purchasing `nsueee.com` later and setting `PUBLIC_SITE_URL=https://nsueee.com`.
+- Purchasing `nsueee.com` later and setting `PUBLIC_SITE_URL` to the `nsueee.com` HTTPS origin.
