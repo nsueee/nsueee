@@ -42,9 +42,7 @@ const chaptersWithLinks = siteConfig.chapters.map((c) => ({
   <div class="container">
     <div class="page-head">
       <div>
-        <p class="eyebrow">Feature 02 · Asia/Dhaka (UTC+6)</p>
         <h1>IEEE &amp; ACM Chapter Events</h1>
-        <p>Live status badges and registration countdowns computed automatically in Bangladesh Standard Time (UTC+6).</p>
       </div>
       <div class="no-print" style="display:flex; gap:0.5rem;">
         <button id="cropToggleBtn" class="btn btn-sm" type="button">Show full poster</button>
@@ -112,14 +110,11 @@ const chaptersWithLinks = siteConfig.chapters.map((c) => ({
                   <div class="md-body"><ev.Content /></div>
                 </details>
               )}
-              <div class="event-actions">
-                {ev.registrationUrl && (
+              {ev.registrationUrl && (
+                <div class="event-actions">
                   <a href={ev.registrationUrl} class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Register</a>
-                )}
-                <button class="btn btn-sm" type="button" data-ics={JSON.stringify({ title: ev.title, startAt: ev.startAt, endAt: ev.endAt, venue: ev.venue, summary: ev.summary })}>
-                  Add to Calendar (.ics)
-                </button>
-              </div>
+                </div>
+              )}
             </div>
           </article>
         ))}
