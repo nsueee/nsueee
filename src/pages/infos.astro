@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import labs from '../data/labs.json';
+import grading from '../data/grading-policy.json';
+import conduct from '../data/code-of-conduct.json';
+
+const labCategories = ['All', 'Circuits & Power', 'Signals & Comms', 'Digital & VLSI', 'Computing & AI'];
+
+const labsSearchIndex = (lab: (typeof labs)[number]) =>
+  [
+    lab.name,
+    lab.category,
+    lab.summary,
+    ...lab.highlights,
+    ...lab.sections.flatMap((s) => [s.label, ...s.items])
+  ]
+    .join(' ')
+    .toLowerCase();
+
+const safeLabsJson = JSON.stringify(
+  labs.map(({ id, name, category, summary, sections }) => ({ id, name, category, summary, sections }))
+).replace(/</g, '\\u003c');
+---
+<BaseLayout
+  title="Infos — Labs, Grading & Code of Conduct — NSUEEE"
+  description="Quick student reference for NSU ECE laboratories, grading scale, academic policies, and searchable Code of Conduct."
+  currentPath="/infos"
+>
+  <div class="container infos-page">
+    <div class="notices-hero">
+      <h1>Infos</h1>
+      <p class="notices-subtitle">ECE labs, grading policies, and Code of Conduct</p>
+    </div>
+
+    <div class="notices-tabs" role="tablist" aria-label="Student info sections">
+      <button id="itab-labs" class="ntab-pill is-active" type="button" role="tab" aria-selected="true" aria-controls="ipanel-labs">Labs</button>
+      <button id="itab-grading" class="ntab-pill" type="button" role="tab" aria-selected="false" aria-controls="ipanel-grading">Grading &amp; Policies</button>
+      <button id="itab-conduct" class="ntab-pill" type="button" role="tab" aria-selected="false" aria-controls="ipanel-conduct">Code of Conduct</button>
+    </div>
+
+    <!-- Tab 1: Labs -->
+    <section id="ipanel-labs" role="tabpanel" aria-labelledby="itab-labs">
+      <div class="infos-toolbar">
+        <input
+          id="labSearch"
+          class="input infos-search"
+          type="search"
+          aria-label="Search laboratories, equipment, or software"
+          placeholder="Search lab, tool, or software (MATLAB, Lab-Volt, PLC...)"
+        />
+        <span id="labsCount" class="infos-count" aria-live="polite"></span>
+      </div>
+
+      <div class="chip-row infos-chips" id="labCats" aria-label="Filter labs by area">
+        {labCategories.map((cat, idx) => (
+          <button class={`chip${idx === 0 ? ' is-active' : ''}`} type="button" data-labcat={cat}>{cat}</button>
+        ))}
+      </div>
+
+      <div id="labsGrid" class="labs-grid">
+        {labs.map((lab) => (
+          <button
+            type="button"
+            class="lab-card"
+            data-lab-card
+            data-lab-id={lab.id}
+            data-lab-cat={lab.category}
+            data-lab-search={labsSearchIndex(lab)}
+          >
+            <div class="lab-card-top">
+              <span class="lab-cat-tag">{lab.category}</span>
+              <span class="lab-open-hint" aria-hidden="true">Details →</span>
+            </div>
+            <h2 class="lab-card-title">{lab.name}</h2>
+            <p class="lab-card-summary">{lab.summary}</p>
+            <div class="lab-card-tags">
+              {lab.highlights.map((tag) => (
+                <span class="lab-tag">{tag}</span>
+              ))}
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <p id="labsEmptyFiltered" class="empty-state" hidden>No labs match that search. Try another keyword.</p>
+    </section>
+
+    <!-- Tab 2: Grading & Policies -->
+    <section id="ipanel-grading" role="tabpanel" aria-labelledby="itab-grading" hidden>
+      <p class="infos-meta">Source: {grading.sourceTitle} · Updated {grading.lastUpdated}</p>
+      <div class="grading-layout">
+        <div class="card grading-scale-card">
+          <h2 class="infos-card-title">NSU Grading Scale</h2>
+          <div class="table-scroll">
+            <table class="scale-table">
+              <thead><tr><th>Marks</th><th>Grade</th><th>Points</th></tr></thead>
+              <tbody>
+                {grading.scale.map((row) => (
+                  <tr>
+                    <td>{row.range}</td>
+                    <td>{row.grade}</td>
+                    <td style="font-family:var(--font-mono);">{row.points.toFixed(1)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="grading-notes">
+            {grading.notes.map((n) => <p class="warn-box">{n}</p>)}
+          </div>
+        </div>
+
+        <div class="grading-faq-col">
+          <input
+            id="policySearch"
+            class="input infos-search"
+            type="search"
+            aria-label="Filter grading and academic policy FAQs"
+            placeholder="Filter FAQs: retake, probation, drop, W..."
+          />
+          <div id="policyList" class="rule-list">
+            {grading.policies.map((p) => (
+              <details class="policy-item" data-pitem>
+                <summary>{p.question}</summary>
+                <p>{p.answer}</p>
+              </details>
+            ))}
+          </div>
+          <p id="policyEmptyFiltered" class="empty-state" hidden>No policy FAQs match that search.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Code of Conduct -->
+    <section id="ipanel-conduct" role="tabpanel" aria-labelledby="itab-conduct" hidden>
+      <p class="infos-meta">{conduct.disclaimer} Source: {conduct.sourceTitle}.</p>
+      <div class="conduct-toolbar">
+        <input
+          id="conductSearch"
+          class="input conduct-search"
+          type="search"
+          aria-label="Search Code of Conduct rules"
+          placeholder="Search offence: smoking, proxy, ID, cheating..."
+        />
+        <div class="chip-row">
+          {['smoking', 'proxy', 'ID', 'cheating', 'social media', 'parking', 'club'].map((term) => (
+            <button class="chip" type="button" data-cquick={term}>{term}</button>
+          ))}
+        </div>
+      </div>
+      <p id="conductCount" class="infos-count" style="margin:0 0 0.75rem;"></p>
+      <p id="conductEmptyFiltered" class="empty-state" hidden>No matching rules found. Try another keyword.</p>
+
+      <div id="conductGroups" class="conduct-groups">
+        {conduct.categories.map((grp) => (
+          <div class="card" data-cgroup>
+            <h2 class="infos-card-title">{grp.category}</h2>
+            <div class="rule-list">
+              {grp.rules.map((r) => (
+                <div class="rule-item" data-crule>
+                  <strong style="color:var(--text-strong);">{r.offense}</strong>
+                  <ol>
+                    {r.penalties.map((p) => (
+                      <li class={`sev-${p.severity}`}>
+                        <strong>{p.occurrence}:</strong> {p.penalty}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="grid-2" style="margin-top:1.5rem;">
+        <div class="card">
+          <h3 class="infos-card-title">Penalty Definitions</h3>
+          <dl class="conduct-defs">
+            {conduct.definitions.map((d) => (
+              <div><dt>{d.term}</dt><dd>{d.meaning}</dd></div>
+            ))}
+          </dl>
+        </div>
+        <div class="card">
+          <h3 class="infos-card-title">Complaint &amp; Appeal Steps</h3>
+          <ol class="conduct-steps">
+            {conduct.complaintProcedure.map((s) => <li>{s}</li>)}
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Native accessible dialog for Lab details -->
+  <dialog id="labDialog" class="lab-dialog" aria-labelledby="labDialogTitle">
+    <div class="lab-dialog-inner">
+      <div class="lab-dialog-head">
+        <div>
+          <span id="labDialogCat" class="lab-cat-tag"></span>
+          <h2 id="labDialogTitle" class="lab-dialog-title"></h2>
+        </div>
+        <button id="labDialogClose" class="lab-dialog-close" type="button" aria-label="Close lab details">×</button>
+      </div>
+      <p id="labDialogSummary" class="lab-dialog-summary"></p>
+      <div id="labDialogBody" class="lab-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <script id="labsData" type="application/json" is:inline set:html={safeLabsJson}></script>
+  <script>
+    import '../scripts/infos.ts';
+  </script>
+</BaseLayout>

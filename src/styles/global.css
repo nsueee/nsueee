@@ -2811,3 +2811,332 @@ a.chapter-dir-card:hover {
     max-width: none;
   }
 }
+
+.notices-hub-standalone {
+  margin-top: 1.65rem;
+}
+
+/* Infos page (Labs, Grading & Policies, Code of Conduct) */
+.infos-page {
+  padding-top: 2.5rem;
+  padding-bottom: 3.5rem;
+}
+.infos-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+.infos-search {
+  width: 100%;
+  max-width: 420px;
+}
+.infos-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.infos-chips {
+  margin-bottom: 1.15rem;
+}
+.infos-meta {
+  margin: 0 0 1rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+.infos-card-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 750;
+  color: var(--text-strong);
+}
+
+.labs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.lab-card {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  width: 100%;
+  text-align: left;
+  padding: 1.15rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text-body);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+.lab-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+.lab-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.lab-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+.lab-cat-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.58rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.lab-open-hint {
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--text-muted);
+  transition: color 140ms ease, transform 140ms ease;
+}
+.lab-card:hover .lab-open-hint {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+.lab-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 750;
+  color: var(--text-strong);
+  line-height: 1.28;
+}
+.lab-card-summary {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  flex: 1;
+}
+.lab-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+.lab-tag {
+  padding: 0.2rem 0.52rem;
+  border-radius: 6px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.lab-dialog {
+  width: min(640px, calc(100vw - 2rem));
+  max-height: min(86vh, 760px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text-body);
+  box-shadow: var(--shadow-lg);
+}
+.lab-dialog::backdrop {
+  background: rgba(12, 13, 31, 0.52);
+  backdrop-filter: blur(2px);
+}
+.lab-dialog-inner {
+  padding: 1.35rem 1.45rem 1.5rem;
+  overflow-y: auto;
+  max-height: min(86vh, 760px);
+}
+.lab-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.lab-dialog-title {
+  margin: 0.45rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  line-height: 1.22;
+}
+.lab-dialog-close {
+  appearance: none;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-strong);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.lab-dialog-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.lab-dialog-summary {
+  margin: 0.65rem 0 1rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.lab-dialog-body {
+  display: grid;
+  gap: 0.9rem;
+}
+.lab-detail-block {
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+}
+.lab-detail-block h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-strong);
+}
+.lab-detail-block ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-body);
+}
+
+.grading-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.grading-scale-card {
+  position: sticky;
+  top: 84px;
+}
+.grading-notes {
+  margin-top: 0.85rem;
+  display: grid;
+  gap: 0.45rem;
+}
+.grading-notes .warn-box {
+  margin: 0;
+  font-size: 0.8rem;
+}
+.grading-faq-col {
+  display: grid;
+  gap: 0.75rem;
+}
+.grading-faq-col .infos-search {
+  max-width: none;
+}
+.policy-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1.05rem;
+  transition: border-color 140ms ease;
+}
+.policy-item[open] {
+  border-color: var(--accent);
+}
+.policy-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--text-strong);
+  line-height: 1.35;
+}
+.policy-item summary:hover {
+  color: var(--accent);
+}
+.policy-item p {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-body);
+}
+
+.conduct-groups {
+  display: grid;
+  gap: 1.15rem;
+}
+.conduct-defs {
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.86rem;
+}
+.conduct-defs dt {
+  font-weight: 700;
+  color: var(--text-strong);
+}
+.conduct-defs dd {
+  margin: 0.1rem 0 0;
+  color: var(--text-muted);
+}
+.conduct-steps {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 900px) {
+  .grading-layout {
+    grid-template-columns: 1fr;
+  }
+  .grading-scale-card {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .labs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .infos-page {
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+  .infos-search {
+    max-width: none;
+  }
+  .lab-card {
+    padding: 1rem 1.05rem;
+  }
+  .lab-dialog {
+    width: calc(100vw - 1rem);
+    max-height: 88vh;
+    border-radius: 14px;
+  }
+  .lab-dialog-inner {
+    padding: 1.1rem 1.1rem 1.25rem;
+    max-height: 88vh;
+  }
+}

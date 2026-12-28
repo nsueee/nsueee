@@ -1,8 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import grading from '../data/grading-policy.json';
-import conduct from '../data/code-of-conduct.json';
 import siteConfig from '../data/site-config.json';
 import { sanitizeHref } from '../utils/url-guard';
 
@@ -54,8 +52,8 @@ const rdsUrl = sanitizeHref('https://rds3.northsouth.edu/') || '';
 const calendarUrl = sanitizeHref('https://www.northsouth.edu/academic/academic-calendar/') || '';
 ---
 <BaseLayout
-  title="After Finals · Notices & Rules — NSUEEE"
-  description="What's done and what's next after Fall 2026 finals, plus archived exam schedule, quick NSU links, grading policies, and Code of Conduct."
+  title="After Finals · Notices — NSUEEE"
+  description="What's done and what's next after Fall 2026 finals, archived exam schedule, and quick NSU links."
   currentPath="/notices"
 >
   <div class="container notices-page">
@@ -64,218 +62,119 @@ const calendarUrl = sanitizeHref('https://www.northsouth.edu/academic/academic-c
       <p class="notices-subtitle">What&rsquo;s done and what&rsquo;s next</p>
     </div>
 
-    <div class="notices-tabs" role="tablist" aria-label="Notices and policies">
-      <button id="ntab-notices" class="ntab-pill is-active" type="button" role="tab" aria-selected="true" aria-controls="npanel-notices">Notices</button>
-      <button id="ntab-grading" class="ntab-pill" type="button" role="tab" aria-selected="false" aria-controls="npanel-grading">Grading &amp; Policies</button>
-      <button id="ntab-conduct" class="ntab-pill" type="button" role="tab" aria-selected="false" aria-controls="npanel-conduct">Code of Conduct</button>
-    </div>
-
-    <!-- Tab 1: Notices -->
-    <section id="npanel-notices" role="tabpanel" aria-labelledby="ntab-notices">
-      <div class="notices-hub-layout">
-        <div class="timeline-col">
-          <div class="timeline-list">
-            <div class="timeline-card is-done">
-              <div class="timeline-date">22–28 Dec</div>
-              <div class="timeline-body">
-                <strong class="timeline-title">Final exams</strong>
-                <span class="timeline-desc">All class slots completed</span>
-              </div>
-              <span class="timeline-status">DONE</span>
+    <div class="notices-hub-layout notices-hub-standalone">
+      <div class="timeline-col">
+        <div class="timeline-list">
+          <div class="timeline-card is-done">
+            <div class="timeline-date">22–28 Dec</div>
+            <div class="timeline-body">
+              <strong class="timeline-title">Final exams</strong>
+              <span class="timeline-desc">All class slots completed</span>
             </div>
+            <span class="timeline-status">DONE</span>
+          </div>
 
-            <div class="timeline-card is-next">
-              <div class="timeline-date">Thu 31 Dec</div>
-              <div class="timeline-body">
-                <strong class="timeline-title">Grade submission deadline</strong>
-                <span class="timeline-desc">Fall 2026</span>
-              </div>
-              <span class="timeline-status">NEXT</span>
+          <div class="timeline-card is-next">
+            <div class="timeline-date">Thu 31 Dec</div>
+            <div class="timeline-body">
+              <strong class="timeline-title">Grade submission deadline</strong>
+              <span class="timeline-desc">Fall 2026</span>
             </div>
-
-            <a href={rdsUrl} class="timeline-card is-link" target="_blank" rel="noopener noreferrer">
-              <div class="timeline-date">After that</div>
-              <div class="timeline-body">
-                <strong class="timeline-title">Check your grades</strong>
-                <span class="timeline-desc">RDS Student Portal</span>
-              </div>
-              <span class="timeline-arrow" aria-hidden="true">→</span>
-            </a>
-
-            <a href={calendarUrl} class="timeline-card is-link" target="_blank" rel="noopener noreferrer">
-              <div class="timeline-date">Next term</div>
-              <div class="timeline-body">
-                <strong class="timeline-title">Advising and registration</strong>
-                <span class="timeline-desc">Dates on the Academic Calendar</span>
-              </div>
-              <span class="timeline-arrow" aria-hidden="true">→</span>
-            </a>
-
-            {fallExamNotice && (
-              <details class="archive-card">
-                <summary class="archive-summary">
-                  <span class="archive-caret" aria-hidden="true">▸</span>
-                  <span>Archived: Fall 2026 final exam schedule</span>
-                </summary>
-                <div class="archive-content">
-                  <p class="archive-meta">
-                    <span class="badge badge-accent">{fallExamNotice.category}</span>
-                    <time>{fallExamNotice.dateStr}</time>
-                  </p>
-                  <p class="archive-lead">{fallExamNotice.summary}</p>
-                  {fallExamNotice.hasBody && (
-                    <div class="md-body"><fallExamNotice.Content /></div>
-                  )}
-                  {fallExamNotice.officialUrl && (
-                    <div class="archive-actions">
-                      <a href={fallExamNotice.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">
-                        Official source: {fallExamNotice.sourceLabel} →
-                      </a>
-                    </div>
-                  )}
-                </div>
-              </details>
-            )}
-
-            {otherNotices.map((n) => (
-              <details class="archive-card">
-                <summary class="archive-summary">
-                  <span class="archive-caret" aria-hidden="true">▸</span>
-                  <span>{n.title}</span>
-                </summary>
-                <div class="archive-content">
-                  <p class="archive-meta">
-                    {n.pinned && <span class="badge badge-warn">Pinned</span>}
-                    <span class="badge badge-accent">{n.category}</span>
-                    <time>{n.dateStr}</time>
-                  </p>
-                  <p class="archive-lead">{n.summary}</p>
-                  {n.hasBody && (
-                    <div class="md-body"><n.Content /></div>
-                  )}
-                  {n.officialUrl && (
-                    <div class="archive-actions">
-                      <a href={n.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">
-                        Official source: {n.sourceLabel} →
-                      </a>
-                    </div>
-                  )}
-                </div>
-              </details>
-            ))}
+            <span class="timeline-status">NEXT</span>
           </div>
-        </div>
 
-        {quickLinks.length > 0 && (
-          <aside class="quick-links-col" aria-label="Quick links">
-            <h2 class="quick-links-heading">Quick links</h2>
-            <div class="quick-links-list">
-              {quickLinks.map((item) => (
-                <a href={item.url} class="quick-link-card" target="_blank" rel="noopener noreferrer" title={item.fullLabel}>
-                  <span>{item.label}</span>
-                  <span class="quick-link-arrow" aria-hidden="true">→</span>
-                </a>
-              ))}
+          <a href={rdsUrl} class="timeline-card is-link" target="_blank" rel="noopener noreferrer">
+            <div class="timeline-date">After that</div>
+            <div class="timeline-body">
+              <strong class="timeline-title">Check your grades</strong>
+              <span class="timeline-desc">RDS Student Portal</span>
             </div>
-          </aside>
-        )}
-      </div>
-    </section>
+            <span class="timeline-arrow" aria-hidden="true">→</span>
+          </a>
 
-    <!-- Tab 2: Grading & Policies -->
-    <section id="npanel-grading" role="tabpanel" aria-labelledby="ntab-grading" hidden>
-      <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">Source: {grading.sourceTitle} · Last updated {grading.lastUpdated}.</p>
-      <div class="grid-2" style="align-items:start;">
-        <div class="card">
-          <h2 style="font-size:1.15rem; margin-bottom:0.6rem;">NSU Grading Scale</h2>
-          <div class="table-scroll">
-            <table class="scale-table">
-              <thead><tr><th>Marks</th><th>Grade</th><th>Points</th></tr></thead>
-              <tbody>
-                {grading.scale.map((row) => (
-                  <tr>
-                    <td>{row.range}</td>
-                    <td>{row.grade}</td>
-                    <td style="font-family:var(--font-mono);">{row.points.toFixed(1)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div style="margin-top:0.85rem; display:grid; gap:0.4rem;">
-            {grading.notes.map((n) => <p class="warn-box" style="margin:0; font-size:0.8rem;">{n}</p>)}
-          </div>
-        </div>
+          <a href={calendarUrl} class="timeline-card is-link" target="_blank" rel="noopener noreferrer">
+            <div class="timeline-date">Next term</div>
+            <div class="timeline-body">
+              <strong class="timeline-title">Advising and registration</strong>
+              <span class="timeline-desc">Dates on the Academic Calendar</span>
+            </div>
+            <span class="timeline-arrow" aria-hidden="true">→</span>
+          </a>
 
-        <div class="rule-list">
-          {grading.policies.map((p) => (
-            <details class="rule-item">
-              <summary style="cursor:pointer; font-weight:700; color:var(--text-strong);">{p.question}</summary>
-              <p style="margin:0.45rem 0 0; font-size:0.88rem;">{p.answer}</p>
+          {fallExamNotice && (
+            <details class="archive-card">
+              <summary class="archive-summary">
+                <span class="archive-caret" aria-hidden="true">▸</span>
+                <span>Archived: Fall 2026 final exam schedule</span>
+              </summary>
+              <div class="archive-content">
+                <p class="archive-meta">
+                  <span class="badge badge-accent">{fallExamNotice.category}</span>
+                  <time>{fallExamNotice.dateStr}</time>
+                </p>
+                <p class="archive-lead">{fallExamNotice.summary}</p>
+                {fallExamNotice.hasBody && (
+                  <div class="md-body"><fallExamNotice.Content /></div>
+                )}
+                {fallExamNotice.officialUrl && (
+                  <div class="archive-actions">
+                    <a href={fallExamNotice.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">
+                      Official source: {fallExamNotice.sourceLabel} →
+                    </a>
+                  </div>
+                )}
+              </div>
+            </details>
+          )}
+
+          {otherNotices.map((n) => (
+            <details class="archive-card">
+              <summary class="archive-summary">
+                <span class="archive-caret" aria-hidden="true">▸</span>
+                <span>{n.title}</span>
+              </summary>
+              <div class="archive-content">
+                <p class="archive-meta">
+                  {n.pinned && <span class="badge badge-warn">Pinned</span>}
+                  <span class="badge badge-accent">{n.category}</span>
+                  <time>{n.dateStr}</time>
+                </p>
+                <p class="archive-lead">{n.summary}</p>
+                {n.hasBody && (
+                  <div class="md-body"><n.Content /></div>
+                )}
+                {n.officialUrl && (
+                  <div class="archive-actions">
+                    <a href={n.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">
+                      Official source: {n.sourceLabel} →
+                    </a>
+                  </div>
+                )}
+              </div>
             </details>
           ))}
         </div>
       </div>
-    </section>
 
-    <!-- Tab 3: Code of Conduct -->
-    <section id="npanel-conduct" role="tabpanel" aria-labelledby="ntab-conduct" hidden>
-      <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
-        {conduct.disclaimer} Source: {conduct.sourceTitle}.
-      </p>
-      <div class="conduct-toolbar">
-        <input id="conductSearch" class="input conduct-search" type="search" aria-label="Search Code of Conduct rules" placeholder="Search offence: smoking, proxy, ID, cheating..." />
-        <div class="chip-row">
-          {['smoking', 'proxy', 'ID', 'cheating', 'social media', 'parking', 'club'].map((term) => (
-            <button class="chip" type="button" data-cquick={term}>{term}</button>
-          ))}
-        </div>
-      </div>
-      <p id="conductCount" class="num" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-muted); margin:0 0 0.75rem;"></p>
-      <p id="conductEmptyFiltered" class="empty-state" hidden>No matching rules found. Try another keyword.</p>
-
-      <div id="conductGroups" style="display:grid; gap:1.25rem;">
-        {conduct.categories.map((grp) => (
-          <div class="card" data-cgroup>
-            <h2 style="font-size:1.1rem; margin-bottom:0.75rem;">{grp.category}</h2>
-            <div class="rule-list">
-              {grp.rules.map((r) => (
-                <div class="rule-item" data-crule>
-                  <strong style="color:var(--text-strong);">{r.offense}</strong>
-                  <ol>
-                    {r.penalties.map((p) => (
-                      <li class={`sev-${p.severity}`}>
-                        <strong>{p.occurrence}:</strong> {p.penalty}
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div class="grid-2" style="margin-top:1.5rem;">
-        <div class="card">
-          <h3 style="font-size:1.05rem; margin-bottom:0.5rem;">Penalty Definitions</h3>
-          <dl style="margin:0; display:grid; gap:0.5rem; font-size:0.86rem;">
-            {conduct.definitions.map((d) => (
-              <div><dt style="font-weight:700; color:var(--text-strong);">{d.term}</dt><dd style="margin:0; color:var(--text-muted);">{d.meaning}</dd></div>
+      {quickLinks.length > 0 && (
+        <aside class="quick-links-col" aria-label="Quick links">
+          <h2 class="quick-links-heading">Quick links</h2>
+          <div class="quick-links-list">
+            {quickLinks.map((item) => (
+              <a href={item.url} class="quick-link-card" target="_blank" rel="noopener noreferrer" title={item.fullLabel}>
+                <span>{item.label}</span>
+                <span class="quick-link-arrow" aria-hidden="true">→</span>
+              </a>
             ))}
-          </dl>
-        </div>
-        <div class="card">
-          <h3 style="font-size:1.05rem; margin-bottom:0.5rem;">Complaint &amp; Appeal Steps</h3>
-          <ol style="margin:0; padding-left:1.2rem; display:grid; gap:0.4rem; font-size:0.86rem;">
-            {conduct.complaintProcedure.map((s) => <li>{s}</li>)}
-          </ol>
-        </div>
-      </div>
-    </section>
+          </div>
+        </aside>
+      )}
+    </div>
   </div>
 
   <script>
-    import '../scripts/notices-filter.ts';
+    if (window.location.hash === '#grading' || window.location.hash === '#conduct') {
+      window.location.replace(`/infos${window.location.hash}`);
+    }
   </script>
 </BaseLayout>

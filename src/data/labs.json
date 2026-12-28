@@ -1,0 +1,382 @@
+[
+  {
+    "id": "electrical-circuits",
+    "name": "Electrical Circuit Laboratory",
+    "category": "Circuits & Power",
+    "summary": "Introductory DC & AC circuit labs covering network theorems, rectifiers, tuning, and resonance.",
+    "highlights": ["DC/AC Theorems", "Oscilloscopes", "LCR Meter"],
+    "sections": [
+      {
+        "label": "Sub-labs & focus",
+        "items": [
+          "DC Circuit Lab: circuit and network theorems using trainer boards and component kits.",
+          "AC Circuit Lab: rectifiers, voltage stabilization, tuning circuits, wave generators, and resonance."
+        ]
+      },
+      {
+        "label": "Equipment",
+        "items": [
+          "DC power supply",
+          "Digital multimeter",
+          "LCR meter",
+          "Trainer board",
+          "Oscilloscopes",
+          "Signal & function generators",
+          "Resistors & circuit components"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "electronics",
+    "name": "Electronics Laboratory",
+    "category": "Circuits & Power",
+    "summary": "Hands-on analog, communication, and digital electronics labs from op-amps to digital systems.",
+    "highlights": ["Op-Amps & BJT/MOSFET", "Function Generators", "Digital Logic"],
+    "sections": [
+      {
+        "label": "Sub-labs & focus",
+        "items": [
+          "Electronics-I: op-amps, diodes, BJT, FET, and MOSFET applications.",
+          "Communication Electronics: amplifiers, integrated circuits, oscillators, and voltage regulators.",
+          "Digital Electronics: core hands-on digital systems design supporting theory coursework."
+        ]
+      },
+      {
+        "label": "Equipment",
+        "items": [
+          "Oscilloscopes",
+          "Function / signal generators",
+          "Digital multimeters",
+          "Independent variable power supply with current limiting",
+          "Experimental boxes"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "electrical-machines",
+    "name": "Electrical Machines Laboratory",
+    "category": "Circuits & Power",
+    "summary": "Lab-Volt mobile workstations for DC/AC machines, synchronization, induction motors, and transformers.",
+    "highlights": ["Lab-Volt", "DC & AC Machines", "Transformers"],
+    "sections": [
+      {
+        "label": "Experiments & focus",
+        "items": [
+          "DC generator OCC/saturation curve and DC series/shunt motor torque-speed characteristics.",
+          "3-phase synchronous generator synchronization and synchronous motor starting.",
+          "3-phase squirrel-cage & wound-rotor induction motors (no-load and full-load).",
+          "Single-phase split-phase, capacitor-start & capacitor-run motors.",
+          "Single-phase transformer polarity test and voltage regulation under varying loads."
+        ]
+      },
+      {
+        "label": "Equipment",
+        "items": [
+          "Lab-Volt mobile workstations",
+          "415/240 V AC/DC fixed & variable power supply",
+          "Resistive, inductive & capacitive loads",
+          "Synchronizing module",
+          "AC/DC voltmeters & ammeters",
+          "Single & 3-phase wattmeters / varmeters",
+          "Rheostat & electrodynamometer",
+          "Digital tachometer & timing belt"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "power-electronics",
+    "name": "Power Electronics Laboratory",
+    "category": "Circuits & Power",
+    "summary": "Lab-Volt teaching and research rigs for DC-DC choppers, inverters, phase control, and rectifiers.",
+    "highlights": ["Lab-Volt", "IGBT Converters", "PWM Inverters"],
+    "sections": [
+      {
+        "label": "Converters & focus",
+        "items": [
+          "DC-DC converters (buck & boost choppers) using IGBT chopper/inverter unit.",
+          "AC-AC full & half-wave phase control regulators.",
+          "DC-AC single & 3-phase inverters (PWM and 180° modulation).",
+          "AC-DC controlled (thyristor) and uncontrolled (power diode) rectifiers."
+        ]
+      },
+      {
+        "label": "Equipment",
+        "items": [
+          "Lab-Volt power electronics modules",
+          "Chopper/Inverter & Thyristor Firing Control units",
+          "Switching Control Signal Generator",
+          "415/240 V AC/DC fixed & variable supply",
+          "Phase meter, wattmeters, voltmeters & ammeters",
+          "Smoothing inductors, capacitors & tandem rheostats",
+          "Function generator, oscilloscope & current/voltage isolators"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "transmission-distribution",
+    "name": "Electrical Transmission & Distribution Lab",
+    "category": "Circuits & Power",
+    "summary": "Practical Lab-Volt transmission line models demonstrating power flow, voltage regulation, and faults.",
+    "highlights": ["Lab-Volt", "Power Flow", "Transmission Lines"],
+    "sections": [
+      {
+        "label": "Core concepts",
+        "items": [
+          "Effects of source, load, and transmission line changes on system performance.",
+          "Real and reactive power flow and raising/lowering receiving-end voltage.",
+          "Forcing power flow across lines, generator synchronization, and disturbance behavior.",
+          "Scaled low-power equipment replicating steady-state and transient industry conditions."
+        ]
+      },
+      {
+        "label": "Equipment",
+        "items": [
+          "Electric alternators & motors",
+          "Transmission line models",
+          "Transformers",
+          "Capacitors, reactors & resistors",
+          "Measurement meters"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "control-systems",
+    "name": "Control Systems Laboratory",
+    "category": "Circuits & Power",
+    "summary": "Open/closed-loop simulation and PLC hardware control for motors, traffic lights, and wind turbines.",
+    "highlights": ["MATLAB / Simulink", "PLC", "Servo Motor"],
+    "sections": [
+      {
+        "label": "Focus",
+        "items": [
+          "Designing and simulating open- and closed-loop control systems.",
+          "Practical control on DC motors, traffic light systems, wind turbines, and digital servo motors."
+        ]
+      },
+      {
+        "label": "Equipment & software",
+        "items": [
+          "MATLAB & Simulink",
+          "Programmable Logic Controller (PLC)",
+          "LV Servo Motor",
+          "RS Logic 500S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "signals-comms",
+    "name": "Signals, Systems & Communication Lab",
+    "category": "Signals & Comms",
+    "summary": "Simulation and DSP lab covering LTI systems, modulation techniques, channel noise, and filtering.",
+    "highlights": ["MATLAB / Octave", "GNU Radio", "Simulink"],
+    "sections": [
+      {
+        "label": "Sub-labs & focus",
+        "items": [
+          "Signals & Systems: LTI systems, periodic/aperiodic signals, FFT/DFT spectrum and phase analysis.",
+          "Communication Systems: AM, FM, PM, QAM, PCM, PAM, OOK, PSK, fading, noise, and BER calculations.",
+          "Digital Signal Processing: convolution, auto/cross-correlation, aliasing, FIR/IIR, linear prediction, adaptive filtering."
+        ]
+      },
+      {
+        "label": "Software & toolkits",
+        "items": [
+          "MATLAB & Simulink",
+          "GNU Octave",
+          "GNU Radio",
+          "Control System Toolbox",
+          "Communication Toolbox",
+          "DSP Toolbox"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fiber-optic",
+    "name": "Fiber Optic Communication System Lab",
+    "category": "Signals & Comms",
+    "summary": "Mandatory fiber optics lab covering attenuation, WDM links, EDFA amplification, OTDR, and BER.",
+    "highlights": ["OptiSystem", "WDM & EDFA", "OTDR"],
+    "sections": [
+      {
+        "label": "Topics & experiments",
+        "items": [
+          "Fiber characteristics: attenuation, dispersion, and optical spectrum analysis.",
+          "Component characterization: WDM mux/demux, FBG, circulator, and Erbium Doped Fiber Amplifier (EDFA).",
+          "Systems & testing: TDM digital signals, WDM links, add/drop channels, OTDR, BER & eye pattern."
+        ]
+      },
+      {
+        "label": "Software",
+        "items": ["OptiSystem"]
+      }
+    ]
+  },
+  {
+    "id": "vlsi-verilog",
+    "name": "VLSI & Verilog HDL Laboratory",
+    "category": "Digital & VLSI",
+    "summary": "Chip layout design in Microwind and FPGA synthesis/simulation using ModelSim, Xilinx, and Altera DE1.",
+    "highlights": ["Microwind 3.1", "ModelSim", "Altera DE1"],
+    "sections": [
+      {
+        "label": "Sub-labs & focus",
+        "items": [
+          "VLSI Lab: gate layouts for AND, OR, NAND, NOR, XOR, XNOR, and complex digital gates.",
+          "Verilog HDL Lab: gate-level, data-flow & behavioral modeling (traffic control, vending machine projects)."
+        ]
+      },
+      {
+        "label": "Hardware & software",
+        "items": [
+          "Microwind 3.1",
+          "ModelSim 6.5b",
+          "Xilinx synthesizer",
+          "Quartus II Simulator",
+          "Altera Cyclone II DE1 board"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "is-ml-lab",
+    "name": "Information Systems & Machine Learning Lab",
+    "category": "Computing & AI",
+    "summary": "ECE research lab (est. 2005) focused on ML, computer vision, NLP, data mining, and cloud systems.",
+    "highlights": ["Machine Learning", "Computer Vision", "Cloud & NLP"],
+    "sections": [
+      {
+        "label": "Supervisors",
+        "items": [
+          "Dr. Shazzad Hosain & Dr. Rashedur Rahman (Department of ECE, established 2005)."
+        ]
+      },
+      {
+        "label": "Research areas",
+        "items": [
+          "Computer vision, image processing, object tracking/detection & video segmentation",
+          "Core machine learning, fuzzy theory & systems, natural language processing (NLP)",
+          "Large-scale data mining, bioinformatics & convex optimization",
+          "Robust decision-making under uncertainty",
+          "Spatio-temporal sensor data engineering & cloud workload/load balancing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "database-lab",
+    "name": "Database & Information System Lab",
+    "category": "Computing & AI",
+    "summary": "Lab sessions and research in relational databases, ER modeling, data mining, and information retrieval.",
+    "highlights": ["Oracle 11g", "MySQL", "ERWin"],
+    "sections": [
+      {
+        "label": "Focus",
+        "items": [
+          "Database design, SQL query writing, ORDBMS features, data mining, and information retrieval projects."
+        ]
+      },
+      {
+        "label": "Software",
+        "items": [
+          "Oracle 11g Database",
+          "MySQL & MySQL Workbench",
+          "ERWin & DB Diagram",
+          "NetBeans & Aptana IDEs",
+          "Adobe Photoshop & Illustrator"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "web-lab",
+    "name": "Internet & Web Programming Lab",
+    "category": "Computing & AI",
+    "summary": "Web and mobile app development with HTML5/CSS/JS, local servers, SQL databases, and Git.",
+    "highlights": ["HTML5 / JS", "XAMPP / WAMP", "Git"],
+    "sections": [
+      {
+        "label": "Focus",
+        "items": [
+          "Modern web and mobile app development using HTML5, CSS, JavaScript/jQuery, localhost servers, and Git."
+        ]
+      },
+      {
+        "label": "Software & tools",
+        "items": [
+          "Adobe Dreamweaver, Brackets & NetBeans",
+          "WAMP, XAMPP & IIS7",
+          "ERWin & MySQL Workbench",
+          "Oracle & SQL Server 2010",
+          "Git (GitHub / Bitbucket) & FileZilla"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "computer-lab",
+    "name": "Computer Labs (8 Labs)",
+    "category": "Computing & AI",
+    "summary": "Eight general-purpose ECE computer labs supporting C programming courses and software research.",
+    "highlights": ["8 Labs", "C Programming", "Code::Blocks"],
+    "sections": [
+      {
+        "label": "Courses & focus",
+        "items": [
+          "Eight computer laboratories supporting software coursework and research.",
+          "Supports Programming Language I & II in C with code editing, compiling, and breakpoint debugging."
+        ]
+      },
+      {
+        "label": "Environment",
+        "items": [
+          "Code::Blocks IDE",
+          "Windows 7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "software-eng-lab",
+    "name": "Software Engineering Lab",
+    "category": "Computing & AI",
+    "summary": "35-seat lab for team software design, extreme programming, testing, and presentations.",
+    "highlights": ["35 Dell PCs", "Linux & Windows", "Altium & Visual Studio"],
+    "sections": [
+      {
+        "label": "Lab phases",
+        "items": [
+          "System design and specification",
+          "Component development using extreme programming",
+          "System integration and system testing"
+        ]
+      },
+      {
+        "label": "Equipment",
+        "items": [
+          "35 Dell Optiplex PCs (Core i5, 4 GB RAM)",
+          "Windows 7 & Linux (Ubuntu)",
+          "Canon multimedia projector"
+        ]
+      },
+      {
+        "label": "Software",
+        "items": [
+          "Code::Blocks, Qt Creator, NetBeans & Eclipse",
+          "Microsoft Visual Studio 2013 & Office 2013 (Visio & Project)",
+          "Rational Rose, AutoCAD & Altium 9.0",
+          "MATLAB/Simulink 2013b & ModelSim SE",
+          "TI Code Composer Studio v5",
+          "SQL Server, Oracle, MySQL & SQLite",
+          "XAMPP & WAMP"
+        ]
+      }
+    ]
+  }
+]
