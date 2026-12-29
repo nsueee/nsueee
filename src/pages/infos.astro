@@ -6,6 +6,16 @@ import conduct from '../data/code-of-conduct.json';
 
 const labCategories = ['All', 'Circuits & Power', 'Signals & Comms', 'Digital & VLSI', 'Computing & AI'];
 
+const labCatCounts: Record<string, number> = {
+  All: labs.length
+};
+for (const lab of labs) {
+  labCatCounts[lab.category] = (labCatCounts[lab.category] || 0) + 1;
+}
+
+const labCatKey = (cat: string) =>
+  cat.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 const labsSearchIndex = (lab: (typeof labs)[number]) =>
   [
     lab.name,
@@ -27,33 +37,40 @@ const safeLabsJson = JSON.stringify(
   currentPath="/infos"
 >
   <div class="container infos-page">
-    <div class="notices-hero">
+    <div class="infos-header">
       <h1>Infos</h1>
-      <p class="notices-subtitle">ECE labs, grading policies, and Code of Conduct</p>
-    </div>
-
-    <div class="notices-tabs" role="tablist" aria-label="Student info sections">
-      <button id="itab-labs" class="ntab-pill is-active" type="button" role="tab" aria-selected="true" aria-controls="ipanel-labs">Labs</button>
-      <button id="itab-grading" class="ntab-pill" type="button" role="tab" aria-selected="false" aria-controls="ipanel-grading">Grading &amp; Policies</button>
-      <button id="itab-conduct" class="ntab-pill" type="button" role="tab" aria-selected="false" aria-controls="ipanel-conduct">Code of Conduct</button>
+      <div class="infos-tabs" role="tablist" aria-label="Student info sections">
+        <button id="itab-labs" class="itab is-active" type="button" role="tab" aria-selected="true" aria-controls="ipanel-labs">Labs</button>
+        <button id="itab-grading" class="itab" type="button" role="tab" aria-selected="false" aria-controls="ipanel-grading">Grading &amp; Policies</button>
+        <button id="itab-conduct" class="itab" type="button" role="tab" aria-selected="false" aria-controls="ipanel-conduct">Code of Conduct</button>
+      </div>
     </div>
 
     <!-- Tab 1: Labs -->
     <section id="ipanel-labs" role="tabpanel" aria-labelledby="itab-labs">
       <div class="infos-toolbar">
-        <input
-          id="labSearch"
-          class="input infos-search"
-          type="search"
-          aria-label="Search laboratories, equipment, or software"
-          placeholder="Search lab, tool, or software (MATLAB, Lab-Volt, PLC...)"
-        />
+        <div class="infos-search-wrap">
+          <svg class="infos-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="labSearch"
+            class="infos-search-input"
+            type="search"
+            aria-label="Search laboratories, equipment, or software"
+            placeholder="Search labs, tools, software..."
+          />
+        </div>
         <span id="labsCount" class="infos-count" aria-live="polite"></span>
       </div>
 
-      <div class="chip-row infos-chips" id="labCats" aria-label="Filter labs by area">
+      <div class="infos-cat-row" id="labCats" aria-label="Filter labs by area">
         {labCategories.map((cat, idx) => (
-          <button class={`chip${idx === 0 ? ' is-active' : ''}`} type="button" data-labcat={cat}>{cat}</button>
+          <button class={`infos-cat-btn${idx === 0 ? ' is-active' : ''}`} type="button" data-labcat={cat}>
+            <span>{cat}</span>
+            <span class="infos-cat-count">{labCatCounts[cat] ?? 0}</span>
+          </button>
         ))}
       </div>
 
@@ -68,16 +85,13 @@ const safeLabsJson = JSON.stringify(
             data-lab-search={labsSearchIndex(lab)}
           >
             <div class="lab-card-top">
-              <span class="lab-cat-tag">{lab.category}</span>
-              <span class="lab-open-hint" aria-hidden="true">Details →</span>
+              <span class="lab-cat-tag">
+                <span class={`lab-dot lab-dot--${labCatKey(lab.category)}`} aria-hidden="true"></span>
+                <span>{lab.category}</span>
+              </span>
             </div>
             <h2 class="lab-card-title">{lab.name}</h2>
             <p class="lab-card-summary">{lab.summary}</p>
-            <div class="lab-card-tags">
-              {lab.highlights.map((tag) => (
-                <span class="lab-tag">{tag}</span>
-              ))}
-            </div>
           </button>
         ))}
       </div>

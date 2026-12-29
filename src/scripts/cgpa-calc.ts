@@ -19,6 +19,7 @@ const RETAKE_OPTIONS: Array<{ value: string; label: string }> = [
 
 const curEl = document.getElementById('cgCur') as HTMLInputElement | null;
 if (curEl) {
+  const cgInput = curEl;
   const passEl = document.getElementById('cgPass') as HTMLInputElement;
   const tgtEl = document.getElementById('cgTgt') as HTMLInputElement;
   const cList = document.getElementById('cgCourseList')!;
@@ -26,7 +27,11 @@ if (curEl) {
   const resSemGpa = document.getElementById('resSemGpa')!;
   const resTotCr = document.getElementById('resTotCr')!;
   const resCgpa = document.getElementById('resCgpa')!;
+  const resTargetRow = document.getElementById('resTargetRow')!;
+  const resTargetLabel = document.getElementById('resTargetLabel')!;
   const resTargetMsg = document.getElementById('resTargetMsg')!;
+  const resTargetSub = document.getElementById('resTargetSub')!;
+  const resBestRow = document.getElementById('resBestRow')!;
   const resBestMsg = document.getElementById('resBestMsg')!;
   const resErr = document.getElementById('resErr')!;
 
@@ -107,10 +112,10 @@ if (curEl) {
 
     if (cg > 4 || cg < 0) {
       errs.push('Current CGPA must be between 0.00 and 4.00.');
-      curEl.classList.add('is-invalid');
+      cgInput.classList.add('is-invalid');
     } else if (retakeOldPts > 0 && pass >= retakeCr && pass * cg + 1e-6 < retakeOldPts) {
       errs.push(`Current CGPA (${f2(cg)}) over ${fCr(pass)} cr is too low to contain those previous retake grade(s).`);
-      curEl.classList.add('is-invalid');
+      cgInput.classList.add('is-invalid');
     }
 
     if (tg > 4 || tg < 0) {
@@ -126,7 +131,11 @@ if (curEl) {
       resSemGpa.textContent = '—';
       resTotCr.textContent = '—';
       resCgpa.textContent = '—';
+      resTargetRow.hidden = true;
+      resTargetLabel.textContent = '';
       resTargetMsg.textContent = '';
+      resTargetSub.textContent = '';
+      resBestRow.hidden = true;
       resBestMsg.textContent = '';
       return;
     }
@@ -144,22 +153,33 @@ if (curEl) {
     resCgpa.textContent = f2(cgpa);
 
     if (tg > 0 && tot > pass) {
+      resTargetRow.hidden = false;
+      resTargetLabel.textContent = `To reach ${f2(tg)}`;
       if (left <= 0) {
-        resTargetMsg.textContent = 'No remaining credits left to adjust your CGPA.';
+        resTargetMsg.textContent = 'No credits left';
+        resTargetSub.textContent = '';
       } else if (hi < tg - 1e-9) {
-        resTargetMsg.textContent = `${f2(tg)} isn’t reachable — max possible is ${f2(hi)}.`;
+        resTargetMsg.textContent = 'Not reachable';
+        resTargetSub.textContent = `max possible is ${f2(hi)}`;
       } else if (need <= 0) {
-        resTargetMsg.textContent = `You’ve already reached your ${f2(tg)} target!`;
+        resTargetMsg.textContent = 'Reached ✓';
+        resTargetSub.textContent = '';
       } else {
-        resTargetMsg.textContent = `To attain a CGPA of ${f2(tg)}, maintain an average GPA of ${f2(need)} over your remaining ${fCr(left)} credits.`;
+        resTargetMsg.textContent = `${f2(need)} GPA avg`;
+        resTargetSub.textContent = `over next ${fCr(left)} credits`;
       }
     } else {
+      resTargetRow.hidden = true;
+      resTargetLabel.textContent = '';
       resTargetMsg.textContent = '';
+      resTargetSub.textContent = '';
     }
 
     if (cr > 0) {
-      resBestMsg.textContent = `Highest possible CGPA without retakes: ${f2(hi)}`;
+      resBestRow.hidden = false;
+      resBestMsg.textContent = f2(hi);
     } else {
+      resBestRow.hidden = true;
       resBestMsg.textContent = '';
     }
   }

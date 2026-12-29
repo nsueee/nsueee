@@ -196,6 +196,9 @@ export function planMoveToSemester(input: MovePlanInput): MovePlanResult {
       const s = sim.get(n.id) || 0;
       if (s >= 1 && s < sem) total += n.credits;
     }
+    if (eng102Waived && sem > 1 && input.hiddenIds.has('ENG 102')) {
+      total += nodeById.get('ENG 102')?.credits ?? 3;
+    }
     return round1(total);
   };
 

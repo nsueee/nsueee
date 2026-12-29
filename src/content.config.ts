@@ -39,6 +39,7 @@ const notices = defineCollection({
     category: z.enum(['Academic Calendar', 'Advising & Registration', 'Exams & Rooms', 'EEE Department', 'General Policy']),
     publishedAt: z.coerce.date(),
     pinned: z.boolean().default(false),
+    urgent: z.boolean().default(false),
     summary: z.string().min(5).max(600),
     officialUrl: z.string().refine((v) => isSafeAllowedUrl(v), {
       message: 'Official notice URL must use HTTPS and an allowlisted domain (e.g., northsouth.edu).'

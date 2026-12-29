@@ -811,3 +811,5 @@ function initAssignmentMaker() {
 }
 
 initAssignmentMaker();
+
+export {};
