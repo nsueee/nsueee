@@ -5,9 +5,10 @@ interface NoticePayload {
 }
 
 const payloadEl = document.getElementById('noticesPayload');
-const payload: NoticePayload = payloadEl?.textContent
-  ? JSON.parse(payloadEl.textContent)
-  : { timezone: 'Asia/Dhaka', githubRepo: 'nsueee/nsueee', allowedDomains: ['northsouth.edu'] };
+let payload: NoticePayload = { timezone: 'Asia/Dhaka', githubRepo: 'nsueee/nsueee', allowedDomains: ['northsouth.edu'] };
+if (payloadEl?.textContent) {
+  try { payload = JSON.parse(payloadEl.textContent); } catch { /* fall back to defaults */ }
+}
 
 const activeList = document.getElementById('activeNoticesList');
 const archivedList = document.getElementById('archivedNoticesList');

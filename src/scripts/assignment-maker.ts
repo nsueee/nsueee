@@ -58,11 +58,12 @@ function loadState(): AssignmentState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return base;
-    const parsed = JSON.parse(raw) as Partial<AssignmentState>;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return base;
     const out = { ...base };
     for (const f of REQUIRED_FIELDS) {
       if (typeof parsed[f.key] === 'string') {
-        out[f.key] = parsed[f.key]!;
+        out[f.key] = parsed[f.key];
       }
     }
     return out;
@@ -97,6 +98,7 @@ function formatDate(iso: string): string {
 
 function xmlEscape(text: string): string {
   return text
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -563,7 +565,8 @@ function initAssignmentMaker() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       const slug = (state.courseCode || 'assignment').trim().replace(/[^a-zA-Z0-9_-]+/g, '-');
-      a.download = `${slug}-assignment-${state.assignmentNo.trim() || 'cover'}.docx`;
+      const noSlug = (state.assignmentNo.trim() || 'cover').replace(/[^a-zA-Z0-9_-]+/g, '-');
+      a.download = `${slug}-assignment-${noSlug}.docx`;
       a.href = url;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -749,7 +752,8 @@ function initAssignmentMaker() {
 
       const link = document.createElement('a');
       const slug = (state.courseCode || 'assignment').trim().replace(/[^a-zA-Z0-9_-]+/g, '-');
-      link.download = `${slug}-assignment-${state.assignmentNo.trim() || 'cover'}.png`;
+      const noSlug = (state.assignmentNo.trim() || 'cover').replace(/[^a-zA-Z0-9_-]+/g, '-');
+      link.download = `${slug}-assignment-${noSlug}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
       setStatus('PNG downloaded!');

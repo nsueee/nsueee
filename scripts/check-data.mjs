@@ -111,7 +111,7 @@ async function scanDir(dir) {
     if (e.isDirectory()) await scanDir(full);
     else if (e.name.endsWith('.md')) {
       const txt = await fs.readFile(full, 'utf8');
-      if (/javascript:|vbscript:|<script\b|onerror\s*=|onload\s*=/i.test(txt)) {
+      if (/<[a-z/!]|\b(?:javascript|vbscript|data)\s*:|onerror\s*=|onload\s*=/i.test(txt)) {
         console.error(`ERROR unsafe HTML/JS pattern detected in ${full}`);
         errors++;
       }

@@ -106,7 +106,17 @@ const evListSearch = document.getElementById('evListSearch');
 const evListStatus = document.getElementById('evListStatus');
 const eventsList = document.getElementById('eventsList');
 
-let idToken = sessionStorage.getItem(TOKEN_KEY) || '';
+function readToken() {
+  try { return sessionStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; }
+}
+function writeToken(t) {
+  try { sessionStorage.setItem(TOKEN_KEY, t); } catch { /* ignore blocked storage */ }
+}
+function clearToken() {
+  try { sessionStorage.removeItem(TOKEN_KEY); } catch { /* ignore blocked storage */ }
+}
+
+let idToken = readToken();
 let sessionRoles = { canNotices: false, chapters: [] };
 let sessionTimer = null;
 
@@ -143,13 +153,22 @@ function showAlert(el, msg, type = 'ok') {
   el.hidden = false;
 }
 
-function showAlertWithLink(el, msg, href, text) {
+function showAlertWithLink(el, msg, href, text, type = 'warn') {
   if (!el) return;
   el.textContent = '';
   el.append(document.createTextNode(`${msg} `));
+  let safeHref = '';
   if (href) {
+    try {
+      const parsed = new URL(href);
+      if (parsed.protocol === 'https:' && parsed.hostname.toLowerCase() === 'github.com') {
+        safeHref = parsed.href;
+      }
+    } catch { /* ignore invalid link */ }
+  }
+  if (safeHref) {
     const a = document.createElement('a');
-    a.href = href;
+    a.href = safeHref;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     a.style.color = 'inherit';
@@ -157,16 +176,22 @@ function showAlertWithLink(el, msg, href, text) {
     a.textContent = text || 'Open PR →';
     el.appendChild(a);
   }
-  el.className = 'ad-alert ad-alert-ok';
+  el.className = `ad-alert ${type === 'err' ? 'ad-alert-err' : type === 'ok' ? 'ad-alert-ok' : 'ad-alert-warn'}`;
   el.hidden = false;
 }
 
 function hideAlert(el) { if (el) el.hidden = true; }
 
+function isSafePosterPath(raw, chapter) {
+  if (typeof raw !== 'string') return false;
+  const re = new RegExp(`^/media/events/${chapter}/[a-z0-9][a-z0-9-]{1,80}\\.webp$`);
+  return re.test(raw);
+}
+
 function isAllowedUrl(raw, domains) {
   try {
     const parsed = new URL(raw);
-    if (parsed.protocol !== 'https:') return false;
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return false;
     const host = parsed.hostname.toLowerCase();
     return domains.some((d) => host === d || host.endsWith(`.${d}`));
   } catch {
@@ -175,7 +200,8 @@ function isAllowedUrl(raw, domains) {
 }
 
 function slugify(s) {
-  return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 56) || 'item';
+  const base = s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 56);
+  return base || `item-${Date.now().toString(36).slice(-4)}`;
 }
 
 function toDatetimeLocalValue(iso) {
@@ -184,8 +210,19 @@ function toDatetimeLocalValue(iso) {
   return m ? m[1] : '';
 }
 
-function hasUnsafeHttpLink(text) {
-  return /\bhttp:\/\//i.test(text || '');
+function parseDhakaDateMs(raw) {
+  if (!raw) return NaN;
+  const s = String(raw).trim();
+  const hasOffset = /[zZ]|[+-]\d{2}:\d{2}$/.test(s);
+  return Date.parse(hasOffset ? s : `${s}+06:00`);
+}
+
+function findUnsafeContentIssue(text, label) {
+  if (!text) return '';
+  if (/<[a-z/!]/i.test(text)) return `${label} cannot contain raw HTML tags.`;
+  if (/\b(?:javascript|vbscript|data)\s*:/i.test(text)) return `${label} contains a disallowed link scheme.`;
+  if (/\bhttp:\/\//i.test(text)) return `Remove plain http:// links from ${label} (use https:// only).`;
+  return '';
 }
 
 // Decode JWT exp purely for gentle UI expiry warning (real verification is always server-side)
@@ -229,19 +266,23 @@ async function finishAutoMerge(prNumber, statusEl, successMsg, prUrl) {
     try {
       const mr = await apiFetch(`/merge-pr/${prNumber}`, { method: 'POST' });
       const mj = await mr.json().catch(() => ({}));
+      if (mr.status === 401 || mr.status === 403) {
+        showAlertWithLink(statusEl, mj.error || `Session expired while merging PR #${prNumber}.`, prUrl, 'Open PR →', 'err');
+        return false;
+      }
       if (mj.merged) {
         showAlert(statusEl, `${successMsg} Merged automatically — live in ~30–60s.`, 'ok');
         return true;
       }
       if (!mj.pending) {
-        showAlertWithLink(statusEl, mj.error || `Checks finished — please review PR #${prNumber}:`, prUrl, 'Open PR →');
+        showAlertWithLink(statusEl, mj.error || `Checks finished — please review PR #${prNumber}:`, prUrl, 'Open PR →', 'err');
         return false;
       }
     } catch {
       // Keep polling briefly on transient network hiccup
     }
   }
-  showAlertWithLink(statusEl, `PR #${prNumber} is still running checks on GitHub:`, prUrl, 'Open PR →');
+  showAlertWithLink(statusEl, `PR #${prNumber} is still running checks on GitHub:`, prUrl, 'Open PR →', 'warn');
   return false;
 }
 
@@ -257,7 +298,7 @@ function switchMode(mode) {
 }
 
 function showSignedOut(errMsg) {
-  sessionStorage.removeItem(TOKEN_KEY);
+  clearToken();
   if (sessionTimer) { clearInterval(sessionTimer); sessionTimer = null; }
   idToken = '';
   editingNotice = null;
@@ -265,6 +306,10 @@ function showSignedOut(errMsg) {
   cachedNotices = [];
   cachedEvents = [];
   preparedPoster = null;
+  noticesList?.replaceChildren();
+  eventsList?.replaceChildren();
+  if (signedInUser) signedInUser.textContent = '';
+  if (roleSummary) roleSummary.textContent = '';
   authGate.hidden = false;
   dashboard.hidden = true;
   signOutBtn.hidden = true;
@@ -501,6 +546,10 @@ async function loadNotices() {
       if (aUrg !== bUrg) return bUrg - aUrg;
       return String(b.data.startDate || b.data.publishedAt || '').localeCompare(String(a.data.startDate || a.data.publishedAt || ''));
     });
+    if (editingNotice) {
+      const updated = cachedNotices.find((n) => n.filename === editingNotice.filename);
+      if (updated) editingNotice.sha = updated.sha;
+    }
     renderNoticesList();
   } catch (err) {
     listStatus.textContent = `Could not load notices: ${err.message}`;
@@ -643,7 +692,7 @@ function startEditEvent(item) {
   evPosterAlt.value = item.data.posterAlt || '';
   evSummary.value = item.data.summary || '';
   evBody.value = item.body || '';
-  if (item.data.poster) {
+  if (isSafePosterPath(item.data.poster, item.chapter)) {
     evPosterPreviewImg.hidden = false;
     evPosterPreviewImg.onerror = () => {
       evPosterPreviewImg.hidden = true;
@@ -723,8 +772,8 @@ function renderEventsList() {
   }
 
   for (const item of filtered) {
-    const startMs = Date.parse(item.data.startAt || '');
-    const endMs = Date.parse(item.data.endAt || '') || (startMs + 2 * 3600 * 1000);
+    const startMs = parseDhakaDateMs(item.data.startAt || '');
+    const endMs = parseDhakaDateMs(item.data.endAt || '') || (startMs + 2 * 3600 * 1000);
     const status = Number.isNaN(startMs) ? 'UPCOMING' : (now < startMs ? 'UPCOMING' : now <= endMs ? 'ONGOING' : 'PAST');
     const isEditing = editingEvent?.filename === item.filename && editingEvent?.chapter === item.chapter;
 
@@ -807,7 +856,12 @@ async function loadEvents() {
     if (resp.status === 401) { showAlert(evFormStatus, json.error || 'Session expired — sign out and sign in again.', 'err'); return; }
     if (!resp.ok) throw new Error(json.error || `HTTP ${resp.status}`);
     cachedEvents = (json.events || []).sort((a, b) => String(b.data.startAt || '').localeCompare(String(a.data.startAt || '')));
+    if (editingEvent) {
+      const updated = cachedEvents.find((ev) => ev.chapter === editingEvent.chapter && ev.filename === editingEvent.filename);
+      if (updated) editingEvent.sha = updated.sha;
+    }
     renderEventsList();
+    if (json.partialError) showAlert(evFormStatus, json.partialError, 'warn');
   } catch (err) {
     evListStatus.textContent = `Could not load events: ${err.message}`;
   } finally {
@@ -822,8 +876,9 @@ async function verifyAndEnter(token) {
   try {
     const resp = await apiFetch('/me');
     const json = await resp.json().catch(() => ({}));
-    if (!resp.ok) { showSignedOut(json.error || 'This Google account is not authorized.'); return; }
-    sessionStorage.setItem(TOKEN_KEY, idToken);
+    if (resp.status === 401 || resp.status === 403) { showSignedOut(json.error || 'This Google account is not authorized.'); return; }
+    if (!resp.ok) { showAlert(authError, json.error || 'Sign-in check failed. Please try again.', 'err'); return; }
+    writeToken(idToken);
     sessionRoles = { canNotices: Boolean(json.canNotices), chapters: Array.isArray(json.chapters) ? json.chapters : [] };
     signedInUser.textContent = json.email;
 
@@ -855,7 +910,7 @@ async function verifyAndEnter(token) {
       await loadEvents();
     }
   } catch {
-    showSignedOut('Could not reach the sign-in worker. Check your connection and try again.');
+    showAlert(authError, 'Could not reach the sign-in worker. Check your connection and try again.', 'err');
   }
 }
 
@@ -867,8 +922,16 @@ async function initGoogleSignIn() {
       authStatus.textContent = 'Sign-in worker is not configured yet.';
       return;
     }
+    let tries = 0;
     const renderBtn = () => {
-      if (!window.google?.accounts?.id) { setTimeout(renderBtn, 150); return; }
+      if (!window.google?.accounts?.id) {
+        if (++tries >= 40) {
+          authStatus.textContent = 'Google Sign-In could not load. Check your connection or ad-blocker and refresh.';
+          return;
+        }
+        setTimeout(renderBtn, 150);
+        return;
+      }
       window.google.accounts.id.initialize({
         client_id: json.clientId,
         callback: (res) => { if (res?.credential) verifyAndEnter(res.credential); }
@@ -929,7 +992,7 @@ evPosterClearBtn?.addEventListener('click', () => {
   preparedPoster = null;
   evPosterFile.value = '';
   evPosterClearBtn.hidden = true;
-  if (editingEvent?.poster) {
+  if (isSafePosterPath(editingEvent?.poster, editingEvent?.chapter)) {
     evPosterPreviewImg.hidden = false;
     evPosterPreviewImg.onerror = () => {
       evPosterPreviewImg.hidden = true;
@@ -987,8 +1050,13 @@ form?.addEventListener('submit', async (e) => {
   if (fields.startDate && fields.endDate && fields.endDate < fields.startDate) { showAlert(formStatus, 'End Date cannot be earlier than Start Date.', 'err'); return; }
   if (!syncUrlValidation() || !fields.officialUrl) { showAlert(formStatus, 'Enter a valid HTTPS allowlisted URL.', 'err'); fUrl.focus(); return; }
   if (fields.summary.length < 5) { showAlert(formStatus, 'Enter a Short Summary (min 5 characters).', 'err'); fSummary.focus(); return; }
-  if (hasUnsafeHttpLink(fields.summary) || hasUnsafeHttpLink(fields.body)) {
-    showAlert(formStatus, 'Remove plain http:// links from Summary or Details (use https:// only).', 'err');
+  const contentIssue =
+    findUnsafeContentIssue(fields.title, 'Title') ||
+    findUnsafeContentIssue(fields.sourceLabel, 'Source Label') ||
+    findUnsafeContentIssue(fields.summary, 'Summary') ||
+    findUnsafeContentIssue(fields.body, 'Details');
+  if (contentIssue) {
+    showAlert(formStatus, contentIssue, 'err');
     return;
   }
 
@@ -1008,14 +1076,22 @@ form?.addEventListener('submit', async (e) => {
       return;
     }
     if (resp.ok) {
+      let merged = false;
       if (json.mode === 'auto-merged') {
+        merged = true;
         showAlert(formStatus, `Published "${fields.title}"! Merged automatically — live in ~30–60s.`, 'ok');
       } else if (json.prNumber) {
-        await finishAutoMerge(json.prNumber, formStatus, `Published "${fields.title}"!`, json.prUrl);
+        merged = await finishAutoMerge(json.prNumber, formStatus, `Published "${fields.title}"!`, json.prUrl);
+      } else {
+        showAlert(formStatus, 'Unexpected response while publishing. Refresh to check the list before retrying.', 'warn');
       }
       publishBtn.disabled = false;
-      resetNoticeForm();
-      await loadNotices();
+      if (merged) {
+        resetNoticeForm();
+        await loadNotices();
+      } else {
+        publishBtn.textContent = editingNotice ? 'Save Changes' : 'Publish Notice';
+      }
     } else {
       publishBtn.disabled = false;
       publishBtn.textContent = editingNotice ? 'Save Changes' : 'Publish Notice';
@@ -1051,8 +1127,14 @@ eventForm?.addEventListener('submit', async (e) => {
   if (!editingEvent && !preparedPoster) { showAlert(evFormStatus, 'Please upload an event poster image (JPG, PNG, or WebP).', 'err'); return; }
   if (posterAlt.length < 3) { showAlert(evFormStatus, 'Enter Poster Alt Text (short description).', 'err'); evPosterAlt.focus(); return; }
   if (summary.length < 5) { showAlert(evFormStatus, 'Enter a Short Summary (min 5 characters).', 'err'); evSummary.focus(); return; }
-  if (hasUnsafeHttpLink(summary) || hasUnsafeHttpLink(body)) {
-    showAlert(evFormStatus, 'Remove plain http:// links from Summary or Details (use https:// only).', 'err');
+  const evContentIssue =
+    findUnsafeContentIssue(title, 'Event Title') ||
+    findUnsafeContentIssue(venue, 'Venue') ||
+    findUnsafeContentIssue(posterAlt, 'Poster Alt Text') ||
+    findUnsafeContentIssue(summary, 'Summary') ||
+    findUnsafeContentIssue(body, 'Details');
+  if (evContentIssue) {
+    showAlert(evFormStatus, evContentIssue, 'err');
     return;
   }
 
@@ -1095,14 +1177,22 @@ eventForm?.addEventListener('submit', async (e) => {
       return;
     }
     if (resp.ok) {
+      let merged = false;
       if (json.mode === 'auto-merged') {
+        merged = true;
         showAlert(evFormStatus, `Published "${title}" (${CHAPTER_LABELS[chapter]})! Merged automatically — live in ~30–60s.`, 'ok');
       } else if (json.prNumber) {
-        await finishAutoMerge(json.prNumber, evFormStatus, `Published "${title}" (${CHAPTER_LABELS[chapter]})!`, json.prUrl);
+        merged = await finishAutoMerge(json.prNumber, evFormStatus, `Published "${title}" (${CHAPTER_LABELS[chapter]})!`, json.prUrl);
+      } else {
+        showAlert(evFormStatus, 'Unexpected response while uploading event. Refresh to check the list before retrying.', 'warn');
       }
       evPublishBtn.disabled = false;
-      resetEventForm();
-      await loadEvents();
+      if (merged) {
+        resetEventForm();
+        await loadEvents();
+      } else {
+        evPublishBtn.textContent = editingEvent ? 'Save Changes' : 'Publish Event';
+      }
     } else {
       evPublishBtn.disabled = false;
       evPublishBtn.textContent = editingEvent ? 'Save Changes' : 'Publish Event';

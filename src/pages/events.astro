@@ -4,6 +4,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import siteConfig from '../data/site-config.json';
 import { safeMediaPath, sanitizeHref } from '../utils/url-guard';
 
+const tz = siteConfig.timezone || 'Asia/Dhaka';
+const dtDateFmt = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' });
+const dtTimeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false });
+function formatEventWindow(startIso: string, endIso?: string): string {
+  const s = new Date(startIso);
+  if (Number.isNaN(s.getTime())) return 'Date TBA';
+  const sDate = dtDateFmt.format(s);
+  const sTime = dtTimeFmt.format(s);
+  if (!endIso) return `${sDate} ${sTime} BST`;
+  const e = new Date(endIso);
+  if (Number.isNaN(e.getTime())) return `${sDate} ${sTime} BST`;
+  const eDate = dtDateFmt.format(e);
+  const eTime = dtTimeFmt.format(e);
+  return sDate === eDate ? `${sDate} ${sTime} – ${eTime} BST` : `${sDate} ${sTime} – ${eDate} ${eTime} BST`;
+}
+
 const allEvents = await getCollection('events');
 const chapterMap = new Map(siteConfig.chapters.map((c) => [c.slug, c]));
 
@@ -99,7 +115,7 @@ const chaptersWithLinks = siteConfig.chapters.map((c) => ({
               <h2 style="font-size:1.08rem;">{ev.title}</h2>
               <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">{ev.summary}</p>
               <div style="font-size:0.82rem; display:grid; gap:0.2rem; color:var(--text-body);">
-                <span><strong>When:</strong> {ev.startAt.replace('T', ' ').slice(0, 16)}{ev.endAt ? (ev.endAt.slice(0, 10) === ev.startAt.slice(0, 10) ? ` – ${ev.endAt.slice(11, 16)}` : ` – ${ev.endAt.replace('T', ' ').slice(0, 16)}`) : ''} BST</span>
+                <span><strong>When:</strong> {formatEventWindow(ev.startAt, ev.endAt)}</span>
                 <span><strong>Venue:</strong> {ev.venue}</span>
                 <span><strong>Fee:</strong> {ev.fee} · <strong>For:</strong> {ev.audience}</span>
                 <span data-countdown style="font-family:var(--font-mono); font-size:0.76rem; color:var(--accent);"></span>

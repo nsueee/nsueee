@@ -114,7 +114,7 @@ jobs:
             } catch {
               continue; // deleted file
             }
-            if (/javascript:|vbscript:|<script\b|onerror\s*=|onload\s*=/i.test(content)) {
+            if (/<[a-z/!]|\b(?:javascript|vbscript|data)\s*:|onerror\s*=|onload\s*=/i.test(content)) {
               console.error(`DENIED: Unsafe HTML/script pattern found in ${f}`);
               process.exit(1);
             }

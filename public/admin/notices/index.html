@@ -47,11 +47,11 @@
             <span id="roleSummary" class="ad-muted"></span>
           </div>
           <div id="modeTabs" class="ad-mode-tabs" role="tablist" aria-label="Dashboard sections">
-            <button id="tabNotices" class="ad-mode-tab" type="button" role="tab" aria-selected="false" hidden>
+            <button id="tabNotices" class="ad-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="panelNotices" hidden>
               <span>Notices</span>
               <span id="tabNoticesCount" class="ad-tab-count">0</span>
             </button>
-            <button id="tabEvents" class="ad-mode-tab" type="button" role="tab" aria-selected="false" hidden>
+            <button id="tabEvents" class="ad-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="panelEvents" hidden>
               <span>Chapter Events</span>
               <span id="tabEventsCount" class="ad-tab-count">0</span>
             </button>
@@ -59,7 +59,7 @@
         </div>
 
         <!-- ==================== NOTICES PANEL ==================== -->
-        <div id="panelNotices" class="ad-layout ad-panel" hidden>
+        <div id="panelNotices" class="ad-layout ad-panel" role="tabpanel" aria-labelledby="tabNotices" hidden>
           <section class="ad-card">
             <div class="ad-card-head">
               <div>
@@ -109,7 +109,7 @@
               </div>
 
               <div class="ad-field">
-                <span>Official Source URL (HTTPS) *</span>
+                <label for="fUrl">Official Source URL (HTTPS) *</label>
                 <input id="fUrl" name="officialUrl" type="url" required placeholder="https://www.northsouth.edu/nsu-announcements/..." />
                 <div class="ad-quick-urls" aria-label="Quick fill official source links">
                   <button type="button" class="ad-chip" data-url="https://www.northsouth.edu/nsu-announcements/" data-label="North South University">Announcements</button>
@@ -178,7 +178,7 @@
         </div>
 
         <!-- ==================== EVENTS PANEL (strict per-chapter access) ==================== -->
-        <div id="panelEvents" class="ad-layout ad-panel" hidden>
+        <div id="panelEvents" class="ad-layout ad-panel" role="tabpanel" aria-labelledby="tabEvents" hidden>
           <section class="ad-card">
             <div class="ad-card-head">
               <div>

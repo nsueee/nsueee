@@ -34,7 +34,7 @@ const sortedNotices = [...notices]
     if (!aKey && bKey) return 1;
     return b.entry.data.publishedAt.getTime() - a.entry.data.publishedAt.getTime();
   })
-  .slice(0, 4)
+  .slice(0, 10)
   .map((x) => ({
     ...x.entry,
     startStr: x.startStr,
@@ -241,12 +241,13 @@ const roadmapNodes = [
             {sortedNotices.length === 0 ? (
               <div class="home-empty">No notices posted yet.</div>
             ) : (
-              sortedNotices.map((n) => (
+              sortedNotices.map((n, idx) => (
                 <a
                   href={`/notices#notice-${n.id}`}
                   class={`home-row${n.data.urgent ? ' is-urgent' : ''}`}
                   data-home-notice
                   data-end={n.endStr}
+                  hidden={idx >= 4}
                 >
                   <div class="home-row-date">
                     <strong>{dayFmt.format(n.data.publishedAt)}</strong>
@@ -276,12 +277,13 @@ const roadmapNodes = [
             ) : (
               sortedEvents.map((ev) => {
                 const startDate = new Date(ev.data.startAt);
+                const validDate = !Number.isNaN(startDate.getTime());
                 const ch = chapterMap.get(ev.data.chapter);
                 return (
                   <a href="/events" class="home-row">
                     <div class="home-row-date">
-                      <strong>{dayFmt.format(startDate)}</strong>
-                      <span>{monthFmt.format(startDate)}</span>
+                      <strong>{validDate ? dayFmt.format(startDate) : 'TBA'}</strong>
+                      <span>{validDate ? monthFmt.format(startDate) : ''}</span>
                     </div>
                     <div class="home-row-body">
                       <strong>{ev.data.title}</strong>
@@ -318,9 +320,10 @@ const roadmapNodes = [
       aliases: string[];
     }
 
-    const payload: { courses: SearchCourse[]; answers: string[] } = payloadEl
-      ? JSON.parse(payloadEl.textContent || '{"courses":[],"answers":[]}')
-      : { courses: [], answers: [] };
+    let payload: { courses: SearchCourse[]; answers: string[] } = { courses: [], answers: [] };
+    if (payloadEl?.textContent) {
+      try { payload = JSON.parse(payloadEl.textContent); } catch { /* keep empty fallback */ }
+    }
 
     const norm = (t: string) => t.toLowerCase().replace(/\s+/g, '');
 
@@ -386,12 +389,19 @@ const roadmapNodes = [
       }
     });
 
-    // Hide expired homepage notices automatically in Asia/Dhaka time
+    // Hide expired homepage notices automatically in Asia/Dhaka time & backfill up to 4 active rows
     try {
       const todayDhaka = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
+      let shown = 0;
       document.querySelectorAll<HTMLElement>('[data-home-notice]').forEach((el) => {
         const end = el.dataset.end || '';
-        if (end && end < todayDhaka) el.hidden = true;
+        const expired = Boolean(end && end < todayDhaka);
+        if (expired || shown >= 4) {
+          el.hidden = true;
+        } else {
+          el.hidden = false;
+          shown++;
+        }
       });
     } catch { /* keep build-time visibility */ }
 

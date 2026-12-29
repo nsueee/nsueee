@@ -49,9 +49,19 @@ if (payloadEl) {
   if (window.location.hash === '#calculator') {
     window.location.replace('/calculator');
   }
-  const payload = JSON.parse(payloadEl.textContent || '{}');
-  const courses: Course[] = payload.courses || [];
-  const reportOutdatedUrl: string = payload.reportOutdatedUrl || '';
+  let payload: Record<string, unknown> = {};
+  try { payload = JSON.parse(payloadEl.textContent || '{}'); } catch { payload = {}; }
+  const courses: Course[] = Array.isArray(payload.courses) ? (payload.courses as Course[]) : [];
+  const rawReportUrl: string = typeof payload.reportOutdatedUrl === 'string' ? payload.reportOutdatedUrl : '';
+  const reportOutdatedUrl: string = (() => {
+    try {
+      const u = new URL(rawReportUrl);
+      const h = u.hostname.toLowerCase();
+      return u.protocol === 'https:' && !u.username && !u.password && (['docs.google.com', 'forms.gle'].includes(h) || h === 'northsouth.edu' || h.endsWith('.northsouth.edu')) ? u.href : '';
+    } catch {
+      return '';
+    }
+  })();
 
   // Map aliases & codes
   const byCode = new Map<string, Course>();
@@ -3651,6 +3661,7 @@ if (payloadEl) {
   waiveEng102QuickBtn?.addEventListener('click', () => setEng102Waived(!eng102Waived));
 
   semPlanResetBtn.addEventListener('click', () => {
+    if (!window.confirm('Restore official Semester 1–12 defaults? Custom course moves and waiver toggle will be reset.')) return;
     undoStack.length = 0;
     syncUndoBtn();
     eng102Waived = false;
@@ -3802,6 +3813,7 @@ if (payloadEl) {
   });
 
   resetProgressBtn.addEventListener('click', () => {
+    if (!window.confirm('Clear all completed courses from this browser?')) return;
     completed.clear();
     saveCompleted();
     if (!drawer.hidden) { drawer.hidden = true; selectedNodeId = null; }
