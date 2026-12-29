@@ -5,14 +5,23 @@ import { isSafeAllowedUrl, safeMediaPath } from './utils/url-guard';
 import siteConfig from './data/site-config.json';
 
 const eventChapters = ['ieee-sb', 'ieee-pes', 'ieee-wie', 'ieee-ias', 'acm'] as const;
+const isoDateTimeRe = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/;
+const isValidIsoDateTime = (v: string) => isoDateTimeRe.test(v) && !Number.isNaN(Date.parse(v));
 
 const events = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
   schema: z.object({
     title: z.string().min(3).max(140),
     chapter: z.enum(eventChapters),
-    startAt: z.string().min(10),
-    endAt: z.string().optional(),
+    startAt: z.string().refine(isValidIsoDateTime, {
+      message: 'startAt must be a valid ISO timestamp with timezone offset (e.g., 2027-01-10T18:00:00+06:00).'
+    }),
+    endAt: z
+      .string()
+      .optional()
+      .refine((v) => !v || isValidIsoDateTime(v), {
+        message: 'endAt must be a valid ISO timestamp with timezone offset.'
+      }),
     venue: z.string().min(2).max(160),
     registrationUrl: z
       .string()
@@ -20,7 +29,12 @@ const events = defineCollection({
       .refine((v) => !v || isSafeAllowedUrl(v, siteConfig.eventRegistrationDomains), {
         message: 'Registration URL must use HTTPS and an allowlisted domain.'
       }),
-    registrationDeadline: z.string().optional(),
+    registrationDeadline: z
+      .string()
+      .optional()
+      .refine((v) => !v || isValidIsoDateTime(v), {
+        message: 'registrationDeadline must be a valid ISO timestamp with timezone offset.'
+      }),
     fee: z.string().default('Free'),
     audience: z.enum(['Freshers', 'All NSU Students', 'EEE Students', 'Chapter Members', 'Open to All']).default('All NSU Students'),
     semesterTag: z.string().min(4).max(32),
@@ -57,7 +71,9 @@ const notices = defineCollection({
     officialUrl: z.string().refine((v) => isSafeAllowedUrl(v), {
       message: 'Official notice URL must use HTTPS and an allowlisted domain (e.g., northsouth.edu).'
     }),
-    sourceLabel: z.string().default('North South University')
+    sourceLabel: z.string().min(1).max(120).default('North South University')
+  }).refine((d) => !d.startDate || !d.endDate || d.endDate >= d.startDate, {
+    message: 'endDate cannot be earlier than startDate.'
   })
 });
 

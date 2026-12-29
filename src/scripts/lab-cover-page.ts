@@ -58,10 +58,12 @@ function loadState(): CoverState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return base;
-    const parsed = JSON.parse(raw) as Partial<CoverState>;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return base;
+    const rawCount = Math.round(Number(parsed.rowCount));
     const rowCount = Math.min(
       MAX_ROWS,
-      Math.max(MIN_ROWS, Number(parsed.rowCount) || DEFAULT_ROWS)
+      Math.max(MIN_ROWS, Number.isFinite(rawCount) ? rawCount : DEFAULT_ROWS)
     );
     const students = makeDefaultStudents();
     if (Array.isArray(parsed.students)) {
@@ -76,19 +78,20 @@ function loadState(): CoverState {
         }
       }
     }
+    const str = (v: unknown) => (typeof v === 'string' ? v : '');
     return {
-      semester: String(parsed.semester ?? ''),
-      courseTitle: String(parsed.courseTitle ?? ''),
-      section: String(parsed.section ?? ''),
-      courseCode: String(parsed.courseCode ?? ''),
-      facultyName: String(parsed.facultyName ?? ''),
-      expNumber: String(parsed.expNumber ?? ''),
-      expName: String(parsed.expName ?? ''),
-      expDate: String(parsed.expDate ?? ''),
-      subDate: String(parsed.subDate ?? ''),
-      groupNumber: String(parsed.groupNumber ?? ''),
-      submittedTo: String(parsed.submittedTo ?? ''),
-      submittedBy: String(parsed.submittedBy ?? ''),
+      semester: str(parsed.semester),
+      courseTitle: str(parsed.courseTitle),
+      section: str(parsed.section),
+      courseCode: str(parsed.courseCode),
+      facultyName: str(parsed.facultyName),
+      expNumber: str(parsed.expNumber),
+      expName: str(parsed.expName),
+      expDate: str(parsed.expDate),
+      subDate: str(parsed.subDate),
+      groupNumber: str(parsed.groupNumber),
+      submittedTo: str(parsed.submittedTo),
+      submittedBy: str(parsed.submittedBy),
       rowCount,
       students
     };
@@ -418,7 +421,6 @@ function initCoverPage() {
     setStatus('Opening print dialog — choose "Save as PDF" to download.');
     setTimeout(() => {
       window.print();
-      if (scoreSpanEl) scoreSpanEl.rowSpan = state.rowCount + 1;
     }, 80);
   });
 

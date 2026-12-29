@@ -117,9 +117,14 @@ const filters = [
     }
 
     chips.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.classList.contains('is-active')));
       btn.addEventListener('click', () => {
         activeCat = btn.dataset.cat || 'all';
-        chips.forEach((b) => b.classList.toggle('is-active', b === btn));
+        chips.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
         applyFilter();
       });
     });

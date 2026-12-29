@@ -105,8 +105,10 @@ if (cropBtn) {
 document.querySelectorAll<HTMLElement>('[data-full-poster]').forEach((el) => {
   el.addEventListener('click', () => {
     if (!posterDialog || !posterDialogImg) return;
+    const src = el.dataset.fullPoster || '';
+    if (!/^\/media\/events\/(?:ieee-sb|ieee-pes|ieee-wie|ieee-ias|acm)\/[a-z0-9][a-z0-9-]*\.webp$/i.test(src)) return;
     lastPosterTrigger = el;
-    posterDialogImg.src = el.dataset.fullPoster || '';
+    posterDialogImg.src = src;
     posterDialogImg.alt = el.dataset.posterAlt || el.getAttribute('alt') || 'Event poster preview';
     posterDialog.showModal();
   });

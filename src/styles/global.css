@@ -2270,12 +2270,24 @@ details.rule-item summary:hover { color: var(--accent); }
   color: var(--text-muted);
 }
 
-.rule-list { display: grid; gap: 0.65rem; }
+.rule-list { display: grid; gap: 0.65rem; min-width: 0; }
 .rule-item {
   padding: 0.85rem 1rem;
   border-radius: var(--r-md);
   border: 1px solid var(--border);
   background: var(--surface);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+#conductGroups > .card { min-width: 0; }
+#conductGroups .rule-item .badge {
+  display: inline-block;
+  white-space: normal;
+  flex-shrink: 1;
+  max-width: 100%;
+  border-radius: var(--r-sm);
+  line-height: 1.38;
+  padding: 0.28rem 0.6rem;
 }
 .rule-item ol {
   margin: 0.45rem 0 0;
