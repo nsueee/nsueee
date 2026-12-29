@@ -656,3 +656,5 @@ function initCoverPage() {
 }
 
 initCoverPage();
+
+export {};

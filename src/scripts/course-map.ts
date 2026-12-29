@@ -321,10 +321,19 @@ if (payloadEl) {
     return Math.round(total * 10) / 10;
   }
 
+  function waivedEng102Credits(): number {
+    if (!eng102Waived) return 0;
+    const eng102 = byCode.get('ENG 102');
+    return typeof eng102?.credits === 'number' ? eng102.credits : 3;
+  }
+
   function priorScheduledCredits(targetSem: number, excludeNodeId?: string): number {
     let total = 0;
     for (let s = 1; s < targetSem; s++) {
       total += semCredits(s, excludeNodeId);
+    }
+    if (targetSem > 1 && excludeNodeId !== 'ENG 102') {
+      total += waivedEng102Credits();
     }
     return Math.round(total * 10) / 10;
   }
@@ -593,6 +602,9 @@ if (payloadEl) {
       } else if (typeof c.credits === 'number') {
         total += c.credits;
       }
+    }
+    if (excludeCode !== 'ENG 102') {
+      total += waivedEng102Credits();
     }
     return Math.round(total * 10) / 10;
   }
@@ -1144,6 +1156,7 @@ if (payloadEl) {
       for (const c of snap.unmarkedCodes) {
         if (!eng102Waived || c !== 'ENG 102') completed.add(c);
       }
+      pruneInvalidCompletions();
       saveCompleted();
     }
     syncUndoBtn();
@@ -1581,10 +1594,8 @@ if (payloadEl) {
     const candidates: ReplaceCandidate[] = [];
     let unavailableCount = 0;
 
-    // Prior scheduled credits strictly before targetSem (excludes outIdSet which are in targetSem anyway)
-    let priorCr = 0;
-    for (let s = 1; s < targetSem; s++) priorCr += semCredits(s);
-    priorCr = round1(priorCr);
+    // Prior scheduled credits strictly before targetSem (includes waived ENG 102; excludes outIdSet which are in targetSem)
+    const priorCr = priorScheduledCredits(targetSem);
 
     downstreamDepthMemo.clear();
 
@@ -3091,6 +3102,7 @@ if (payloadEl) {
     accordion.replaceChildren();
     for (let s = 1; s <= maxSem; s++) {
       const det = document.createElement('details');
+      det.dataset.sem = String(s);
       if (s <= 2 || (searchQuery && (nodesBySem.get(s) || []).some(matchesSearch))) det.open = true;
       const nodes = nodesBySem.get(s) || [];
       const semCr = semCredits(s);
@@ -3216,8 +3228,24 @@ if (payloadEl) {
     return /^UNVERIFIED\b/i.test(c.title) ? '' : c.title;
   }
 
-  function appendCourseFlags(_container: HTMLElement, _c: Course) {
-    // Discrepancy and UNVERIFIED verbose notices intentionally kept out of the minimal course side panel.
+  function appendCourseFlags(container: HTMLElement, c: Course) {
+    const isUnverified = c.semester === 'UNVERIFIED' || /^UNVERIFIED\b/i.test(c.title) || c.credits === 'UNVERIFIED';
+    if (isUnverified) {
+      const box = document.createElement('div');
+      box.className = 'warn-box';
+      const lead = document.createElement('strong');
+      lead.textContent = 'Unverified: ';
+      box.append(lead, 'Confirm course title, credits, and semester placement with advising / RDS.');
+      container.appendChild(box);
+    }
+    if (c.pdfWebDiscrepancy) {
+      const box = document.createElement('div');
+      box.className = 'warn-box';
+      const lead = document.createElement('strong');
+      lead.textContent = 'PDF vs. web discrepancy: ';
+      box.append(lead, c.pdfWebDiscrepancy);
+      container.appendChild(box);
+    }
   }
 
   function formatPrereqShort(c: Course): string {
@@ -3289,7 +3317,7 @@ if (payloadEl) {
     if (foot.children.length) container.appendChild(foot);
   }
 
-  function openCourseDetail(c: Course, nodeId: string | null) {
+  function openCourseDetail(c: Course, nodeId: string | null, preserveCheckboxFocus = false) {
     selectedNodeId = nodeId;
     drawerCode.textContent = c.category + (c.trail ? ` · ${c.trail}` : '');
     const tClean = cleanCourseTitle(c);
@@ -3305,7 +3333,7 @@ if (payloadEl) {
       b.textContent = txt;
       pills.appendChild(b);
     };
-    addPill(`${c.credits} cr`, 'badge badge-accent');
+    addPill(typeof c.credits === 'number' ? `${c.credits} cr` : 'Credits unverified', 'badge badge-accent');
     if (c.lab === 'yes') addPill('Lab');
     if (c.creditsRequired) addPill(`${c.creditsRequired}+ cr req`);
     if (c.corequisites?.length) addPill(`Coreq: ${c.corequisites.join(', ')}`);
@@ -3331,9 +3359,8 @@ if (payloadEl) {
       } else {
         unmarkCourseWithCascade(c);
       }
-      renderMap();
       renderTrailsAndUnverified();
-      openCourseDetail(c, nodeId);
+      openCourseDetail(c, nodeId, true);
     });
     const chkTxt = document.createElement('strong');
     chkTxt.style.fontSize = '0.9rem';
@@ -3385,12 +3412,17 @@ if (payloadEl) {
     // Footer actions
     appendDrawerFooter(drawerContent, nodeId);
 
+    const wasHidden = drawer.hidden;
     drawer.hidden = false;
     renderMap();
-    openDrawerFocus();
+    if (preserveCheckboxFocus) {
+      chk.focus({ preventScroll: true });
+    } else if (wasHidden) {
+      openDrawerFocus();
+    }
   }
 
-  function openDrawer(node: RenderNode) {
+  function openDrawer(node: RenderNode, focusCourseCode?: string) {
     if (!node.isChoice) {
       openCourseDetail(node.primary, node.id);
       return;
@@ -3415,6 +3447,7 @@ if (payloadEl) {
       chk.type = 'checkbox';
       chk.checked = isMemberDone;
       chk.disabled = !isMemberDone && !mReq.ok;
+      chk.dataset.courseCode = m.code;
       chk.addEventListener('change', () => {
         if (chk.checked) {
           if (!tryMarkCourseComplete(m)) {
@@ -3424,9 +3457,8 @@ if (payloadEl) {
         } else {
           unmarkCourseWithCascade(m);
         }
-        renderMap();
         renderTrailsAndUnverified();
-        openDrawer(node);
+        openDrawer(node, m.code);
       });
       const st = document.createElement('strong');
       st.style.fontSize = '0.9rem';
@@ -3469,9 +3501,15 @@ if (payloadEl) {
 
     appendDrawerFooter(drawerContent, node.id);
 
+    const wasHidden = drawer.hidden;
     drawer.hidden = false;
     renderMap();
-    openDrawerFocus();
+    if (focusCourseCode) {
+      const targetChk = drawerContent.querySelector<HTMLInputElement>(`input[data-course-code="${CSS.escape(focusCourseCode)}"]`);
+      targetChk?.focus({ preventScroll: true });
+    } else if (wasHidden) {
+      openDrawerFocus();
+    }
   }
 
   let lastDrawerTriggerId: string | null = null;
@@ -3495,29 +3533,31 @@ if (payloadEl) {
 
   drawerClose.addEventListener('click', closeDrawer);
   drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
+  function trapFocusIn(container: HTMLElement, e: KeyboardEvent) {
+    const focusable = [...container.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (!ctxMenu.hidden) { closeCtxMenu(); lastTriggerEl?.focus({ preventScroll: true }); return; }
       if (!replaceModal.hidden) { closeReplaceModal(); return; }
       if (!removeModal.hidden) { closeRemoveModal(); return; }
-    }
-    if (drawer.hidden) return;
-    if (e.key === 'Escape') {
-      closeDrawer();
-      return;
+      if (!drawer.hidden) { closeDrawer(); return; }
     }
     if (e.key === 'Tab') {
-      const focusable = [...drawer.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
+      if (!replaceModal.hidden) { trapFocusIn(replaceModal, e); return; }
+      if (!removeModal.hidden) { trapFocusIn(removeModal, e); return; }
+      if (!drawer.hidden) { trapFocusIn(drawer, e); return; }
     }
   });
 
@@ -3742,9 +3782,14 @@ if (payloadEl) {
   });
 
   filterChips.forEach((chip) => {
+    chip.setAttribute('aria-pressed', String(chip.classList.contains('is-active')));
     chip.addEventListener('click', () => {
-      filterChips.forEach((c) => c.classList.remove('is-active'));
+      filterChips.forEach((c) => {
+        c.classList.remove('is-active');
+        c.setAttribute('aria-pressed', 'false');
+      });
       chip.classList.add('is-active');
+      chip.setAttribute('aria-pressed', 'true');
       activeFilter = chip.dataset.filter || 'all';
       if (viewMode === 'step' && activeFilter !== 'all') viewMode = 'full';
       renderMap();
@@ -4017,7 +4062,7 @@ if (payloadEl) {
       if (targetLane && targetLane.offsetParent !== null) {
         targetLane.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       }
-      const mobileAcc = document.querySelector<HTMLDetailsElement>(`#mobileList details[data-sem="${urlSem}"]`);
+      const mobileAcc = document.querySelector<HTMLDetailsElement>(`#semesterAccordion details[data-sem="${urlSem}"]`);
       if (mobileAcc && mobileAcc.offsetParent !== null) {
         mobileAcc.open = true;
         mobileAcc.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -51,11 +51,23 @@ syncHashTab();
 
 // Labs search & category filter
 const labSearch = document.getElementById('labSearch') as HTMLInputElement | null;
-const labCatBtns = document.querySelectorAll<HTMLButtonElement>('#labCats .chip');
+const labCatBtns = document.querySelectorAll<HTMLButtonElement>('#labCats [data-labcat]');
 const labCards = document.querySelectorAll<HTMLButtonElement>('#labsGrid [data-lab-card]');
 const labEmpty = document.getElementById('labsEmptyFiltered');
 const labCount = document.getElementById('labsCount');
 let activeLabCat = 'All';
+
+// Press '/' to quickly focus the lab search when Labs tab is active
+document.addEventListener('keydown', (e) => {
+  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = (e.target as HTMLElement | null)?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  const labsPanel = document.getElementById('ipanel-labs');
+  if (labsPanel && !labsPanel.hidden && labSearch) {
+    e.preventDefault();
+    labSearch.focus();
+  }
+});
 
 function filterLabs() {
   const q = (labSearch?.value || '').trim().toLowerCase();
@@ -238,3 +250,5 @@ cQuickBtns.forEach((btn) => {
   });
 });
 filterConduct();
+
+export {};

@@ -186,7 +186,7 @@ const roadmapNodes = [
             <strong class="home-card-cta">Open calculator →</strong>
           </a>
 
-          <a href="/notices" class="home-card">
+          <a href="/infos#grading" class="home-card">
             <div class="home-card-icon">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                 <path d="M5 4h14v16H5zM9 9h6M9 13h6" />
@@ -223,13 +223,21 @@ const roadmapNodes = [
               <div class="home-empty">No notices posted yet.</div>
             ) : (
               sortedNotices.map((n) => (
-                <a href="/notices" class="home-row">
+                <a href="/notices" class={`home-row${n.data.urgent ? ' is-urgent' : ''}`}>
                   <div class="home-row-date">
                     <strong>{dayFmt.format(n.data.publishedAt)}</strong>
                     <span>{monthFmt.format(n.data.publishedAt)}</span>
                   </div>
                   <div class="home-row-body">
-                    <strong>{n.data.title}</strong>
+                    <div class="home-row-title-line">
+                      <strong>{n.data.title}</strong>
+                      {n.data.urgent && (
+                        <span class="home-urgent-badge">
+                          <span class="home-urgent-dot" aria-hidden="true"></span>
+                          <span>IMPORTANT</span>
+                        </span>
+                      )}
+                    </div>
                     <div class="home-row-meta">{n.data.pinned ? `Pinned · ${n.data.category}` : n.data.category}</div>
                   </div>
                 </a>
@@ -658,11 +666,67 @@ const roadmapNodes = [
       color: var(--home-accent);
       margin-top: 2px;
     }
-    .home-row-body { min-width: 0; }
+    .home-row-body { min-width: 0; flex: 1; }
+    .home-row-title-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
     .home-row-body strong {
       display: block;
       color: var(--home-text);
       font-weight: 600;
+    }
+    .home-row.is-urgent {
+      border: 1.5px solid #ef4444;
+      border-left: 5px solid #dc2626;
+      background: #fef2f2;
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.14);
+    }
+    :global([data-theme="dark"]) .home-row.is-urgent {
+      background: rgba(127, 29, 29, 0.34);
+      border-color: rgba(248, 113, 113, 0.6);
+      border-left-color: #ef4444;
+    }
+    .home-row.is-urgent .home-row-date strong,
+    .home-row.is-urgent .home-row-date span {
+      color: #dc2626;
+    }
+    :global([data-theme="dark"]) .home-row.is-urgent .home-row-date strong,
+    :global([data-theme="dark"]) .home-row.is-urgent .home-row-date span {
+      color: #f87171;
+    }
+    .home-urgent-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .home-urgent-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #ffffff;
+      animation: urgent-blink 1.2s ease-in-out infinite;
+    }
+    @keyframes urgent-blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.25; transform: scale(0.8); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .home-urgent-dot {
+        animation: none;
+        opacity: 1;
+      }
     }
     .home-row-meta {
       font-size: 14px;
