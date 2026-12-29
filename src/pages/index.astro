@@ -15,12 +15,31 @@ const monthFmt = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: tz
 
 const chapterMap = new Map(siteConfig.chapters.map((c) => [c.slug, c]));
 
+const todayDhaka = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date());
+
 const sortedNotices = [...notices]
-  .sort((a, b) => {
-    if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
-    return b.data.publishedAt.getTime() - a.data.publishedAt.getTime();
+  .map((n) => {
+    const startStr = n.data.startDate ? n.data.startDate.toISOString().slice(0, 10) : '';
+    const endStr = n.data.endDate ? n.data.endDate.toISOString().slice(0, 10) : startStr;
+    return { entry: n, startStr, endStr, expired: Boolean(endStr && endStr < todayDhaka) };
   })
-  .slice(0, 4);
+  .filter((x) => !x.expired)
+  .sort((a, b) => {
+    if (a.entry.data.urgent !== b.entry.data.urgent) return a.entry.data.urgent ? -1 : 1;
+    if (a.entry.data.pinned !== b.entry.data.pinned) return a.entry.data.pinned ? -1 : 1;
+    const aKey = a.startStr || a.endStr;
+    const bKey = b.startStr || b.endStr;
+    if (aKey && bKey && aKey !== bKey) return aKey.localeCompare(bKey);
+    if (aKey && !bKey) return -1;
+    if (!aKey && bKey) return 1;
+    return b.entry.data.publishedAt.getTime() - a.entry.data.publishedAt.getTime();
+  })
+  .slice(0, 4)
+  .map((x) => ({
+    ...x.entry,
+    startStr: x.startStr,
+    endStr: x.endStr
+  }));
 
 const sortedEvents = [...events]
   .sort((a, b) => b.data.startAt.localeCompare(a.data.startAt))
@@ -223,7 +242,12 @@ const roadmapNodes = [
               <div class="home-empty">No notices posted yet.</div>
             ) : (
               sortedNotices.map((n) => (
-                <a href="/notices" class={`home-row${n.data.urgent ? ' is-urgent' : ''}`}>
+                <a
+                  href={`/notices#notice-${n.id}`}
+                  class={`home-row${n.data.urgent ? ' is-urgent' : ''}`}
+                  data-home-notice
+                  data-end={n.endStr}
+                >
                   <div class="home-row-date">
                     <strong>{dayFmt.format(n.data.publishedAt)}</strong>
                     <span>{monthFmt.format(n.data.publishedAt)}</span>
@@ -361,6 +385,15 @@ const roadmapNodes = [
         box.hidden = true;
       }
     });
+
+    // Hide expired homepage notices automatically in Asia/Dhaka time
+    try {
+      const todayDhaka = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
+      document.querySelectorAll<HTMLElement>('[data-home-notice]').forEach((el) => {
+        const end = el.dataset.end || '';
+        if (end && end < todayDhaka) el.hidden = true;
+      });
+    } catch { /* keep build-time visibility */ }
 
     const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.home-chip'));
     chips.forEach((chip) => {
@@ -680,14 +713,12 @@ const roadmapNodes = [
     }
     .home-row.is-urgent {
       border: 1.5px solid #ef4444;
-      border-left: 5px solid #dc2626;
       background: #fef2f2;
       box-shadow: 0 4px 16px rgba(220, 38, 38, 0.14);
     }
     :global([data-theme="dark"]) .home-row.is-urgent {
       background: rgba(127, 29, 29, 0.34);
-      border-color: rgba(248, 113, 113, 0.6);
-      border-left-color: #ef4444;
+      border-color: rgba(248, 113, 113, 0.65);
     }
     .home-row.is-urgent .home-row-date strong,
     .home-row.is-urgent .home-row-date span {
