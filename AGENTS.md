@@ -9,15 +9,16 @@
 1. **$0 permanently (no credit card anywhere):** The ONLY paid item is the `nsueee.com` domain (buying soon; use the free `*.workers.dev` preview URL first). NEVER suggest paid plans, Cloudflare R2, Cloudflare Zero Trust Access, private GitHub repos requiring GitHub Pro, databases, or paid APIs.
 2. **Do not invent data:** Never make up courses, prerequisites, notices, dates, events, fees, registration URLs, logos, or chapter usernames. Leave missing items blank or clearly marked pending.
 3. **Preserve locked architecture:**
-   - Framework: Astro 7 static MPA (`astro@^7.5.3`) + TypeScript islands (zero live backend, zero ads, zero tracking cookies).
-   - Hosting: Cloudflare Workers Static Assets (`wrangler.jsonc`, serving `./dist`, `not_found_handling: "404-page"`, no Worker script).
+   - Framework: Astro 7 static MPA (`astro@^7.5.3`) + TypeScript islands (zero ads, zero tracking cookies).
+   - Hosting: Cloudflare Workers Static Assets (`wrangler.jsonc`, serving `./dist`, `not_found_handling: "404-page"`, no Worker script on the main site).
+   - Ask AI Chatbot (free tier only): Separate Cloudflare Worker `nsueee-chat` (`workers/chat-bot/`, Gemini Flash-Lite via free Google AI Studio key stored ONLY as the `GEMINI_API_KEY` Worker secret; model name kept as `GEMINI_MODEL` variable; per-question section router + spam limits + `Asia/Dhaka` date). Raw research (`knowledge-raw/`) and compiled TXT files (`workers/chat-bot/knowledge/`) are gitignored and bundled only inside the Worker (never in `public/` or `dist/`). Widget UI lives in `src/components/AskAiWidget.astro` + `src/scripts/ask-ai.ts` + `src/styles/ask-ai.css`, hidden on `/admin/*`, plain-text DOM rendering only.
    - Repo: Public GitHub repo `https://github.com/nsueee/nsueee` on GitHub Free (required for free branch protection rulesets and unlimited standard Actions minutes).
    - Admin CMS: Sveltia CMS (`/admin`, `publish_mode: editorial_workflow`) + `sveltia-cms-auth` Cloudflare Worker using GitHub OAuth. No Zero Trust Access.
    - Chapter isolation: PR-based workflow guarded by `.github/workflows/path-guard.yml` + `.github/chapter-editors.json`. Auto-merge (`0` required human approvals) is allowed ONLY when every changed file sits strictly inside chapter event folders (`src/content/events/<slug>/` or `public/media/events/<slug>/`). Keep GitHub App `Workflows` permission set to `No access`.
    - Poster dual guard: Sveltia client-side WebP transform (`quality: 80`, max `1600px`, EXIF stripped) + `.github/workflows/optimize-posters.yml` (`scripts/check-posters.mjs` using `sharp`: blocks SVGs, non-WebP files, corrupt files, dimensions > `2048px`, and files > `300 KB`).
    - Submissions/Reports: Google Forms only (no Turnstile, no custom backend endpoints).
 4. **Security rules (never weaken):**
-   - Keep `public/_headers` strict (HSTS, `X-Content-Type-Options: nosniff`, `DENY` framing, `Referrer-Policy`, `script-src 'self'` on public routes, and `Cross-Origin-Opener-Policy: same-origin-allow-popups` scoped strictly to `/admin/*`).
+   - Keep `public/_headers` strict (HSTS, `X-Content-Type-Options: nosniff`, `DENY` framing, `Referrer-Policy`, `script-src 'self'` on public routes, `connect-src` locked strictly to `'self' https://nsueee-chat.nsueee2009.workers.dev`, and `Cross-Origin-Opener-Policy: same-origin-allow-popups` scoped strictly to `/admin/*`).
    - Never use `innerHTML`, `outerHTML`, `eval`, or unescaped script JSON (keep `<` escaped as `\u003c`).
    - Enforce HTTPS and domain allowlists via `src/utils/url-guard.ts` and `scripts/check-data.mjs`.
    - In `.github/workflows/path-guard.yml`, keep `execFileSync` (no shell interpolation) and never switch to `pull_request_target` with checked-out fork code.
@@ -30,12 +31,12 @@
    - CGPA calculator runs purely in memory (never saved to `localStorage`).
    - Events compute Upcoming / Ongoing / Past using `Asia/Dhaka` (`+06:00`), show chapter logos, crop/full toggle + modal, and `.ics` download.
 6. **Verified data already inside this repo:**
-   - `src/data/courses.json`: 98 entries (0 cycles, 0 missing prereqs). Semesters 1–12 sum to 129.0 cr counting choice groups once (`OPEN ELECT` 3 cr added in Sem 12; `BIO 103` is 3 cr with no lab required for ECE; `PHI 101`, `LBA 101`, `LBA 102` remain `UNVERIFIED`).
+   - `src/data/courses.json`: 98 entries (0 cycles, 0 missing prereqs). Semesters 1–12 sum to 130.0 cr counting choice groups once (`OPEN ELECT` 3 cr added in Sem 12; `BIO 103` is 3 cr with no lab required for ECE; `PHI 101`, `LBA 101`, `LBA 102` remain `UNVERIFIED`).
    - `src/data/grading-policy.json`: NSU grading scale + 2026 policy FAQs (note: `ENG 105` vs BS-EEE `ENG 102/103/111` flagged).
    - `src/data/code-of-conduct.json`: 67 searchable rules across 7 categories.
    - `src/content/events/`: 2 archived Fall 2026 events (`ieee-sb`, `acm`) with EXIF-stripped WebP posters.
-   - `src/content/notices/`: 1 pinned Fall 2026 Final Exam Schedule notice (`NSU/C of E/24 (AC/CS/ES) V-2/2039`) linking to official `northsouth.edu`.
-   - `src/data/site-config.json`: Linked to `nsueee/nsueee`, 8 evergreen NSU links, Google Form wired to `reportOutdatedUrl`, IEEE SB and ACM logos/Facebook pages.
+   - `src/content/notices/`: 4 notices (Fall 2026 Final Exam Schedule `NSU/C of E/24 (AC/CS/ES) V-2/2039`, Fall 2026 Grade Submission, Spring 2027 Phase-2 & Phase-3 Advising).
+   - `src/data/site-config.json`: Linked to `nsueee/nsueee`, 8 evergreen NSU links, Google Form wired to `reportOutdatedUrl`, 5 chapter logos/Facebook pages.
 
 ## Pending Items (Ask Me Before Filling)
 - Confirm whether the existing Google Form URL is for "Report outdated info" or "Submit notes/resources" (and whether I have a second form URL).

@@ -1,0 +1,119 @@
+---
+const chatApiUrl =
+  import.meta.env.PUBLIC_CHAT_API_URL?.trim() ||
+  'https://nsueee-chat.nsueee2009.workers.dev/api/chat';
+
+const starterPrompts = [
+  'Can I retake a B+?',
+  '261 batch tuition koto?',
+  'Spring 2027 class kobe?'
+];
+---
+<div id="askAiRoot" class="askai-root" data-api-url={chatApiUrl}>
+  <button
+    id="askAiLauncher"
+    class="askai-launcher"
+    type="button"
+    aria-label="Open TIPOLI"
+    aria-expanded="false"
+    aria-controls="askAiPanel"
+    title="TIPOLI"
+  >
+    <span class="askai-icon-bot" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="30" height="30" fill="none">
+        <line x1="20" y1="6.5" x2="20" y2="11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+        <circle cx="20" cy="5.5" r="2.2" fill="var(--brand-cyan)" />
+        <rect x="8.5" y="11.5" width="23" height="20" rx="8.5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.2" />
+        <circle cx="15.5" cy="21" r="2.3" fill="currentColor" />
+        <circle cx="24.5" cy="21" r="2.3" fill="currentColor" />
+        <path d="M15.5 26.2c1.3 1.4 2.8 2 4.5 2s3.2-.6 4.5-2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+      </svg>
+    </span>
+    <span class="askai-icon-close" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M6 9l6 6 6-6" />
+      </svg>
+    </span>
+  </button>
+
+  <section
+    id="askAiPanel"
+    class="askai-panel"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="askAiTitle"
+    hidden
+  >
+    <header class="askai-header">
+      <div class="askai-header-left">
+        <span class="askai-avatar" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
+            <line x1="16" y1="4.5" x2="16" y2="8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+            <circle cx="16" cy="4" r="1.7" fill="var(--brand-cyan)" />
+            <rect x="6.5" y="8.5" width="19" height="16.5" rx="7" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2" />
+            <circle cx="12.5" cy="16.2" r="1.9" fill="currentColor" />
+            <circle cx="19.5" cy="16.2" r="1.9" fill="currentColor" />
+            <path d="M12.5 20.5c1 1.1 2.2 1.6 3.5 1.6s2.5-.5 3.5-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <h2 id="askAiTitle" class="askai-title">TIPOLI</h2>
+      </div>
+      <div class="askai-header-actions">
+        <button id="askAiClear" class="askai-icon-btn" type="button" aria-label="New chat" title="New chat">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+          </svg>
+        </button>
+        <button id="askAiClose" class="askai-icon-btn" type="button" aria-label="Close TIPOLI" title="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="askAiMessages" class="askai-messages" role="log" aria-live="polite" aria-relevant="additions">
+      <div class="askai-welcome">
+        <p class="askai-welcome-text">Hi, I&apos;m TIPOLI. Ask about NSU BS-EEE courses, policies, labs, or notices.</p>
+      </div>
+      <div id="askAiStarters" class="askai-starters" aria-label="Quick questions">
+        {starterPrompts.map((q) => (
+          <button type="button" class="askai-starter" data-askai-starter={q}>{q}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="askai-composer-wrap">
+      <form id="askAiForm" class="askai-form" novalidate>
+        <label for="askAiInput" class="visually-hidden">Message TIPOLI</label>
+        <textarea
+          id="askAiInput"
+          class="askai-input"
+          rows="1"
+          maxlength="500"
+          placeholder="Ask TIPOLI..."
+          enterkeyhint="send"
+          autocomplete="off"
+          data-gramm="false"
+          data-gramm_editor="false"
+          data-enable-grammarly="false"
+        ></textarea>
+        <button id="askAiSend" class="askai-send" type="submit" aria-label="Send message" title="Send" disabled>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="M5 12l7-7 7 7" />
+          </svg>
+        </button>
+      </form>
+      <div class="askai-foot">
+        <span>Don&apos;t share IDs or personal info &middot; Verify deadlines on RDS</span>
+        <span id="askAiCharCount" class="askai-count" hidden>0/500</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import '../scripts/ask-ai.ts';
+</script>

@@ -1,0 +1,504 @@
+/* TIPOLI minimal floating chat button & panel (Light & Dark aware) */
+.askai-root {
+  --tipoli-bg: #f6f8fc;
+  --tipoli-surface: #ffffff;
+  --tipoli-line: #e1e8f2;
+  --tipoli-line-strong: #c2cfe2;
+  --tipoli-header-bg: #ffffff;
+  --tipoli-header-fg: #1a1d5c;
+  --tipoli-bot-bg: #ffffff;
+  --tipoli-bot-fg: #26304b;
+  --tipoli-user-bg: #097db2;
+  --tipoli-user-fg: #ffffff;
+  --tipoli-muted: #64728f;
+  --tipoli-shadow: 0 18px 48px rgba(26, 29, 92, 0.14), 0 4px 14px rgba(26, 29, 92, 0.06);
+
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 180;
+  font-family: var(--font-sans);
+}
+
+[data-theme="dark"] .askai-root {
+  --tipoli-bg: #0f1229;
+  --tipoli-surface: #161a38;
+  --tipoli-line: #272e58;
+  --tipoli-line-strong: #3c467e;
+  --tipoli-header-bg: #161a38;
+  --tipoli-header-fg: #f2f6fc;
+  --tipoli-bot-bg: #1c2146;
+  --tipoli-bot-fg: #e2e8f6;
+  --tipoli-user-bg: #29b0e7;
+  --tipoli-user-fg: #0b0f20;
+  --tipoli-muted: #9aa6c4;
+  --tipoli-shadow: 0 22px 56px rgba(0, 0, 0, 0.56), 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.askai-root.is-open {
+  z-index: 260;
+}
+
+/* Round launcher button */
+.askai-launcher {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1.5px solid rgba(40, 177, 231, 0.7);
+  border-radius: 50%;
+  background: #1a1d5c;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(26, 29, 92, 0.24);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, background-color 180ms ease;
+}
+
+[data-theme="dark"] .askai-launcher {
+  background: #29b0e7;
+  color: #0b0f20;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+}
+
+.askai-launcher:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(26, 29, 92, 0.3);
+}
+
+[data-theme="dark"] .askai-launcher:hover {
+  background: #53c3f0;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56);
+}
+
+.askai-launcher:active {
+  transform: scale(0.96);
+}
+
+.askai-icon-bot,
+.askai-icon-close {
+  display: grid;
+  place-items: center;
+  line-height: 0;
+}
+
+.askai-icon-close {
+  display: none;
+}
+
+.askai-root.is-open .askai-icon-bot {
+  display: none;
+}
+
+.askai-root.is-open .askai-icon-close {
+  display: grid;
+}
+
+.askai-launcher:focus-visible,
+.askai-icon-btn:focus-visible,
+.askai-send:focus-visible,
+.askai-starter:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Chat panel */
+.askai-panel {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 68px);
+  width: min(372px, calc(100vw - 32px));
+  height: min(560px, calc(100dvh - 104px));
+  max-height: 600px;
+  display: flex;
+  flex-direction: column;
+  background: var(--tipoli-bg);
+  color: var(--tipoli-bot-fg);
+  border: 1px solid var(--tipoli-line);
+  border-radius: 20px;
+  box-shadow: var(--tipoli-shadow);
+  overflow: hidden;
+  z-index: 260;
+  animation: tipoliIn 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.askai-panel[hidden] {
+  display: none;
+}
+
+@keyframes tipoliIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Minimal single-line header */
+.askai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.7rem 0.75rem 0.7rem 0.9rem;
+  background: var(--tipoli-header-bg);
+  color: var(--tipoli-header-fg);
+  border-bottom: 1px solid var(--tipoli-line);
+  flex-shrink: 0;
+}
+
+.askai-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.askai-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--tipoli-header-fg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.askai-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--tipoli-header-fg);
+}
+
+.askai-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+
+.askai-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--tipoli-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.askai-icon-btn:hover {
+  background: var(--accent-soft);
+  color: var(--tipoli-header-fg);
+}
+
+/* Message stream */
+.askai-messages {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tipoli-line-strong) transparent;
+}
+
+.askai-welcome {
+  padding: 0.2rem 0.15rem 0.5rem;
+}
+
+.askai-welcome-text {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--tipoli-muted);
+}
+
+.askai-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.15rem;
+}
+
+.askai-starter {
+  padding: 0.4rem 0.72rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--tipoli-line-strong);
+  background: var(--tipoli-surface);
+  color: var(--tipoli-header-fg);
+  font: inherit;
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+}
+
+.askai-starter:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.askai-starter:active {
+  transform: scale(0.98);
+}
+
+.askai-row {
+  display: flex;
+  max-width: 100%;
+}
+
+.askai-row--user {
+  justify-content: flex-end;
+}
+
+.askai-row--bot {
+  justify-content: flex-start;
+}
+
+.askai-bubble {
+  max-width: 90%;
+  padding: 0.62rem 0.85rem;
+  border-radius: 16px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.askai-bubble--bot {
+  background: var(--tipoli-bot-bg);
+  color: var(--tipoli-bot-fg);
+  border: 1px solid var(--tipoli-line);
+  border-bottom-left-radius: 5px;
+}
+
+.askai-bubble--user {
+  max-width: 82%;
+  background: var(--tipoli-user-bg);
+  color: var(--tipoli-user-fg);
+  border-bottom-right-radius: 5px;
+}
+
+.askai-bubble--error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid rgba(180, 35, 24, 0.25);
+}
+
+[data-theme="dark"] .askai-bubble--error {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.askai-bubble--note {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid rgba(154, 91, 6, 0.22);
+  font-size: 0.78rem;
+  padding: 0.45rem 0.72rem;
+}
+
+.askai-bubble a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+.askai-bubble--user a {
+  color: var(--tipoli-user-fg);
+}
+
+/* Smooth animated typing dots */
+.askai-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.72rem 0.9rem;
+}
+
+.askai-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tipoli-muted);
+  opacity: 0.4;
+  animation: tipoliBounce 1.15s infinite ease-in-out;
+}
+
+.askai-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.askai-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes tipoliBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 0.95;
+  }
+}
+
+/* Unified minimal pill composer */
+.askai-composer-wrap {
+  padding: 0.6rem 0.75rem 0.6rem;
+  background: var(--tipoli-surface);
+  border-top: 1px solid var(--tipoli-line);
+  flex-shrink: 0;
+}
+
+.askai-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  padding: 0.3rem 0.32rem 0.3rem 0.85rem;
+  background: var(--tipoli-bg);
+  border: 1px solid var(--tipoli-line-strong);
+  border-radius: 22px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.askai-form:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.askai-input {
+  flex: 1 1 auto;
+  min-height: 32px;
+  max-height: 112px;
+  padding: 0.38rem 0;
+  border: none;
+  background: transparent;
+  color: var(--tipoli-header-fg);
+  font: inherit;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  resize: none;
+  outline: none;
+}
+
+.askai-input::placeholder {
+  color: var(--tipoli-muted);
+}
+
+.askai-send {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--tipoli-user-bg);
+  color: var(--tipoli-user-fg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, opacity 140ms ease, transform 120ms ease;
+}
+
+.askai-send:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.askai-send:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.askai-send:disabled {
+  background: var(--tipoli-line-strong);
+  color: var(--tipoli-surface);
+  opacity: 0.7;
+  cursor: default;
+}
+
+.askai-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.35rem 0;
+  color: var(--tipoli-muted);
+  font-size: 0.68rem;
+  line-height: 1.25;
+}
+
+.askai-count {
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+.askai-count[hidden] {
+  display: none;
+}
+
+/* Mobile bottom-sheet layout */
+@media (max-width: 640px) {
+  .askai-root {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .askai-launcher {
+    width: 52px;
+    height: 52px;
+  }
+
+  .askai-icon-bot svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .askai-panel {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: min(84dvh, 620px);
+    max-height: 100dvh;
+    border-radius: 20px 20px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .askai-composer-wrap {
+    padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+  }
+
+  .askai-root.is-open .askai-launcher {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .askai-panel,
+  .askai-dot {
+    animation: none;
+  }
+  .askai-dot {
+    opacity: 0.7;
+  }
+}
+
+@media print {
+  .askai-root {
+    display: none !important;
+  }
+}

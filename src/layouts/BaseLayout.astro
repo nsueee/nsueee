@@ -1,6 +1,8 @@
 ---
 import '../styles/tokens.css';
 import '../styles/global.css';
+import '../styles/ask-ai.css';
+import AskAiWidget from '../components/AskAiWidget.astro';
 import siteConfig from '../data/site-config.json';
 
 interface Props {
@@ -152,6 +154,8 @@ const bodyClasses = [wide ? 'is-wide-page' : '', isHome ? 'is-home-page' : ''].f
         </div>
       </div>
     </footer>
+
+    <AskAiWidget />
 
     <script>
       import '../scripts/site-ui.ts';
