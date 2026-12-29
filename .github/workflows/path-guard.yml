@@ -135,6 +135,9 @@ jobs:
 
       - name: Enable squash auto-merge for chapter event PRs (0 required approvals)
         if: steps.guard.outputs.automerge == 'true'
+        # Do not fail the required path-guard check when GitHub's native "Allow auto-merge" setting is off;
+        # the Admin Dashboard Worker completes the squash-merge automatically once checks pass.
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
