@@ -2,6 +2,8 @@
 title: "Final Examination Schedule, Fall 2026 (Undergraduate Programs)"
 category: "Exams & Rooms"
 publishedAt: 2026-12-08
+startDate: 2026-12-22
+endDate: 2026-12-28
 pinned: true
 summary: "On-campus undergraduate final exams run 22–28 December 2026 by ST/RA/MW class slot. Students with more than 3 exams on the same day must inform instructors for rescheduling. Grade submission deadline: 31 December 2026."
 officialUrl: "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html"

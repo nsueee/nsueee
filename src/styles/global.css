@@ -2289,12 +2289,12 @@ details.rule-item summary:hover { color: var(--accent); }
 
 /* Footer */
 .site-footer {
-  margin-top: 3rem;
+  margin-top: 2rem;
   background: var(--hf-footer-bg);
   color: var(--hf-footer-text);
-  padding: 40px 0;
-  font-size: 14px;
-  line-height: 1.85;
+  padding: 18px 0;
+  font-size: 13px;
+  line-height: 1.4;
 }
 .is-home-page .site-footer {
   margin-top: 0;
@@ -2302,37 +2302,39 @@ details.rule-item summary:hover { color: var(--accent); }
 .footer-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 10px 20px;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
 }
 .footer-meta {
-  display: grid;
-  gap: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
 }
 .footer-brand-link {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  margin-bottom: 4px;
+  margin-bottom: 0;
 }
-.footer-logo { height: 30px; width: auto; }
-.footer-credit { font-size: 14px; color: rgba(255, 255, 255, 0.9); }
+.footer-logo { height: 22px; width: auto; }
+.footer-credit { flex-basis: 100%; font-size: 13px; color: rgba(255, 255, 255, 0.85); }
 .footer-credit a { color: #FFFFFF; font-weight: 600; text-decoration: underline; }
 .footer-credit a:hover { color: #FFFFFF; opacity: 0.85; }
 .footer-right {
-  display: grid;
-  gap: 6px;
+  display: flex;
+  align-items: center;
   text-align: right;
-  font-size: 14px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.9);
 }
 .footer-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px 18px;
-  font-size: 14px;
+  gap: 6px 14px;
+  font-size: 13px;
 }
 .footer-links a {
   color: #FFFFFF;
@@ -2343,6 +2345,7 @@ details.rule-item summary:hover { color: var(--accent); }
   opacity: 0.85;
 }
 @media (max-width: 720px) {
+  .site-footer { padding: 14px 0; }
   .footer-right { text-align: left; }
   .footer-links { justify-content: flex-start; }
 }
@@ -2672,6 +2675,91 @@ a.chapter-dir-card:hover {
 }
 .archive-card[open] {
   border-color: var(--border-strong);
+}
+.notices-hero-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.notice-dyn-summary {
+  display: grid;
+  grid-template-columns: auto 92px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+}
+.notice-dyn-date {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.notice-status-chip {
+  padding: 0.2rem 0.56rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  background: var(--surface-elevated);
+  color: var(--text-muted);
+}
+.notice-status-chip.is-urgent {
+  background: #dc2626;
+  color: #ffffff;
+}
+.notice-status-chip.is-ongoing {
+  background: var(--ok);
+  color: #ffffff;
+}
+.notice-status-chip.is-next,
+.notice-status-chip.is-upcoming {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.notice-status-chip.is-done {
+  background: var(--surface-elevated);
+  color: var(--text-muted);
+}
+.notice-dyn-card.is-urgent {
+  border: 1.5px solid #ef4444;
+  background: #fef2f2;
+}
+[data-theme="dark"] .notice-dyn-card.is-urgent {
+  background: rgba(127, 29, 29, 0.28);
+  border-color: rgba(248, 113, 113, 0.6);
+}
+.notice-dyn-card.is-urgent .notice-dyn-date {
+  color: #dc2626;
+}
+[data-theme="dark"] .notice-dyn-card.is-urgent .notice-dyn-date {
+  color: #f87171;
+}
+.notice-dyn-card.is-next {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+}
+.notice-dyn-card.is-ongoing {
+  border-color: var(--ok);
+}
+.notice-dyn-card.is-archived {
+  opacity: 0.72;
+}
+@media (max-width: 640px) {
+  .notice-dyn-summary {
+    grid-template-columns: auto 1fr auto;
+    row-gap: 0.25rem;
+  }
+  .notice-dyn-date {
+    grid-column: 2;
+    font-size: 0.74rem;
+  }
+  .notice-dyn-summary .archive-title {
+    grid-column: 2 / 4;
+  }
 }
 .archive-summary {
   list-style: none;

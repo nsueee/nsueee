@@ -5,29 +5,63 @@ import siteConfig from '../data/site-config.json';
 import { sanitizeHref } from '../utils/url-guard';
 
 const allNotices = await getCollection('notices');
-const sortedNotices = await Promise.all(
-  [...allNotices]
-    .sort((a, b) => {
-      if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
-      return b.data.publishedAt.getTime() - a.data.publishedAt.getTime();
-    })
-    .map(async (n) => {
-      const { Content } = await render(n);
-      return {
-        ...n.data,
-        id: n.id,
-        hasBody: Boolean(n.body?.trim()),
-        Content,
-        dateStr: n.data.publishedAt.toISOString().slice(0, 10),
-        officialUrl: sanitizeHref(n.data.officialUrl) || ''
-      };
-    })
+const tz = siteConfig.timezone || 'Asia/Dhaka';
+const todayStr = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date());
+
+const fmtDay = new Intl.DateTimeFormat('en-GB', { day: 'numeric', timeZone: 'UTC' });
+const fmtDayMonth = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+function fmtRange(start?: Date, end?: Date): string {
+  if (start && end && start.getTime() !== end.getTime()) {
+    if (start.getUTCFullYear() === end.getUTCFullYear() && start.getUTCMonth() === end.getUTCMonth()) {
+      return `${fmtDay.format(start)}–${fmtDayMonth.format(end)}`;
+    }
+    return `${fmtDayMonth.format(start)} – ${fmtDayMonth.format(end)}`;
+  }
+  if (start) return fmtDayMonth.format(start);
+  if (end) return fmtDayMonth.format(end);
+  return '';
+}
+
+const serialized = await Promise.all(
+  allNotices.map(async (n) => {
+    const { Content } = await render(n);
+    const startStr = n.data.startDate ? n.data.startDate.toISOString().slice(0, 10) : '';
+    const endStr = n.data.endDate ? n.data.endDate.toISOString().slice(0, 10) : startStr;
+    const publishedStr = n.data.publishedAt.toISOString().slice(0, 10);
+    const isArchived = Boolean(endStr && endStr < todayStr);
+    return {
+      ...n.data,
+      id: n.id,
+      hasBody: Boolean(n.body?.trim()),
+      Content,
+      startStr,
+      endStr,
+      publishedStr,
+      dateLabel: fmtRange(n.data.startDate, n.data.endDate) || publishedStr,
+      isArchived,
+      officialUrl: sanitizeHref(n.data.officialUrl) || ''
+    };
+  })
 );
 
-const fallExamNotice = sortedNotices.find((n) =>
-  n.title.toLowerCase().includes('final examination schedule, fall 2026')
-);
-const otherNotices = sortedNotices.filter((n) => n !== fallExamNotice);
+// Build-time sort (client script re-sorts & auto-archives daily in Asia/Dhaka time)
+const activeNotices = serialized
+  .filter((n) => !n.isArchived)
+  .sort((a, b) => {
+    if (a.urgent !== b.urgent) return a.urgent ? -1 : 1;
+    if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+    const aKey = a.startStr || a.endStr;
+    const bKey = b.startStr || b.endStr;
+    if (aKey && bKey && aKey !== bKey) return aKey.localeCompare(bKey);
+    if (aKey && !bKey) return -1;
+    if (!aKey && bKey) return 1;
+    return b.publishedStr.localeCompare(a.publishedStr);
+  });
+
+const archivedNotices = serialized
+  .filter((n) => n.isArchived)
+  .sort((a, b) => (b.endStr || b.publishedStr).localeCompare(a.endStr || a.publishedStr));
 
 const shortLinkLabels: Record<string, string> = {
   'RDS Student Portal': 'RDS Portal',
@@ -48,8 +82,11 @@ const quickLinks = siteConfig.evergreenLinks
   }))
   .filter((l) => Boolean(l.url));
 
-const rdsUrl = sanitizeHref('https://rds3.northsouth.edu/') || '';
-const announcementsUrl = sanitizeHref('https://www.northsouth.edu/nsu-announcements/') || '';
+const clientPayload = {
+  timezone: tz,
+  githubRepo: siteConfig.githubRepo || 'nsueee/nsueee',
+  allowedDomains: siteConfig.allowedDomains || ['northsouth.edu']
+};
 ---
 <BaseLayout
   title="Notices & Key Dates — NSUEEE"
@@ -59,125 +96,98 @@ const announcementsUrl = sanitizeHref('https://www.northsouth.edu/nsu-announceme
   <div class="container notices-page">
     <div class="notices-hero">
       <h1>Notices &amp; Key Dates</h1>
-      <p class="notices-subtitle">Upcoming deadlines and advising dates first, followed by official notices.</p>
+      <p class="notices-subtitle">Sorted automatically — urgent and closest deadlines stay on top; past dates move to archive.</p>
     </div>
 
     <div class="notices-hub-layout notices-hub-standalone">
       <div class="timeline-col">
         <section class="notices-group" aria-labelledby="upcomingHeading">
-          <h2 id="upcomingHeading" class="notices-group-heading">Upcoming dates</h2>
-          <div class="timeline-list">
-            <div class="timeline-card is-next">
-              <div class="timeline-date">Thu 31 Dec</div>
-              <div class="timeline-body">
-                <strong class="timeline-title">Grade submission deadline</strong>
-                <span class="timeline-desc">Fall 2026</span>
-              </div>
-              <span class="timeline-status">NEXT</span>
-            </div>
-
-            <a href={announcementsUrl} class="timeline-card is-upcoming is-link" target="_blank" rel="noopener noreferrer">
-              <div class="timeline-date">5–7 Jan</div>
-              <div class="timeline-body">
-                <strong class="timeline-title">Spring 2027 Phase-2 Advising</strong>
-                <span class="timeline-desc">Online · Add, drop, or change courses based on Fall 2026 results</span>
-              </div>
-              <span class="timeline-status">UPCOMING</span>
-            </a>
-
-            <a href={announcementsUrl} class="timeline-card is-upcoming is-link" target="_blank" rel="noopener noreferrer">
-              <div class="timeline-date">20–26 Jan</div>
-              <div class="timeline-body">
-                <strong class="timeline-title">Spring 2027 Phase-3 Advising</strong>
-                <span class="timeline-desc">Through your Department Chair</span>
-              </div>
-              <span class="timeline-status">UPCOMING</span>
-            </a>
-
-            <a href={rdsUrl} class="timeline-card is-link" target="_blank" rel="noopener noreferrer">
-              <div class="timeline-date">After grades</div>
-              <div class="timeline-body">
-                <strong class="timeline-title">Check your grades</strong>
-                <span class="timeline-desc">RDS Student Portal</span>
-              </div>
-              <span class="timeline-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </section>
-
-        {otherNotices.length > 0 && (
-          <section class="notices-group" aria-labelledby="officialNoticesHeading">
-            <h2 id="officialNoticesHeading" class="notices-group-heading">Official notices</h2>
-            <div class="timeline-list">
-              {otherNotices.map((n) => (
-                <details class="archive-card">
-                  <summary class="archive-summary">
-                    <span class="archive-caret" aria-hidden="true">▸</span>
-                    <span class="archive-title">{n.title}</span>
-                    <time class="archive-date-chip">{n.dateStr}</time>
-                  </summary>
-                  <div class="archive-content">
-                    <p class="archive-meta">
-                      {n.pinned && <span class="badge badge-warn">Pinned</span>}
-                      <span class="badge badge-accent">{n.category}</span>
-                      <time>{n.dateStr}</time>
-                    </p>
-                    <p class="archive-lead">{n.summary}</p>
-                    {n.hasBody && (
-                      <div class="md-body"><n.Content /></div>
-                    )}
-                    {n.officialUrl && (
-                      <div class="archive-actions">
-                        <a href={n.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">
-                          Official source: {n.sourceLabel} →
-                        </a>
-                      </div>
-                    )}
-                  </div>
-                </details>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <section class="notices-group" aria-labelledby="pastHeading">
-          <h2 id="pastHeading" class="notices-group-heading is-muted">Past &amp; archived</h2>
-          <div class="timeline-list">
-            <div class="timeline-card is-done">
-              <div class="timeline-date">22–28 Dec</div>
-              <div class="timeline-body">
-                <strong class="timeline-title">Final exams</strong>
-                <span class="timeline-desc">Fall 2026 · All class slots completed</span>
-              </div>
-              <span class="timeline-status">DONE</span>
-            </div>
-
-            {fallExamNotice && (
-              <details class="archive-card">
-                <summary class="archive-summary">
+          <h2 id="upcomingHeading" class="notices-group-heading">Upcoming &amp; active</h2>
+          <div id="activeNoticesList" class="timeline-list">
+            {activeNotices.map((n) => (
+              <details
+                id={`notice-${n.id}`}
+                class={`archive-card notice-dyn-card${n.urgent ? ' is-urgent' : ''}`}
+                open={n.urgent}
+                data-urgent={String(n.urgent)}
+                data-pinned={String(n.pinned)}
+                data-start={n.startStr}
+                data-end={n.endStr}
+                data-published={n.publishedStr}
+              >
+                <summary class="archive-summary notice-dyn-summary">
                   <span class="archive-caret" aria-hidden="true">▸</span>
-                  <span class="archive-title">Archived: Fall 2026 final exam schedule</span>
-                  <time class="archive-date-chip">{fallExamNotice.dateStr}</time>
+                  <span class="notice-dyn-date" data-date-label>{n.dateLabel}</span>
+                  <span class="archive-title">{n.title}</span>
+                  <span class={`notice-status-chip${n.urgent ? ' is-urgent' : ''}`} data-status-label>
+                    {n.urgent ? 'IMPORTANT' : 'UPCOMING'}
+                  </span>
                 </summary>
                 <div class="archive-content">
                   <p class="archive-meta">
-                    <span class="badge badge-accent">{fallExamNotice.category}</span>
-                    <time>{fallExamNotice.dateStr}</time>
+                    {n.urgent && <span class="badge badge-warn">Important</span>}
+                    {n.pinned && <span class="badge">Pinned</span>}
+                    <span class="badge badge-accent">{n.category}</span>
+                    <time>Posted {n.publishedStr}</time>
                   </p>
-                  <p class="archive-lead">{fallExamNotice.summary}</p>
-                  {fallExamNotice.hasBody && (
-                    <div class="md-body"><fallExamNotice.Content /></div>
+                  <p class="archive-lead">{n.summary}</p>
+                  {n.hasBody && (
+                    <div class="md-body"><n.Content /></div>
                   )}
-                  {fallExamNotice.officialUrl && (
+                  {n.officialUrl && (
                     <div class="archive-actions">
-                      <a href={fallExamNotice.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">
-                        Official source: {fallExamNotice.sourceLabel} →
+                      <a href={n.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">
+                        Official source: {n.sourceLabel} →
                       </a>
                     </div>
                   )}
                 </div>
               </details>
-            )}
+            ))}
+          </div>
+          <p id="activeNoticesEmpty" class="empty-state" hidden={activeNotices.length > 0}>
+            No active deadlines or upcoming notices right now.
+          </p>
+        </section>
+
+        <section id="archivedNoticesSection" class="notices-group" aria-labelledby="pastHeading" hidden={archivedNotices.length === 0}>
+          <h2 id="pastHeading" class="notices-group-heading is-muted">Past &amp; archived</h2>
+          <div id="archivedNoticesList" class="timeline-list">
+            {archivedNotices.map((n) => (
+              <details
+                id={`notice-${n.id}`}
+                class="archive-card notice-dyn-card is-archived"
+                data-urgent={String(n.urgent)}
+                data-pinned={String(n.pinned)}
+                data-start={n.startStr}
+                data-end={n.endStr}
+                data-published={n.publishedStr}
+              >
+                <summary class="archive-summary notice-dyn-summary">
+                  <span class="archive-caret" aria-hidden="true">▸</span>
+                  <span class="notice-dyn-date" data-date-label>{n.dateLabel}</span>
+                  <span class="archive-title">{n.title}</span>
+                  <span class="notice-status-chip is-done" data-status-label>DONE</span>
+                </summary>
+                <div class="archive-content">
+                  <p class="archive-meta">
+                    <span class="badge badge-accent">{n.category}</span>
+                    <time>Posted {n.publishedStr}</time>
+                  </p>
+                  <p class="archive-lead">{n.summary}</p>
+                  {n.hasBody && (
+                    <div class="md-body"><n.Content /></div>
+                  )}
+                  {n.officialUrl && (
+                    <div class="archive-actions">
+                      <a href={n.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">
+                        Official source: {n.sourceLabel} →
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </details>
+            ))}
           </div>
         </section>
       </div>
@@ -198,9 +208,8 @@ const announcementsUrl = sanitizeHref('https://www.northsouth.edu/nsu-announceme
     </div>
   </div>
 
+  <script id="noticesPayload" type="application/json" set:html={JSON.stringify(clientPayload).replace(/</g, '\\u003c')}></script>
   <script>
-    if (window.location.hash === '#grading' || window.location.hash === '#conduct') {
-      window.location.replace(`/infos${window.location.hash}`);
-    }
+    import '../scripts/notices-dynamic.ts';
   </script>
 </BaseLayout>

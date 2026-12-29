@@ -36,8 +36,21 @@ const notices = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/notices' }),
   schema: z.object({
     title: z.string().min(3).max(180),
-    category: z.enum(['Academic Calendar', 'Advising & Registration', 'Exams & Rooms', 'EEE Department', 'General Policy']),
+    category: z.enum([
+      'Advising & Registration',
+      'Exams & Rooms',
+      'Academic Calendar',
+      'EEE Department',
+      'Labs & Equipment',
+      'Tuition & Payment',
+      'Scholarships & Aid',
+      'Research & FYDP',
+      'Campus & Holiday',
+      'General Policy'
+    ]),
     publishedAt: z.coerce.date(),
+    startDate: z.coerce.date().optional(),
+    endDate: z.coerce.date().optional(),
     pinned: z.boolean().default(false),
     urgent: z.boolean().default(false),
     summary: z.string().min(5).max(600),

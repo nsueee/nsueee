@@ -1,0 +1,17 @@
+{
+  "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
+  "name": "nsueee-notice-admin",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-29",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://nsueee.com,https://www.nsueee.com,https://nsueee.nsueee2009.workers.dev,http://localhost:4321",
+    "GITHUB_REPO": "nsueee/nsueee",
+    "GITHUB_BRANCH": "main"
+  }
+}

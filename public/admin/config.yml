@@ -154,8 +154,11 @@ collections:
     summary: "{{title}} ({{category}})"
     fields:
       - { label: "Notice Title", name: "title", widget: "string", required: true }
-      - { label: "Category", name: "category", widget: "select", options: ["Academic Calendar", "Advising & Registration", "Exams & Rooms", "EEE Department", "General Policy"], required: true }
+      - { label: "Category", name: "category", widget: "select", options: ["Advising & Registration", "Exams & Rooms", "Academic Calendar", "EEE Department", "Labs & Equipment", "Tuition & Payment", "Scholarships & Aid", "Research & FYDP", "Campus & Holiday", "General Policy"], required: true }
       - { label: "Published Date", name: "publishedAt", widget: "datetime", format: "YYYY-MM-DD", time_format: false, required: true }
+      - { label: "Start / Event Date (optional — used for automatic sorting)", name: "startDate", widget: "datetime", format: "YYYY-MM-DD", time_format: false, required: false }
+      - { label: "Deadline / End Date (optional — auto-archives after this date)", name: "endDate", widget: "datetime", format: "YYYY-MM-DD", time_format: false, required: false }
+      - { label: "Important / Urgent (red highlight)", name: "urgent", widget: "boolean", default: false }
       - { label: "Pinned to Top", name: "pinned", widget: "boolean", default: false }
       - { label: "Short Summary", name: "summary", widget: "text", required: true }
       - { label: "Official Source URL (HTTPS allowlisted)", name: "officialUrl", widget: "string", required: true, pattern: ["^https://.+", "Must start with https://"] }

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Dashboard — NSUEEE</title>
+    <link rel="icon" type="image/png" href="/brand/favicon-32.png" />
+    <link rel="stylesheet" href="/admin/notices/styles.css" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <header class="ad-header">
+      <div class="ad-wrap ad-header-row">
+        <div class="ad-brand">
+          <img src="/brand/logo-full-light.webp" alt="NSUEEE" height="26" />
+          <span class="ad-badge">Admin</span>
+        </div>
+        <div class="ad-header-actions">
+          <a href="/notices" class="ad-btn ad-btn-ghost ad-btn-sm" target="_blank" rel="noopener noreferrer">Notices ↗</a>
+          <a href="/events" class="ad-btn ad-btn-ghost ad-btn-sm" target="_blank" rel="noopener noreferrer">Events ↗</a>
+          <button id="signOutBtn" class="ad-btn ad-btn-ghost ad-btn-sm" type="button" hidden>Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="ad-wrap ad-main">
+      <!-- Sign-in Gate -->
+      <section id="authGate" class="ad-card ad-auth-card">
+        <span class="ad-auth-eyebrow">NSUEEE Maintainers Only</span>
+        <h1>Sign In</h1>
+        <p class="ad-muted">
+          Use your approved Google account to manage NSU Notices or your assigned IEEE / ACM chapter events.
+        </p>
+        <div id="googleBtnWrap" class="ad-auth-actions"></div>
+        <p id="authStatus" class="ad-muted">Connecting to sign-in service...</p>
+        <p id="authError" class="ad-alert ad-alert-err" role="alert" hidden></p>
+      </section>
+
+      <!-- Private Role-Based Dashboard -->
+      <section id="dashboard" hidden>
+        <div id="sessionWarn" class="ad-alert ad-alert-warn" role="status" hidden></div>
+
+        <div class="ad-user-bar">
+          <div class="ad-user-meta">
+            <span id="signedInUser" class="ad-strong"></span>
+            <span id="roleSummary" class="ad-muted"></span>
+          </div>
+          <div id="modeTabs" class="ad-mode-tabs" role="tablist" aria-label="Dashboard sections">
+            <button id="tabNotices" class="ad-mode-tab" type="button" role="tab" aria-selected="false" hidden>
+              <span>Notices</span>
+              <span id="tabNoticesCount" class="ad-tab-count">0</span>
+            </button>
+            <button id="tabEvents" class="ad-mode-tab" type="button" role="tab" aria-selected="false" hidden>
+              <span>Chapter Events</span>
+              <span id="tabEventsCount" class="ad-tab-count">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== NOTICES PANEL ==================== -->
+        <div id="panelNotices" class="ad-layout ad-panel" hidden>
+          <section class="ad-card">
+            <div class="ad-card-head">
+              <div>
+                <h2 id="formHeading">New Notice</h2>
+                <p class="ad-card-sub">Sorted automatically by urgency and closest date.</p>
+              </div>
+              <button id="cancelEditBtn" class="ad-btn ad-btn-sm" type="button" hidden>Cancel Edit</button>
+            </div>
+
+            <form id="noticeForm" class="ad-form" novalidate>
+              <label class="ad-field">
+                <span>Notice Title *</span>
+                <input id="fTitle" name="title" type="text" required minlength="3" maxlength="180" placeholder="e.g., Spring 2027 Midterm Schedule" />
+              </label>
+
+              <div class="ad-row-2">
+                <label class="ad-field">
+                  <span>Category *</span>
+                  <select id="fCategory" name="category" required>
+                    <option value="Advising & Registration">Advising &amp; Registration</option>
+                    <option value="Exams & Rooms">Exams &amp; Rooms</option>
+                    <option value="Academic Calendar">Academic Calendar</option>
+                    <option value="EEE Department">EEE Department</option>
+                    <option value="Labs & Equipment">Labs &amp; Equipment</option>
+                    <option value="Tuition & Payment">Tuition &amp; Payment</option>
+                    <option value="Scholarships & Aid">Scholarships &amp; Aid</option>
+                    <option value="Research & FYDP">Research &amp; FYDP</option>
+                    <option value="Campus & Holiday">Campus &amp; Holiday</option>
+                    <option value="General Policy">General Policy</option>
+                  </select>
+                </label>
+                <label class="ad-field">
+                  <span>Published Date *</span>
+                  <input id="fPublished" name="publishedAt" type="date" required />
+                </label>
+              </div>
+
+              <div class="ad-row-2">
+                <label class="ad-field">
+                  <span>Start Date <small>(closest on top)</small></span>
+                  <input id="fStart" name="startDate" type="date" />
+                </label>
+                <label class="ad-field">
+                  <span>End Date <small>(auto-archives after)</small></span>
+                  <input id="fEnd" name="endDate" type="date" />
+                </label>
+              </div>
+
+              <div class="ad-field">
+                <span>Official Source URL (HTTPS) *</span>
+                <input id="fUrl" name="officialUrl" type="url" required placeholder="https://www.northsouth.edu/nsu-announcements/..." />
+                <div class="ad-quick-urls" aria-label="Quick fill official source links">
+                  <button type="button" class="ad-chip" data-url="https://www.northsouth.edu/nsu-announcements/" data-label="North South University">Announcements</button>
+                  <button type="button" class="ad-chip" data-url="https://rds3.northsouth.edu/" data-label="RDS Student Portal">RDS Portal</button>
+                  <button type="button" class="ad-chip" data-url="https://ece.northsouth.edu/" data-label="NSU ECE Department">ECE Dept</button>
+                  <button type="button" class="ad-chip" data-url="https://www.northsouth.edu/academic/academic-calendar/" data-label="NSU Academic Calendar">Academic Calendar</button>
+                </div>
+                <span id="urlHint" class="ad-field-hint" hidden></span>
+              </div>
+
+              <label class="ad-field">
+                <span>Source Label *</span>
+                <input id="fSource" name="sourceLabel" type="text" value="North South University" required />
+              </label>
+
+              <label class="ad-field">
+                <div class="ad-label-row">
+                  <span>Short Summary *</span>
+                  <small id="summaryCount" class="ad-mono">0 / 600</small>
+                </div>
+                <textarea id="fSummary" name="summary" rows="2" required minlength="5" maxlength="600" placeholder="1–2 clear sentences shown on the homepage &amp; notice board."></textarea>
+              </label>
+
+              <label class="ad-field">
+                <span>Extra Details <small>(optional Markdown)</small></span>
+                <textarea id="fBody" name="body" rows="3" placeholder="- Bullet points, timings, rooms..."></textarea>
+              </label>
+
+              <div class="ad-checks">
+                <label class="ad-check">
+                  <input id="fUrgent" name="urgent" type="checkbox" />
+                  <span><strong>Important / Urgent</strong> <small>(red highlight)</small></span>
+                </label>
+                <label class="ad-check">
+                  <input id="fPinned" name="pinned" type="checkbox" />
+                  <span><strong>Pinned to top</strong></span>
+                </label>
+              </div>
+
+              <p id="formStatus" class="ad-alert" role="status" aria-live="polite" hidden></p>
+
+              <div class="ad-form-actions">
+                <button id="publishBtn" class="ad-btn ad-btn-primary" type="submit">Publish Notice</button>
+                <button id="clearFormBtn" class="ad-btn ad-btn-ghost" type="button">Clear</button>
+              </div>
+              <p class="ad-hint">Automatically merges to <strong>main</strong> — live on the site in ~30–60 seconds.</p>
+            </form>
+          </section>
+
+          <section class="ad-card ad-list-card">
+            <div class="ad-card-head">
+              <h2>Existing Notices</h2>
+              <button id="refreshBtn" class="ad-btn ad-btn-sm" type="button">Refresh</button>
+            </div>
+            <div class="ad-list-controls">
+              <div class="ad-filter-tabs" role="tablist" aria-label="Filter notices">
+                <button type="button" class="ad-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+                <button type="button" class="ad-tab" data-filter="active" role="tab" aria-selected="false">Active</button>
+                <button type="button" class="ad-tab" data-filter="archived" role="tab" aria-selected="false">Archived</button>
+              </div>
+              <input id="listSearch" class="ad-search" type="search" placeholder="Search notices..." aria-label="Search existing notices" />
+            </div>
+            <p id="listStatus" class="ad-muted">Loading notices...</p>
+            <div id="noticesList" class="ad-notice-list"></div>
+          </section>
+        </div>
+
+        <!-- ==================== EVENTS PANEL (strict per-chapter access) ==================== -->
+        <div id="panelEvents" class="ad-layout ad-panel" hidden>
+          <section class="ad-card">
+            <div class="ad-card-head">
+              <div>
+                <h2 id="evFormHeading">New Chapter Event</h2>
+                <p class="ad-card-sub">Posters auto-compress to WebP (≤ 300 KB, metadata stripped).</p>
+              </div>
+              <button id="evCancelEditBtn" class="ad-btn ad-btn-sm" type="button" hidden>Cancel Edit</button>
+            </div>
+
+            <form id="eventForm" class="ad-form" novalidate>
+              <div class="ad-row-2">
+                <label class="ad-field">
+                  <span>Chapter *</span>
+                  <select id="evChapter" required></select>
+                </label>
+                <label class="ad-field">
+                  <span>Semester Tag *</span>
+                  <input id="evSemester" type="text" required placeholder="e.g., Spring 2027" />
+                </label>
+              </div>
+
+              <label class="ad-field">
+                <span>Event Title *</span>
+                <input id="evTitle" type="text" required minlength="3" maxlength="140" placeholder="e.g., PCB Design Hands-On Workshop" />
+              </label>
+
+              <div class="ad-row-2">
+                <label class="ad-field">
+                  <span>Start Date &amp; Time (BST) *</span>
+                  <input id="evStart" type="datetime-local" required />
+                </label>
+                <label class="ad-field">
+                  <span>End Date &amp; Time <small>(optional)</small></span>
+                  <input id="evEnd" type="datetime-local" />
+                </label>
+              </div>
+
+              <label class="ad-field">
+                <span>Venue *</span>
+                <input id="evVenue" type="text" required minlength="2" maxlength="160" placeholder="e.g., OAT601 / Live on Zoom" />
+              </label>
+
+              <div class="ad-row-2">
+                <label class="ad-field">
+                  <span>Registration Fee</span>
+                  <input id="evFee" type="text" value="Free" />
+                </label>
+                <label class="ad-field">
+                  <span>Target Audience</span>
+                  <select id="evAudience">
+                    <option value="All NSU Students">All NSU Students</option>
+                    <option value="EEE Students">EEE Students</option>
+                    <option value="Freshers">Freshers</option>
+                    <option value="Chapter Members">Chapter Members</option>
+                    <option value="Open to All">Open to All</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="ad-field">
+                <div class="ad-row-2">
+                  <label class="ad-field">
+                    <span>Registration URL <small>(optional HTTPS)</small></span>
+                    <input id="evRegUrl" type="url" placeholder="https://forms.gle/..." />
+                  </label>
+                  <label class="ad-field">
+                    <span>Reg Deadline <small>(optional BST)</small></span>
+                    <input id="evRegDeadline" type="datetime-local" />
+                  </label>
+                </div>
+                <span id="evUrlHint" class="ad-field-hint" hidden></span>
+              </div>
+
+              <div class="ad-field">
+                <span>Event Poster *</span>
+                <label id="evDropzone" class="ad-dropzone" for="evPosterFile">
+                  <input id="evPosterFile" type="file" accept="image/jpeg,image/png,image/webp" class="ad-file-hidden" />
+                  <span id="evDropText" class="ad-drop-text">
+                    <strong>Click to upload</strong> or drag &amp; drop poster (JPG, PNG, WebP)
+                  </span>
+                </label>
+                <div id="evPosterPreviewWrap" class="ad-poster-preview" hidden>
+                  <img id="evPosterPreviewImg" alt="Poster preview" />
+                  <div class="ad-poster-meta">
+                    <span id="evPosterInfo" class="ad-muted ad-mono"></span>
+                    <button id="evPosterClearBtn" class="ad-btn ad-btn-sm ad-btn-ghost" type="button" hidden>Remove</button>
+                  </div>
+                </div>
+              </div>
+
+              <label class="ad-field">
+                <span>Poster Alt Text *</span>
+                <input id="evPosterAlt" type="text" required minlength="3" maxlength="200" placeholder="Short description of the poster for accessibility" />
+              </label>
+
+              <label class="ad-field">
+                <div class="ad-label-row">
+                  <span>Short Summary *</span>
+                  <small id="evSummaryCount" class="ad-mono">0 / 500</small>
+                </div>
+                <textarea id="evSummary" rows="2" required minlength="5" maxlength="500" placeholder="1–2 clear sentences shown on the event card."></textarea>
+              </label>
+
+              <label class="ad-field">
+                <span>Speakers &amp; Full Details <small>(optional Markdown)</small></span>
+                <textarea id="evBody" rows="3" placeholder="Speakers, agenda, requirements..."></textarea>
+              </label>
+
+              <p id="evFormStatus" class="ad-alert" role="status" aria-live="polite" hidden></p>
+
+              <div class="ad-form-actions">
+                <button id="evPublishBtn" class="ad-btn ad-btn-primary" type="submit">Publish Event</button>
+                <button id="evClearBtn" class="ad-btn ad-btn-ghost" type="button">Clear</button>
+              </div>
+              <p class="ad-hint">Automatically runs poster check &amp; merges to <strong>main</strong> — no manual GitHub steps.</p>
+            </form>
+          </section>
+
+          <section class="ad-card ad-list-card">
+            <div class="ad-card-head">
+              <h2>Chapter Events</h2>
+              <button id="evRefreshBtn" class="ad-btn ad-btn-sm" type="button">Refresh</button>
+            </div>
+            <div class="ad-list-controls">
+              <div id="evChapterTabs" class="ad-filter-tabs" role="tablist" aria-label="Filter events by chapter"></div>
+              <input id="evListSearch" class="ad-search" type="search" placeholder="Search events..." aria-label="Search existing events" />
+            </div>
+            <p id="evListStatus" class="ad-muted">Loading events...</p>
+            <div id="eventsList" class="ad-notice-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/admin/notices/app.js" type="module"></script>
+  </body>
+</html>
