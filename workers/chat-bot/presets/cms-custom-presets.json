@@ -78,6 +78,44 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-what-is-the-exact-price-of-coffee-in-cd7755",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Nescafé is 20 tk.  Ama is 15 tk.  Ama chocolate is 20 tk.  For any other coffee, please visit the cafeteria.",
+      "variants": [
+        "What is the exact price of coffee inside the NSU cafeteria?"
+      ],
+      "keywords": [
+        "exact",
+        "price",
+        "coffee",
+        "inside",
+        "cafeteria"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Nescafé is 20 tk. \nAma is 15 tk. \nAma chocolate is 20 tk. \nFor any other coffee, please visit the cafeteria.",
+        "statementBn": "Nescafé is 20 tk. \nAma is 15 tk. \nAma chocolate is 20 tk. \nFor any other coffee, please visit the cafeteria.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
