@@ -1,17 +1,20 @@
-/* TIPOLI minimal floating chat button & panel (Light & Dark aware) */
+/* TIPOLI minimal floating chat button & panel (Light & Dark, Mobile-First) */
 .askai-root {
   --tipoli-bg: #f6f8fc;
   --tipoli-surface: #ffffff;
-  --tipoli-line: #e1e8f2;
-  --tipoli-line-strong: #c2cfe2;
+  --tipoli-line: #dde5f0;
+  --tipoli-line-strong: #bcc9de;
   --tipoli-header-bg: #ffffff;
   --tipoli-header-fg: #1a1d5c;
   --tipoli-bot-bg: #ffffff;
   --tipoli-bot-fg: #26304b;
   --tipoli-user-bg: #097db2;
   --tipoli-user-fg: #ffffff;
-  --tipoli-muted: #64728f;
-  --tipoli-shadow: 0 18px 48px rgba(26, 29, 92, 0.14), 0 4px 14px rgba(26, 29, 92, 0.06);
+  --tipoli-muted: #52607e;
+  --tipoli-send-disabled-bg: #d9e2ef;
+  --tipoli-send-disabled-fg: #6b7a99;
+  --tipoli-shadow: 0 18px 48px rgba(26, 29, 92, 0.16), 0 4px 14px rgba(26, 29, 92, 0.08);
+  --tipoli-backdrop: rgba(12, 13, 31, 0.42);
 
   position: fixed;
   right: max(18px, env(safe-area-inset-right));
@@ -23,20 +26,41 @@
 [data-theme="dark"] .askai-root {
   --tipoli-bg: #0f1229;
   --tipoli-surface: #161a38;
-  --tipoli-line: #272e58;
-  --tipoli-line-strong: #3c467e;
+  --tipoli-line: #2a325e;
+  --tipoli-line-strong: #434f8c;
   --tipoli-header-bg: #161a38;
   --tipoli-header-fg: #f2f6fc;
   --tipoli-bot-bg: #1c2146;
-  --tipoli-bot-fg: #e2e8f6;
+  --tipoli-bot-fg: #e6ecf8;
   --tipoli-user-bg: #29b0e7;
   --tipoli-user-fg: #0b0f20;
-  --tipoli-muted: #9aa6c4;
-  --tipoli-shadow: 0 22px 56px rgba(0, 0, 0, 0.56), 0 4px 14px rgba(0, 0, 0, 0.35);
+  --tipoli-muted: #a4b0cc;
+  --tipoli-send-disabled-bg: #2a325e;
+  --tipoli-send-disabled-fg: #909ec2;
+  --tipoli-shadow: 0 22px 56px rgba(0, 0, 0, 0.6), 0 4px 14px rgba(0, 0, 0, 0.38);
+  --tipoli-backdrop: rgba(4, 6, 18, 0.68);
 }
 
 .askai-root.is-open {
   z-index: 260;
+}
+
+/* Explicit hidden guard so author display:flex never overrides [hidden] */
+.askai-panel[hidden],
+.askai-backdrop[hidden],
+.askai-starters[hidden],
+.askai-meta[hidden],
+.askai-feedback[hidden],
+.askai-report-box[hidden],
+.askai-count[hidden] {
+  display: none !important;
+}
+
+/* Scroll lock applied only on mobile while the sheet is open */
+html.askai-scroll-locked,
+body.askai-scroll-locked {
+  overflow: hidden !important;
+  overscroll-behavior: none;
 }
 
 /* Round launcher button */
@@ -44,13 +68,14 @@
   width: 56px;
   height: 56px;
   padding: 0;
-  border: 1.5px solid rgba(40, 177, 231, 0.7);
+  border: 1.5px solid rgba(40, 177, 231, 0.72);
   border-radius: 50%;
   background: #1a1d5c;
   color: #ffffff;
   display: grid;
   place-items: center;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   box-shadow: 0 10px 26px rgba(26, 29, 92, 0.24);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, background-color 180ms ease;
 }
@@ -58,8 +83,8 @@
 [data-theme="dark"] .askai-launcher {
   background: #29b0e7;
   color: #0b0f20;
-  border-color: rgba(255, 255, 255, 0.25);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
 }
 
 .askai-launcher:hover {
@@ -69,11 +94,16 @@
 
 [data-theme="dark"] .askai-launcher:hover {
   background: #53c3f0;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58);
 }
 
 .askai-launcher:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
+}
+
+/* Hide launcher whenever panel is open so desktop & mobile have one clean Close button */
+.askai-root.is-open .askai-launcher {
+  display: none;
 }
 
 .askai-icon-bot,
@@ -87,30 +117,31 @@
   display: none;
 }
 
-.askai-root.is-open .askai-icon-bot {
-  display: none;
-}
-
-.askai-root.is-open .askai-icon-close {
-  display: grid;
-}
-
 .askai-launcher:focus-visible,
 .askai-icon-btn:focus-visible,
 .askai-send:focus-visible,
-.askai-starter:focus-visible {
+.askai-starter:focus-visible,
+.askai-chip:focus-visible,
+.askai-retry:focus-visible,
+.askai-fb-btn:focus-visible,
+.askai-report-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-/* Chat panel */
+/* Backdrop scrim (mobile bottom sheet only) */
+.askai-backdrop {
+  display: none;
+}
+
+/* Chat panel (desktop floating card) */
 .askai-panel {
   position: fixed;
   right: max(18px, env(safe-area-inset-right));
-  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 68px);
-  width: min(372px, calc(100vw - 32px));
-  height: min(560px, calc(100dvh - 104px));
-  max-height: 600px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  width: min(388px, calc(100vw - 32px));
+  height: min(600px, calc(100dvh - 36px));
+  max-height: 640px;
   display: flex;
   flex-direction: column;
   background: var(--tipoli-bg);
@@ -123,19 +154,31 @@
   animation: tipoliIn 170ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.askai-panel[hidden] {
-  display: none;
-}
-
 @keyframes tipoliIn {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.985);
+    transform: translateY(10px) scale(0.985);
   }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+@keyframes tipoliSheetUp {
+  from {
+    opacity: 0.92;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile drag grabber (hidden on desktop) */
+.askai-grabber {
+  display: none;
 }
 
 /* Minimal single-line header */
@@ -144,7 +187,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.7rem 0.75rem 0.7rem 0.9rem;
+  padding: 0.65rem 0.65rem 0.65rem 0.95rem;
   background: var(--tipoli-header-bg);
   color: var(--tipoli-header-fg);
   border-bottom: 1px solid var(--tipoli-line);
@@ -159,8 +202,8 @@
 }
 
 .askai-avatar {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--accent-soft);
   color: var(--tipoli-header-fg);
@@ -171,7 +214,7 @@
 
 .askai-title {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   line-height: 1;
@@ -181,13 +224,13 @@
 .askai-header-actions {
   display: flex;
   align-items: center;
-  gap: 0.15rem;
+  gap: 0.2rem;
   flex-shrink: 0;
 }
 
 .askai-icon-btn {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   border: none;
   background: transparent;
@@ -195,6 +238,7 @@
   display: grid;
   place-items: center;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color 140ms ease, color 140ms ease;
 }
 
@@ -203,26 +247,33 @@
   color: var(--tipoli-header-fg);
 }
 
+.askai-icon-btn:active {
+  background: var(--accent-soft);
+}
+
 /* Message stream */
 .askai-messages {
   flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
-  padding: 1rem 0.9rem;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.95rem 0.9rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.7rem;
   scrollbar-width: thin;
   scrollbar-color: var(--tipoli-line-strong) transparent;
 }
 
 .askai-welcome {
-  padding: 0.2rem 0.15rem 0.5rem;
+  padding: 0.15rem 0.15rem 0.35rem;
 }
 
 .askai-welcome-text {
   margin: 0;
-  font-size: 0.87rem;
+  font-size: 0.9rem;
   line-height: 1.5;
   color: var(--tipoli-muted);
 }
@@ -230,20 +281,23 @@
 .askai-starters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.45rem;
   padding-top: 0.15rem;
 }
 
 .askai-starter {
-  padding: 0.4rem 0.72rem;
+  padding: 0.48rem 0.85rem;
   border-radius: var(--r-pill);
   border: 1px solid var(--tipoli-line-strong);
   background: var(--tipoli-surface);
   color: var(--tipoli-header-fg);
   font: inherit;
-  font-size: 0.77rem;
+  font-size: 0.81rem;
   font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
 }
 
@@ -253,30 +307,194 @@
 }
 
 .askai-starter:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .askai-row {
   display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  min-width: 0;
   max-width: 100%;
 }
 
 .askai-row--user {
-  justify-content: flex-end;
+  align-items: flex-end;
 }
 
 .askai-row--bot {
-  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.askai-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+  max-width: 96%;
+  padding: 0 0.25rem;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--tipoli-muted);
+  overflow-wrap: anywhere;
+}
+
+.askai-meta a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.askai-verified {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  opacity: 0.92;
+}
+
+.askai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  padding: 0.08rem 0.1rem 0;
+  min-width: 0;
+  max-width: 96%;
+}
+
+.askai-chip {
+  max-width: 100%;
+  padding: 0.38rem 0.72rem;
+  border-radius: 14px;
+  border: 1px solid var(--tipoli-line-strong);
+  background: var(--tipoli-surface);
+  color: var(--tipoli-header-fg);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.32;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.askai-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.askai-chip:active {
+  background: var(--accent-soft);
+}
+
+.askai-chip--link {
+  color: var(--accent);
+}
+
+.askai-retry {
+  padding: 0.38rem 0.8rem;
+  border-radius: var(--r-pill);
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--danger);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.askai-retry:hover,
+.askai-retry:active {
+  background: var(--danger-soft);
+}
+
+.askai-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0 0.2rem;
+}
+
+.askai-fb-btn {
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--tipoli-line-strong);
+  background: transparent;
+  color: var(--tipoli-muted);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.askai-fb-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--tipoli-header-fg);
+}
+
+.askai-fb-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.askai-fb-status {
+  font-size: 0.72rem;
+  color: var(--tipoli-muted);
+}
+
+.askai-report-box {
+  max-width: 94%;
+  padding: 0.5rem 0.7rem;
+  border-radius: 12px;
+  border: 1px solid var(--tipoli-line-strong);
+  background: var(--tipoli-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  align-items: flex-start;
+}
+
+.askai-report-note {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--tipoli-muted);
+}
+
+.askai-report-btn {
+  padding: 0.34rem 0.75rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.askai-report-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
 }
 
 .askai-bubble {
+  min-width: 0;
   max-width: 90%;
-  padding: 0.62rem 0.85rem;
+  padding: 0.66rem 0.88rem;
   border-radius: 16px;
-  font-size: 0.86rem;
+  font-size: 0.89rem;
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .askai-bubble--bot {
@@ -300,15 +518,19 @@
 }
 
 [data-theme="dark"] .askai-bubble--error {
-  border-color: rgba(248, 113, 113, 0.35);
+  border-color: rgba(248, 113, 113, 0.38);
 }
 
 .askai-bubble--note {
   background: var(--warn-soft);
   color: var(--warn);
-  border: 1px solid rgba(154, 91, 6, 0.22);
-  font-size: 0.78rem;
-  padding: 0.45rem 0.72rem;
+  border: 1px solid rgba(154, 91, 6, 0.26);
+  font-size: 0.8rem;
+  padding: 0.48rem 0.75rem;
+}
+
+[data-theme="dark"] .askai-bubble--note {
+  border-color: rgba(251, 191, 36, 0.34);
 }
 
 .askai-bubble a {
@@ -316,6 +538,7 @@
   text-decoration: underline;
   text-underline-offset: 2px;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .askai-bubble--user a {
@@ -327,7 +550,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 0.72rem 0.9rem;
+  padding: 0.76rem 0.95rem;
 }
 
 .askai-dot {
@@ -335,7 +558,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--tipoli-muted);
-  opacity: 0.4;
+  opacity: 0.45;
   animation: tipoliBounce 1.15s infinite ease-in-out;
 }
 
@@ -360,7 +583,7 @@
 
 /* Unified minimal pill composer */
 .askai-composer-wrap {
-  padding: 0.6rem 0.75rem 0.6rem;
+  padding: 0.6rem 0.75rem 0.62rem;
   background: var(--tipoli-surface);
   border-top: 1px solid var(--tipoli-line);
   flex-shrink: 0;
@@ -369,11 +592,12 @@
 .askai-form {
   display: flex;
   align-items: flex-end;
-  gap: 0.4rem;
-  padding: 0.3rem 0.32rem 0.3rem 0.85rem;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.28rem 0.3rem 0.28rem 0.9rem;
   background: var(--tipoli-bg);
   border: 1px solid var(--tipoli-line-strong);
-  border-radius: 22px;
+  border-radius: 24px;
   transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
@@ -384,14 +608,15 @@
 
 .askai-input {
   flex: 1 1 auto;
-  min-height: 32px;
+  min-width: 0;
+  min-height: 36px;
   max-height: 112px;
-  padding: 0.38rem 0;
+  padding: 0.46rem 0;
   border: none;
   background: transparent;
   color: var(--tipoli-header-fg);
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   line-height: 1.4;
   resize: none;
   outline: none;
@@ -402,8 +627,8 @@
 }
 
 .askai-send {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: none;
   background: var(--tipoli-user-bg);
@@ -412,7 +637,8 @@
   place-items: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 140ms ease, opacity 140ms ease, transform 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
 }
 
 .askai-send:hover:not(:disabled) {
@@ -424,33 +650,32 @@
 }
 
 .askai-send:disabled {
-  background: var(--tipoli-line-strong);
-  color: var(--tipoli-surface);
-  opacity: 0.7;
+  background: var(--tipoli-send-disabled-bg);
+  color: var(--tipoli-send-disabled-fg);
+  opacity: 1;
   cursor: default;
 }
 
 .askai-foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.4rem 0.35rem 0;
+  gap: 0.25rem 0.5rem;
+  padding: 0.42rem 0.35rem 0;
   color: var(--tipoli-muted);
-  font-size: 0.68rem;
-  line-height: 1.25;
+  font-size: 0.71rem;
+  line-height: 1.3;
 }
 
 .askai-count {
   font-family: var(--font-mono);
+  font-size: 0.69rem;
   flex-shrink: 0;
+  margin-left: auto;
 }
 
-.askai-count[hidden] {
-  display: none;
-}
-
-/* Mobile bottom-sheet layout */
+/* Mobile bottom-sheet layout (phone & small tablet) */
 @media (max-width: 640px) {
   .askai-root {
     right: max(14px, env(safe-area-inset-right));
@@ -463,27 +688,139 @@
   }
 
   .askai-icon-bot svg {
-    width: 28px;
-    height: 28px;
+    width: 27px;
+    height: 27px;
+  }
+
+  .askai-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 255;
+    background: var(--tipoli-backdrop);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    touch-action: none;
   }
 
   .askai-panel {
-    inset: auto 0 0 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
     width: 100%;
-    height: min(84dvh, 620px);
+    height: min(86dvh, 680px);
     max-height: 100dvh;
-    border-radius: 20px 20px 0 0;
+    border-radius: 22px 22px 0 0;
     border-left: none;
     border-right: none;
     border-bottom: none;
+    box-shadow: 0 -10px 40px rgba(12, 13, 31, 0.28);
+    animation: tipoliSheetUp 190ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-theme="dark"] .askai-panel {
+    border-top-color: var(--tipoli-line-strong);
+    box-shadow: 0 -12px 44px rgba(0, 0, 0, 0.65);
+  }
+
+  .askai-grabber {
+    display: flex;
+    justify-content: center;
+    padding: 0.45rem 0 0.15rem;
+    background: var(--tipoli-header-bg);
+    flex-shrink: 0;
+    touch-action: none;
+  }
+
+  .askai-grabber span {
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--tipoli-line-strong);
+    opacity: 0.85;
+  }
+
+  .askai-header {
+    padding: 0.35rem 0.5rem 0.55rem 0.9rem;
+    touch-action: none;
+  }
+
+  .askai-header-actions {
+    gap: 0.1rem;
+  }
+
+  /* Comfortable >= 44x44px touch targets on phones */
+  .askai-icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .askai-starter {
+    min-height: 40px;
+    padding: 0.55rem 0.92rem;
+    font-size: 0.84rem;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .askai-chip {
+    min-height: 38px;
+    padding: 0.48rem 0.82rem;
+    font-size: 0.8rem;
+  }
+
+  .askai-retry {
+    min-height: 38px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .askai-fb-btn,
+  .askai-report-btn {
+    min-height: 36px;
+    padding: 0.38rem 0.78rem;
+    font-size: 0.76rem;
+  }
+
+  .askai-messages {
+    padding: 0.85rem max(0.85rem, env(safe-area-inset-left)) 0.95rem max(0.85rem, env(safe-area-inset-right));
+  }
+
+  .askai-bubble {
+    font-size: 0.94rem;
+    line-height: 1.5;
+    max-width: 92%;
+  }
+
+  .askai-bubble--user {
+    max-width: 84%;
   }
 
   .askai-composer-wrap {
-    padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    padding: 0.55rem max(0.7rem, env(safe-area-inset-right)) max(0.65rem, env(safe-area-inset-bottom)) max(0.7rem, env(safe-area-inset-left));
   }
 
-  .askai-root.is-open .askai-launcher {
-    display: none;
+  .askai-form {
+    padding: 0.28rem 0.28rem 0.28rem 0.95rem;
+  }
+
+  /* 16px font prevents iOS Safari auto-zoom on focus */
+  .askai-input {
+    font-size: 16px;
+    min-height: 40px;
+    padding: 0.5rem 0;
+  }
+
+  .askai-send {
+    width: 42px;
+    height: 42px;
+  }
+
+  .askai-foot {
+    padding-top: 0.38rem;
+    font-size: 0.72rem;
   }
 }
 

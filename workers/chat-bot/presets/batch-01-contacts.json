@@ -1,0 +1,491 @@
+[
+  {
+    "id": "contact-ece-dept",
+    "type": "contact",
+    "topic": "contacts",
+    "status": "pending_approval",
+    "shortSummary": "ECE Dept Office: SAC 9th Floor (SAC 943/942), Sun-Thu 9 AM-5 PM, ece@northsouth.edu, Ext. 1526/1530. Current Chair: Dr. Sifat Momen [SfM1] (SFM1; previously MTN).",
+    "variants": [
+      "Where is the ECE Department Office at NSU?",
+      "What is the ECE department email and phone extension?",
+      "ECE office hours at North South University",
+      "Which floor is the ECE Department on?",
+      "How do I contact the ECE Department Secretary?",
+      "ECE department office kothay?",
+      "ECE office er email ar extension koto?",
+      "ECE department kon floor e abosthito?",
+      "ECE office kokhon khola thake?",
+      "ECE program office room number koto?"
+    ],
+    "keywords": [
+      "ece department",
+      "ece office",
+      "943",
+      "942",
+      "1526",
+      "1530"
+    ],
+    "synonyms": [
+      "dept office",
+      "department secretary",
+      "ece email",
+      "sac 9th floor"
+    ],
+    "blockerWords": [
+      "advising",
+      "walk-in",
+      "registrar",
+      "controller",
+      "proctor",
+      "helpdesk",
+      "fao"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/about-us/contact-us/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What are the ECE advising room and hours?",
+      "How do I contact the Office of the Registrar?"
+    ],
+    "payload": {
+      "type": "contact",
+      "officeEn": "ECE Department Office",
+      "officeBn": "ECE Department Office",
+      "locationEn": "South Academic Building (SAC), 9th Floor — Secretary: SAC 943; Program Office: SAC 942 (other admin desks: SAC 935, 936, and SAC 502).",
+      "locationBn": "South Academic Building (SAC), 9th Floor — Secretary: SAC 943; Program Office: SAC 942 (onnanno desk: SAC 935, 936, o SAC 502).",
+      "hoursEn": "Sunday to Thursday, 9:00 AM - 5:00 PM (per staff profiles https://ece.northsouth.edu/people/mr-saidur-rahman/ and https://ece.northsouth.edu/people/mr-sazzad-chowdhury/)",
+      "hoursBn": "Sunday theke Thursday, 9:00 AM - 5:00 PM (staff profile https://ece.northsouth.edu/people/mr-saidur-rahman/ ebong https://ece.northsouth.edu/people/mr-sazzad-chowdhury/ onujayi)",
+      "hoursNoteEn": "Current ECE Department Chair: Dr. Sifat Momen [SfM1] (SFM1; previously MTN). Different ECE pages also reference SAC 938 / 940 on the same 9th Floor.",
+      "hoursNoteBn": "Bortoman ECE Department Chair: Dr. Sifat Momen [SfM1] (SFM1; age chilen MTN). Onno kichu ECE page e eki 9th Floor er SAC 938 / 940 o lekha ache.",
+      "email": "ece@northsouth.edu",
+      "extensions": "+880-2-55668200, Ext. 1526 (Program Office), 1530 (Secretary), 1527 / 6183",
+      "source": {
+        "label": "NSU ECE Department Contact Page",
+        "url": "https://ece.northsouth.edu/about-us/contact-us/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "contact-ece-advising",
+    "type": "conflict",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "Conflicting ECE Advising room & hours across ECE pages: SAC 940 vs 942 vs 938; Sun-Fri 9:30-12 & 2-4 vs Sun-Thu 9-5.",
+    "variants": [
+      "What are the ECE advising room and walk-in hours?",
+      "Is ECE advising open on Friday?",
+      "Where do I go for ECE undergraduate advising?",
+      "ECE Program Officer room and office hours",
+      "Advising room number in SAC 9th floor",
+      "ECE advising room ar time ki?",
+      "Friday te ki ECE advising khola thake?",
+      "Advising er jonno SAC kon room e jabo?",
+      "Program officer kokhon thaken?",
+      "ECE advising office hour koto?"
+    ],
+    "keywords": [
+      "advising room",
+      "advising hours",
+      "program officer",
+      "friday",
+      "walk-in"
+    ],
+    "synonyms": [
+      "940",
+      "942",
+      "938",
+      "undergraduate advising"
+    ],
+    "blockerWords": [
+      "phase 2",
+      "phase-2",
+      "phase 3",
+      "phase-3",
+      "registrar",
+      "controller"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/advising/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I contact the ECE Department Office?",
+      "When is Spring 2027 Phase-2 advising?"
+    ],
+    "payload": {
+      "type": "conflict",
+      "topicEn": "ECE Advising room number and walk-in hours",
+      "topicBn": "ECE Advising room number ar office hour",
+      "versions": [
+        {
+          "sourceLabel": "ECE Advising webpage",
+          "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/advising/",
+          "valueEn": "Room SAC 940; Sunday-Friday, 9:30 AM - 12:00 PM and 2:00 PM - 4:00 PM.",
+          "valueBn": "Room SAC 940; Sunday-Friday, 9:30 AM - 12:00 PM ar 2:00 PM - 4:00 PM."
+        },
+        {
+          "sourceLabel": "ECE Program Officer profile",
+          "sourceUrl": "https://ece.northsouth.edu/people/mr-saidur-rahman/",
+          "valueEn": "Room SAC 942; Sunday-Thursday, 9:00 AM - 5:00 PM.",
+          "valueBn": "Room SAC 942; Sunday-Thursday, 9:00 AM - 5:00 PM."
+        },
+        {
+          "sourceLabel": "ECE Internal Transfer webpage",
+          "sourceUrl": "https://ece.northsouth.edu/undergraduate/admission/transfer-students/internal-transfer/",
+          "valueEn": "References room SAC 938 (adjacent room on SAC 9th Floor).",
+          "valueBn": "Room SAC 938 (eki SAC 9th Floor e) ullekh kore."
+        }
+      ],
+      "confirmWithEn": "ECE Program Office (ece@northsouth.edu, +880-2-55668200 Ext. 1526) before visiting, especially on Fridays.",
+      "confirmWithBn": "ECE Program Office (ece@northsouth.edu, +880-2-55668200 Ext. 1526), bishesh kore Friday te jabar age."
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed). Conflict versions: https://ece.northsouth.edu/undergraduate/academics/advising/ => error; https://ece.northsouth.edu/people/mr-saidur-rahman/ => error; https://ece.northsouth.edu/undergraduate/admission/transfer-students/internal-transfer/ => error"
+    }
+  },
+  {
+    "id": "contact-registrar",
+    "type": "contact",
+    "topic": "contacts",
+    "status": "pending_approval",
+    "shortSummary": "Registrar Office: Admin Building Level 3, Sun-Thu 9 AM-5 PM, registrarsoffice@northsouth.edu, Ext. 1167/6474/6475 (extensions per PABX PDF).",
+    "variants": [
+      "Where is the Office of the Registrar at NSU?",
+      "Registrar office email and phone extension",
+      "What are the Registrar office hours?",
+      "Which floor is NSU Registrar located on?",
+      "How do I contact the NSU Information Desk?",
+      "Registrar office kothay?",
+      "Registrar office er email ar extension koto?",
+      "Registrar office kon floor e?",
+      "Registrar office kokhon khola thake?",
+      "Admin building level 3 te kon office?"
+    ],
+    "keywords": [
+      "registrar",
+      "registrarsoffice",
+      "1167",
+      "6474",
+      "5000",
+      "information desk"
+    ],
+    "synonyms": [
+      "registrar office",
+      "reg office"
+    ],
+    "blockerWords": [
+      "controller",
+      "proctor",
+      "financial aid",
+      "fao",
+      "ece"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/registrars-office/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What if my student ID has 6 as the 3rd digit from the right?",
+      "How do I contact the Controller of Examinations?"
+    ],
+    "payload": {
+      "type": "contact",
+      "officeEn": "Office of the Registrar",
+      "officeBn": "Office of the Registrar",
+      "locationEn": "Admin Building, Level 3 (Information Desk on Ground Level; specific room number not published).",
+      "locationBn": "Admin Building, Level 3 (Information Desk Ground Level e; specific room number deya nei).",
+      "hoursEn": "Sunday to Thursday, 9:00 AM - 5:00 PM (closed Fridays, Saturdays, and government holidays).",
+      "hoursBn": "Sunday theke Thursday, 9:00 AM - 5:00 PM (Friday, Saturday, ar government holiday bondho).",
+      "hoursNoteEn": "Hours/closures also referenced in Fall 2025 Orientation Package; extensions per PABX Directory (2 Dec 2026): https://www.northsouth.edu/newassets/images/IT/pabx-directory-02122026.pdf",
+      "hoursNoteBn": "Somoy/chuti Fall 2025 Orientation Package e o ache; extension PABX Directory (2 Dec 2026): https://www.northsouth.edu/newassets/images/IT/pabx-directory-02122026.pdf",
+      "email": "registrarsoffice@northsouth.edu (general) / registrar@northsouth.edu",
+      "extensions": "+880-2-55668200, Ext. 1167, 6474, 6475; Registrar 1161; Info Desk 5000",
+      "source": {
+        "label": "NSU Registrar's Office & PABX Directory (2 Dec 2026)",
+        "url": "https://www.northsouth.edu/registrars-office/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "contact-controller",
+    "type": "contact",
+    "topic": "contacts",
+    "status": "pending_approval",
+    "shortSummary": "Controller of Examinations: room unlisted; 10 AM-4 PM (break 1-2 PM), days unconfirmed on page; controller@northsouth.edu, Ext. 6830/2210 (per PABX PDF).",
+    "variants": [
+      "Where is the Office of the Controller of Examinations?",
+      "Controller of Examinations hours and break time",
+      "C of E email and extension at NSU",
+      "When can I collect certificates from Controller office?",
+      "NSU Controller office lunch break",
+      "Controller of Examinations office kothay?",
+      "Controller office er email ar extension koto?",
+      "Controller office er break time kokhon?",
+      "C of E office kokhon khola thake?",
+      "Certificate tolar somoy kokhon?"
+    ],
+    "keywords": [
+      "controller",
+      "c of e",
+      "examinations",
+      "6830",
+      "2210",
+      "lunch break"
+    ],
+    "synonyms": [
+      "coe",
+      "controller office",
+      "exam office"
+    ],
+    "blockerWords": [
+      "registrar",
+      "proctor",
+      "helpdesk",
+      "ece"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "When is the 28th Convocation degree application deadline?",
+      "How do I contact the Office of the Registrar?"
+    ],
+    "payload": {
+      "type": "contact",
+      "officeEn": "Office of the Controller of Examinations (C of E)",
+      "officeBn": "Office of the Controller of Examinations (C of E)",
+      "locationEn": "Exact building, floor, and room number are not published on the official page.",
+      "locationBn": "Exact building, floor ba room number official page e deya nei.",
+      "hoursEn": "10:00 AM - 4:00 PM (prayer/lunch break 1:00 PM - 2:00 PM).",
+      "hoursBn": "10:00 AM - 4:00 PM (prayer/lunch break 1:00 PM - 2:00 PM).",
+      "hoursNoteEn": "Operating days of the week (normally Sun-Thu) are not explicitly printed on the official webpage; confirm before visiting.",
+      "hoursNoteBn": "Khola din (sadharonoto Sun-Thu) official page e lekha nei; jabar age confirm kore nin.",
+      "email": "controller@northsouth.edu",
+      "extensions": "+880-2-55668200, Front Desk 6830; Controller 2210; Asst. Dir. 2211 (PABX PDF: https://www.northsouth.edu/newassets/images/IT/pabx-directory-02122026.pdf)",
+      "source": {
+        "label": "NSU Controller of Examinations & PABX Directory (2 Dec 2026)",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "contact-it-canvas",
+    "type": "contact",
+    "topic": "contacts",
+    "status": "pending_approval",
+    "shortSummary": "HELD PENDING PROOF — IT & Canvas Helpdesk: Library Level 5 & 6, Ext. 1400 (8 AM-10 PM), 24/7 hotline 01784 653 322, helpdesk@northsouth.edu (PABX PDF).",
+    "variants": [
+      "How do I contact the NSU IT Helpdesk?",
+      "RDS or Canvas login problem who to contact?",
+      "What is the IT Helpdesk extension and email?",
+      "Where is the IT office located at NSU?",
+      "What is the 24/7 NSU IT hotline?",
+      "RDS ba Canvas e problem hole kothay jogajog korbo?",
+      "IT helpdesk er extension ar email koto?",
+      "IT office kon floor e?",
+      "24/7 IT hotline number ki?",
+      "Canvas er jonno helpdesk email ki?"
+    ],
+    "keywords": [
+      "it helpdesk",
+      "helpdesk",
+      "canvas",
+      "rds problem",
+      "1400",
+      "01784"
+    ],
+    "synonyms": [
+      "it office",
+      "it hotline",
+      "canvas login",
+      "canvas help"
+    ],
+    "blockerWords": [
+      "registrar",
+      "proctor",
+      "financial aid",
+      "controller"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/IT/pabx-directory-02122026.pdf",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "oldDocFlag": "Canvas page virtual session references Fall 2021 KB; 8:00 AM - 10:00 PM came from Jan/Apr/Sep 2026 PABX directories.",
+    "followUps": [
+      "How do I contact the Office of the Registrar?",
+      "How do I contact the ECE Department Office?"
+    ],
+    "payload": {
+      "type": "contact",
+      "officeEn": "IT Office and Canvas Helpdesk",
+      "officeBn": "IT Office ar Canvas Helpdesk",
+      "locationEn": "Library Building, Level 5 & Level 6 (specific room number not published).",
+      "locationBn": "Library Building, Level 5 o Level 6 (specific room number deya nei).",
+      "hoursEn": "PABX Ext. 1400: 8:00 AM - 10:00 PM (per 2026 PABX directories); 24/7 Campus IT Hotline.",
+      "hoursBn": "PABX Ext. 1400: 8:00 AM - 10:00 PM (2026 PABX directory onujayi); 24/7 Campus IT Hotline.",
+      "hoursNoteEn": "Canvas login/guides: https://www.northsouth.edu/canvas/ (virtual 2:00 PM - 3:00 PM session references Fall 2021 KB — confirm if still active).",
+      "hoursNoteBn": "Canvas login/guide: https://www.northsouth.edu/canvas/ (virtual 2:00 PM - 3:00 PM session er KB Fall 2021 er — ekhono active kina confirm kore nin).",
+      "email": "helpdesk@northsouth.edu",
+      "extensions": "+880-2-55668200 Ext. 1400 | 24/7 Hotline: 01784 653 322",
+      "source": {
+        "label": "NSU PABX Directory (2 Dec 2026)",
+        "url": "https://www.northsouth.edu/newassets/images/IT/pabx-directory-02122026.pdf",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "contact-proctor",
+    "type": "contact",
+    "topic": "contacts",
+    "status": "pending_approval",
+    "shortSummary": "Proctor Office: Admin Building Level 5, exact hours unlisted, proctor@northsouth.edu, Ext. 6768/1142/1140 (per PABX PDF).",
+    "variants": [
+      "Where is the Proctor Office at NSU?",
+      "Which floor is the Proctor office on?",
+      "Proctor Office email and phone extension",
+      "What are the Proctor Office hours?",
+      "Who handles disciplinary complaints at NSU?",
+      "Proctor office kon floor e?",
+      "Proctor office er email ar extension ki?",
+      "Proctor office kothay?",
+      "Disciplinary complain kothay korte hoy?",
+      "Proctor office er opening hours koto?"
+    ],
+    "keywords": [
+      "proctor",
+      "6768",
+      "1142",
+      "1140",
+      "disciplinary"
+    ],
+    "synonyms": [
+      "proctor office",
+      "complaint office"
+    ],
+    "blockerWords": [
+      "registrar",
+      "financial aid",
+      "controller",
+      "helpdesk"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/proctoroffice/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I contact the Office of the Registrar?",
+      "How do I contact the IT Helpdesk?"
+    ],
+    "payload": {
+      "type": "contact",
+      "officeEn": "Office of the Proctor",
+      "officeBn": "Office of the Proctor",
+      "locationEn": "Admin Building, Level 5 (specific room number not published).",
+      "locationBn": "Admin Building, Level 5 (specific room number deya nei).",
+      "hoursEn": "Exact daily hours are not published online.",
+      "hoursBn": "Exact daily hours online e deya nei.",
+      "email": "proctor@northsouth.edu",
+      "extensions": "+880-2-55668200, Front Desk 6768; Contact 1142; Proctor 1140; Asst. Proctors 1141 (PABX PDF: https://www.northsouth.edu/newassets/images/IT/pabx-directory-02122026.pdf)",
+      "source": {
+        "label": "NSU Proctor Office & PABX Directory (2 Dec 2026)",
+        "url": "https://www.northsouth.edu/proctoroffice/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "contact-fao",
+    "type": "contact",
+    "topic": "contacts",
+    "status": "pending_approval",
+    "shortSummary": "Financial Aid Office (FAO): Admin Building Level 3, Sun-Thu 10 AM-4 PM (per 2026 FAO notices), financial.aid@northsouth.edu, Ext. 6018/2182/2183/6785.",
+    "variants": [
+      "Where is the Financial Aid Office at NSU?",
+      "Which floor is FAO on?",
+      "FAO email and extension number",
+      "Financial Aid Office hours",
+      "How do I contact NSU Financial Aid Office?",
+      "Financial aid office kon floor e?",
+      "FAO er email ar extension ki?",
+      "Financial aid office kokhon khola thake?",
+      "FAO kothay abosthito?",
+      "Waiver office contact ki?"
+    ],
+    "keywords": [
+      "financial aid office",
+      "fao",
+      "6018",
+      "2182",
+      "2183",
+      "6785"
+    ],
+    "synonyms": [
+      "waiver office",
+      "scholarship office",
+      "financial.aid@northsouth.edu"
+    ],
+    "blockerWords": [
+      "form price",
+      "prime bank",
+      "1000",
+      "1,000",
+      "3.25",
+      "renewal fee"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I apply for financial aid as a continuing student?",
+      "What CGPA do I need to keep a 100% merit waiver?"
+    ],
+    "payload": {
+      "type": "contact",
+      "officeEn": "Financial Aid Office (FAO)",
+      "officeBn": "Financial Aid Office (FAO)",
+      "locationEn": "Admin Building, Level 3 (specific room number not published).",
+      "locationBn": "Admin Building, Level 3 (specific room number deya nei).",
+      "hoursEn": "Sunday to Thursday, 10:00 AM - 4:00 PM on working days (per https://www.northsouth.edu/nsu-announcements/financial-aid-2026.html).",
+      "hoursBn": "Sunday theke Thursday, 10:00 AM - 4:00 PM working days e (https://www.northsouth.edu/nsu-announcements/financial-aid-2026.html onujayi).",
+      "email": "financial.aid@northsouth.edu",
+      "extensions": "+880-2-55668200, Ext. 6018, 2182, 2183, 6785",
+      "source": {
+        "label": "NSU Financial Aid Office & 2026 FAO Notices",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  }
+]

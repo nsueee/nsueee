@@ -14,10 +14,27 @@ import doc12 from '../knowledge/12-notices-events.txt';
 import { indexKnowledgeDocs, selectKnowledge, type KnowledgeDoc } from './router';
 import { buildKnowledgeAllowlist } from './allowlist';
 import { buildSystemInstruction, sanitizePlainTextReplyWithStats, type ChatTurn } from './prompt';
+import { matchPreset, type PresetIndex } from './matcher';
+import {
+  REPORT_KEY_PREFIX,
+  REPORT_TTL_SECONDS,
+  makeReportKey,
+  stripPersonalInfoForReport,
+  verifyBearerToken,
+  type StoredReport
+} from './reports';
+import presetIndexRaw from './generated/preset-index.json';
+
+interface MinimalKVNamespace {
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+  get(key: string): Promise<string | null>;
+  list(options?: { prefix?: string; limit?: number }): Promise<{ keys: Array<{ name: string }> }>;
+}
 
 export interface Env {
   ALLOWED_ORIGINS: string;
   GEMINI_MODEL: string;
+  GEMINI_BACKUP_MODEL?: string;
   MAX_OUTPUT_TOKENS: string;
   MAX_INPUT_CHARS: string;
   MAX_CONTEXT_CHARS: string;
@@ -26,7 +43,26 @@ export interface Env {
   COOLDOWN_MS: string;
   // Set privately via `npx wrangler secret put GEMINI_API_KEY` or Cloudflare Dashboard
   GEMINI_API_KEY: string;
+  // Optional Phase 5 free-tier KV binding (30-day auto-deleted reported questions) & owner-only read secret
+  REPORT_KV?: MinimalKVNamespace;
+  REPORT_ADMIN_TOKEN?: string;
 }
+
+const PRESET_INDEX = presetIndexRaw as unknown as PresetIndex;
+
+const USEFUL_PAGE_LINKS = [
+  { label: 'Course Map', url: '/courses/' },
+  { label: 'Notices', url: '/notices/' },
+  { label: 'Infos', url: '/infos/' },
+  { label: 'CGPA Calc', url: '/calculator/' },
+  { label: 'Events', url: '/events/' }
+];
+
+const FALLBACK_STARTERS = [
+  'Can I retake a B+?',
+  'EEE 498R internship credits?',
+  'English hold deadline?'
+];
 
 // Read-only immutable knowledge index & URL/email allowlist built once per isolate cold start.
 const KNOWLEDGE_DOCS: KnowledgeDoc[] = [
@@ -245,9 +281,10 @@ export default {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin');
     const allowedOrigins = parseAllowedOrigins(env.ALLOWED_ORIGINS);
+    const reportsEnabled = Boolean(env.REPORT_KV);
 
     if (url.pathname === '/health' && request.method === 'GET') {
-      return new Response(JSON.stringify({ ok: true, service: 'nsueee-chat' }), {
+      return new Response(JSON.stringify({ ok: true, service: 'nsueee-chat', reportsEnabled }), {
         status: 200,
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
@@ -255,6 +292,101 @@ export default {
           'X-Content-Type-Options': 'nosniff'
         }
       });
+    }
+
+    if (url.pathname === '/api/reports' && request.method === 'GET') {
+      if (!env.REPORT_KV) {
+        return jsonResponse({ error: 'Report storage is not configured yet.', code: 'not_configured' }, 503, origin, allowedOrigins);
+      }
+      const authorized = await verifyBearerToken(request.headers.get('Authorization'), env.REPORT_ADMIN_TOKEN);
+      if (!authorized) {
+        return jsonResponse({ error: 'Unauthorized.' }, 401, origin, allowedOrigins);
+      }
+      const listed = await env.REPORT_KV.list({ prefix: REPORT_KEY_PREFIX, limit: 100 });
+      const reports: Array<{ key: string; data: StoredReport | null }> = [];
+      for (const k of listed.keys.slice(-100).reverse()) {
+        const raw = await env.REPORT_KV.get(k.name);
+        let parsedReport: StoredReport | null = null;
+        if (raw) {
+          try {
+            parsedReport = JSON.parse(raw) as StoredReport;
+          } catch {
+            parsedReport = null;
+          }
+        }
+        reports.push({ key: k.name, data: parsedReport });
+      }
+      return jsonResponse({ count: reports.length, reports }, 200, origin, allowedOrigins);
+    }
+
+    if (url.pathname === '/api/report') {
+      if (request.method === 'OPTIONS') {
+        if (!origin || !allowedOrigins.has(origin.toLowerCase())) {
+          return new Response(null, { status: 403 });
+        }
+        return new Response(null, { status: 204, headers: corsHeaders(origin, allowedOrigins) });
+      }
+      if (request.method !== 'POST') {
+        return jsonResponse({ error: 'Method not allowed.' }, 405, origin, allowedOrigins);
+      }
+      if (!origin || !allowedOrigins.has(origin.toLowerCase())) {
+        return jsonResponse({ error: 'Origin not allowed.' }, 403, null, allowedOrigins);
+      }
+      if (!(request.headers.get('content-type') || '').toLowerCase().includes('application/json')) {
+        return jsonResponse({ error: 'Send JSON with Content-Type: application/json.' }, 415, origin, allowedOrigins);
+      }
+      if (!env.REPORT_KV) {
+        return jsonResponse(
+          { error: 'Reporting is not turned on yet.', code: 'not_configured' },
+          503,
+          origin,
+          allowedOrigins
+        );
+      }
+      const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+      const ipHash = await hashClientIp(ip);
+      const rate = checkAndRecordRateLimit(
+        `rep:${ipHash}`,
+        Date.now(),
+        getPositiveInt(env.RATE_LIMIT_PER_MIN, 6),
+        getPositiveInt(env.RATE_LIMIT_GLOBAL_PER_MIN, 12),
+        getPositiveInt(env.COOLDOWN_MS, 2500)
+      );
+      if (!rate.allowed) {
+        return jsonResponse(
+          { error: 'Please wait a moment before sending another report.', code: 'busy' },
+          429,
+          origin,
+          allowedOrigins,
+          { 'Retry-After': String(rate.retryAfterSec) }
+        );
+      }
+      const repBody = await readBoundedText(request, 2048);
+      if (!repBody.ok) {
+        return jsonResponse({ error: 'Report payload is too large or empty.' }, repBody.status, origin, allowedOrigins);
+      }
+      let repParsed: { question?: unknown; matchedId?: unknown; source?: unknown; reason?: unknown };
+      try {
+        repParsed = JSON.parse(repBody.text) as typeof repParsed;
+      } catch {
+        return jsonResponse({ error: 'Invalid JSON report.' }, 400, origin, allowedOrigins);
+      }
+      const rawQ = typeof repParsed.question === 'string' ? repParsed.question.trim() : '';
+      const safeQ = stripPersonalInfoForReport(rawQ);
+      if (!safeQ) {
+        return jsonResponse({ error: 'No question provided.' }, 400, origin, allowedOrigins);
+      }
+      const stored: StoredReport = {
+        ts: new Date().toISOString(),
+        question: safeQ,
+        matchedId: typeof repParsed.matchedId === 'string' ? repParsed.matchedId.slice(0, 80) : null,
+        source: typeof repParsed.source === 'string' ? repParsed.source.slice(0, 24) : 'unknown',
+        reason: typeof repParsed.reason === 'string' ? repParsed.reason.slice(0, 80) : 'thumbs_down_report'
+      };
+      const key = makeReportKey();
+      await env.REPORT_KV.put(key, JSON.stringify(stored), { expirationTtl: REPORT_TTL_SECONDS });
+      logEvent({ event: 'report_saved', status: 200, source: stored.source });
+      return jsonResponse({ ok: true }, 200, origin, allowedOrigins);
     }
 
     if (url.pathname !== '/api/chat') {
@@ -280,16 +412,6 @@ export default {
     const contentType = request.headers.get('content-type') || '';
     if (!contentType.toLowerCase().includes('application/json')) {
       return jsonResponse({ error: 'Send JSON with Content-Type: application/json.' }, 415, origin, allowedOrigins);
-    }
-
-    if (!env.GEMINI_API_KEY) {
-      logEvent({ event: 'chat_missing_secret', status: 503 });
-      return jsonResponse(
-        { error: 'TIPOLI is still being set up. Please check the Course Map, Notices, or Infos pages for now.', code: 'not_configured' },
-        503,
-        origin,
-        allowedOrigins
-      );
     }
 
     const maxInputChars = getPositiveInt(env.MAX_INPUT_CHARS, 500);
@@ -343,8 +465,79 @@ export default {
     }
 
     const history = normalizeHistory(parsed.history);
+
+    // Phase 3 & 4: Run precomputed matcher first (approvedOnly: true blocks all held/pending entries!).
+    const match = matchPreset(message, PRESET_INDEX, {
+      approvedOnly: true,
+      history
+    });
+
+    if (
+      match.action === 'privacy_refusal' ||
+      match.action === 'out_of_scope' ||
+      match.action === 'preset_match' ||
+      match.action === 'clarify'
+    ) {
+      const rendered = match.rendered;
+      const sourceKind =
+        match.action === 'privacy_refusal'
+          ? 'guard'
+          : match.reason === 'smalltalk'
+            ? 'smalltalk'
+            : match.action === 'out_of_scope'
+              ? 'guard'
+              : match.reason === 'mandatory_conflict'
+                ? 'conflict'
+                : match.action === 'clarify'
+                  ? 'clarify'
+                  : 'preset';
+      const matchedExpiry = match.matchedId
+        ? (PRESET_INDEX.docs.find((d) => d.id === match.matchedId)?.expiry ?? null)
+        : null;
+      logEvent({
+        event: 'chat_preset',
+        status: 200,
+        action: match.action,
+        reason: match.reason,
+        matchedId: match.matchedId,
+        banglish: match.lang === 'bn',
+        cpuMs: match.cpuMs,
+        durationMs: Date.now() - startMs
+      });
+      return jsonResponse(
+        {
+          reply: rendered?.text || '',
+          source: sourceKind,
+          ...(match.matchedId ? { matchedId: match.matchedId } : {}),
+          ...(rendered?.sourceLabel ? { sourceLabel: rendered.sourceLabel } : {}),
+          ...(rendered?.sourceUrl ? { sourceUrl: rendered.sourceUrl } : {}),
+          ...(rendered?.lastVerified ? { lastVerified: rendered.lastVerified } : {}),
+          expiry: matchedExpiry,
+          followUps: match.followUps.slice(0, 3),
+          privacyWarning: match.action === 'privacy_refusal',
+          reportsEnabled
+        },
+        200,
+        origin,
+        allowedOrigins
+      );
+    }
+
+    if (!env.GEMINI_API_KEY) {
+      logEvent({ event: 'chat_missing_secret', status: 503 });
+      return jsonResponse(
+        { error: 'TIPOLI is still being set up. Please check the Course Map, Notices, or Infos pages for now.', code: 'not_configured' },
+        503,
+        origin,
+        allowedOrigins
+      );
+    }
+
     const routed = selectKnowledge(message, KNOWLEDGE_INDEX, maxContextChars);
     const systemText = buildSystemInstruction(routed.contextText, new Date(), routed.detectedBanglish);
+    const backupModel = (env.GEMINI_BACKUP_MODEL || 'gemini-3.5-flash-lite').trim();
+    const modelsToTry = backupModel && backupModel !== model ? [model, backupModel] : [model];
+    const suggestedFollowUps = FALLBACK_STARTERS;
 
     const contents = [
       ...history.map((turn) => ({
@@ -354,57 +547,61 @@ export default {
       { role: 'user', parts: [{ text: message }] }
     ];
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), GEMINI_TIMEOUT_MS);
-
-    try {
-      const apiResp = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': env.GEMINI_API_KEY
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemText }] },
-          contents,
-          generationConfig: {
-            maxOutputTokens
-          }
-        }),
-        signal: controller.signal
-      });
-      clearTimeout(timer);
-
-      if (apiResp.status === 429 || apiResp.status === 503) {
-        logEvent({ event: 'chat_gemini_busy', status: apiResp.status, durationMs: Date.now() - startMs });
-        return jsonResponse(
-          {
-            error: 'TIPOLI is busy right now. Please try again in a minute, or check Course Map, Notices, and Infos.',
-            code: 'busy'
+    const callModel = async (targetModel: string): Promise<{ ok: true; data: unknown } | { ok: false; status: number; isTimeout: boolean }> => {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), GEMINI_TIMEOUT_MS);
+      try {
+        const apiResp = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': env.GEMINI_API_KEY
           },
-          429,
-          origin,
-          allowedOrigins,
-          { 'Retry-After': '30' }
-        );
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemText }] },
+            contents,
+            generationConfig: {
+              maxOutputTokens
+            }
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (!apiResp.ok) {
+          return { ok: false, status: apiResp.status, isTimeout: false };
+        }
+        const data = await apiResp.json();
+        return { ok: true, data };
+      } catch (err) {
+        clearTimeout(timer);
+        const isTimeout = err instanceof Error && err.name === 'AbortError';
+        return { ok: false, status: isTimeout ? 504 : 502, isTimeout };
+      }
+    };
+
+    let lastStatus = 502;
+    let backupUsed = false;
+
+    for (let i = 0; i < modelsToTry.length; i++) {
+      const targetModel = modelsToTry[i];
+      if (i > 0) backupUsed = true;
+      const result = await callModel(targetModel);
+      if (!result.ok) {
+        lastStatus = result.status;
+        logEvent({
+          event: result.isTimeout ? 'chat_timeout' : 'chat_gemini_retry',
+          model: targetModel,
+          status: result.status,
+          attempt: i + 1,
+          durationMs: Date.now() - startMs
+        });
+        // Do not waste the backup quota on malformed 400 client-level errors.
+        if (result.status === 400) break;
+        continue;
       }
 
-      if (!apiResp.ok) {
-        logEvent({ event: 'chat_gemini_error', status: apiResp.status, durationMs: Date.now() - startMs });
-        return jsonResponse(
-          {
-            error: 'TIPOLI could not answer right now. Please try again shortly or check the site pages.',
-            code: 'upstream_error'
-          },
-          502,
-          origin,
-          allowedOrigins
-        );
-      }
-
-      const data = await apiResp.json();
-      const rawReply = extractGeminiText(data);
+      const rawReply = extractGeminiText(result.data);
       const cleaned = sanitizePlainTextReplyWithStats(rawReply, KNOWLEDGE_ALLOWLIST);
       let reply = cleaned.text;
 
@@ -416,6 +613,8 @@ export default {
       logEvent({
         event: 'chat_ok',
         status: 200,
+        model: targetModel,
+        backupUsed,
         sections: routed.sections.length,
         contextChars: routed.totalChars,
         banglish: routed.detectedBanglish,
@@ -427,20 +626,36 @@ export default {
         durationMs: Date.now() - startMs
       });
 
-      return jsonResponse({ reply, privacyWarning }, 200, origin, allowedOrigins);
-    } catch (err) {
-      clearTimeout(timer);
-      const isAbort = err instanceof Error && err.name === 'AbortError';
-      logEvent({ event: isAbort ? 'chat_timeout' : 'chat_fetch_error', durationMs: Date.now() - startMs });
       return jsonResponse(
         {
-          error: 'TIPOLI took too long to respond or is busy right now. Please try again in a moment.',
-          code: 'busy'
+          reply,
+          source: 'ai',
+          backupUsed,
+          privacyWarning,
+          followUps: [],
+          reportsEnabled
         },
-        503,
+        200,
         origin,
         allowedOrigins
       );
     }
+
+    // Both primary and backup free models hit limits or failed: return safe fallback with presets + page links.
+    logEvent({ event: 'chat_fallback_all_failed', lastStatus, durationMs: Date.now() - startMs });
+    return jsonResponse(
+      {
+        reply:
+          'TIPOLI is temporarily busy (free AI limit reached). Please try one of the quick questions below or browse the site pages directly.',
+        source: 'fallback',
+        followUps: suggestedFollowUps,
+        pageLinks: USEFUL_PAGE_LINKS,
+        privacyWarning: false,
+        reportsEnabled
+      },
+      200,
+      origin,
+      allowedOrigins
+    );
   }
 };

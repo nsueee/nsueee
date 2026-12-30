@@ -3,10 +3,13 @@ const chatApiUrl =
   import.meta.env.PUBLIC_CHAT_API_URL?.trim() ||
   'https://nsueee-chat.nsueee2009.workers.dev/api/chat';
 
-const starterPrompts = [
-  'Can I retake a B+?',
-  '261 batch tuition koto?',
-  'Spring 2027 class kobe?'
+const starterCategories = [
+  { label: 'Courses', prompt: 'EEE 141 credits and prerequisite?' },
+  { label: 'Fees', prompt: '261 batch tuition koto?' },
+  { label: 'Advising', prompt: 'When is Spring 2027 Phase-2 advising?' },
+  { label: 'Policies', prompt: 'Can I retake a B+?' },
+  { label: 'Labs', prompt: 'Which lab rooms are used for EEE courses?' },
+  { label: 'Clubs', prompt: 'How do I join NSU ACM Student Chapter?' }
 ];
 ---
 <div id="askAiRoot" class="askai-root" data-api-url={chatApiUrl}>
@@ -36,6 +39,8 @@ const starterPrompts = [
     </span>
   </button>
 
+  <div id="askAiBackdrop" class="askai-backdrop" aria-hidden="true" hidden></div>
+
   <section
     id="askAiPanel"
     class="askai-panel"
@@ -44,7 +49,10 @@ const starterPrompts = [
     aria-labelledby="askAiTitle"
     hidden
   >
-    <header class="askai-header">
+    <div id="askAiGrabber" class="askai-grabber" aria-hidden="true">
+      <span></span>
+    </div>
+    <header id="askAiHeader" class="askai-header">
       <div class="askai-header-left">
         <span class="askai-avatar" aria-hidden="true">
           <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
@@ -77,9 +85,16 @@ const starterPrompts = [
       <div class="askai-welcome">
         <p class="askai-welcome-text">Hi, I&apos;m TIPOLI. Ask about NSU BS-EEE courses, policies, labs, or notices.</p>
       </div>
-      <div id="askAiStarters" class="askai-starters" aria-label="Quick questions">
-        {starterPrompts.map((q) => (
-          <button type="button" class="askai-starter" data-askai-starter={q}>{q}</button>
+      <div id="askAiStarters" class="askai-starters" role="group" aria-label="Quick categories">
+        {starterCategories.map((c) => (
+          <button
+            type="button"
+            class="askai-starter"
+            data-askai-starter={c.prompt}
+            data-askai-label={c.label}
+          >
+            {c.label}
+          </button>
         ))}
       </div>
     </div>
@@ -107,7 +122,7 @@ const starterPrompts = [
         </button>
       </form>
       <div class="askai-foot">
-        <span>Don&apos;t share IDs or personal info &middot; Verify deadlines on RDS</span>
+        <span>AI may be wrong &middot; Don&apos;t share IDs &middot; Verify on RDS</span>
         <span id="askAiCharCount" class="askai-count" hidden>0/500</span>
       </div>
     </div>

@@ -11,7 +11,8 @@
 3. **Preserve locked architecture:**
    - Framework: Astro 7 static MPA (`astro@^7.5.3`) + TypeScript islands (zero ads, zero tracking cookies).
    - Hosting: Cloudflare Workers Static Assets (`wrangler.jsonc`, serving `./dist`, `not_found_handling: "404-page"`, no Worker script on the main site).
-   - Ask AI Chatbot (free tier only): Separate Cloudflare Worker `nsueee-chat` (`workers/chat-bot/`, Gemini Flash-Lite via free Google AI Studio key stored ONLY as the `GEMINI_API_KEY` Worker secret; model name kept as `GEMINI_MODEL` variable; per-question section router + spam limits + `Asia/Dhaka` date). Raw research (`knowledge-raw/`) and compiled TXT files (`workers/chat-bot/knowledge/`) are gitignored and bundled only inside the Worker (never in `public/` or `dist/`). Widget UI lives in `src/components/AskAiWidget.astro` + `src/scripts/ask-ai.ts` + `src/styles/ask-ai.css`, hidden on `/admin/*`, plain-text DOM rendering only.
+   - Ask AI Chatbot (free tier only): Separate Cloudflare Worker `nsueee-chat` (`workers/chat-bot/`, Gemini Flash-Lite via free Google AI Studio key stored ONLY as the `GEMINI_API_KEY` Worker secret; model name kept as `GEMINI_MODEL` variable, backup free model `GEMINI_BACKUP_MODEL`; per-question section router + spam limits + `Asia/Dhaka` date). Raw research (`knowledge-raw/`) and compiled TXT files (`workers/chat-bot/knowledge/`) are gitignored and bundled only inside the Worker (never in `public/` or `dist/`). Widget UI lives in `src/components/AskAiWidget.astro` + `src/scripts/ask-ai.ts` + `src/styles/ask-ai.css`, hidden on `/admin/*`, plain-text DOM rendering only.
+   - Reported questions (Phase 5 approved): Optional Cloudflare Workers KV Free binding (`REPORT_KV`, no credit card) saves a question ONLY when a student explicitly clicks "Report", strips emails/phones/student IDs/credentials first, auto-deletes after 30 days (`expirationTtl: 2592000`), and is readable only by the owner via `REPORT_ADMIN_TOKEN` secret. No live KV namespace is created until deploy approval.
    - Repo: Public GitHub repo `https://github.com/nsueee/nsueee` on GitHub Free (required for free branch protection rulesets and unlimited standard Actions minutes).
    - Admin CMS: Sveltia CMS (`/admin`, `publish_mode: editorial_workflow`) + `sveltia-cms-auth` Cloudflare Worker using GitHub OAuth. No Zero Trust Access.
    - Chapter isolation: PR-based workflow guarded by `.github/workflows/path-guard.yml` + `.github/chapter-editors.json`. Auto-merge (`0` required human approvals) is allowed ONLY when every changed file sits strictly inside chapter event folders (`src/content/events/<slug>/` or `public/media/events/<slug>/`). Keep GitHub App `Workflows` permission set to `No access`.
@@ -37,6 +38,10 @@
    - `src/content/events/`: 2 archived Fall 2026 events (`ieee-sb`, `acm`) with EXIF-stripped WebP posters.
    - `src/content/notices/`: 4 notices (Fall 2026 Final Exam Schedule `NSU/C of E/24 (AC/CS/ES) V-2/2039`, Fall 2026 Grade Submission, Spring 2027 Phase-2 & Phase-3 Advising).
    - `src/data/site-config.json`: Linked to `nsueee/nsueee`, 8 evergreen NSU links, Google Form wired to `reportOutdatedUrl`, 5 chapter logos/Facebook pages.
+   - Maintainer-verified chatbot updates (30 December 2026):
+     - Per-credit tuition: Up to batch `253` = `6,500 BDT/credit` (`253` is the last batch at `6,500 BDT`); after batch `253` (ID `#261+`) = `8,000 BDT/credit`.
+     - Current ECE Department Chair: `Dr. Sifat Momen [SfM1]` (`SFM1`); previously `MTN`.
+     - Approved TIPOLI presets: `22` `active` (`adv-spring27-phase2`, `adv-spring27-phase3`, plus the Top 20 common questions approved by maintainer); remaining `140` stay `pending_approval`.
 
 ## Pending Items (Ask Me Before Filling)
 - Confirm whether the existing Google Form URL is for "Report outdated info" or "Submit notes/resources" (and whether I have a second form URL).

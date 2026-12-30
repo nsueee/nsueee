@@ -521,7 +521,7 @@ Generated: 2026-12-30
 - **Retake eligibility & attempts:** Central NSU (19 Jul 2026) = **B or lower, up to 3 times** (4th needs VC approval) vs ECE webpage = **any grade, maximum 1 time**.
 - **External credit transfer max credits:** Central NSU (19 Jul 2026) = **50% of prior earned credits** vs ECE webpage = **60 credits**.
 - **External credit transfer min grade:** Central NSU = **C or above** vs ECE webpage = **tiered (B / A- / B / C)**.
-- **Pre-261 batch per-credit tuition:** \`8,000 BDT/cr\` applies to ID #261+ (Spring 2026+); Summer 2023 notice cited \`6,500 BDT/cr\`; no active pre-261 table published.
+- **Pre-261 batch per-credit tuition (RESOLVED by maintainer, 30 Dec 2026):** Up to batch 253 = \`6,500 BDT/cr\` (253 is the last batch paying 6,500 BDT); after batch 253 (ID #261+) = \`8,000 BDT/cr\`.
 - **Late payment fee:** Current 2027 amount not published (2025–2026 schedules used 2,000 BDT, then 2,000 + 100 BDT/day).
 - **Graduation application fee & clearance slips:** 2018 notice cited 5,000 BDT + physical slips; 24 Dec 2026 28th Convocation notice omits fee/slips.
 - **\`EEE 154\` vs \`CEE 110\`:** Curriculum cross-lists \`CEE 110 (EEE 154)\` as 1 cr, but 2025 offered lists have \`EEE 154\` (1 cr) and \`CEE 110\` (3 cr) separately.
@@ -542,6 +542,14 @@ function applySitePriorityOverrides(fileName, content, siteConfig) {
     out = out.replace(
       /^APPROXIMATE_4_YEAR_PROGRAM_COST_BDT:.*$/m,
       'APPROXIMATE_4_YEAR_PROGRAM_COST_BDT: 1,166,000 BDT (1,040,000 BDT tuition + 126,000 BDT fixed semester fees ALREADY INCLUDED — do NOT add 10,500 BDT/semester on top of 1,166,000; excludes admission-time fees, course retakes, and extra/non-credit courses; NSU reserves the right to revise fees)'
+    );
+    out = out.replace(
+      /^PRE_261_BATCH_PER_CREDIT_RATE:.*$/m,
+      'PRE_261_BATCH_PER_CREDIT_RATE: VERIFIED BY MAINTAINER (30 December 2026) — Up to batch 253, per-credit tuition is 6,500 BDT (batch 253 is the last batch paying 6,500 BDT per credit). After batch 253 (Student ID # 261 and onwards, effective Spring 2026), tuition is 8,000 BDT per credit. Fixed semester fees for pre-261 batches are not separately confirmed here; check RDS or the Accounts Office for your final bill.'
+    );
+    out = out.replace(
+      /^RETAKE_FEES:.*$/m,
+      'RETAKE_FEES: There is no separate or discounted retake fee. Students retaking a course must register again and pay full standard per-credit tuition (6,500 BDT/credit up to batch 253, where 253 is the last batch at 6,500 BDT; 8,000 BDT/credit after batch 253 / Student ID # 261+ effective Spring 2026) plus applicable semester fees.'
     );
     out = out.replace(
       /^RETAKE_ELIGIBILITY_AND_ATTEMPT_LIMIT:.*$/m,
@@ -599,11 +607,11 @@ function applySitePriorityOverrides(fileName, content, siteConfig) {
   if (fileName === '06-calendar-2027.txt') {
     out = out.replace(
       /^SPRING_2027_ADVISING_AND_REGISTRATION_DATES:.*$/m,
-      'SPRING_2027_ADVISING_AND_REGISTRATION_DATES: SITE NOTICE (nsueee.com/notices, authoritative) — Spring 2027 Phase-2 Advising runs online 5 to 7 January 2027 for all enrolled NSU students (add, drop, or change courses based on Fall 2026 results). Phase-3 Advising runs 20 to 26 January 2027 through your Department Chair. Phase-1 dates are not posted; check NSU Announcements / RDS for updates.'
+      'SPRING_2027_ADVISING_AND_REGISTRATION_DATES: Phase-2 Advising (VERIFIED on RDS, 30 December 2026 — applies to these dates only) runs 5 to 7 January 2027. Check RDS for your personal advising slot and eligibility. Phase-3 Advising (VERIFIED by maintainer, 30 December 2026 — covers Phase-3 only, not class start or orientation) runs 20 to 26 January 2027 through your Department Chair. Phase-1 dates are not posted; check RDS / NSU Announcements for updates.'
     );
     out = out.replace(
       /^ONLINE_ADVISING_PHASE_STRUCTURE:.*$/m,
-      'ONLINE_ADVISING_PHASE_STRUCTURE: NSU online advising runs in 3 phases: Phase 1 (pre-advised courses only; requires Pre-Advising and prior-semester Faculty Evaluation), Phase 2 (all offered courses; same eligibility — site notice gives 5–7 January 2027 for Spring 2027), and Phase 3 (through Department Chair — site notice gives 20–26 January 2027 for Spring 2027).'
+      'ONLINE_ADVISING_PHASE_STRUCTURE: NSU online advising runs in 3 phases: Phase 1 (pre-advised courses only; requires Pre-Advising and prior-semester Faculty Evaluation), Phase 2 (all offered courses; same eligibility — Spring 2027 is 5–7 January 2027, verified on RDS 30 December 2026), and Phase 3 (through Department Chair — Spring 2027 is 20–26 January 2027, verified by maintainer 30 December 2026; covers Phase-3 only, not class start or orientation).'
     );
     out = out.replace(
       /^DROP_AND_WITHDRAW_POLICY_WINDOWS:.*$/m,
@@ -633,6 +641,13 @@ function applySitePriorityOverrides(fileName, content, siteConfig) {
         `$1OFFICIAL_FACEBOOK_URL: ${acmFb} (from NSUEEE site-config.json) — LinkedIn, Instagram, YouTube, and GitHub exact URLs: STATUS: NOT FOUND`
       );
     }
+  }
+
+  if (fileName === '09-contacts.txt') {
+    out = out.replace(
+      /^=== ECE DEPARTMENT OFFICE ===$/m,
+      '=== ECE DEPARTMENT OFFICE ===\nDEPARTMENT_CHAIR: Dr. Sifat Momen [SfM1] (SFM1) — current ECE Department Chair (previously MTN; updated by maintainer, 30 December 2026).'
+    );
   }
 
   return out;

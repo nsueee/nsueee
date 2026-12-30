@@ -1,0 +1,492 @@
+[
+  {
+    "id": "proc-fao-apply",
+    "type": "procedure",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "HELD PENDING PROOF — Continuing student aid: register first, >=9 credits, >=2.75 CGPA, buy form at Prime Bank Bashundhara (1,000 BDT), submit to FAO.",
+    "variants": [
+      "How do I apply for financial aid as a continuing NSU student?",
+      "Where do I buy the NSU financial aid form and how much is it?",
+      "Minimum credits and CGPA to apply for financial aid",
+      "How to apply for tuition waiver at NSU",
+      "Financial aid application process",
+      "Financial aid apply korar jonno minimum koy credit ar koto CGPA lagbe?",
+      "Financial aid form kotha theke kinte hoy ar dam koto?",
+      "Continuing student hishebe waiver apply korbo kivabe?",
+      "Prime bank e financial aid form koto taka?",
+      "FAO form kothay submit korte hoy?"
+    ],
+    "keywords": [
+      "financial aid apply",
+      "form",
+      "prime bank",
+      "1,000",
+      "1000",
+      "9 credits",
+      "2.75"
+    ],
+    "synonyms": [
+      "apply waiver",
+      "bashundhara branch",
+      "fao form",
+      "continuing student waiver"
+    ],
+    "blockerWords": [
+      "100% merit",
+      "3.25",
+      "renewal",
+      "500",
+      "woff",
+      "sibling",
+      "alumni"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What CGPA do I need to keep a 100% merit waiver?",
+      "How do I contact the Financial Aid Office?"
+    ],
+    "payload": {
+      "type": "procedure",
+      "introEn": "How continuing undergraduate students apply for NSU financial aid:",
+      "introBn": "Continuing undergraduate student der NSU financial aid apply korar niyom:",
+      "stepsEn": [
+        "Register for the semester first, with at least 9 completed credits (excluding non-credit courses) and minimum CGPA 2.75.",
+        "Buy the application form at Prime Bank Ltd., Bashundhara Branch, Dhaka for 1,000 BDT (verified in Spring & Summer 2026 calls).",
+        "Submit the completed form to the Financial Aid Office (Admin Building, Level 3, 10:00 AM - 4:00 PM on working days).",
+        "Watch the semester FAO notice for interview timing (varies by semester)."
+      ],
+      "stepsBn": [
+        "Prothome semester e register korun; non-credit bad diye minimum 9 credit ar minimum CGPA 2.75 thakte hobe.",
+        "Prime Bank Ltd., Bashundhara Branch, Dhaka theke 1,000 BDT diye application form kinun (Spring o Summer 2026 notice onujayi).",
+        "Form puron kore Financial Aid Office (Admin Building, Level 3, 10:00 AM - 4:00 PM) e joma din.",
+        "Interview schedule er jonno oi semester er FAO notice check korun (semester bhede alada hoy)."
+      ],
+      "source": {
+        "label": "NSU Financial Aid Office & Spring/Summer 2026 FAO Notices",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "proc-internal-transfer-ece",
+    "type": "fact",
+    "topic": "admission_transfer",
+    "status": "pending_approval",
+    "shortSummary": "Switching within ECE (CSE/ETE -> BS-EEE): submit 'Change of Major within ECE department' form anytime; ECE page states no minimum, so confirm with ECE if central 27 cr/3.00 CGPA applies.",
+    "variants": [
+      "How do I switch from CSE or ETE to BS-EEE?",
+      "Is 27 credits mandatory to change major from CSE to EEE?",
+      "Change of major within ECE department",
+      "Internal transfer from ETE to EEE at NSU",
+      "Minimum CGPA to move from CSE to EEE",
+      "CSE ba ETE theke EEE te department change korle ki 27 credit lage?",
+      "ECE dept er vitor major change korbo kivabe?",
+      "CSE theke EEE te aste koto CGPA lage?",
+      "ETE theke BS-EEE te shift korte ki kortey hoy?",
+      "Within ECE major change form kothay pabo?"
+    ],
+    "keywords": [
+      "within ece",
+      "cse to eee",
+      "ete to eee",
+      "cse ba ete",
+      "ete theke",
+      "change of major within"
+    ],
+    "synonyms": [
+      "switch from cse",
+      "switch from ete",
+      "ece internal transfer"
+    ],
+    "blockerWords": [
+      "other department",
+      "onno department",
+      "bba",
+      "external",
+      "credit transfer",
+      "private university"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/admission/transfer-students/internal-transfer/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I switch to BS-EEE from a non-ECE department?",
+      "What are the ECE Advising room and hours?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Current ECE students (CSE or ETE) may switch to BS-EEE at any time by submitting the \"Change of Major within ECE department\" form to the ECE Program Office. The ECE Internal Transfer page does not state a minimum credit or CGPA requirement — please confirm with ECE Advising (ece@northsouth.edu) whether the central NSU 27-credit / 3.00 CGPA rule applies.",
+      "statementBn": "Current ECE student (CSE ba ETE) ra je kono somoy ECE Program Office e \"Change of Major within ECE department\" form joma diye BS-EEE te switch korte paren. ECE Internal Transfer page e kono minimum credit ba CGPA lekha nei — central NSU er 27-credit / 3.00 CGPA niyom ekhane projojjo kina ta ECE Advising (ece@northsouth.edu) theke confirm kore nin.",
+      "caveatEn": "Additional major credits may extend degree duration. Note: the Internal Transfer page cites room SAC 938 while other ECE pages cite SAC 940/942/943 (all SAC 9th Floor).",
+      "caveatBn": "Extra major credit lagle degree time barte pare. Internal Transfer page e SAC 938, ar onno ECE page e SAC 940/942/943 lekha ache (shob SAC 9th Floor e).",
+      "source": {
+        "label": "ECE Internal Transfer Webpage",
+        "url": "https://ece.northsouth.edu/undergraduate/admission/transfer-students/internal-transfer/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "proc-internal-transfer-other-dept",
+    "type": "procedure",
+    "topic": "admission_transfer",
+    "status": "pending_approval",
+    "shortSummary": "Changing major from a non-ECE NSU dept into BS-EEE: >=27 credits AND >=3.00 CGPA, Head request, dept recommendation, ARC, Registrar.",
+    "variants": [
+      "How do I change major to BS-EEE from another NSU department?",
+      "Minimum credits and CGPA to transfer from BBA or another dept to EEE",
+      "Internal transfer into ECE from a non-ECE major",
+      "Change department inside NSU to EEE",
+      "What approvals are needed for NSU major change?",
+      "Ami NSU te onno department e achi, BS-EEE te major change korte koy credit ar koto CGPA lagbe?",
+      "Onno dept theke EEE te transfer korar niyom ki?",
+      "BBA ba Economics theke EEE te change korte ki lage?",
+      "27 credit ar 3.00 CGPA ki major change e mandatory?",
+      "Department change er procedure ki NSU te?"
+    ],
+    "keywords": [
+      "other department",
+      "onno department",
+      "non-ece",
+      "major change",
+      "27 credits",
+      "3.00"
+    ],
+    "synonyms": [
+      "dept change",
+      "department change",
+      "internal transfer"
+    ],
+    "blockerWords": [
+      "cse ba ete",
+      "cse to eee",
+      "ete to eee",
+      "external",
+      "credit transfer",
+      "private university"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "Can I exclude old non-required courses after changing major?",
+      "How do I switch from CSE or ETE to BS-EEE?"
+    ],
+    "payload": {
+      "type": "procedure",
+      "introEn": "Steps to change major to BS-EEE from another (non-ECE) NSU department (requires at least 27 credits AND CGPA 3.00):",
+      "introBn": "Onno (non-ECE) NSU department theke BS-EEE te major change korar niyom (minimum 27 credit ar CGPA 3.00 lagbe):",
+      "stepsEn": [
+        "Confirm you have completed at least 27 credits in your current NSU program with CGPA 3.00 at application time.",
+        "Submit a written request to the target department Head.",
+        "Obtain departmental recommendation and Academic Review Committee (ARC) endorsement.",
+        "Complete record update through the Office of the Registrar."
+      ],
+      "stepsBn": [
+        "Confirm korun apnar current NSU program e minimum 27 credit complete ebong apply korar somoy CGPA 3.00 ache.",
+        "Target department Head er kache likhito request joma din.",
+        "Departmental recommendation ebong Academic Review Committee (ARC) endorsement nin.",
+        "Office of the Registrar theke record update complete korun."
+      ],
+      "source": {
+        "label": "Central NSU Academic Information and Policies (19 July 2026)",
+        "url": "https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "proc-external-transfer-steps",
+    "type": "procedure",
+    "topic": "admission_transfer",
+    "status": "pending_approval",
+    "shortSummary": "External credit transfer process: >=2.00 prior GPA for admission, submit form + transcripts + syllabi to ECE office by end of week 3; not in NSU CGPA.",
+    "variants": [
+      "How do I apply for external credit transfer at NSU ECE?",
+      "What documents are needed for credit transfer?",
+      "When is the credit transfer application deadline?",
+      "Do transferred credits count in NSU CGPA?",
+      "Who evaluates credit transfer requests?",
+      "Credit transfer apply korar process ar documents ki ki?",
+      "Credit transfer deadline kobe?",
+      "Transfer kora course ki NSU CGPA te count hoy?",
+      "Equivalence committee kokhon evaluate kore?",
+      "Transfer form kothay joma dite hoy?"
+    ],
+    "keywords": [
+      "transfer deadline",
+      "transfer documents",
+      "equivalence committee",
+      "syllabi",
+      "3rd week"
+    ],
+    "synonyms": [
+      "apply credit transfer",
+      "transfer form",
+      "transfer process"
+    ],
+    "blockerWords": [
+      "internal transfer",
+      "major change",
+      "max credits",
+      "maximum credit",
+      "50%",
+      "60 credit"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/admission/transfer-students/external-transfer/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What are the conflicting caps and grades for external credit transfer?",
+      "How do I contact the ECE Department Office?"
+    ],
+    "payload": {
+      "type": "procedure",
+      "introEn": "External credit transfer application process for admitted ECE students (admission needs >=2.00 prior university GPA):",
+      "introBn": "Admitted ECE student der external credit transfer apply korar niyom (admission e ager university GPA >=2.00 lagbe):",
+      "stepsEn": [
+        "Complete the Application for Credit Transfer form.",
+        "Attach official transcripts from all previously attended universities/colleges.",
+        "Attach complete course syllabi for every course requested for transfer.",
+        "Submit to the ECE Program Office by the last working day of the 3rd week of the semester (evaluated once per semester by the ECE Equivalence Committee; oral/written exam may be required)."
+      ],
+      "stepsBn": [
+        "Application for Credit Transfer form puron korun.",
+        "Ager shob university/college er official transcript attach korun.",
+        "Transfer korte chawa protiti course er full syllabus attach korun.",
+        "Semester er 3rd week er last working day er moddhe ECE Program Office e joma din (semester e ekbar ECE Equivalence Committee evaluate kore; oral/written exam lagte pare)."
+      ],
+      "caveatEn": "Transferred credits and grades are NOT included in NSU CGPA. Note: cap/min-grade rules differ between central NSU and ECE pages — confirm before applying.",
+      "caveatBn": "Transfer kora credit o grade NSU CGPA te count hoy na. Cap ar minimum grade niye central NSU ar ECE page e conflict ache — apply korar age confirm kore nin.",
+      "source": {
+        "label": "ECE External Transfer Webpage",
+        "url": "https://ece.northsouth.edu/undergraduate/admission/transfer-students/external-transfer/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "proc-degree-analysis-110",
+    "type": "procedure",
+    "topic": "graduation",
+    "status": "pending_approval",
+    "shortSummary": "At 110+ completed credits: advising is mandatory; fill Degree Analysis Template-BSEEE (130 Credits) and verify with ECE Program Officer.",
+    "variants": [
+      "What should I do after completing 110 credits in BS-EEE?",
+      "Is advising mandatory at 110 credits?",
+      "Where do I get the Degree Analysis Template for BS-EEE?",
+      "Who verifies the BS-EEE degree analysis form?",
+      "Pre-graduation degree analysis process at ECE",
+      "110 credit hoye gele ki degree analysis form fill up korte hoy?",
+      "Degree analysis form kothay pabo?",
+      "110 credit er por advising ki mandatory?",
+      "ECE Program Officer ke degree analysis dekhate hoy?",
+      "BS-EEE degree check form ki?"
+    ],
+    "keywords": [
+      "degree analysis",
+      "110 credits",
+      "110+",
+      "program officer",
+      "exit survey"
+    ],
+    "synonyms": [
+      "degree audit",
+      "pre-graduation",
+      "degree check"
+    ],
+    "blockerWords": [
+      "498r",
+      "internship",
+      "convocation",
+      "28th",
+      "caution money"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/advising/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "When is the 28th Convocation degree application deadline?",
+      "What minimum CGPA is needed to graduate?"
+    ],
+    "payload": {
+      "type": "procedure",
+      "introEn": "Once you reach 110+ completed credits, advising is mandatory. Follow these steps:",
+      "introBn": "110+ completed credit hoye gele advising mandatory. Ei step gulo follow korun:",
+      "stepsEn": [
+        "Download \"Degree Analysis Template-BSEEE (130 Credits)\" from https://ece.northsouth.edu/resources/forms_templates/.",
+        "Fill it out with your completed and remaining courses.",
+        "Have it verified by the ECE Program Officer before meeting your Faculty Advisor.",
+        "When graduating, check the \"Form for ECE Senior Student Exit Survey\" on the same page."
+      ],
+      "stepsBn": [
+        "https://ece.northsouth.edu/resources/forms_templates/ theke \"Degree Analysis Template-BSEEE (130 Credits)\" download korun.",
+        "Apnar completed ar baki course diye form puron korun.",
+        "Faculty Advisor er sathe dekha korar age ECE Program Officer ke diye verify koran.",
+        "Graduation er somoy eki page e \"Form for ECE Senior Student Exit Survey\" check korun."
+      ],
+      "source": {
+        "label": "ECE Advising Page",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/advising/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "proc-convocation-28-fall26",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "28th Convocation RDS degree application deadline (completed in or before Fall 2026): 31 March 2027 (dept SIMS deadline 7 April 2027).",
+    "variants": [
+      "When is the 28th Convocation degree application deadline?",
+      "Deadline to apply for graduation on RDS for Fall 2026 graduates",
+      "28th Convocation RDS application last date",
+      "When must departments forward Fall 2026 degree applications?",
+      "Degree application deadline for 28th Convocation",
+      "28th Convocation er jonno RDS e degree application er last date kobe?",
+      "Fall 2026 graduate der convocation application deadline kobe?",
+      "Degree apply korar last date kobe?",
+      "28th convocation deadline 31 March 2027?",
+      "SIMS deadline kobe 28th Convocation er?"
+    ],
+    "keywords": [
+      "28th convocation",
+      "convocation",
+      "degree application",
+      "31 march 2027",
+      "7 april 2027"
+    ],
+    "synonyms": [
+      "graduation deadline",
+      "convocation deadline",
+      "degree apply"
+    ],
+    "blockerWords": [
+      "summer 2026",
+      "7 january",
+      "caution money",
+      "transcript",
+      "provisional",
+      "fee"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/nsu-announcements/28th-convocation-date-of-degree-application-by-candidates-who-completed-their-degree-in-or-before-fall-2026.html",
+    "lastVerified": "2026-12-24",
+    "expiry": "2027-04-08",
+    "followUps": [
+      "What if my student ID has 6 as the 3rd digit from the right?",
+      "How do I contact the Office of the Registrar?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-03-31",
+        "endDate": "2027-03-31",
+        "label": "31 March 2027",
+        "confirmed": true,
+        "eventEn": "28th Convocation student RDS degree application deadline (completed in or before Fall 2026)",
+        "eventBn": "28th Convocation student RDS degree application deadline (completed in or before Fall 2026)"
+      },
+      "statementEn": "Departments verify via SIMS and forward to the Controller of Examinations by 7 April 2027. Note: the 24 Dec 2026 notice does not list a graduation fee amount — confirm any fee inside RDS or with C of E.",
+      "statementBn": "Department SIMS diye verify kore 7 April 2027 er moddhe Controller of Examinations e pathabe. 24 Dec 2026 er notice e graduation fee amount lekha nei — RDS ba C of E te confirm korun.",
+      "source": {
+        "label": "NSU 28th Convocation Notice (24 December 2026)",
+        "url": "https://www.northsouth.edu/nsu-announcements/28th-convocation-date-of-degree-application-by-candidates-who-completed-their-degree-in-or-before-fall-2026.html",
+        "lastVerified": "2026-12-24"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "proc-id-digit-6",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "pending_approval",
+    "shortSummary": "HELD PENDING PROOF — Students whose ID has '6' as the 3rd digit from the right (*** **** 6) must contact the Registrar's Office to update pending documents.",
+    "variants": [
+      "What if my student ID has 6 as the 3rd digit from the right?",
+      "ID 3rd last digit 6 degree application rule",
+      "Pending documents for NSU ID ending with 6xx",
+      "Why does convocation notice mention digit 6?",
+      "Who do I contact if my ID has 6 as the 3rd last digit?",
+      "ID er 3rd last digit 6 thakle ki korte hoy?",
+      "Degree apply korar somoy ID te 6 thakle ki korbo?",
+      "Pending document update er jonno kon office e jabo ID 6 hole?",
+      "Convocation notice e *** **** 6 mane ki?",
+      "3rd digit from right 6 hole kon office?"
+    ],
+    "keywords": [
+      "3rd digit",
+      "3rd last digit",
+      "digit 6",
+      "pending documents",
+      "6 thakle"
+    ],
+    "synonyms": [
+      "*** **** 6",
+      "id digit 6",
+      "sixth digit"
+    ],
+    "blockerWords": [
+      "waiver",
+      "mat 116",
+      "eng 102",
+      "caution money"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/nsu-announcements/28th-convocation-date-of-degree-application-by-candidates-who-completed-their-degree-in-or-before-fall-2026.html",
+    "lastVerified": "2026-12-24",
+    "expiry": "2027-04-08",
+    "followUps": [
+      "When is the 28th Convocation degree application deadline?",
+      "How do I contact the Office of the Registrar?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Students whose ID has \"6\" as the 3rd digit from the right (*** **** 6) must contact the Office of the Registrar to update pending documents.",
+      "statementBn": "Jader student ID er dan dik theke 3rd digit \"6\" (*** **** 6), pending document update korar jonno tader Office of the Registrar e jogajog korte hobe.",
+      "source": {
+        "label": "NSU 28th Convocation Notice (24 December 2026)",
+        "url": "https://www.northsouth.edu/nsu-announcements/28th-convocation-date-of-degree-application-by-candidates-who-completed-their-degree-in-or-before-fall-2026.html",
+        "lastVerified": "2026-12-24"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  }
+]

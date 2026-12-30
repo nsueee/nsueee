@@ -1,0 +1,804 @@
+[
+  {
+    "id": "waiver-renewal-general-50-75",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "UG 50% / 75% waivers require CGPA >= 3.00; general tuition waivers discontinue automatically below 3.00 (general eligibility to apply is CGPA >= 2.75).",
+    "variants": [
+      "What CGPA do I need to keep a 50% or 75% tuition waiver at NSU?",
+      "What happens if my CGPA drops below 3.00 with a general tuition waiver?",
+      "Minimum CGPA to maintain a 50% scholarship at NSU",
+      "Will my 75% waiver stop if my CGPA falls under 3.00?",
+      "CGPA renewal requirement for general undergraduate waivers",
+      "50% ba 75% tuition waiver rakhte minimum koto CGPA lagbe?",
+      "General waiver e CGPA 3.00 er niche gele ki hoy?",
+      "75% waiver dhore rakhar jonno koto CGPA proyojon?",
+      "Amar CGPA 2.90 hole ki 50% waiver thakbe?",
+      "Tuition waiver bondho hoye jay koto CGPA er niche?"
+    ],
+    "keywords": [
+      "50% waiver",
+      "75% waiver",
+      "general waiver",
+      "3.00",
+      "discontinued",
+      "2.75"
+    ],
+    "synonyms": [
+      "maintain 50%",
+      "maintain 75%",
+      "keep general waiver",
+      "waiver cut"
+    ],
+    "blockerWords": [
+      "100%",
+      "100% merit",
+      "3.25",
+      "woff",
+      "freedom fighter",
+      "sibling",
+      "alumni",
+      "ms-eee",
+      "prime bank",
+      "500",
+      "24 credit",
+      "12 semester",
+      "time bar",
+      "eng 102"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How many credits per year must waiver recipients register for?",
+      "What is the semester waiver renewal fee?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Undergraduate 50% and 75% waiver recipients must maintain a minimum CGPA of 3.00. For general tuition waiver recipients, the waiver is discontinued automatically if CGPA drops below 3.00.",
+      "statementBn": "Undergraduate 50% ebong 75% waiver dhore rakhte minimum CGPA 3.00 lagbe. General tuition waiver er khetre CGPA 3.00 er niche neme gele waiver automatic bondho hoye jay.",
+      "caveatEn": "General eligibility to apply for continuing-student financial aid is CGPA >= 2.75 (separate from the 3.00 renewal floor). WoFF quota has different rules (>= 2.75 UG).",
+      "caveatBn": "Continuing student der financial aid e apply korar general eligibility holo CGPA >= 2.75 (eta 3.00 renewal requirement theke alada). WoFF quota er niyom bhinno (>= 2.75 UG).",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "waiver-renewal-annual-credits",
+    "type": "list",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "General waiver credit load: UG >= 24 credits across 3 consecutive semesters; graduate >= 18 credits across 3 consecutive semesters (WoFF differs: 27 cr / 2 sem).",
+    "variants": [
+      "How many credits per year must a general NSU waiver holder take?",
+      "What is the annual credit requirement for undergraduate tuition waivers?",
+      "How many credits must graduate students take to keep an NSU waiver?",
+      "Minimum credit load across 3 consecutive semesters for financial aid",
+      "Do waiver holders have to finish 24 credits per year?",
+      "General tuition waiver rakhte bochore koy credit nite hoy?",
+      "3 consecutive semester e minimum koy credit register korte hoy?",
+      "Graduate waiver er jonno yearly koy credit lagbe?",
+      "24 credit na nile ki undergraduate waiver thakbe?",
+      "Financial aid dhore rakhte credit load requirement koto?"
+    ],
+    "keywords": [
+      "24 credits",
+      "18 credits",
+      "3 consecutive semesters",
+      "annual load",
+      "credit requirement"
+    ],
+    "synonyms": [
+      "yearly credits",
+      "minimum credit load",
+      "credits per year",
+      "bochore koy credit"
+    ],
+    "blockerWords": [
+      "100% merit",
+      "3.25",
+      "500",
+      "time bar",
+      "12 semester",
+      "4 year",
+      "eng 102",
+      "sibling",
+      "alumni",
+      "prime bank",
+      "9 credits",
+      "apply"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What are the WoFF quota waiver rules?",
+      "What is the maximum duration of a BS-EEE tuition waiver?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "Annual credit registration requirements for general NSU tuition waiver renewal:",
+      "introBn": "General NSU tuition waiver renew korar jonno annual credit registration requirement:",
+      "itemsEn": [
+        "Undergraduate (general waivers): register for at least 24 credits per year across 3 consecutive semesters.",
+        "Graduate programs (general waivers): register for at least 18 credits per year across 3 consecutive semesters.",
+        "Exception — Wards of Freedom Fighters (WoFF) quota: at least 27 credits per year across 2 consecutive semesters."
+      ],
+      "itemsBn": [
+        "Undergraduate (general waiver): 3 consecutive semester e bochore minimum 24 credit register korte hobe.",
+        "Graduate program (general waiver): 3 consecutive semester e bochore minimum 18 credit register korte hobe.",
+        "Exception — Wards of Freedom Fighters (WoFF) quota: 2 consecutive semester e bochore minimum 27 credit."
+      ],
+      "caveatEn": "Note: the 9-credit rule applies when first applying as a continuing student, whereas the 24-credit annual load applies to keeping an active undergraduate waiver.",
+      "caveatBn": "Continuing student hishebe prothombar apply korar somoy 9 credit rule projojjo, ar active undergraduate waiver dhore rakhte 24 credit annual load lagbe.",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "waiver-renewal-fee-500",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "NSU charges a 500 BDT waiver renewal fee every semester to renew the tuition waiver facility.",
+    "variants": [
+      "How much is the NSU tuition waiver renewal fee each semester?",
+      "Do I have to pay 500 BDT every semester to renew my waiver?",
+      "Is there a semester fee to keep an existing NSU scholarship?",
+      "Waiver renewal charge at North South University",
+      "How much does it cost to renew financial aid per semester?",
+      "Waiver renew korte proti semester e koto taka dite hoy?",
+      "Scholarship dhore rakhte ki prottek semester e 500 taka fee lage?",
+      "Semester e waiver renewal fee koto?",
+      "Amar waiver already ache, renew korte koto taka lagbe?",
+      "Financial aid renewal charge koto NSU te?"
+    ],
+    "keywords": [
+      "500",
+      "500 bdt",
+      "renewal fee",
+      "renew waiver",
+      "every semester"
+    ],
+    "synonyms": [
+      "waiver renewal charge",
+      "tk 500",
+      "scholarship renewal fee"
+    ],
+    "blockerWords": [
+      "prime bank",
+      "1,000",
+      "1000",
+      "application form",
+      "24 credit",
+      "18 credit",
+      "12 semester",
+      "time bar",
+      "eng 102",
+      "admission fee",
+      "retake",
+      "3.25",
+      "3.00"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "Where do I buy the financial aid application form and how much is it?",
+      "What CGPA do I need to keep a 50% or 75% tuition waiver?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Tuition waiver recipients must pay a 500 BDT renewal fee every semester to renew the waiver facility.",
+      "statementBn": "Waiver facility renew korar jonno tuition waiver prapto student der proti semester e 500 BDT renewal fee dite hoy.",
+      "caveatEn": "This 500 BDT renewal fee is separate from the 1,000 BDT financial aid application form fee (paid at Prime Bank Bashundhara Branch when applying).",
+      "caveatBn": "Ei 500 BDT renewal fee alada — apply korar somoy Prime Bank Bashundhara Branch e deya 1,000 BDT application form fee er sathe eta eksathe noy.",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "waiver-time-bar-12sem",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "Tuition waivers for standard undergraduate programs including BS-EEE last a maximum of 4 years (12 semesters) and stop once degree credits are fulfilled.",
+    "variants": [
+      "How many semesters can I keep a tuition waiver in BS-EEE?",
+      "What is the maximum duration for an NSU undergraduate waiver?",
+      "Does an NSU scholarship last beyond 4 years or 12 semesters?",
+      "When does the financial aid time limit expire for BS-EEE?",
+      "Waiver time bar for 4-year undergraduate programs at NSU",
+      "BS-EEE te tuition waiver maximum koy semester porjonto pawa jay?",
+      "4 bochor ba 12 semester par hole ki waiver ar thake?",
+      "NSU scholarship er time limit koto bochor?",
+      "Degree er credit shesh hoye gele ki waiver bondho hoye jay?",
+      "Waiver maximum kotodin continue kora jay?"
+    ],
+    "keywords": [
+      "12 semesters",
+      "4 years",
+      "time bar",
+      "maximum duration",
+      "waiver limit"
+    ],
+    "synonyms": [
+      "scholarship duration",
+      "how long waiver lasts",
+      "koy semester waiver"
+    ],
+    "blockerWords": [
+      "woff",
+      "freedom fighter",
+      "500",
+      "24 credit",
+      "18 credit",
+      "eng 102",
+      "sibling",
+      "alumni",
+      "6 year",
+      "6 years",
+      "graduation deadline",
+      "convocation"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How many credits per year must waiver recipients register for?",
+      "What CGPA do I need to keep a 50% or 75% tuition waiver?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "For standard undergraduate programs including BS-EEE, NSU tuition waivers are valid for a maximum of 4 years (12 semesters) and discontinue once approved degree credit requirements are fulfilled.",
+      "statementBn": "BS-EEE shoho standard undergraduate program er jonno NSU tuition waiver maximum 4 bochor (12 semester) porjonto thake ebong approved degree credit complete hoye gele bondho hoye jay.",
+      "caveatEn": "Do not confuse this with the 6-year overall academic degree completion limit; tuition waivers have the shorter 4-year (12-semester) cap.",
+      "caveatBn": "Etake 6 bochor er academic degree completion limit er sathe gulaben na; tuition waiver er cap kom — 4 bochor (12 semester).",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "waiver-covered-prereqs",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "Prerequisite courses ENG 102, MAT 112, and MAT 116 are covered by NSU financial aid; retakes and extra courses beyond degree credits are excluded.",
+    "variants": [
+      "Does NSU financial aid cover ENG 102, MAT 112, and MAT 116?",
+      "Are remedial or prerequisite courses covered by an NSU tuition waiver?",
+      "Is MAT 116 included in my NSU tuition waiver?",
+      "Will my scholarship pay for ENG 102 and MAT 112?",
+      "Which non-core prerequisite courses are covered by financial aid?",
+      "ENG 102, MAT 112 ar MAT 116 ki financial aid ba waiver e cover hoy?",
+      "MAT 116 nile ki amar tuition waiver kaj korbe?",
+      "Prerequisite ba remedial course er upor ki waiver pawa jay?",
+      "ENG 102 te waiver apply hoy ki NSU te?",
+      "Extra ba non-degree course ki waiver cover kore?"
+    ],
+    "keywords": [
+      "eng 102",
+      "mat 112",
+      "mat 116",
+      "prerequisite",
+      "covered",
+      "remedial"
+    ],
+    "synonyms": [
+      "non-credit waiver",
+      "waiver coverage",
+      "aid coverage",
+      "prerequisite coverage"
+    ],
+    "blockerWords": [
+      "sat",
+      "ielts",
+      "toefl",
+      "course waiver",
+      "transcript",
+      "degree application",
+      "500",
+      "24 credit",
+      "12 semester",
+      "woff",
+      "sibling",
+      "alumni",
+      "fixed fee"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "Do tuition waivers cover retaken courses?",
+      "Does a 100% tuition waiver cover fixed semester fees?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes — prerequisite courses ENG 102, MAT 112, and MAT 116 ARE covered by NSU financial aid and tuition waivers.",
+      "statementBn": "Hyan — prerequisite course ENG 102, MAT 112 ebong MAT 116 NSU financial aid ebong tuition waiver er aotay cover hoy.",
+      "caveatEn": "However, waivers do NOT cover retaken courses or extra courses beyond your approved degree credits.",
+      "caveatBn": "Tobe retake course othoba approved degree credit er baire neya extra course waiver cover kore na.",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "fee-late-payment-unverified",
+    "type": "not_available",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "2027 late payment fee amounts are not published yet; older 2025-2026 schedules charged 2,000 BDT then 2,000 BDT + 100 BDT/day.",
+    "variants": [
+      "What is the late payment fee for tuition at NSU in 2027?",
+      "How much fine do I pay if I miss the tuition deadline?",
+      "Is the NSU late registration fee still 2,000 BDT plus 100 BDT per day?",
+      "Late tuition fee policy for Spring 2027 at NSU",
+      "How much penalty is charged for paying tuition late?",
+      "2027 er tuition late payment fee koto taka?",
+      "Deadline par hoye gele tuition late fine koto lage?",
+      "Late fee ki ekhono 2,000 taka ar tarpor protidin 100 taka?",
+      "Spring 2027 e late payment penalty koto?",
+      "Tuition fee deri kore dile koto jorimana hoy?"
+    ],
+    "keywords": [
+      "late fee",
+      "late payment",
+      "late registration",
+      "fine",
+      "penalty",
+      "2,000",
+      "100/day"
+    ],
+    "synonyms": [
+      "jorimana",
+      "late fine",
+      "deri kore",
+      "missed deadline"
+    ],
+    "blockerWords": [
+      "payment mode",
+      "bank list",
+      "cheque",
+      "credit card",
+      "debit card",
+      "refund",
+      "installment",
+      "caution money",
+      "waiver renewal",
+      "admission fee"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "oldDocFlag": "northsouth.edu/tuition-fees/ mentions a late fee without an amount; the 2,000 BDT / 2,000 + 100 BDT/day figures come from older 2025-2026 schedules (Fall 2025 Orientation Package and Summer 2026 Bi-Semester Calendar), not a 2027 Trimester calendar.",
+    "followUps": [
+      "What are the accepted tuition payment methods?",
+      "Does paying in installments affect course dropping?"
+    ],
+    "payload": {
+      "type": "not_available",
+      "whatEn": "the exact 2027 late payment / late registration fee amount (northsouth.edu/tuition-fees/ states a late registration fee applies after the calendar deadline without naming an amount; older 2025-2026 schedules—Fall 2025 Orientation Package and Summer 2026 Bi-Semester Calendar—charged 2,000 BDT initially, followed by 2,000 BDT + 100 BDT/day)",
+      "whatBn": "2027 er exact late payment / late registration fee er poriman (northsouth.edu/tuition-fees/ e shudhu bola ache deadline er por late fee lage, kintu koto taka ta lekha nei; ager 2025-2026 schedule — Fall 2025 Orientation Package ar Summer 2026 Bi-Semester Calendar — e prothome 2,000 BDT ebong tarpor 2,000 BDT + protidin 100 BDT chilo)",
+      "officeEn": "your 2027 academic calendar once published, RDS billing, or the NSU Accounts Office",
+      "officeBn": "prokashito 2027 academic calendar, RDS billing ba NSU Accounts Office",
+      "source": {
+        "label": "NSU Tuition & Fees (Spring 2026; 2025-2026 schedules referenced)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "fee-installment-drop-unverified",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "UNVERIFIED for 2027 Trimester — Summer 2026 Bi-Semester calendar prohibits dropping courses after taking installment; unverified for BS-EEE Trimester.",
+    "variants": [
+      "Can I drop a course if I pay tuition in installments at NSU?",
+      "Does taking the installment facility stop course drops?",
+      "What is the installment drop rule for BS-EEE in 2027?",
+      "Is dropping allowed after availing NSU tuition installments?",
+      "Installment payment restriction on course dropping",
+      "Installment e tuition dile ki course drop kora jay?",
+      "Kisti ba installment nile ki course drop bondho hoye jay?",
+      "BS-EEE 2027 trimester e installment drop restriction ki ache?",
+      "Tuition installment neyar por course drop kora jabe kina?",
+      "Installment facility nile ki drop kora nishedh?"
+    ],
+    "keywords": [
+      "installment",
+      "kisti",
+      "drop",
+      "installment facility",
+      "not eligible to drop"
+    ],
+    "synonyms": [
+      "instalment",
+      "partial payment drop",
+      "drop restriction"
+    ],
+    "blockerWords": [
+      "late fee",
+      "late payment",
+      "caution money",
+      "bank list",
+      "cheque",
+      "waiver",
+      "retake",
+      "100% refund",
+      "50% refund"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/law/revised-academic-calendarbi-semester-19082026.pdf",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "oldDocFlag": "Quoted clause is from the Summer 2026 Bi-Semester Calendar (2026-08-25, for BPharm/MPharm/LL.B./LL.M.), NOT a 2027 Trimester (BS-EEE) calendar.",
+    "followUps": [
+      "What is the tuition refund policy if I drop a course?",
+      "What is the late payment fee for tuition in 2027?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU's Summer 2026 Bi-Semester Calendar (25 August 2026) states: \"Students after availing the installment facility shall not be eligible to drop courses.\" However, BS-EEE follows the Trimester calendar (not Bi-Semester), so whether this exact restriction applies to 2027 Trimester semesters is unverified.",
+      "statementBn": "NSU er Summer 2026 Bi-Semester Calendar (25 August 2026) e lekha ache: \"Students after availing the installment facility shall not be eligible to drop courses.\" Kintu BS-EEE chole Trimester calendar e (Bi-Semester noy), tai 2027 Trimester e ei eki niyom projojjo kina ta ekhono verified na.",
+      "caveatEn": "Do not assume this clause carries over to 2027 Trimester terms — confirm on the official 2027 Trimester calendar once released, or ask the Accounts Office / Registrar's Office before opting for installments.",
+      "caveatBn": "2027 Trimester e ei niyom thakbei ta dhore niben na — official 2027 Trimester calendar ber hole check korun, othoba installment neyar age Accounts Office ba Registrar's Office e jiggesh korun.",
+      "source": {
+        "label": "NSU Revised Summer 2026 Bi-Semester Calendar (25 August 2026)",
+        "url": "https://www.northsouth.edu/newassets/images/law/revised-academic-calendarbi-semester-19082026.pdf",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "waiver-admission-partial-cutoffs-na",
+    "type": "not_available",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "Exact rank or score cutoffs for 75%, 50%, or 25% undergraduate admission waivers are not published on official public pages.",
+    "variants": [
+      "What admission test rank or score is needed for a 75% waiver at NSU?",
+      "What score cutoff gets a 50% or 25% admission waiver?",
+      "Does NSU publish exact marks needed for partial admission scholarships?",
+      "Merit list position cutoff for 50% admission tuition waiver",
+      "How many marks do I need in the NSU admission test for a 25% waiver?",
+      "75%, 50% ba 25% admission waiver er exact cutoff rank ba score koto?",
+      "Admission test e koto mark pele 50% waiver pawa jay?",
+      "25% entry scholarship er jonno merit position koto lagbe?",
+      "Partial admission waiver er cutoff ki NSU publish kore?",
+      "NSU admission test e koto rank hole 75% waiver hoy?"
+    ],
+    "keywords": [
+      "cutoff",
+      "cutoffs",
+      "75%",
+      "50%",
+      "25%",
+      "rank",
+      "score",
+      "partial admission waiver"
+    ],
+    "synonyms": [
+      "admission test marks",
+      "merit position",
+      "exact marks",
+      "koto mark",
+      "koto rank"
+    ],
+    "blockerWords": [
+      "top-10",
+      "top 10",
+      "ssc",
+      "hsc",
+      "4.80",
+      "o-level",
+      "a-level",
+      "7 a",
+      "3 a",
+      "renewal",
+      "3.25",
+      "sibling",
+      "woff",
+      "alumni",
+      "uat271"
+    ],
+    "sourceUrl": "https://admissions.northsouth.edu/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do incoming students get a 100% admission merit waiver at NSU?",
+      "Where are Spring 2027 admission test waiver verification details?"
+    ],
+    "payload": {
+      "type": "not_available",
+      "whatEn": "exact rank or score cutoffs for 75%, 50%, or 25% undergraduate admission waivers (official public pages list only top-10 for 100% and general merit eligibility criteria without publishing partial-tier cutoffs)",
+      "whatBn": "75%, 50% ba 25% undergraduate admission waiver er exact rank ba score cutoff (official public page gulote shudhu 100% er jonno top-10 ar general merit eligibility lekha ache, partial waiver er exact cutoff deya nei)",
+      "officeEn": "the NSU Office of Admissions or Financial Aid Office (Admin Building, Level 3)",
+      "officeBn": "NSU Office of Admissions ba Financial Aid Office (Admin Building, Level 3)",
+      "source": {
+        "label": "NSU Admissions Portal",
+        "url": "https://admissions.northsouth.edu/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "waiver-competitive-prog-unverified",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "UNVERIFIED (legacy 2015 refs) — ECE page lists tuition waivers for IOI World Finalists, ICPC Regional top-10, and top-25% BD contestants; confirm current rules.",
+    "variants": [
+      "Does NSU ECE give a scholarship for competitive programming or ICPC?",
+      "Can IOI finalists get a tuition waiver at NSU?",
+      "Codeforces or CodeChef ranking scholarship at NSU ECE",
+      "Problem solving waiver rules for NSU ECE",
+      "Is there a programming contest tuition waiver in 2026-2027?",
+      "ICPC ba IOI er jonno NSU ECE te kono waiver ba scholarship ache?",
+      "Codeforces ba CodeChef rating diye ki NSU te waiver pawa jay?",
+      "Competitive programming scholarship rule ki ekhono active?",
+      "Problem solver waiver pete ki ki achievement lagto?",
+      "Programming contest scholarship er jonno kothay confirm korbo?"
+    ],
+    "keywords": [
+      "competitive programming",
+      "icpc",
+      "ioi",
+      "codeforces",
+      "codechef",
+      "topcoder",
+      "problem solver"
+    ],
+    "synonyms": [
+      "acm-icpc",
+      "olympiad",
+      "programming waiver",
+      "coding scholarship"
+    ],
+    "blockerWords": [
+      "top-10 admission",
+      "ssc",
+      "hsc",
+      "o-level",
+      "a-level",
+      "sibling",
+      "woff",
+      "alumni",
+      "ms-eee",
+      "prime bank",
+      "renewal fee"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/scholarship-opportunities-for-talented-problem-solvers/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "oldDocFlag": "ECE page carries Copyright 2026 but cites legacy 2015 contest results; current 2026-2027 active criteria are unverified.",
+    "followUps": [
+      "What financial aid and waiver categories does NSU offer?",
+      "How do I contact the ECE Department or Financial Aid Office?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "An ECE webpage describes full or partial tuition waivers for IOI World Finalists, ACM-ICPC Regional top-10 finishers, or top-25% Bangladeshi contestants on TopCoder, Codeforces, or CodeChef (with maintenance listed as CGPA >= 3.25 and 25 credits/year), subject to policy change. However, that page relies on legacy 2015 contest references, so whether these exact criteria remain active in 2026-2027 is unverified.",
+      "statementBn": "ECE er ekta webpage e IOI World Finalist, ACM-ICPC Regional top-10, othoba TopCoder/Codeforces/CodeChef e top-25% Bangladeshi contestant der jonno full ba partial tuition waiver er kotha lekha ache (maintain korte CGPA >= 3.25 ar bochore 25 credit, policy change sapekkhe). Tobe oi page e 2015 er purono contest er udahoron ache, tai 2026-2027 e ei niyom active ache kina ta verified na.",
+      "caveatEn": "Confirm current competitive programming scholarship rules directly with the ECE Department and the Financial Aid Office before applying.",
+      "caveatBn": "Apply korar age ECE Department ebong Financial Aid Office er kache bortoman competitive programming scholarship er niyom confirm kore nin.",
+      "source": {
+        "label": "ECE Talented Problem Solvers Scholarship Page (legacy 2015 refs)",
+        "url": "https://ece.northsouth.edu/scholarship-opportunities-for-talented-problem-solvers/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "fee-retake-full-tuition",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "No separate or discounted retake fee — retaking a course requires paying full standard per-credit tuition (8,000 BDT/cr for ID #261+) plus semester fees; waivers do not cover retakes.",
+    "variants": [
+      "Is there a discounted or separate fee for retaking a course at NSU?",
+      "How much does it cost to retake a course at NSU?",
+      "Do tuition waivers cover retaken courses?",
+      "If I have a 100% waiver, do I pay full tuition for a retake?",
+      "Retake course tuition fee for batch 261",
+      "Course retake korle ki kono discount ba alada fee ache?",
+      "Ekta course retake nite koto taka tuition lage?",
+      "100% waiver thakleo ki retake course er full fee dite hoy?",
+      "Retake course ki financial aid ba waiver cover kore?",
+      "261 batch e ekta retake course er per credit fee koto?"
+    ],
+    "keywords": [
+      "retake fee",
+      "discounted retake",
+      "waiver cover retake",
+      "retake cost",
+      "full tuition retake"
+    ],
+    "synonyms": [
+      "repeat fee",
+      "pay for retake",
+      "scholarship cover retake",
+      "retake discount"
+    ],
+    "blockerWords": [
+      "b+",
+      "b-",
+      "b plain",
+      "grade limit",
+      "how many times",
+      "koybar",
+      "attempt",
+      "tinbar",
+      "ekbar",
+      "best grade",
+      "transcript",
+      "eligibility",
+      "conflict"
+    ],
+    "sourceUrl": "https://admissions.northsouth.edu/tuition",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for BS-EEE batch 261+?",
+      "What are the fixed semester fees at NSU?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "There is no separate or discounted retake fee at NSU. When retaking a course, students must register again and pay full standard per-credit tuition (6,500 BDT/credit up to batch 253, where 253 is the last batch at 6,500 BDT; 8,000 BDT/credit after batch 253 / Student ID #261+ effective Spring 2026) plus applicable semester fees.",
+      "statementBn": "NSU te retake er jonno kono alada ba discounted fee nei. Course retake korle abar register kore full standard per-credit tuition (batch 253 porjonto 6,500 BDT/credit, 253 holo shesh batch; 253 er por / Student ID #261+ er jonno 8,000 BDT/credit) ebong applicable semester fee dite hoy.",
+      "caveatEn": "Financial aid and tuition waivers do NOT cover retaken courses (even 100% waiver recipients must pay full tuition for a retake, per NSU Financial Aid Office policy). Verify your final bill on RDS.",
+      "caveatBn": "Financial aid ba tuition waiver kono retake course cover kore na (100% waiver thakleo retake e full tuition dite hoy, NSU Financial Aid Office policy onujayi). Final bill RDS e check korun.",
+      "source": {
+        "label": "NSU Admissions Tuition (ID #261+ effective Spring 2026)",
+        "url": "https://admissions.northsouth.edu/tuition",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "waiver-spring27-uat-verification",
+    "type": "list",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "Spring 2027 UAT waiver results (29 Nov 2026): selected candidates must bring original + copied transcripts/certificates, Acceptance Letter, and Deposit Slip to FAO.",
+    "variants": [
+      "What documents are needed for Spring 2027 admission waiver verification?",
+      "Where can I find the Spring 2027 undergraduate admission waiver list?",
+      "When were Spring 2027 NSU admission test waiver results published?",
+      "I got a Spring 2027 admission waiver — what do I take to FAO?",
+      "Spring 2027 scholarship verification instructions at NSU",
+      "Spring 2027 admission test waiver er verification e ki ki kagoz lagbe?",
+      "Spring 2027 er waiver result list kothay pabo?",
+      "UAT Spring 2027 waiver kobe prokash hoyeche?",
+      "Spring 2027 e waiver pele FAO te ki ki document nite hobe?",
+      "Admission waiver verification na korle ki award active hobe?"
+    ],
+    "keywords": [
+      "spring 2027",
+      "uat271",
+      "waiver verification",
+      "29 november 2026",
+      "acceptance letter",
+      "deposit slip"
+    ],
+    "synonyms": [
+      "admission waiver result",
+      "spring 2027 waiver list",
+      "uat waiver"
+    ],
+    "blockerWords": [
+      "prime bank",
+      "1,000",
+      "continuing student",
+      "renewal",
+      "500",
+      "cutoff",
+      "75%",
+      "woff",
+      "sibling",
+      "alumni"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/FAO/uat271.pdf",
+    "lastVerified": "2026-11-29",
+    "expiry": "2027-01-31",
+    "followUps": [
+      "What are the one-time admission fees at NSU?",
+      "What CGPA is required to keep a 100% merit waiver?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "Spring 2027 Undergraduate Admission Test waiver results were published on 29 November 2026. Selected candidates must report to the Financial Aid Office (FAO) for document verification with:",
+      "introBn": "Spring 2027 Undergraduate Admission Test waiver result 29 November 2026 e prokash hoyeche. Selected candidate der Financial Aid Office (FAO) e verification er jonno egulo niye jete hobe:",
+      "itemsEn": [
+        "Original and photocopies of all academic transcripts and certificates",
+        "Admission Acceptance Letter",
+        "Admission Deposit Slip",
+        "Note: Awards take effect only upon enrolling in Spring 2027."
+      ],
+      "itemsBn": [
+        "Shob academic transcript o certificate er original ebong photocopy",
+        "Admission Acceptance Letter",
+        "Admission Deposit Slip",
+        "Award gulo shudhu Spring 2027 e enroll korlei effective hobe."
+      ],
+      "caveatEn": "Check the official uat271.pdf notice (or visit FAO, Admin Building Level 3, 10:00 AM - 4:00 PM on working days) for the selected candidate list and exact reporting deadline, as the reporting cutoff date is not stored in our notes.",
+      "caveatBn": "Selected list ar exact reporting deadline jante official uat271.pdf notice check korun (othoba working day te 10:00 AM - 4:00 PM FAO, Admin Building Level 3 e jogajog korun), karon reporting cutoff tarikh amader note e nei.",
+      "source": {
+        "label": "NSU FAO — Spring 2027 UAT Waiver Notice (29 November 2026)",
+        "url": "https://www.northsouth.edu/newassets/images/FAO/uat271.pdf",
+        "lastVerified": "2026-11-29"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  }
+]

@@ -6,7 +6,7 @@ export interface KnowledgeAllowlist {
   allowedTimes: Set<string>;
 }
 
-const URL_EXTRACT_RE = /https:\/\/[^\s<>")'\]]+/gi;
+const URL_EXTRACT_RE = /https:\/\/[^\s<>"'\]]+/gi;
 const EMAIL_EXTRACT_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const TIME_RE = /\b(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(AM|PM)\b/gi;
 

@@ -1,0 +1,486 @@
+[
+  {
+    "id": "pol-retake-grade-counting",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "In a retaken course, all grades appear on the transcript, only the best grade counts in CGPA, and F stays until replaced.",
+    "variants": [
+      "Which grade counts in CGPA after a retake?",
+      "Do old grades stay on my transcript when I retake a course?",
+      "Does a lower grade on a retake hurt my CGPA?",
+      "Does an F grade stay in CGPA before I retake?",
+      "How does retake affect transcript and CGPA at NSU?",
+      "Retake dile ki ager grade transcript e thake?",
+      "Retake e kon grade ta CGPA te count hoy?",
+      "Retake kore kharap grade paile ki CGPA kombe?",
+      "F grade ki retake na kora porjonto CGPA te thake?",
+      "Best grade rule ki retake er jonno?"
+    ],
+    "keywords": [
+      "best grade",
+      "transcript",
+      "cgpa",
+      "lower grade",
+      "f grade"
+    ],
+    "synonyms": [
+      "retake grade",
+      "grade counting",
+      "previous grade"
+    ],
+    "blockerWords": [
+      "b+",
+      "maximum times",
+      "koybar",
+      "how many times",
+      "eligibility",
+      "waiver cover"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/grading-policy.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What are the conflicting retake eligibility and attempt limit rules?",
+      "Does a tuition waiver cover retaken courses?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "All actual grades obtained appear on the academic transcript, but only the best grade earned in a retaken course counts in CGPA. An F grade remains in CGPA until the course is retaken or replaced by an approved substitute with a better grade.",
+      "statementBn": "Prapto shob grade transcript e thake, kintu CGPA te shudhu best grade ta count hoy. Retake ba approved substitute e bhalo grade na pawa porjonto F grade CGPA te theke jay.",
+      "source": {
+        "label": "NSU Grading Policy",
+        "url": "https://www.northsouth.edu/academic/grading-policy.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "pol-retake-waiver-excluded",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "pending_approval",
+    "shortSummary": "Financial aid and tuition waivers do not cover retaken courses or extra courses beyond approved degree credits.",
+    "variants": [
+      "Does a tuition waiver cover retaken courses?",
+      "Do I pay full tuition for a retake if I have a 100% waiver?",
+      "Does financial aid cover extra courses beyond my degree?",
+      "Are retakes included in NSU scholarships?",
+      "Does waiver pay for repeat course tuition?",
+      "100% waiver thakleo ki retake course er full taka dite hoy?",
+      "Scholarship ba waiver ki retake cover kore?",
+      "Extra course nile ki waiver pawa jay?",
+      "Retake er fee ki waiver theke bad jay?",
+      "Degree er baire extra course waiver e cover kore ki?"
+    ],
+    "keywords": [
+      "waiver cover",
+      "retake fee",
+      "100% waiver",
+      "extra courses",
+      "scholarship cover"
+    ],
+    "synonyms": [
+      "repeat tuition",
+      "waiver retake",
+      "retaken course"
+    ],
+    "blockerWords": [
+      "b+",
+      "koybar",
+      "how many times",
+      "renewal fee",
+      "500"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What CGPA is required to keep a 100% merit waiver?",
+      "Does financial aid cover ENG 102, MAT 112, and MAT 116?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Tuition waivers and financial aid do NOT cover retaken courses or extra courses beyond approved degree credits (even 100% waiver holders must pay full tuition for retakes). Waivers discontinue once degree credit requirements are fulfilled.",
+      "statementBn": "Tuition waiver ba financial aid retake course ebong degree er baire extra course cover kore na (100% waiver thakleo retake e full tuition dite hoy). Degree credit complete hoye gele waiver bondho hoye jay.",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "pol-probation-undergrad",
+    "type": "fact",
+    "topic": "academic_standing",
+    "status": "active",
+    "shortSummary": "UG academic probation starts at CGPA < 2.00; max 3 terms to reach >= 2.00 or dismissal in 4th term (no readmission or fresh start).",
+    "variants": [
+      "What CGPA puts an undergraduate student on probation at NSU?",
+      "How many semesters do I get on academic probation?",
+      "What happens if I stay below 2.00 CGPA for 3 terms?",
+      "Can a dismissed student apply for readmission or fresh start at NSU?",
+      "NSU probation and dismissal policy",
+      "CGPA koto er niche gele probation hoy?",
+      "Probation e thakle koto semester somoy pawa jay?",
+      "3 term e CGPA 2.00 na korle ki hoy?",
+      "Dismissal hole ki abar readmission newa jay?",
+      "NSU academic probation rule ki?"
+    ],
+    "keywords": [
+      "probation",
+      "dismissal",
+      "exclusion",
+      "below 2.00",
+      "3 terms",
+      "fresh start"
+    ],
+    "synonyms": [
+      "readmission",
+      "academic standing",
+      "cgpa < 2.00"
+    ],
+    "blockerWords": [
+      "graduate",
+      "emba",
+      "2.75",
+      "waiver",
+      "scholarship"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What is the maximum credit limit per semester in ECE?",
+      "When must I meet my Faculty Advisor?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Undergraduate students with CGPA below 2.00 are placed on academic probation and have a maximum of 3 terms to raise CGPA to 2.00 or above. Failing to do so results in dismissal (exclusion) in the 4th term, with no eligibility for readmission or academic fresh start.",
+      "statementBn": "CGPA 2.00 er niche gele undergraduate student probation e jay ebong CGPA 2.00 ba tar upore tulte maximum 3 term somoy pay. Ta na parle 4th term e dismissal (exclusion) hoy, ebong readmission ba academic fresh start er sujog nei.",
+      "source": {
+        "label": "Central NSU Academic Information and Policies (19 July 2026)",
+        "url": "https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "pol-ece-credit-limit",
+    "type": "fact",
+    "topic": "academic_standing",
+    "status": "active",
+    "shortSummary": "ECE semester credit limit: max 14 credits (up to 15 credits if CGPA >= 3.50; higher overloads need written permission).",
+    "variants": [
+      "What is the maximum credit limit per semester in ECE?",
+      "How many credits can I take per semester in BS-EEE?",
+      "What CGPA do I need to take 15 credits in one semester?",
+      "Can I take more than 15 credits in ECE?",
+      "ECE credit overload rule",
+      "Ek semester e maximum koy credit newa jay EEE te?",
+      "15 credit nite koto CGPA lagbe?",
+      "14 credit er beshi nite hole ki korte hoy?",
+      "BS-EEE semester credit limit koto?",
+      "Good academic standing e maximum credit koto?"
+    ],
+    "keywords": [
+      "credit limit",
+      "14 credits",
+      "15 credits",
+      "3.50",
+      "overload"
+    ],
+    "synonyms": [
+      "max credits",
+      "maximum credit",
+      "per semester"
+    ],
+    "blockerWords": [
+      "transfer",
+      "graduation",
+      "130",
+      "498r",
+      "499a"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/policies/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What CGPA puts an undergraduate student on probation?",
+      "When is Spring 2027 Phase-2 advising?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "The maximum credit limit per semester in ECE is 14 credits. Students in good academic standing with CGPA 3.50 or above may take up to 15 credits. Taking more than that requires written permission from relevant authorities.",
+      "statementBn": "ECE te proti semester e maximum 14 credit newa jay. CGPA 3.50 ba tar upore thakle maximum 15 credit newa jay. Tar beshi nite relevant authority er likhito permission lage.",
+      "source": {
+        "label": "ECE Undergraduate Policies",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/policies/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "pol-course-drop-window",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "Drop before end of week 3 leaves no transcript entry; drop between end of week 3 and week 12 assigns W grade (0.0 GPA weight).",
+    "variants": [
+      "When does a dropped course show W on the transcript?",
+      "What is the last week to drop without a W grade?",
+      "Does a W grade affect my CGPA?",
+      "When is course withdrawal recorded as W?",
+      "Drop vs withdraw transcript rule at NSU",
+      "Course drop korle kokhon transcript e W ashe?",
+      "Koy week er moddhe drop korle W ashe na?",
+      "W grade ki CGPA te count hoy?",
+      "Week 3 er por course drop korle ki hoy?",
+      "W grade er last week koto?"
+    ],
+    "keywords": [
+      "w grade",
+      "drop",
+      "withdraw",
+      "week 3",
+      "week 12"
+    ],
+    "synonyms": [
+      "withdrawal",
+      "without w",
+      "transcript entry"
+    ],
+    "blockerWords": [
+      "refund",
+      "100%",
+      "50%",
+      "taka ferot",
+      "incomplete",
+      "i grade"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/grading-policy.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What is the tuition refund policy on course drop?",
+      "Has NSU published the official 2027 Academic Calendar?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Dropping prior to the end of week 3 leaves no entry on the academic record. Dropping between the end of week 3 and week 12 assigns a W grade with 0.0 GPA weight.",
+      "statementBn": "Week 3 shesh howar age course drop korle transcript e kono entry thake na. Week 3 shesh theke week 12 er moddhe drop korle W grade ashe (0.0 GPA weight).",
+      "caveatEn": "Exact 2027 calendar cutoff dates are not published yet; confirm on the official 2027 calendar once posted.",
+      "caveatBn": "Exact 2027 calendar cutoff tarikh ekhono prokash hoyni; official 2027 calendar ber hole check korun.",
+      "source": {
+        "label": "NSU Grading Policy",
+        "url": "https://www.northsouth.edu/academic/grading-policy.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "pol-course-exclusion-major-change",
+    "type": "fact",
+    "topic": "admission_transfer",
+    "status": "pending_approval",
+    "shortSummary": "After changing department/program, students may exclude non-required courses, but NOT to avoid probation, change depts, or gain aid.",
+    "variants": [
+      "Can I exclude old courses after changing my major?",
+      "Can I use course exclusion to raise my CGPA and avoid probation?",
+      "Can I exclude courses to qualify for financial aid?",
+      "What is the NSU course exclusion policy after major change?",
+      "Course exclusion rules at NSU",
+      "Major change korar por purono course ki exclude kora jay?",
+      "Probation theke bachte ki course exclusion kora jay?",
+      "Financial aid pawar jonno course exclude kora jabe?",
+      "Department change er por extra course bad deyar niyom ki?",
+      "Course exclusion form kiser jonno?"
+    ],
+    "keywords": [
+      "course exclusion",
+      "exclude",
+      "non-required",
+      "avoid probation"
+    ],
+    "synonyms": [
+      "drop old course",
+      "exclude course",
+      "bad deya"
+    ],
+    "blockerWords": [
+      "external transfer",
+      "private university",
+      "withdraw"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I change major from another NSU department to BS-EEE?",
+      "What CGPA puts an undergraduate student on probation?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "After changing department or program, students may exclude courses not required by the new program (using the Application Form for Course Exclusion). Students are NOT allowed to exclude courses to improve CGPA for avoiding probation, changing departments, or availing financial aid.",
+      "statementBn": "Department ba program change korar por notun program e dorkar nei emon course exclude kora jay (Application Form for Course Exclusion diye). Probation erate, department change korte, ba financial aid pete CGPA baranor jonno course exclude kora jabe na.",
+      "source": {
+        "label": "Central NSU Academic Information and Policies (19 July 2026)",
+        "url": "https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "pol-academic-honesty",
+    "type": "fact",
+    "topic": "academic_standing",
+    "status": "pending_approval",
+    "shortSummary": "Cheating or unauthorized assistance may cause a reduced grade, F grade, or referral to the VC office Disciplinary Committee.",
+    "variants": [
+      "What is the penalty for cheating or plagiarism at NSU?",
+      "What happens if a student gets unauthorized assistance in coursework?",
+      "NSU academic honesty policy penalties",
+      "Who handles academic dishonesty cases at NSU?",
+      "Can cheating result in failing the course?",
+      "NSU te cheating ba plagiarism er punishment ki?",
+      "Lab report copy korle ki shasti hoy?",
+      "Academic honesty policy break korle ki hoy?",
+      "Disciplinary committee kothay pathano hoy cheating e?",
+      "Unauthorized help niye assignment korle ki hobe?"
+    ],
+    "keywords": [
+      "cheating",
+      "plagiarism",
+      "academic honesty",
+      "unauthorized",
+      "disciplinary committee"
+    ],
+    "synonyms": [
+      "copying",
+      "dishonesty",
+      "penalty"
+    ],
+    "blockerWords": [
+      "similarity",
+      "16%",
+      "15%",
+      "smoking",
+      "alcohol"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I contact the Proctor Office?",
+      "What are the capstone report template sources?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Under NSU's Academic Honesty Policy, cheating or unauthorized assistance in submitted coursework may lead to a reduced grade, a failing grade in the course, or referral to the Disciplinary Committee in the Office of the Vice-Chancellor.",
+      "statementBn": "NSU er Academic Honesty Policy onujayi cheating ba unauthorized help nile grade komano hote pare, course e F grade deya hote pare, ba Vice-Chancellor office er Disciplinary Committee te pathano hote pare.",
+      "source": {
+        "label": "Central NSU Academic Information and Policies (19 July 2026)",
+        "url": "https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "cal-class-day-codes",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "pending_approval",
+    "shortSummary": "NSU class day codes: ST = Sunday-Tuesday, MW = Monday-Wednesday, RA = Thursday-Saturday.",
+    "variants": [
+      "What do ST, MW, and RA mean in NSU class schedules?",
+      "Which days are RA classes at NSU?",
+      "What days are ST and MW slots?",
+      "NSU class day code meanings",
+      "Is Saturday included in RA?",
+      "NSU te ST, MW, RA mane kon kon din?",
+      "RA class kon bar e hoy?",
+      "ST ar MW kon bar?",
+      "Thursday ar Saturday ki RA slot?",
+      "Class routine er day code gulo ki ki?"
+    ],
+    "keywords": [
+      "st",
+      "mw",
+      "ra",
+      "day code",
+      "class day",
+      "thursday",
+      "saturday"
+    ],
+    "synonyms": [
+      "sunday tuesday",
+      "monday wednesday",
+      "thursday saturday",
+      "routine code"
+    ],
+    "blockerWords": [
+      "final exam",
+      "fall 2026",
+      "lab slot",
+      "3-hour"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/Registrs%20Office/academic-calendar-spring-2026-15-feb-2026.pdf",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 Academic Calendar?",
+      "When is Spring 2027 Phase-2 advising?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Official NSU class day codes are: ST = Sunday-Tuesday, MW = Monday-Wednesday, and RA = Thursday-Saturday.",
+      "statementBn": "NSU er official class day code holo: ST = Sunday-Tuesday, MW = Monday-Wednesday, ebong RA = Thursday-Saturday.",
+      "source": {
+        "label": "NSU Spring 2026 Academic Calendar (15 Feb 2026)",
+        "url": "https://www.northsouth.edu/newassets/images/Registrs%20Office/academic-calendar-spring-2026-15-feb-2026.pdf",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  }
+]

@@ -1,0 +1,323 @@
+[
+  {
+    "id": "lab-mandatory-coreg",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "For any ECE course with a lab (credit-bearing or 0-credit), theory and lab must be registered simultaneously.",
+    "variants": [
+      "Do I have to take theory and lab courses in the same semester?",
+      "Must I register for both theory and 0-credit lab together?",
+      "Can I take an ECE theory course without its lab?",
+      "Mandatory lab co-registration rule in ECE",
+      "Taking lab separately from theory in BS-EEE",
+      "ECE course e theory ar lab ki eksathe nite hoy?",
+      "0-credit lab ki theory er sathe register kora mandatory?",
+      "Theory age kore pore lab nite parbo?",
+      "Lab ar theory alada semester e newa jay?",
+      "Mandatory lab registration rule ki?"
+    ],
+    "keywords": [
+      "co-registration",
+      "coregistration",
+      "theory and lab",
+      "simultaneously",
+      "0-credit lab"
+    ],
+    "synonyms": [
+      "lab together",
+      "same semester",
+      "eksathe"
+    ],
+    "blockerWords": [
+      "safety",
+      "component",
+      "id card",
+      "room",
+      "sac 501",
+      "sac 504",
+      "report"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/policies/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "Where are the ECE Lab Instructor offices located?",
+      "What is the ID card rule for borrowing lab components?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "For any ECE course with a lab session (whether credit-bearing or 0-credit), students MUST register for both the theory and lab components simultaneously.",
+      "statementBn": "Lab thaka je kono ECE course e (credit thakuk ba 0-credit hok) student ke theory ebong lab dui component ei eksathe register korte hobe.",
+      "source": {
+        "label": "ECE Undergraduate Policies",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/policies/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "lab-instructor-offices",
+    "type": "fact",
+    "topic": "labs",
+    "status": "pending_approval",
+    "shortSummary": "Full-time ECE Lab Instructors / Senior Lab Instructors sit on SAC 10th Floor (SAC 1052, 1052E, 1052F, 1052G, 1052H).",
+    "variants": [
+      "Where are the ECE Lab Instructor offices?",
+      "Which floor do Senior Lab Instructors sit on at NSU?",
+      "What room number is the ECE lab instructor office?",
+      "SAC 1052 is for which staff?",
+      "Where do I find my EEE lab instructor?",
+      "ECE Lab Instructor office kon floor e?",
+      "Senior lab instructor ra kon room e bosen?",
+      "SAC 1052 te kar office?",
+      "Amar EEE lab instructor ke kothay pabo?",
+      "Lab instructor room number koto?"
+    ],
+    "keywords": [
+      "lab instructor",
+      "1052",
+      "sac 10th",
+      "senior lab instructor"
+    ],
+    "synonyms": [
+      "instructor office",
+      "1052e",
+      "1052f",
+      "1052g",
+      "1052h"
+    ],
+    "blockerWords": [
+      "department office",
+      "943",
+      "advising",
+      "940",
+      "safety",
+      "hours"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/people/type/lab-instructors-and-officers/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I contact the ECE Department Office?",
+      "What is the ID card rule for borrowing lab components?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Full-time ECE Lab Instructors and Senior Lab Instructors have offices on SAC 10th Floor (SAC 1052, SAC 1052E, SAC 1052F, SAC 1052G, and SAC 1052H).",
+      "statementBn": "Full-time ECE Lab Instructor ebong Senior Lab Instructor der office SAC 10th Floor e (SAC 1052, SAC 1052E, SAC 1052F, SAC 1052G, ebong SAC 1052H).",
+      "caveatEn": "Note: lab rooms for specific sections can change by semester — check RDS for your assigned room.",
+      "caveatBn": "Lab room semester onujayi change hote pare — apnar section er room RDS e check korun.",
+      "source": {
+        "label": "ECE Lab Instructors & Officers Directory",
+        "url": "https://ece.northsouth.edu/people/type/lab-instructors-and-officers/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "club-ieee-sb-overview",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "pending_approval",
+    "shortSummary": "IEEE NSU Student Branch (est. 2007 under ECE) covers 3 chapters (PES, IAS, RAS) and WIE affinity group.",
+    "variants": [
+      "What is IEEE NSU Student Branch?",
+      "When was IEEE NSU Student Branch established?",
+      "Which societies and affinity groups are under IEEE NSU SB?",
+      "Does IEEE NSU have PES, IAS, RAS, and WIE?",
+      "Official IEEE NSU Student Branch overview",
+      "IEEE NSU Student Branch kobe sthapito hoyeche?",
+      "IEEE NSU SB er under e kon kon chapter ache?",
+      "PES, IAS, RAS ar WIE ki IEEE NSU er ongsho?",
+      "IEEE NSU SB somporke bolo",
+      "INSB official website ki?"
+    ],
+    "keywords": [
+      "ieee nsu",
+      "insb",
+      "2007",
+      "ras",
+      "pes",
+      "ias",
+      "wie"
+    ],
+    "synonyms": [
+      "student branch",
+      "affinity group",
+      "ieee overview"
+    ],
+    "blockerWords": [
+      "us$1",
+      "1 dollar",
+      "acm",
+      "dash.nsuacmsc",
+      "recruitment 2027"
+    ],
+    "sourceUrl": "https://ieeensusb.org/ieee-nsu-student-branch",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I join IEEE NSU PES SBC?",
+      "How do I join the NSU ACM Student Chapter?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "IEEE NSU Student Branch (est. 2007 under the ECE Department) is NSU's first internationally recognized engineering student organization. It encompasses 3 Society Student Branch Chapters (IEEE NSU PES SBC, IEEE NSU IAS SBC, IEEE NSU RAS SBC) and 1 Affinity Group (IEEE NSU SB WIE AG). Official site: https://ieeensusb.org/.",
+      "statementBn": "IEEE NSU Student Branch (ECE Department er under e 2007 e sthapito) NSU er prothom internationally recognized engineering student organization. Er under e 3 ti Society Chapter (IEEE NSU PES SBC, IEEE NSU IAS SBC, IEEE NSU RAS SBC) ebong 1 ti Affinity Group (IEEE NSU SB WIE AG) ache. Official site: https://ieeensusb.org/.",
+      "source": {
+        "label": "IEEE NSU Student Branch About Page",
+        "url": "https://ieeensusb.org/ieee-nsu-student-branch",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "SPA shell only; api.ieeensusb.org returned HTTP 406 and browser timed out (ERR_CONNECTION_TIMED_OUT). Static JS bundle confirms the 4 sub-unit names (PES SBC, RAS SBC, IAS SBC, WIE AG), but \"2007\" and \"first internationally recognized\" are NOT in the static bundle (likely loaded from api.ieeensusb.org, HTTP 406). ieeensusb.org returns a 486B SPA shell; backend api.ieeensusb.org returned HTTP 406 Not Acceptable on direct GET."
+    }
+  },
+  {
+    "id": "club-ieee-pes-join",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "pending_approval",
+    "shortSummary": "To join IEEE NSU PES SBC: become an IEEE member first, then add PES for US$1/year (includes free local NSU PES SBC membership and perks).",
+    "variants": [
+      "How do I join IEEE NSU PES SBC?",
+      "How much is IEEE PES student membership?",
+      "Do I need to be an IEEE member before joining PES?",
+      "What perks do IEEE PES members get?",
+      "Is local NSU PES SBC membership free after joining PES?",
+      "IEEE NSU PES SBC te kivabe join korbo?",
+      "PES membership fee koto dollar?",
+      "PES e join korte ki age IEEE member howa lage?",
+      "PES member ra ki ki perk pay?",
+      "NSU PES SBC ki US$1 e free?"
+    ],
+    "keywords": [
+      "ieee pes",
+      "pes sbc",
+      "us$1",
+      "1 dollar",
+      "power and energy"
+    ],
+    "synonyms": [
+      "join pes",
+      "pes fee",
+      "electrification magazine"
+    ],
+    "blockerWords": [
+      "wie",
+      "ias",
+      "acm",
+      "2027"
+    ],
+    "sourceUrl": "https://ieeensusb.org/ieee-nsu-pes-sbc/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What chapters are under IEEE NSU Student Branch?",
+      "How do I join the NSU ACM Student Chapter?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "You must become an IEEE member first; then you can join IEEE Power & Energy Society (PES) for US$1 per year, which includes free membership in the local NSU PES Student Branch Chapter. Perks include free Power & Energy magazine, digital Electrification magazine, 1,000+ PES Resource Center reports/tutorials, and webinars.",
+      "statementBn": "Prothome IEEE member hote hobe; tarpor bochhore US$1 diye IEEE Power & Energy Society (PES) e join korle local NSU PES Student Branch Chapter membership free thake. Perk er moddhe ache Power & Energy magazine, digital Electrification magazine, 1,000+ Resource Center report/tutorial, ebong webinar.",
+      "source": {
+        "label": "IEEE NSU PES SBC Page",
+        "url": "https://ieeensusb.org/ieee-nsu-pes-sbc/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "SPA shell only; api.ieeensusb.org returned HTTP 406 and browser timed out (ERR_CONNECTION_TIMED_OUT). Static JS bundle has no US$1, Power & Energy magazine, or Electrification magazine text (likely from get_sc_ag_details/2/, HTTP 406). ieeensusb.org returns a 486B SPA shell; backend api.ieeensusb.org returned HTTP 406 Not Acceptable on direct GET."
+    }
+  },
+  {
+    "id": "club-acm-join",
+    "type": "procedure",
+    "topic": "chapters",
+    "status": "pending_approval",
+    "shortSummary": "NSU ACM SC 4-step join flow: explore teams, choose interests, apply via dash.nsuacmsc.org (1 primary team + optional SIGs), meet community.",
+    "variants": [
+      "How do I join the NSU ACM Student Chapter?",
+      "Which portal is used to apply for NSU ACM SC?",
+      "Can I join multiple teams or SIGs in NSU ACM?",
+      "Does the public ACM join page collect payment?",
+      "What operational teams does NSU ACM SC have?",
+      "NSU ACM Student Chapter e kivabe join korbo?",
+      "ACM e kon portal diye apply korte hoy?",
+      "ACM e koyta primary team ar SIG newa jay?",
+      "NSU ACM SC join korte ki /join/ page e payment kore?",
+      "Team Corporate, Promotion, Provision, Publication kiser team?"
+    ],
+    "keywords": [
+      "acm",
+      "nsuacmsc",
+      "dash.nsuacmsc",
+      "sig",
+      "team corporate",
+      "join acm"
+    ],
+    "synonyms": [
+      "acm student chapter",
+      "nsu acm sc",
+      "apply acm"
+    ],
+    "blockerWords": [
+      "ieee",
+      "pes",
+      "wie",
+      "ias",
+      "2027"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/join/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What societies are under IEEE NSU Student Branch?",
+      "How do I contact the ECE Department Office?"
+    ],
+    "payload": {
+      "type": "procedure",
+      "introEn": "4-step process to join NSU ACM Student Chapter (no payments or forms are collected on the public /join/ page):",
+      "introBn": "NSU ACM Student Chapter e join korar 4-step process (public /join/ page e payment ba form neya hoy na):",
+      "stepsEn": [
+        "Explore the chapter teams.",
+        "Choose your interests: pick exactly ONE primary operational team (Team Corporate, Team Promotion, Team Provision, or Team Publication) and optionally any Special Interest Groups / SIGs (R&D, Web, Admin, M&D, D&D, Cultural).",
+        "Apply through the chapter portal at https://dash.nsuacmsc.org (confirm cycle dates, fees, and eligibility there).",
+        "Meet the community."
+      ],
+      "stepsBn": [
+        "Chapter team gulo explore korun.",
+        "Interest beche nin: thik EKTA primary operational team (Team Corporate, Team Promotion, Team Provision, ba Team Publication) ebong iccha moto SIG (R&D, Web, Admin, M&D, D&D, Cultural).",
+        "https://dash.nsuacmsc.org portal e apply korun (cycle date, fee ar eligibility okhane confirm korun).",
+        "Community er sathe join korun."
+      ],
+      "source": {
+        "label": "NSU ACM Student Chapter Join Page",
+        "url": "https://nsusc.acm.org/join/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-30",
+      "quote": "01 Explore teams\n02 Choose your interests\n03 Apply through the portal\n04 Meet the community | Recruitment dates, fees, eligibility, and available places are confirmed through the chapter portal. This website does not collect payments or submit membership applications. | Team (choose exactly one) * Select your primary operational team Team Corporate Team Promotion Team Provision Team Publication | Optional SIGs — choose any number Research & Development Group (R&D) Web Group (Web) Admin Group Media and Documentation Group (M&D) Design & Decor Group (D&D) Cultural Group | <a href=\"https://dash.nsuacmsc.org\" class=\"solid-button\">Open recruitment portal",
+      "note": "All 4 steps, primary teams, optional SIGs, no-payment notice, and dash.nsuacmsc.org link match live HTML verbatim. Caveat: https://dash.nsuacmsc.org itself failed DNS (ENOTFOUND) on 2026-12-30."
+    }
+  }
+]

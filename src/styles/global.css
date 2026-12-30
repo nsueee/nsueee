@@ -2357,7 +2357,7 @@ details.rule-item summary:hover { color: var(--accent); }
   opacity: 0.85;
 }
 @media (max-width: 720px) {
-  .site-footer { padding: 14px 0; }
+  .site-footer { padding: 14px 0 max(82px, calc(70px + env(safe-area-inset-bottom))); }
   .footer-right { text-align: left; }
   .footer-links { justify-content: flex-start; }
 }

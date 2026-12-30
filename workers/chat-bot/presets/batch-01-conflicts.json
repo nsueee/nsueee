@@ -1,0 +1,245 @@
+[
+  {
+    "id": "conflict-retake",
+    "type": "conflict",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "Conflicting official retake rules: Central NSU says B or lower up to 3x; undated ECE page says any grade once; confirm with ECE Advising/RDS.",
+    "variants": [
+      "Can I retake a B+ at NSU?",
+      "What is the retake rule at NSU?",
+      "How many times can I retake a course?",
+      "Can I retake a course if I got B-?",
+      "What is the maximum grade allowed for retake?",
+      "B+ paile ki retake newa jay?",
+      "Kono course e B- paile ki retake dite parbo?",
+      "Ekta course maximum koybar retake kora jay?",
+      "ECE website e ekbar ar NSU policy te tinbar retake lekha konta thik?",
+      "Retake rule ki NSU te?"
+    ],
+    "keywords": [
+      "retake",
+      "re-take",
+      "repeat",
+      "improve",
+      "koybar",
+      "maximum"
+    ],
+    "synonyms": [
+      "repeat course",
+      "retake limit",
+      "retake eligibility",
+      "tinbar",
+      "ekbar"
+    ],
+    "blockerWords": [
+      "waiver cover",
+      "scholarship cover",
+      "retake fee",
+      "discount",
+      "cgpa calculator"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "Does a tuition waiver cover retaken courses?",
+      "How does a retake affect my CGPA?"
+    ],
+    "payload": {
+      "type": "conflict",
+      "topicEn": "course retake eligibility and maximum attempts",
+      "topicBn": "course retake niyom ebong koybar retake kora jay",
+      "versions": [
+        {
+          "sourceLabel": "Central NSU Academic Policy (19 July 2026)",
+          "sourceUrl": "https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf",
+          "valueEn": "B or lower only, up to 3 times (4th attempt requires Vice-Chancellor approval).",
+          "valueBn": "Shudhu B ba tar nicher grade hole retake kora jay, maximum 3 bar (4th bar e Vice-Chancellor approval lage)."
+        },
+        {
+          "sourceLabel": "NSU Grading Policy webpage",
+          "sourceUrl": "https://www.northsouth.edu/academic/grading-policy.html",
+          "valueEn": "Matches central NSU policy (best grade counts in CGPA; all grades appear on transcript).",
+          "valueBn": "Central NSU policy er sathe mile (CGPA te best grade count hoy; transcript e shob grade thake)."
+        },
+        {
+          "sourceLabel": "ECE Undergraduate Policies webpage (undated)",
+          "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/policies/",
+          "valueEn": "Any grade (\"irrespective of their earned grade\"), maximum 1 time.",
+          "valueBn": "Je kono grade e (\"irrespective of their earned grade\"), maximum 1 bar."
+        }
+      ],
+      "confirmWithEn": "ECE Advising (ece@northsouth.edu, SAC 9th Floor) or check RDS before registering.",
+      "confirmWithBn": "Register korar age ECE Advising (ece@northsouth.edu, SAC 9th Floor) ba RDS e check korun."
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\"). Conflict versions: https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf => captcha (403); https://www.northsouth.edu/academic/grading-policy.html => captcha (403); https://ece.northsouth.edu/undergraduate/academics/policies/ => error"
+    }
+  },
+  {
+    "id": "conflict-external-transfer",
+    "type": "conflict",
+    "topic": "admission_transfer",
+    "status": "pending_approval",
+    "shortSummary": "Conflicting external credit transfer rules: Central NSU says 50% / min C; ECE page says 60 credits / tiered grades; confirm with ECE Equivalence Committee.",
+    "variants": [
+      "How many credits can I transfer from another university into NSU BS-EEE?",
+      "What is the minimum grade for external credit transfer?",
+      "Can I transfer credits from a private university to NSU EEE?",
+      "External transfer maximum credit limit at NSU",
+      "Credit transfer policy for BS-EEE",
+      "Onno private university theke NSU EEE te credit transfer korle kon grade lagbe?",
+      "Credit transfer e maximum koy credit newa jay?",
+      "External transfer e minimum grade koto lage?",
+      "Public university theke credit transfer korar rule ki?",
+      "Varsity change kore NSU EEE te credit transfer hobe?"
+    ],
+    "keywords": [
+      "credit transfer",
+      "external transfer",
+      "transfer credits",
+      "onno university",
+      "onno private"
+    ],
+    "synonyms": [
+      "varsity transfer",
+      "transfer cap",
+      "transfer grade",
+      "equivalence committee"
+    ],
+    "blockerWords": [
+      "internal transfer",
+      "major change",
+      "change of major",
+      "department change",
+      "dept change",
+      "cse ba ete"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I apply for external credit transfer?",
+      "Do transferred credits count in NSU CGPA?"
+    ],
+    "payload": {
+      "type": "conflict",
+      "topicEn": "external credit transfer limits and minimum grades",
+      "topicBn": "onno university theke credit transfer limit ar minimum grade",
+      "versions": [
+        {
+          "sourceLabel": "Central NSU Academic Policy (19 July 2026)",
+          "sourceUrl": "https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf",
+          "valueEn": "Up to 50% of credits earned at previous institutions; general minimum grade C or above.",
+          "valueBn": "Ager university te earned credit er maximum 50%; general minimum grade C ba tar upor."
+        },
+        {
+          "sourceLabel": "ECE External Transfer webpage (undated)",
+          "sourceUrl": "https://ece.northsouth.edu/undergraduate/admission/transfer-students/external-transfer/",
+          "valueEn": "Flat maximum 60 semester credit hours; tiered minimum grades (National Public: B; Top-10/BAETE Private: A-; Accredited International: B; ABET: C).",
+          "valueBn": "Flat maximum 60 credit; university type onujayi alada minimum grade (National Public: B; Top-10/BAETE Private: A-; Accredited International: B; ABET: C)."
+        }
+      ],
+      "confirmWithEn": "ECE Program Office / Equivalence Committee (ece@northsouth.edu, SAC 9th Floor).",
+      "confirmWithBn": "ECE Program Office / Equivalence Committee (ece@northsouth.edu, SAC 9th Floor)."
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\"). Conflict versions: https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf => captcha (403); https://ece.northsouth.edu/undergraduate/admission/transfer-students/external-transfer/ => error"
+    }
+  },
+  {
+    "id": "conflict-eee-498-credits",
+    "type": "conflict",
+    "topic": "internship_498r",
+    "status": "pending_approval",
+    "shortSummary": "Conflicting EEE 498 / 498R rules: 110 vs 100 vs 80 required credits, and 0 vs 1.0 course credit; confirm with ECE Advising/RDS.",
+    "variants": [
+      "How many credits are required for EEE 498R internship?",
+      "Is EEE 498R a 0-credit or 1-credit course?",
+      "Minimum credits for NSU EEE internship",
+      "EEE 498 eligibility credits",
+      "Do I need 100 or 110 credits for 498R?",
+      "EEE 498R internship korte minimum koy credit lagbe?",
+      "498R ki 0 credit naki 1 credit?",
+      "Internship nite 80 naki 100 naki 110 credit lagbe?",
+      "EEE 498 internship eligibility ki?",
+      "Co-op 498R er credit requirement koto?"
+    ],
+    "keywords": [
+      "498",
+      "498r",
+      "internship",
+      "co-op",
+      "credits",
+      "eligibility"
+    ],
+    "synonyms": [
+      "eee 498",
+      "eee498r",
+      "koy credit",
+      "0 credit",
+      "1 credit",
+      "non-credit"
+    ],
+    "blockerWords": [
+      "499a",
+      "499b",
+      "capstone",
+      "senior design",
+      "report template",
+      "remote",
+      "320 hours",
+      "viva"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "Can I take other courses during my 498R internship semester?",
+      "How many work hours are required for 498R?"
+    ],
+    "payload": {
+      "type": "conflict",
+      "topicEn": "EEE 498 / 498R internship credit requirement and credit value",
+      "topicBn": "EEE 498 / 498R internship er credit requirement ar course credit",
+      "versions": [
+        {
+          "sourceLabel": "ECE Internship (498R) Guideline",
+          "sourceUrl": "https://ece.northsouth.edu/internship/",
+          "valueEn": "Requires at least 110 completed credits.",
+          "valueBn": "Kompokhe 110 completed credit proyojon."
+        },
+        {
+          "sourceLabel": "Central NSU Academic Policy (19 July 2026)",
+          "sourceUrl": "https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf",
+          "valueEn": "States a general minimum of 100 credits.",
+          "valueBn": "General minimum 100 credit bola ache."
+        },
+        {
+          "sourceLabel": "ECE BS-EEE program page (course listing)",
+          "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+          "valueEn": "Some course listings show 80 completed credits, and list EEE 498 as non-credit (0 credits).",
+          "valueBn": "Kichu course listing e 80 completed credit ebong non-credit (0 credit) dekhano ache."
+        },
+        {
+          "sourceLabel": "NSU Offered Courses sheet (10 Sep 2025; semester code 253 / Fall 2025, filename uses \"252\")",
+          "sourceUrl": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list-100925.pdf",
+          "valueEn": "Lists EEE 498R as 1.0 credit.",
+          "valueBn": "EEE 498R ke 1.0 credit hishebe dekhano ache."
+        }
+      ],
+      "confirmWithEn": "ECE Advising (ece@northsouth.edu, SAC 9th Floor) or check active RDS listing before applying.",
+      "confirmWithBn": "Apply korar age ECE Advising (ece@northsouth.edu, SAC 9th Floor) ba RDS e check korun."
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed). Conflict versions: https://ece.northsouth.edu/internship/ => error; https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf => captcha (403); https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/ => error; https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list-100925.pdf => captcha (403)"
+    }
+  }
+]
