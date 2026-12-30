@@ -223,6 +223,42 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-fb-somporke-kisu-bolo-34de71",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Mark Zuckerberg launched Facebook from his Harvard dorm in 2004, originally calling it \"TheFacebook\" before paying $200,000 to drop the \"The",
+      "variants": [
+        "Fb somporke kisu bolo"
+      ],
+      "keywords": [
+        "somporke",
+        "kisu",
+        "bolo"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Mark Zuckerberg launched Facebook from his Harvard dorm in 2004, originally calling it \"TheFacebook\" before paying $200,000 to drop the \"The\" in 2005.\n\nThe entire platform is blue because Zuckerberg is red-green colorblind, making blue the easiest and richest color for him to see.\n\nEarly engineers almost named the iconic \"Like\" button \"Awesome\" instead, and you can still turn it into \"Aye\" by switching your language settings to Pirate English.\n\nIn 2021, Facebook rebranded its parent company to Meta to focus on building the metaverse, though it still owns massive apps like Instagram and WhatsApp.\n\nWith over 3 billion monthly active users worldwide, Facebook’s population is more than twice the size of China or India.",
+        "statementBn": "Mark Zuckerberg launched Facebook from his Harvard dorm in 2004, originally calling it \"TheFacebook\" before paying $200,000 to drop the \"The\" in 2005.\n\nThe entire platform is blue because Zuckerberg is red-green colorblind, making blue the easiest and richest color for him to see.\n\nEarly engineers almost named the iconic \"Like\" button \"Awesome\" instead, and you can still turn it into \"Aye\" by switching your language settings to Pirate English.\n\nIn 2021, Facebook rebranded its parent company to Meta to focus on building the metaverse, though it still owns massive apps like Instagram and WhatsApp.\n\nWith over 3 billion monthly active users worldwide, Facebook’s population is more than twice the size of China or India.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
