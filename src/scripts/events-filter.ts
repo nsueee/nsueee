@@ -1,7 +1,14 @@
 const chapterBtns = document.querySelectorAll<HTMLButtonElement>('#chapterFilters .chip');
 const statusSel = document.getElementById('statusFilter') as HTMLSelectElement | null;
 const semSel = document.getElementById('semesterFilter') as HTMLSelectElement | null;
-const cards = document.querySelectorAll<HTMLElement>('#eventsGrid .event-card');
+const activeSection = document.getElementById('activeEventsSection');
+const activeGrid = document.getElementById('activeEventsGrid');
+const activeCount = document.getElementById('activeEventsCount');
+const activeEmpty = document.getElementById('activeEventsEmpty');
+const archiveBox = document.getElementById('archivedEventsSection') as HTMLDetailsElement | null;
+const archiveGrid = document.getElementById('archivedEventsGrid');
+const archiveCount = document.getElementById('archivedEventsCount');
+const allCards = Array.from(document.querySelectorAll<HTMLElement>('.event-card'));
 const emptyMsg = document.getElementById('eventsEmptyFiltered');
 const cropBtn = document.getElementById('cropToggleBtn');
 const posterDialog = document.getElementById('posterDialog') as HTMLDialogElement | null;
@@ -10,6 +17,11 @@ const posterDialogImg = document.getElementById('posterDialogImg') as HTMLImageE
 let activeChapter = 'all';
 let containMode = false;
 let lastPosterTrigger: HTMLElement | null = null;
+let archiveTouchedByUser = false;
+
+archiveBox?.querySelector('summary')?.addEventListener('click', () => {
+  archiveTouchedByUser = true;
+});
 
 function parseDhakaDate(raw: string): number {
   if (!raw) return NaN;
@@ -46,12 +58,16 @@ function fmtCountdown(targetStr: string): string {
 function applyFilters() {
   const stFilter = statusSel?.value || 'all';
   const smFilter = semSel?.value || 'all';
-  let visible = 0;
+  const activeMatching: HTMLElement[] = [];
+  const pastMatching: HTMLElement[] = [];
+  const activeAll: HTMLElement[] = [];
+  const pastAll: HTMLElement[] = [];
 
-  cards.forEach((card) => {
+  for (const card of allCards) {
     const ch = card.dataset.chapter || '';
     const sem = card.dataset.semester || '';
-    const status = computeStatus(card.dataset.start || '', card.dataset.end || '');
+    const startRaw = card.dataset.start || '';
+    const status = computeStatus(startRaw, card.dataset.end || '');
 
     const badge = card.querySelector<HTMLElement>('[data-status-badge]');
     if (badge) {
@@ -62,17 +78,81 @@ function applyFilters() {
     if (cd) {
       cd.textContent = (card.dataset.deadline && status !== 'past') ? fmtCountdown(card.dataset.deadline) : '';
     }
+    card.classList.toggle('is-past', status === 'past');
 
-    const show =
+    const matchesFilter =
       (activeChapter === 'all' || ch === activeChapter) &&
       (stFilter === 'all' || status === stFilter) &&
       (smFilter === 'all' || sem === smFilter);
 
-    card.hidden = !show;
-    if (show) visible++;
-  });
+    card.hidden = !matchesFilter;
+    if (status === 'past') {
+      pastAll.push(card);
+      if (matchesFilter) pastMatching.push(card);
+    } else {
+      activeAll.push(card);
+      if (matchesFilter) activeMatching.push(card);
+    }
+  }
 
-  if (emptyMsg) emptyMsg.hidden = cards.length === 0 || visible > 0;
+  // Sort active: ongoing first, then soonest upcoming first
+  const sortActive = (a: HTMLElement, b: HTMLElement) => {
+    const aSt = computeStatus(a.dataset.start || '', a.dataset.end || '');
+    const bSt = computeStatus(b.dataset.start || '', b.dataset.end || '');
+    if (aSt !== bSt) return aSt === 'ongoing' ? -1 : 1;
+    return (a.dataset.start || '').localeCompare(b.dataset.start || '');
+  };
+  // Sort archive: most recent past event first
+  const sortPast = (a: HTMLElement, b: HTMLElement) =>
+    (b.dataset.start || '').localeCompare(a.dataset.start || '');
+
+  if (activeGrid) {
+    activeAll.sort(sortActive);
+    for (const card of activeAll) activeGrid.appendChild(card);
+  }
+  if (archiveGrid) {
+    pastAll.sort(sortPast);
+    for (const card of pastAll) archiveGrid.appendChild(card);
+  }
+
+  const totalVisible = activeMatching.length + pastMatching.length;
+  const isFiltered = activeChapter !== 'all' || stFilter !== 'all' || smFilter !== 'all';
+
+  if (activeCount) {
+    activeCount.textContent = String(activeMatching.length);
+    activeCount.hidden = activeMatching.length === 0;
+  }
+  if (archiveCount) {
+    archiveCount.textContent = String(pastMatching.length);
+  }
+
+  if (activeSection) {
+    if (stFilter === 'past') {
+      activeSection.hidden = true;
+    } else if (totalVisible === 0 && allCards.length > 0) {
+      activeSection.hidden = true;
+    } else {
+      activeSection.hidden = false;
+    }
+  }
+  if (activeEmpty) {
+    activeEmpty.hidden = activeMatching.length > 0 || stFilter === 'past' || (isFiltered && totalVisible === 0);
+  }
+
+  if (archiveBox) {
+    if (stFilter === 'upcoming' || stFilter === 'ongoing' || pastMatching.length === 0) {
+      archiveBox.hidden = true;
+    } else {
+      archiveBox.hidden = false;
+      if (stFilter === 'past') {
+        archiveBox.open = true;
+      } else if (!archiveTouchedByUser) {
+        archiveBox.open = activeMatching.length === 0;
+      }
+    }
+  }
+
+  if (emptyMsg) emptyMsg.hidden = allCards.length === 0 || totalVisible > 0;
 }
 
 chapterBtns.forEach((b) => {
@@ -92,7 +172,7 @@ statusSel?.addEventListener('change', applyFilters);
 semSel?.addEventListener('change', applyFilters);
 
 if (cropBtn) {
-  if (cards.length === 0) (cropBtn as HTMLButtonElement).disabled = true;
+  if (allCards.length === 0) (cropBtn as HTMLButtonElement).disabled = true;
   cropBtn.setAttribute('aria-pressed', 'false');
   cropBtn.addEventListener('click', () => {
     containMode = !containMode;

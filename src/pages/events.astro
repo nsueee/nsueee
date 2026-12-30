@@ -44,6 +44,30 @@ const serialized = await Promise.all(
     })
 );
 
+const nowMs = Date.now();
+function getInitialStatus(startStr: string, endStr?: string): 'upcoming' | 'ongoing' | 'past' {
+  const start = Date.parse(startStr);
+  if (Number.isNaN(start)) return 'upcoming';
+  const parsedEnd = endStr ? Date.parse(endStr) : NaN;
+  const end = Number.isNaN(parsedEnd) ? start + 2 * 3600 * 1000 : parsedEnd;
+  if (nowMs < start) return 'upcoming';
+  if (nowMs <= end) return 'ongoing';
+  return 'past';
+}
+
+const activeEvents = serialized
+  .map((ev) => ({ ...ev, initialStatus: getInitialStatus(ev.startAt, ev.endAt) }))
+  .filter((ev) => ev.initialStatus !== 'past')
+  .sort((a, b) => {
+    if (a.initialStatus !== b.initialStatus) return a.initialStatus === 'ongoing' ? -1 : 1;
+    return a.startAt.localeCompare(b.startAt);
+  });
+
+const pastEvents = serialized
+  .map((ev) => ({ ...ev, initialStatus: getInitialStatus(ev.startAt, ev.endAt) }))
+  .filter((ev) => ev.initialStatus === 'past')
+  .sort((a, b) => b.startAt.localeCompare(a.startAt));
+
 const semesters = [...new Set(serialized.map((e) => e.semesterTag))];
 const chaptersWithLinks = siteConfig.chapters.map((c) => ({
   ...c,
@@ -94,47 +118,113 @@ const chaptersWithLinks = siteConfig.chapters.map((c) => ({
         Publish events via <code>/admin</code> for IEEE SB, PES, WIE, IAS, and ACM to populate this board automatically.
       </div>
     ) : (
-      <div id="eventsGrid" class="grid-3">
-        {serialized.map((ev) => (
-          <article class="card event-card" data-chapter={ev.chapter} data-semester={ev.semesterTag} data-start={ev.startAt} data-end={ev.endAt || ''} data-deadline={ev.registrationDeadline || ''}>
-            <div class="poster-wrap">
-              <button type="button" class="poster-trigger" data-full-poster={ev.poster} data-poster-alt={ev.posterAlt} aria-label={`View full poster for ${ev.title}`}>
-                <img src={ev.poster} alt={ev.posterAlt} loading="lazy" />
-              </button>
-            </div>
-            <div class="event-body">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap;">
-                <span class="chapter-pill">
-                  {ev.chapterLogo && (
-                    <img src={ev.chapterLogo} alt={ev.chapterShort} class="chapter-badge-img" width="24" height="24" loading="lazy" />
-                  )}
-                  <span class="badge badge-accent">{ev.chapterShort}</span>
-                </span>
-                <span class="badge" data-status-badge>Checking...</span>
-              </div>
-              <h2 style="font-size:1.08rem;">{ev.title}</h2>
-              <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">{ev.summary}</p>
-              <div style="font-size:0.82rem; display:grid; gap:0.2rem; color:var(--text-body);">
-                <span><strong>When:</strong> {formatEventWindow(ev.startAt, ev.endAt)}</span>
-                <span><strong>Venue:</strong> {ev.venue}</span>
-                <span><strong>Fee:</strong> {ev.fee} · <strong>For:</strong> {ev.audience}</span>
-                <span data-countdown style="font-family:var(--font-mono); font-size:0.76rem; color:var(--accent);"></span>
-              </div>
-              {ev.hasBody && (
-                <details class="md-details">
-                  <summary>Speakers &amp; full details</summary>
-                  <div class="md-body"><ev.Content /></div>
-                </details>
-              )}
-              {ev.registrationUrl && (
-                <div class="event-actions">
-                  <a href={ev.registrationUrl} class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Register</a>
+      <>
+        <section id="activeEventsSection" class="events-group" aria-labelledby="activeEventsHeading">
+          <div class="events-group-head">
+            <h2 id="activeEventsHeading" class="notices-group-heading">Upcoming &amp; Ongoing</h2>
+            <span id="activeEventsCount" class="badge badge-ok" hidden={activeEvents.length === 0}>{activeEvents.length}</span>
+          </div>
+          <div id="activeEventsGrid" class="grid-3">
+            {activeEvents.map((ev) => (
+              <article class="card event-card" data-chapter={ev.chapter} data-semester={ev.semesterTag} data-start={ev.startAt} data-end={ev.endAt || ''} data-deadline={ev.registrationDeadline || ''}>
+                <div class="poster-wrap">
+                  <button type="button" class="poster-trigger" data-full-poster={ev.poster} data-poster-alt={ev.posterAlt} aria-label={`View full poster for ${ev.title}`}>
+                    <img src={ev.poster} alt={ev.posterAlt} loading="lazy" />
+                  </button>
                 </div>
-              )}
+                <div class="event-body">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                    <span class="chapter-pill">
+                      {ev.chapterLogo && (
+                        <img src={ev.chapterLogo} alt={ev.chapterShort} class="chapter-badge-img" width="24" height="24" loading="lazy" />
+                      )}
+                      <span class="badge badge-accent">{ev.chapterShort}</span>
+                    </span>
+                    <span class={`badge ${ev.initialStatus === 'ongoing' ? 'badge-ok' : 'badge-warn'}`} data-status-badge>
+                      {ev.initialStatus === 'ongoing' ? 'Ongoing' : 'Upcoming'}
+                    </span>
+                  </div>
+                  <h3 style="font-size:1.08rem; margin:0;">{ev.title}</h3>
+                  <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">{ev.summary}</p>
+                  <div style="font-size:0.82rem; display:grid; gap:0.2rem; color:var(--text-body);">
+                    <span><strong>When:</strong> {formatEventWindow(ev.startAt, ev.endAt)}</span>
+                    <span><strong>Venue:</strong> {ev.venue}</span>
+                    <span><strong>Fee:</strong> {ev.fee} · <strong>For:</strong> {ev.audience}</span>
+                    <span data-countdown style="font-family:var(--font-mono); font-size:0.76rem; color:var(--accent);"></span>
+                  </div>
+                  {ev.hasBody && (
+                    <details class="md-details">
+                      <summary>Speakers &amp; full details</summary>
+                      <div class="md-body"><ev.Content /></div>
+                    </details>
+                  )}
+                  {ev.registrationUrl && (
+                    <div class="event-actions">
+                      <a href={ev.registrationUrl} class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Register</a>
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+          <p id="activeEventsEmpty" class="empty-state events-active-empty" hidden={activeEvents.length > 0}>
+            <strong>No upcoming or ongoing events right now</strong>
+            Past events move automatically into the Archives box below.
+          </p>
+        </section>
+
+        <details id="archivedEventsSection" class="events-archive-box" open={activeEvents.length === 0 && pastEvents.length > 0} hidden={pastEvents.length === 0}>
+          <summary class="events-archive-summary">
+            <span class="archive-caret" aria-hidden="true">▸</span>
+            <span class="events-archive-title">Archives</span>
+            <span class="events-archive-sub">Past events</span>
+            <span id="archivedEventsCount" class="badge">{pastEvents.length}</span>
+          </summary>
+          <div class="events-archive-body">
+            <div id="archivedEventsGrid" class="grid-3">
+              {pastEvents.map((ev) => (
+                <article class="card event-card is-past" data-chapter={ev.chapter} data-semester={ev.semesterTag} data-start={ev.startAt} data-end={ev.endAt || ''} data-deadline={ev.registrationDeadline || ''}>
+                  <div class="poster-wrap">
+                    <button type="button" class="poster-trigger" data-full-poster={ev.poster} data-poster-alt={ev.posterAlt} aria-label={`View full poster for ${ev.title}`}>
+                      <img src={ev.poster} alt={ev.posterAlt} loading="lazy" />
+                    </button>
+                  </div>
+                  <div class="event-body">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                      <span class="chapter-pill">
+                        {ev.chapterLogo && (
+                          <img src={ev.chapterLogo} alt={ev.chapterShort} class="chapter-badge-img" width="24" height="24" loading="lazy" />
+                        )}
+                        <span class="badge badge-accent">{ev.chapterShort}</span>
+                      </span>
+                      <span class="badge" data-status-badge>Past</span>
+                    </div>
+                    <h3 style="font-size:1.08rem; margin:0;">{ev.title}</h3>
+                    <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">{ev.summary}</p>
+                    <div style="font-size:0.82rem; display:grid; gap:0.2rem; color:var(--text-body);">
+                      <span><strong>When:</strong> {formatEventWindow(ev.startAt, ev.endAt)}</span>
+                      <span><strong>Venue:</strong> {ev.venue}</span>
+                      <span><strong>Fee:</strong> {ev.fee} · <strong>For:</strong> {ev.audience}</span>
+                      <span data-countdown style="font-family:var(--font-mono); font-size:0.76rem; color:var(--accent);"></span>
+                    </div>
+                    {ev.hasBody && (
+                      <details class="md-details">
+                        <summary>Speakers &amp; full details</summary>
+                        <div class="md-body"><ev.Content /></div>
+                      </details>
+                    )}
+                    {ev.registrationUrl && (
+                      <div class="event-actions">
+                        <a href={ev.registrationUrl} class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Register</a>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              ))}
             </div>
-          </article>
-        ))}
-      </div>
+          </div>
+        </details>
+      </>
     )}
     <p id="eventsEmptyFiltered" class="empty-state" style="margin-top:1rem;" hidden>No events match those filters.</p>
 
