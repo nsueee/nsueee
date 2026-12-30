@@ -188,6 +188,41 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-ai-kuttar-baccha-7e5c05",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Tui kuttar baccha madarchod khanki magi",
+      "variants": [
+        "Ai kuttar baccha"
+      ],
+      "keywords": [
+        "kuttar",
+        "baccha"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Tui kuttar baccha madarchod khanki magi",
+        "statementBn": "Tui kuttar baccha madarchod khanki magi",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
