@@ -15,6 +15,8 @@ import { indexKnowledgeDocs, selectKnowledge, type KnowledgeDoc } from './router
 import { buildFacultyKnowledgeDoc } from './faculty';
 import { buildKnowledgeAllowlist } from './allowlist';
 import { buildSystemInstruction, sanitizePlainTextReplyWithStats, type ChatTurn } from './prompt';
+import { checkBadWordsOrInsult, checkDistress } from './moderation';
+import { matchCreatorQuery } from './creator';
 import { matchPreset, type PresetIndex } from './matcher';
 import {
   REPORT_KEY_PREFIX,
@@ -448,9 +450,9 @@ export default {
       return jsonResponse({ error: 'Message payload is too large or empty.' }, bodyRead.status, origin, allowedOrigins);
     }
 
-    let parsed: { message?: unknown; history?: unknown };
+    let parsed: { message?: unknown; history?: unknown; sessionId?: unknown };
     try {
-      parsed = JSON.parse(bodyRead.text) as { message?: unknown; history?: unknown };
+      parsed = JSON.parse(bodyRead.text) as { message?: unknown; history?: unknown; sessionId?: unknown };
     } catch {
       return jsonResponse({ error: 'Invalid JSON message.' }, 400, origin, allowedOrigins);
     }
@@ -486,6 +488,88 @@ export default {
     }
 
     const history = normalizeHistory(parsed.history);
+    const rawSessionId = typeof parsed.sessionId === 'string' ? parsed.sessionId.trim() : '';
+    const moderationSessionKey = /^[a-z0-9-]{8,64}$/i.test(rawSessionId) ? `sid:${rawSessionId}` : `ip:${ipHash}`;
+
+    // Check #1: Distress check (HIGHEST PRIORITY — never roast, even with bad words).
+    const distressHit = checkDistress(message);
+    if (distressHit) {
+      logEvent({
+        event: 'chat_distress',
+        status: 200,
+        durationMs: Date.now() - startMs
+      });
+      return jsonResponse(
+        {
+          reply: distressHit.reply,
+          source: 'smalltalk',
+          matchedId: 'moderation:distress',
+          expiry: null,
+          followUps: [],
+          privacyWarning: false,
+          reportsEnabled
+        },
+        200,
+        origin,
+        allowedOrigins
+      );
+    }
+
+    // Check #2: Bad words / insults (predetermined roasts, zero Gemini call, never logs raw swear word).
+    const modHit = checkBadWordsOrInsult(message, moderationSessionKey);
+    if (modHit) {
+      logEvent({
+        event: 'chat_moderation',
+        status: 200,
+        category: modHit.category,
+        lang: modHit.lang,
+        level: modHit.level,
+        hadQuestion: modHit.hadQuestion,
+        durationMs: Date.now() - startMs
+      });
+      return jsonResponse(
+        {
+          reply: modHit.reply,
+          source: 'smalltalk',
+          matchedId: `moderation:${modHit.category}`,
+          expiry: null,
+          followUps: [],
+          privacyWarning: false,
+          reportsEnabled
+        },
+        200,
+        origin,
+        allowedOrigins
+      );
+    }
+
+    // Check #3: Creator check (before personal-info filter, preset matcher, KV cache, and Gemini).
+    // Returns source: 'smalltalk' so the browser won't cache one reply and consecutive asks stay random.
+    const creatorHit = matchCreatorQuery(message);
+    if (creatorHit) {
+      logEvent({
+        event: 'chat_creator',
+        status: 200,
+        lang: creatorHit.lang,
+        reason: creatorHit.reason,
+        answerIndex: creatorHit.answerIndex,
+        durationMs: Date.now() - startMs
+      });
+      return jsonResponse(
+        {
+          reply: creatorHit.reply,
+          source: 'smalltalk',
+          matchedId: 'creator:mahathir',
+          expiry: null,
+          followUps: [],
+          privacyWarning: false,
+          reportsEnabled
+        },
+        200,
+        origin,
+        allowedOrigins
+      );
+    }
 
     // Phase 3 & 4: Run precomputed matcher first (approvedOnly: true blocks all held/pending entries!).
     const match = matchPreset(message, PRESET_INDEX, {
