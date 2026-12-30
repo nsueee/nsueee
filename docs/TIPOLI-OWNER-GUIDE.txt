@@ -8,7 +8,7 @@ This guide explains how to test, approve, update, deploy, monitor, and roll back
 > - **No live database or Cloudflare KV storage has been created.** Everything stays on free-tier plans (**$0 permanently**, no credit card required).
 > - Your earlier working version is safely bookmarked on Git branch `backup/tipoli-pre-presets-2026-12-30` (commit `1d4d0b5`).
 
-For the full entry-by-entry review list, see [TIPOLI-APPROVAL-TABLE.md](./TIPOLI-APPROVAL-TABLE.md).
+For the full entry-by-entry review list, see [TIPOLI-APPROVAL-TABLE.txt](./TIPOLI-APPROVAL-TABLE.txt).
 
 ---
 
@@ -96,7 +96,7 @@ Right now, **every single one of the 161 preset entries** is `status: "pending_a
 
 ### How to approve an entry safely
 
-1. Open [TIPOLI-APPROVAL-TABLE.md](./TIPOLI-APPROVAL-TABLE.md) and pick the entries you want to review. (Skip `cal-fall26-grades` unless updating it — it expires on `2027-01-01`.)
+1. Open [TIPOLI-APPROVAL-TABLE.txt](./TIPOLI-APPROVAL-TABLE.txt) and pick the entries you want to review. (Skip `cal-fall26-grades` unless updating it — it expires on `2027-01-01`.)
 2. Open the **Source URL** yourself in your normal browser (use campus Wi-Fi for `rds3.northsouth.edu` if needed). Confirm every number, date, credit count, fee, email, and link matches.
 3. **Only after checking the real page yourself**, ask your assistant to approve those exact IDs (or edit the matching `workers/chat-bot/presets/batch-*.json` file):
    - Change `"status": "pending_approval"` → `"status": "active"`
@@ -124,7 +124,7 @@ Right now, **every single one of the 161 preset entries** is `status: "pending_a
 
 ### Option A: Update a built-in preset file (`batch-*.json`)
 
-1. Find the entry's ID in [TIPOLI-APPROVAL-TABLE.md](./TIPOLI-APPROVAL-TABLE.md).
+1. Find the entry's ID in [TIPOLI-APPROVAL-TABLE.txt](./TIPOLI-APPROVAL-TABLE.txt).
 2. Update the text (both English and Banglish fields), `lastVerified`, `expiry`, and `verification.quote` inside `workers/chat-bot/presets/` (or ask your assistant to make the exact edit).
 3. Rebuild the index (`node scripts/build-preset-index.mjs`), run the 5 check commands from Section 2, and redeploy the `nsueee-chat` Worker when ready.
 
@@ -282,3 +282,10 @@ Why are direct hits only 18 out of 100 on paraphrased questions? **On purpose.**
 - **Aging sources (`24` entries flagged with `oldDocFlag`):** several facts rely on older documents from **2015, 2018, 2021, 2023, 2025**, or **Summer 2026 Bi-Semester** calendars (which apply to BPharm/MPharm/LL.B./LL.M., **not** BS-EEE Trimester). Verify those directly before approving.
 - **Minor Banglish typos:** handwritten Banglish question variants may contain small spelling variations — feel free to tidy them during review (they do not break safety guards).
 - **Free-tier AI privacy disclosure:** Google AI Studio's free Gemini tier allows Google to review/use submitted messages to improve its models. That is why TIPOLI's footer warns students not to share student IDs, phone numbers, emails, or passwords, and why the privacy guard refuses personal-info questions.
+
+
+## Maintainer-Verified Updates (30 December 2026)
+- **Per-credit tuition:** Up to batch `253` = `6,500 BDT/credit` (`253` is the last batch at `6,500 BDT`); after batch `253` (ID `#261+`) = `8,000 BDT/credit`. Fixed semester fees for pre-261 batches are not assumed; verify final bills on RDS.
+- **Current ECE Department Chair:** `Dr. Sifat Momen [SfM1]` (`SFM1`); previously `MTN`.
+- **Approved TIPOLI presets:** `22` `active` (`adv-spring27-phase2`, `adv-spring27-phase3`, plus the Top 20 common questions approved by maintainer); remaining `140` stay `pending_approval`.
+- **Architecture note:** `AGENTS.md` was kept unchanged in PR #40 so `main`'s existing `path-guard` Markdown check only scans content notices (same pattern as PR #4). Update `AGENTS.md` in a follow-up PR if `path-guard.yml` is scoped to `src/content/`.
