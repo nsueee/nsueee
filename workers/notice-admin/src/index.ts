@@ -590,6 +590,32 @@ interface PrFileOp {
   repoPath: string;
   contentB64?: string;
   sha?: string;
+  createOnly?: boolean;
+}
+
+interface CheckStatusSummary {
+  state: 'none' | 'queued' | 'in_progress' | 'success' | 'failure';
+  summary: string;
+  failedChecks: string[];
+  oldestQueuedAt?: string;
+}
+
+interface TreeEntry {
+  path?: string;
+  type?: string;
+  sha?: string;
+}
+
+interface OpenPrSummary {
+  number: number;
+  title: string;
+  headRef: string;
+  headSha: string;
+  url: string;
+  createdAt: string;
+  updatedAt: string;
+  scope: 'notice' | ChapterSlug;
+  checks: CheckStatusSummary;
 }
 
 async function deleteTempBranch(repo: string, headBranch: string, env: Env): Promise<void> {
@@ -597,35 +623,107 @@ async function deleteTempBranch(repo: string, headBranch: string, env: Env): Pro
   await ghFetch(`/repos/${repo}/git/refs/heads/${encodeGitRef(headBranch)}`, env, { method: 'DELETE' }).catch(() => {});
 }
 
+async function getPrCheckStatus(repo: string, headSha: string | undefined, env: Env): Promise<CheckStatusSummary> {
+  if (!headSha || !SHA_RE.test(headSha)) {
+    return { state: 'none', summary: 'Waiting for GitHub checks to register...', failedChecks: [] };
+  }
+  const resp = await ghFetch(`/repos/${repo}/commits/${headSha}/check-runs?per_page=30`, env).catch(() => null);
+  if (!resp || !resp.ok) {
+    return { state: 'none', summary: 'Could not read GitHub check status yet.', failedChecks: [] };
+  }
+  const data = (await resp.json().catch(() => ({}))) as {
+    check_runs?: Array<{ name?: string; status?: string; conclusion?: string | null; started_at?: string | null }>;
+  };
+  const runs = Array.isArray(data.check_runs) ? data.check_runs : [];
+  if (runs.length === 0) {
+    return { state: 'none', summary: 'Waiting for GitHub checks to start...', failedChecks: [] };
+  }
+
+  const badConclusions = new Set(['failure', 'timed_out', 'cancelled', 'action_required', 'startup_failure', 'stale']);
+  const failed = runs.filter((r) => r.status === 'completed' && r.conclusion && badConclusions.has(r.conclusion));
+  if (failed.length > 0) {
+    const names = failed.map((r) => r.name || 'check');
+    return {
+      state: 'failure',
+      summary: `GitHub check failed: ${names.join(', ')}`,
+      failedChecks: names
+    };
+  }
+
+  const running = runs.filter((r) => r.status === 'in_progress');
+  if (running.length > 0) {
+    return {
+      state: 'in_progress',
+      summary: `Running on GitHub: ${running.map((r) => r.name || 'check').join(', ')}`,
+      failedChecks: []
+    };
+  }
+
+  const queued = runs.filter((r) => r.status !== 'completed');
+  if (queued.length > 0) {
+    const oldest = queued
+      .map((r) => r.started_at || '')
+      .filter(Boolean)
+      .sort()[0];
+    return {
+      state: 'queued',
+      summary: `Queued on GitHub: ${queued.map((r) => r.name || 'check').join(', ')}`,
+      failedChecks: [],
+      ...(oldest ? { oldestQueuedAt: oldest } : {})
+    };
+  }
+
+  return { state: 'success', summary: 'All GitHub checks passed.', failedChecks: [] };
+}
+
 async function trySquashMerge(
   repo: string,
   prNumber: number,
   commitTitle: string | undefined,
   headBranch: string | undefined,
+  headSha: string | undefined,
   env: Env
-): Promise<{ merged: boolean; pending: boolean; error?: string }> {
+): Promise<{ merged: boolean; pending: boolean; checks?: CheckStatusSummary; error?: string }> {
   const body: Record<string, string> = { merge_method: 'squash' };
   if (commitTitle) body.commit_title = cleanSingleLine(commitTitle, 180);
+  if (headSha && SHA_RE.test(headSha)) body.sha = headSha;
+
   const mergeResp = await ghFetch(`/repos/${repo}/pulls/${prNumber}/merge`, env, {
     method: 'PUT',
     body: JSON.stringify(body)
   });
   if (mergeResp.ok) {
     if (headBranch) await deleteTempBranch(repo, headBranch, env);
-    return { merged: true, pending: false };
+    return { merged: true, pending: false, checks: { state: 'success', summary: 'Merged.', failedChecks: [] } };
   }
+
   const errJson = (await mergeResp.json().catch(() => ({}))) as { message?: string };
-  const msg = (errJson.message || '').toLowerCase();
-  const isConflictOrFail = msg.includes('conflict') || msg.includes('failing') || msg.includes('head branch was modified');
+  const rawMsg = errJson.message || `Merge failed (HTTP ${mergeResp.status}).`;
+  const msg = rawMsg.toLowerCase();
+  const isConflictOrHardFail =
+    msg.includes('conflict') ||
+    msg.includes('failing') ||
+    msg.includes('failed') ||
+    msg.includes('error') ||
+    msg.includes('cancelled') ||
+    msg.includes('timed out') ||
+    msg.includes('action required') ||
+    msg.includes('out of date') ||
+    msg.includes('head branch was modified');
+
+  const checks = await getPrCheckStatus(repo, headSha, env);
+  if (checks.state === 'failure') {
+    return { merged: false, pending: false, checks, error: checks.summary };
+  }
   if (
-    !isConflictOrFail &&
+    !isConflictOrHardFail &&
     (mergeResp.status === 405 ||
       mergeResp.status === 409 ||
       (mergeResp.status === 422 && (msg.includes('status check') || msg.includes('required') || msg.includes('not mergeable') || msg.includes('mergeability'))))
   ) {
-    return { merged: false, pending: true, error: errJson.message };
+    return { merged: false, pending: true, checks, error: checks.summary || rawMsg };
   }
-  return { merged: false, pending: false, error: errJson.message || `Merge failed (HTTP ${mergeResp.status}).` };
+  return { merged: false, pending: false, checks, error: rawMsg };
 }
 
 async function checkFileExists(repo: string, repoPath: string, ref: string, env: Env): Promise<{ exists: boolean; sha?: string }> {
@@ -635,55 +733,300 @@ async function checkFileExists(repo: string, repoPath: string, ref: string, env:
   return { exists: true, sha: cj.sha };
 }
 
-async function openPrAndAutoMerge(
+function isAllowedDashboardPath(repoPath: string, scopePrefix: string): boolean {
+  if (!repoPath || repoPath.includes('..') || repoPath.includes('\\') || repoPath.startsWith('/')) return false;
+  if (scopePrefix === 'notice') {
+    return repoPath.startsWith(`${NOTICES_DIR}/`) && FILENAME_RE.test(repoPath.slice(NOTICES_DIR.length + 1));
+  }
+  if (!EVENT_CHAPTERS.includes(scopePrefix as ChapterSlug)) return false;
+  if (repoPath.startsWith(`${EVENTS_DIR}/${scopePrefix}/`)) {
+    return FILENAME_RE.test(repoPath.slice(`${EVENTS_DIR}/${scopePrefix}/`.length));
+  }
+  if (repoPath.startsWith(`${MEDIA_EVENTS_DIR}/${scopePrefix}/`)) {
+    return POSTER_RE.test(repoPath.slice(`${MEDIA_EVENTS_DIR}/${scopePrefix}/`.length));
+  }
+  return false;
+}
+
+function isRuleOrBranchProtectionError(status: number, message: string): boolean {
+  const msg = message.toLowerCase();
+  if (status === 403 || status === 405) return true;
+  if (status === 422) {
+    return (
+      msg.includes('rule') ||
+      msg.includes('protected') ||
+      msg.includes('pull request') ||
+      msg.includes('status check') ||
+      msg.includes('required') ||
+      msg.includes('bypass') ||
+      msg.includes('denied')
+    );
+  }
+  return false;
+}
+
+async function findMatchingOpenPr(
   repo: string,
   baseBranch: string,
+  branchPrefix: string,
+  slugPrefix: string,
+  targetMdPath: string,
+  env: Env
+): Promise<{ number: number; html_url: string; headRef: string; headSha: string; title: string } | null> {
+  const resp = await ghFetch(`/repos/${repo}/pulls?state=open&base=${encodeURIComponent(baseBranch)}&per_page=30`, env).catch(() => null);
+  if (!resp || !resp.ok) return null;
+  const prs = (await resp.json().catch(() => null)) as Array<{
+    number?: number;
+    title?: string;
+    html_url?: string;
+    head?: { ref?: string; sha?: string; repo?: { full_name?: string } };
+  }> | null;
+  if (!Array.isArray(prs)) return null;
+
+  const candidates = prs.filter((p) => {
+    const hRepo = p.head?.repo?.full_name || '';
+    const hRef = p.head?.ref || '';
+    return (
+      hRepo.toLowerCase() === repo.toLowerCase() &&
+      hRef.startsWith(`${branchPrefix}/${slugPrefix}`) &&
+      typeof p.number === 'number' &&
+      typeof p.html_url === 'string' &&
+      typeof p.head?.sha === 'string'
+    );
+  }).slice(0, 6);
+
+  for (const cand of candidates) {
+    const fr = await ghFetch(`/repos/${repo}/pulls/${cand.number}/files?per_page=20`, env).catch(() => null);
+    if (!fr || !fr.ok) continue;
+    const files = (await fr.json().catch(() => null)) as Array<{ filename?: string }> | null;
+    if (Array.isArray(files) && files.some((f) => f.filename === targetMdPath)) {
+      return {
+        number: cand.number as number,
+        html_url: cand.html_url as string,
+        headRef: cand.head?.ref as string,
+        headSha: cand.head?.sha as string,
+        title: cand.title || ''
+      };
+    }
+  }
+  return null;
+}
+
+// Single atomic commit straight to main (1–2s, zero GitHub Actions queue delay).
+// Falls back cleanly to a single-commit PR only if a GitHub branch ruleset blocks direct pushes.
+async function commitOrOpenPr(
+  repo: string,
+  baseBranch: string,
+  scopePrefix: 'notice' | ChapterSlug,
   branchPrefix: string,
   slugHint: string,
   commitTitle: string,
   ops: PrFileOp[],
   env: Env
-): Promise<{ ok: true; merged: boolean; prUrl: string; prNumber: number; branchName: string } | { ok: false; status: number; error: string }> {
-  const refResp = await ghFetch(`/repos/${repo}/git/ref/heads/${encodeURIComponent(baseBranch)}`, env);
-  if (!refResp.ok) {
-    return { ok: false, status: 502, error: `Could not read ${baseBranch} branch (HTTP ${refResp.status}).` };
+): Promise<
+  | {
+      ok: true;
+      mode: 'direct-commit' | 'auto-merged' | 'pr';
+      commitSha?: string;
+      commitUrl?: string;
+      prUrl?: string;
+      prNumber?: number;
+      reused?: boolean;
+      checks?: CheckStatusSummary;
+      fallbackReason?: string;
+    }
+  | { ok: false; status: number; error: string }
+> {
+  if (ops.length === 0) return { ok: false, status: 400, error: 'No changes to save.' };
+  for (const op of ops) {
+    if (!isAllowedDashboardPath(op.repoPath, scopePrefix)) {
+      return { ok: false, status: 400, error: `Disallowed repository path: ${op.repoPath}` };
+    }
   }
-  const refJson = (await refResp.json()) as { object?: { sha?: string } };
-  const baseSha = refJson.object?.sha;
-  if (!baseSha) return { ok: false, status: 502, error: 'Missing base branch commit SHA.' };
 
-  const rand = crypto.randomUUID().slice(0, 6);
   const safeTitle = cleanSingleLine(commitTitle, 180);
+  const primaryMdOp = ops.find((op) => op.repoPath.endsWith('.md'));
+
+  // Avoid duplicate PRs when a save for this exact file is already waiting on GitHub checks
+  if (primaryMdOp) {
+    const existingPr = await findMatchingOpenPr(repo, baseBranch, branchPrefix, slugHint.slice(0, 24), primaryMdOp.repoPath, env);
+    if (existingPr) {
+      const mergeAttempt = await trySquashMerge(repo, existingPr.number, existingPr.title || safeTitle, existingPr.headRef, existingPr.headSha, env);
+      if (mergeAttempt.merged) {
+        return { ok: true, mode: 'auto-merged', prUrl: existingPr.html_url, prNumber: existingPr.number, reused: true, checks: mergeAttempt.checks };
+      }
+      return {
+        ok: true,
+        mode: 'pr',
+        prUrl: existingPr.html_url,
+        prNumber: existingPr.number,
+        reused: true,
+        checks: mergeAttempt.checks,
+        fallbackReason: 'An earlier PR for this exact item is already open on GitHub.'
+      };
+    }
+  }
+
+  // Create one atomic Git Data API commit (blobs -> tree -> commit)
+  let baseSha = '';
+  let newCommitSha = '';
+  let fallbackReason = '';
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const refResp = await ghFetch(`/repos/${repo}/git/ref/heads/${encodeGitRef(baseBranch)}`, env);
+    if (!refResp.ok) {
+      return { ok: false, status: 502, error: `Could not read ${baseBranch} branch (HTTP ${refResp.status}).` };
+    }
+    const refJson = (await refResp.json()) as { object?: { sha?: string } };
+    baseSha = refJson.object?.sha || '';
+    if (!baseSha) return { ok: false, status: 502, error: 'Missing base branch commit SHA.' };
+
+    const commitResp = await ghFetch(`/repos/${repo}/git/commits/${baseSha}`, env);
+    if (!commitResp.ok) {
+      return { ok: false, status: 502, error: `Could not read ${baseBranch} commit metadata (HTTP ${commitResp.status}).` };
+    }
+    const commitJson = (await commitResp.json()) as { tree?: { sha?: string } };
+    const baseTreeSha = commitJson.tree?.sha || '';
+    if (!baseTreeSha) return { ok: false, status: 502, error: 'Missing base tree SHA.' };
+
+    // Verify expected SHAs / create-only constraints in a single tree read
+    const treeReadResp = await ghFetch(`/repos/${repo}/git/trees/${baseTreeSha}?recursive=1`, env);
+    if (!treeReadResp.ok) {
+      return { ok: false, status: 502, error: `Could not inspect repository tree (HTTP ${treeReadResp.status}).` };
+    }
+    const treeData = (await treeReadResp.json()) as { tree?: TreeEntry[]; truncated?: boolean };
+    const blobMap = new Map<string, string>();
+    if (!treeData.truncated && Array.isArray(treeData.tree)) {
+      for (const entry of treeData.tree) {
+        if (entry.type === 'blob' && typeof entry.path === 'string' && typeof entry.sha === 'string') {
+          blobMap.set(entry.path, entry.sha);
+        }
+      }
+    }
+
+    const effectiveOps: PrFileOp[] = [];
+    for (const op of ops) {
+      let currentSha = blobMap.get(op.repoPath);
+      if (treeData.truncated) {
+        const chk = await checkFileExists(repo, op.repoPath, baseSha, env);
+        currentSha = chk.exists ? chk.sha : undefined;
+      }
+      if (op.createOnly && currentSha) {
+        return {
+          ok: false,
+          status: 409,
+          error: op.repoPath.endsWith('.webp')
+            ? 'A poster with this event filename already exists. Choose a more specific event title.'
+            : 'An item with this filename already exists. Edit the existing item or choose a more specific title.'
+        };
+      }
+      if (op.sha) {
+        if (!currentSha || currentSha.toLowerCase() !== op.sha.toLowerCase()) {
+          return {
+            ok: false,
+            status: 409,
+            error: 'This item was modified or removed elsewhere. Click Refresh and try again.'
+          };
+        }
+      }
+      if (op.action === 'delete' && !currentSha) continue;
+      effectiveOps.push(op);
+    }
+
+    if (effectiveOps.length === 0) {
+      return { ok: false, status: 404, error: 'This item was already deleted. Click Refresh to update the list.' };
+    }
+
+    // Upload all blobs in parallel
+    let uploadedTreeItems: Array<{ path: string; mode: '100644'; type: 'blob'; sha: string | null }>;
+    try {
+      uploadedTreeItems = await Promise.all(
+        effectiveOps.map(async (op) => {
+          if (op.action === 'delete') {
+            return { path: op.repoPath, mode: '100644' as const, type: 'blob' as const, sha: null };
+          }
+          const blobResp = await ghFetch(`/repos/${repo}/git/blobs`, env, {
+            method: 'POST',
+            body: JSON.stringify({ content: op.contentB64 || '', encoding: 'base64' })
+          });
+          if (!blobResp.ok) {
+            const err = (await blobResp.json().catch(() => ({}))) as { message?: string };
+            throw { status: blobResp.status, message: err.message || `Could not upload ${op.repoPath} (HTTP ${blobResp.status}).` };
+          }
+          const bj = (await blobResp.json()) as { sha?: string };
+          if (!bj.sha) throw { status: 502, message: `Missing blob SHA for ${op.repoPath}.` };
+          return { path: op.repoPath, mode: '100644' as const, type: 'blob' as const, sha: bj.sha };
+        })
+      );
+    } catch (e: unknown) {
+      const err = e as { status?: number; message?: string };
+      return { ok: false, status: err.status || 502, error: err.message || 'Blob upload failed.' };
+    }
+
+    const newTreeResp = await ghFetch(`/repos/${repo}/git/trees`, env, {
+      method: 'POST',
+      body: JSON.stringify({ base_tree: baseTreeSha, tree: uploadedTreeItems })
+    });
+    if (!newTreeResp.ok) {
+      const err = (await newTreeResp.json().catch(() => ({}))) as { message?: string };
+      return { ok: false, status: newTreeResp.status, error: err.message || `Could not create Git tree (HTTP ${newTreeResp.status}).` };
+    }
+    const newTreeJson = (await newTreeResp.json()) as { sha?: string };
+    if (!newTreeJson.sha) return { ok: false, status: 502, error: 'Missing new tree SHA.' };
+
+    const newCommitResp = await ghFetch(`/repos/${repo}/git/commits`, env, {
+      method: 'POST',
+      body: JSON.stringify({
+        message: safeTitle,
+        tree: newTreeJson.sha,
+        parents: [baseSha]
+      })
+    });
+    if (!newCommitResp.ok) {
+      const err = (await newCommitResp.json().catch(() => ({}))) as { message?: string };
+      return { ok: false, status: newCommitResp.status, error: err.message || `Could not create Git commit (HTTP ${newCommitResp.status}).` };
+    }
+    const newCommitJson = (await newCommitResp.json()) as { sha?: string };
+    if (!newCommitJson.sha) return { ok: false, status: 502, error: 'Missing new commit SHA.' };
+    newCommitSha = newCommitJson.sha;
+
+    // 1) Try instant direct fast-forward push to baseBranch (1–2s, bypasses GitHub Actions queue)
+    const directResp = await ghFetch(`/repos/${repo}/git/refs/heads/${encodeGitRef(baseBranch)}`, env, {
+      method: 'PATCH',
+      body: JSON.stringify({ sha: newCommitSha, force: false })
+    });
+    if (directResp.ok) {
+      return {
+        ok: true,
+        mode: 'direct-commit',
+        commitSha: newCommitSha,
+        commitUrl: `https://github.com/${repo}/commit/${newCommitSha}`
+      };
+    }
+
+    const directErr = (await directResp.json().catch(() => ({}))) as { message?: string };
+    const directMsg = directErr.message || `Direct push rejected (HTTP ${directResp.status}).`;
+    if (attempt === 0 && directResp.status === 422 && directMsg.toLowerCase().includes('fast forward')) {
+      continue; // Concurrent commit landed on main — rebuild on latest HEAD once
+    }
+    if (!isRuleOrBranchProtectionError(directResp.status, directMsg)) {
+      return { ok: false, status: directResp.status, error: directMsg };
+    }
+
+    fallbackReason = directMsg;
+    console.log(JSON.stringify({ event: 'direct_commit_blocked', status: directResp.status, reason: directMsg.slice(0, 160) }));
+    break;
+  }
+
+  // 2) Fallback: branch already points to the single atomic commit -> open PR & try quick merge
+  const rand = crypto.randomUUID().slice(0, 6);
   const branchName = `${branchPrefix}/${slugHint}-${Date.now().toString(36)}-${rand}`.replace(/[^a-zA-Z0-9/_-]/g, '-');
   const createBranchResp = await ghFetch(`/repos/${repo}/git/refs`, env, {
     method: 'POST',
-    body: JSON.stringify({ ref: `refs/heads/${branchName}`, sha: baseSha })
+    body: JSON.stringify({ ref: `refs/heads/${branchName}`, sha: newCommitSha })
   });
   if (!createBranchResp.ok) {
     return { ok: false, status: createBranchResp.status, error: `Could not create branch (HTTP ${createBranchResp.status}).` };
-  }
-
-  for (const op of ops) {
-    let fileSha = op.sha;
-    if (!fileSha) {
-      const check = await checkFileExists(repo, op.repoPath, branchName, env);
-      if (check.exists) fileSha = check.sha;
-      else if (op.action === 'delete') continue;
-    }
-
-    const fileResp = await ghFetch(`/repos/${repo}/contents/${op.repoPath}`, env, {
-      method: op.action === 'put' ? 'PUT' : 'DELETE',
-      body: JSON.stringify(
-        op.action === 'put'
-          ? { message: safeTitle, content: op.contentB64, branch: branchName, ...(fileSha ? { sha: fileSha } : {}) }
-          : { message: safeTitle, sha: fileSha, branch: branchName }
-      )
-    });
-    if (!fileResp.ok) {
-      await deleteTempBranch(repo, branchName, env);
-      const err = (await fileResp.json().catch(() => ({}))) as { message?: string };
-      return { ok: false, status: fileResp.status, error: err.message || `Could not update ${op.repoPath} (HTTP ${fileResp.status}).` };
-    }
   }
 
   const prResp = await ghFetch(`/repos/${repo}/pulls`, env, {
@@ -704,19 +1047,26 @@ async function openPrAndAutoMerge(
     return { ok: false, status: prResp.status, error: `${prJson.message || `PR creation failed (HTTP ${prResp.status})`}${hint}` };
   }
 
-  // Wait briefly & auto squash-merge once path-guard / optimize-posters pass; clean up temp branch on success
-  let merged = false;
-  for (let attempt = 0; attempt < 10; attempt++) {
+  // Try 3 fast squash-merge checks (max ~4s server wall time) before handing status back to the UI
+  let lastChecks: CheckStatusSummary | undefined;
+  for (let attempt = 0; attempt < 3; attempt++) {
     if (attempt > 0) await new Promise((r) => setTimeout(r, 2000));
-    const res = await trySquashMerge(repo, prJson.number, safeTitle, branchName, env);
+    const res = await trySquashMerge(repo, prJson.number, safeTitle, branchName, newCommitSha, env);
+    lastChecks = res.checks;
     if (res.merged) {
-      merged = true;
-      break;
+      return { ok: true, mode: 'auto-merged', prUrl: prJson.html_url, prNumber: prJson.number, checks: res.checks };
     }
     if (!res.pending) break;
   }
 
-  return { ok: true, merged, prUrl: prJson.html_url, prNumber: prJson.number, branchName };
+  return {
+    ok: true,
+    mode: 'pr',
+    prUrl: prJson.html_url,
+    prNumber: prJson.number,
+    checks: lastChecks,
+    ...(fallbackReason ? { fallbackReason } : {})
+  };
 }
 
 function isAllowedPrFileForPrefix(filename: string, headRef: string): boolean {
@@ -819,12 +1169,6 @@ export default {
 
           const sha = typeof payload.sha === 'string' && payload.sha.trim() ? payload.sha.trim() : undefined;
           if (sha && !SHA_RE.test(sha)) return jsonResponse({ error: 'Invalid file sha.' }, 400, origin, env);
-          if (!sha) {
-            const existing = await checkFileExists(repo, `${NOTICES_DIR}/${filename}`, branch, env);
-            if (existing.exists) {
-              return jsonResponse({ error: 'A notice with this title/date already exists. Edit the existing notice or pick a more specific title.' }, 409, origin, env);
-            }
-          }
 
           const f = payload.fields && typeof payload.fields === 'object' ? payload.fields : {};
           const title = cleanSingleLine(String(f.title || ''), 181);
@@ -865,14 +1209,23 @@ export default {
           });
           const contentB64 = utf8ToBase64(md);
           const commitMsg = `${sha ? 'Update' : 'Add'} notice: ${title}`;
-          const pr = await openPrAndAutoMerge(
-            repo, branch, 'notice', filename.replace(/\.md$/i, '').slice(0, 40), commitMsg,
-            [{ action: 'put', repoPath: `${NOTICES_DIR}/${filename}`, contentB64, sha }],
+          const pr = await commitOrOpenPr(
+            repo, branch, 'notice', 'notice', filename.replace(/\.md$/i, '').slice(0, 40), commitMsg,
+            [{ action: 'put', repoPath: `${NOTICES_DIR}/${filename}`, contentB64, sha, createOnly: !sha }],
             env
           );
-          console.log(JSON.stringify({ event: 'notice_put_pr', actor: user.emailHash, filename, ok: pr.ok, merged: pr.ok ? pr.merged : false }));
+          console.log(JSON.stringify({ event: 'notice_put', actor: user.emailHash, filename, ok: pr.ok, mode: pr.ok ? pr.mode : 'error', reused: pr.ok ? Boolean(pr.reused) : false }));
           if (!pr.ok) return jsonResponse({ error: pr.error }, pr.status, origin, env);
-          return jsonResponse({ ok: true, mode: pr.merged ? 'auto-merged' : 'pr', filename, prUrl: pr.prUrl, prNumber: pr.prNumber }, 200, origin, env);
+          return jsonResponse({
+            ok: true,
+            mode: pr.mode,
+            filename,
+            ...(pr.commitUrl ? { commitUrl: pr.commitUrl } : {}),
+            ...(pr.prUrl ? { prUrl: pr.prUrl, prNumber: pr.prNumber } : {}),
+            ...(pr.reused ? { reused: true } : {}),
+            ...(pr.checks ? { checks: pr.checks } : {}),
+            ...(pr.fallbackReason ? { fallbackReason: pr.fallbackReason } : {})
+          }, 200, origin, env);
         }
 
         if (request.method === 'DELETE') {
@@ -886,14 +1239,23 @@ export default {
 
           const delTitle = cleanSingleLine(String(payload.title || filename), 120);
           const delMsg = `Delete notice: ${delTitle}`;
-          const pr = await openPrAndAutoMerge(
-            repo, branch, 'notice', filename.replace(/\.md$/i, '').slice(0, 40), delMsg,
+          const pr = await commitOrOpenPr(
+            repo, branch, 'notice', 'notice', filename.replace(/\.md$/i, '').slice(0, 40), delMsg,
             [{ action: 'delete', repoPath: `${NOTICES_DIR}/${filename}`, sha }],
             env
           );
-          console.log(JSON.stringify({ event: 'notice_delete_pr', actor: user.emailHash, filename, ok: pr.ok, merged: pr.ok ? pr.merged : false }));
+          console.log(JSON.stringify({ event: 'notice_delete', actor: user.emailHash, filename, ok: pr.ok, mode: pr.ok ? pr.mode : 'error', reused: pr.ok ? Boolean(pr.reused) : false }));
           if (!pr.ok) return jsonResponse({ error: pr.error }, pr.status, origin, env);
-          return jsonResponse({ ok: true, mode: pr.merged ? 'auto-merged' : 'pr', filename, prUrl: pr.prUrl, prNumber: pr.prNumber }, 200, origin, env);
+          return jsonResponse({
+            ok: true,
+            mode: pr.mode,
+            filename,
+            ...(pr.commitUrl ? { commitUrl: pr.commitUrl } : {}),
+            ...(pr.prUrl ? { prUrl: pr.prUrl, prNumber: pr.prNumber } : {}),
+            ...(pr.reused ? { reused: true } : {}),
+            ...(pr.checks ? { checks: pr.checks } : {}),
+            ...(pr.fallbackReason ? { fallbackReason: pr.fallbackReason } : {})
+          }, 200, origin, env);
         }
       }
     }
@@ -961,12 +1323,6 @@ export default {
 
         const sha = typeof payload.sha === 'string' && payload.sha.trim() ? payload.sha.trim() : undefined;
         if (sha && !SHA_RE.test(sha)) return jsonResponse({ error: 'Invalid file sha.' }, 400, origin, env);
-        if (!sha) {
-          const existing = await checkFileExists(repo, `${EVENTS_DIR}/${chapter}/${filename}`, branch, env);
-          if (existing.exists) {
-            return jsonResponse({ error: 'An event with this title/month already exists in this chapter. Edit it or choose a more specific title.' }, 409, origin, env);
-          }
-        }
 
         const f = payload.fields && typeof payload.fields === 'object' ? payload.fields : {};
         const title = cleanSingleLine(String(f.title || ''), 141);
@@ -1039,12 +1395,6 @@ export default {
           if (requestedPosterName !== expectedPosterName && requestedPosterName !== existingPosterName) {
             return jsonResponse({ error: 'Poster filename must match the event filename.' }, 400, origin, env);
           }
-          if (!sha) {
-            const pExists = await checkFileExists(repo, `${MEDIA_EVENTS_DIR}/${chapter}/${requestedPosterName}`, branch, env);
-            if (pExists.exists) {
-              return jsonResponse({ error: 'A poster with this event filename already exists. Choose a more specific event title.' }, 409, origin, env);
-            }
-          }
           let bytes: Uint8Array;
           try { bytes = base64ToUint8Array(payload.posterBase64); } catch { return jsonResponse({ error: 'Invalid poster image data.' }, 400, origin, env); }
           const webpCheck = validateWebpBytes(bytes);
@@ -1052,7 +1402,7 @@ export default {
             return jsonResponse({ error: webpCheck.reason }, 400, origin, env);
           }
           posterPath = `/media/events/${chapter}/${requestedPosterName}`;
-          ops.push({ action: 'put', repoPath: `${MEDIA_EVENTS_DIR}/${chapter}/${requestedPosterName}`, contentB64: payload.posterBase64.replace(/\s+/g, '') });
+          ops.push({ action: 'put', repoPath: `${MEDIA_EVENTS_DIR}/${chapter}/${requestedPosterName}`, contentB64: payload.posterBase64.replace(/\s+/g, ''), createOnly: !sha });
         }
 
         const prefix = `/media/events/${chapter}/`;
@@ -1061,17 +1411,27 @@ export default {
         }
 
         const md = buildEventMarkdown(
-          { title, startAt, endAt, venue, registrationUrl: regUrl, registrationDeadline, fee, audience, semesterTag, posterAlt, summary, body: bodyText },
+          { title, startAt, endAt: endAt || '', venue, registrationUrl: regUrl, registrationDeadline: registrationDeadline || '', fee, audience, semesterTag, posterAlt, summary, body: bodyText },
           chapter,
           posterPath
         );
-        ops.push({ action: 'put', repoPath: `${EVENTS_DIR}/${chapter}/${filename}`, contentB64: utf8ToBase64(md), sha });
+        ops.push({ action: 'put', repoPath: `${EVENTS_DIR}/${chapter}/${filename}`, contentB64: utf8ToBase64(md), sha, createOnly: !sha });
 
         const commitMsg = `${sha ? 'Update' : 'Add'} ${chapter.toUpperCase()} event: ${title}`;
-        const pr = await openPrAndAutoMerge(repo, branch, `event-${chapter}`, filename.replace(/\.md$/i, '').slice(0, 32), commitMsg, ops, env);
-        console.log(JSON.stringify({ event: 'event_put_pr', actor: user.emailHash, chapter, filename, ok: pr.ok, merged: pr.ok ? pr.merged : false }));
+        const pr = await commitOrOpenPr(repo, branch, chapter, `event-${chapter}`, filename.replace(/\.md$/i, '').slice(0, 32), commitMsg, ops, env);
+        console.log(JSON.stringify({ event: 'event_put', actor: user.emailHash, chapter, filename, ok: pr.ok, mode: pr.ok ? pr.mode : 'error', reused: pr.ok ? Boolean(pr.reused) : false }));
         if (!pr.ok) return jsonResponse({ error: pr.error }, pr.status, origin, env);
-        return jsonResponse({ ok: true, mode: pr.merged ? 'auto-merged' : 'pr', chapter, filename, prUrl: pr.prUrl, prNumber: pr.prNumber }, 200, origin, env);
+        return jsonResponse({
+          ok: true,
+          mode: pr.mode,
+          chapter,
+          filename,
+          ...(pr.commitUrl ? { commitUrl: pr.commitUrl } : {}),
+          ...(pr.prUrl ? { prUrl: pr.prUrl, prNumber: pr.prNumber } : {}),
+          ...(pr.reused ? { reused: true } : {}),
+          ...(pr.checks ? { checks: pr.checks } : {}),
+          ...(pr.fallbackReason ? { fallbackReason: pr.fallbackReason } : {})
+        }, 200, origin, env);
       }
 
       if (request.method === 'DELETE') {
@@ -1102,16 +1462,77 @@ export default {
 
         const delTitle = cleanSingleLine(String(payload.title || filename), 120);
         const delMsg = `Delete ${chapter.toUpperCase()} event: ${delTitle}`;
-        const pr = await openPrAndAutoMerge(repo, branch, `event-${chapter}`, filename.replace(/\.md$/i, '').slice(0, 32), delMsg, ops, env);
-        console.log(JSON.stringify({ event: 'event_delete_pr', actor: user.emailHash, chapter, filename, ok: pr.ok, merged: pr.ok ? pr.merged : false }));
+        const pr = await commitOrOpenPr(repo, branch, chapter, `event-${chapter}`, filename.replace(/\.md$/i, '').slice(0, 32), delMsg, ops, env);
+        console.log(JSON.stringify({ event: 'event_delete', actor: user.emailHash, chapter, filename, ok: pr.ok, mode: pr.ok ? pr.mode : 'error', reused: pr.ok ? Boolean(pr.reused) : false }));
         if (!pr.ok) return jsonResponse({ error: pr.error }, pr.status, origin, env);
-        return jsonResponse({ ok: true, mode: pr.merged ? 'auto-merged' : 'pr', chapter, filename, prUrl: pr.prUrl, prNumber: pr.prNumber }, 200, origin, env);
+        return jsonResponse({
+          ok: true,
+          mode: pr.mode,
+          chapter,
+          filename,
+          ...(pr.commitUrl ? { commitUrl: pr.commitUrl } : {}),
+          ...(pr.prUrl ? { prUrl: pr.prUrl, prNumber: pr.prNumber } : {}),
+          ...(pr.reused ? { reused: true } : {}),
+          ...(pr.checks ? { checks: pr.checks } : {}),
+          ...(pr.fallbackReason ? { fallbackReason: pr.fallbackReason } : {})
+        }, 200, origin, env);
       }
     }
 
-    // Authenticated auto-merge poll endpoint (strictly validates repo, base branch, role, and changed files!)
+    // List pending dashboard-created PRs visible to this user's role (strictly filtered)
+    if (request.method === 'GET' && url.pathname === '/pending-prs') {
+      const listResp = await ghFetch(`/repos/${repo}/pulls?state=open&base=${encodeURIComponent(branch)}&per_page=30`, env);
+      if (!listResp.ok) {
+        return jsonResponse({ error: `Could not list pending PRs (HTTP ${listResp.status}).` }, 502, origin, env);
+      }
+      const rawPrs = await listResp.json().catch(() => null);
+      if (!Array.isArray(rawPrs)) return jsonResponse({ prs: [] }, 200, origin, env);
+
+      const visible = (rawPrs as Array<{
+        number?: number;
+        title?: string;
+        html_url?: string;
+        created_at?: string;
+        updated_at?: string;
+        head?: { ref?: string; sha?: string; repo?: { full_name?: string } };
+      }>)
+        .map((p) => {
+          const headRef = p.head?.ref || '';
+          const headRepo = p.head?.repo?.full_name || '';
+          if (headRepo.toLowerCase() !== repo.toLowerCase()) return null;
+          let scope: 'notice' | ChapterSlug | null = null;
+          if (headRef.startsWith('notice/') && user.canNotices) scope = 'notice';
+          else if (headRef.startsWith('event-')) {
+            const ch = EVENT_CHAPTERS.find((c) => headRef.startsWith(`event-${c}/`));
+            if (ch && user.chapters.includes(ch)) scope = ch;
+          }
+          if (!scope || typeof p.number !== 'number' || typeof p.html_url !== 'string') return null;
+          return {
+            number: p.number,
+            title: String(p.title || ''),
+            headRef,
+            headSha: String(p.head?.sha || ''),
+            url: p.html_url,
+            createdAt: String(p.created_at || ''),
+            updatedAt: String(p.updated_at || ''),
+            scope
+          };
+        })
+        .filter((x): x is NonNullable<typeof x> => x !== null)
+        .slice(0, 8);
+
+      const prs: OpenPrSummary[] = await Promise.all(
+        visible.map(async (p) => ({
+          ...p,
+          checks: await getPrCheckStatus(repo, p.headSha, env)
+        }))
+      );
+      return jsonResponse({ prs }, 200, origin, env);
+    }
+
+    // Authenticated auto-merge poll / close PR endpoint (strictly validates repo, base branch, role, and changed files!)
     const mergeMatch = url.pathname.match(/^\/merge-pr\/(\d+)$/);
-    if (request.method === 'POST' && mergeMatch) {
+    if ((request.method === 'POST' || request.method === 'DELETE') && mergeMatch) {
       const prNumber = Number(mergeMatch[1]);
       if (!Number.isInteger(prNumber) || prNumber <= 0) {
         return jsonResponse({ error: 'Invalid PR number.' }, 400, origin, env);
@@ -1123,10 +1544,11 @@ export default {
         merged?: boolean;
         title?: string;
         base?: { ref?: string };
-        head?: { ref?: string; repo?: { full_name?: string } };
+        head?: { ref?: string; sha?: string; repo?: { full_name?: string } };
       };
 
       const headRef = prData.head?.ref || '';
+      const headSha = prData.head?.sha || '';
       const headRepo = prData.head?.repo?.full_name || '';
       const baseRef = prData.base?.ref || '';
 
@@ -1141,14 +1563,18 @@ export default {
         const ch = EVENT_CHAPTERS.find((c) => headRef.startsWith(`event-${c}/`));
         if (!ch || !user.chapters.includes(ch)) return jsonResponse({ error: 'Forbidden' }, 403, origin, env);
       } else {
-        return jsonResponse({ error: 'Only dashboard-created PRs can be auto-merged here.' }, 403, origin, env);
+        return jsonResponse({ error: 'Only dashboard-created PRs can be managed here.' }, 403, origin, env);
       }
 
       if (prData.merged) {
         await deleteTempBranch(repo, headRef, env);
-        return jsonResponse({ merged: true, pending: false }, 200, origin, env);
+        return jsonResponse({ merged: true, pending: false, closed: false }, 200, origin, env);
       }
       if (prData.state !== 'open') {
+        if (request.method === 'DELETE') {
+          await deleteTempBranch(repo, headRef, env);
+          return jsonResponse({ closed: true }, 200, origin, env);
+        }
         return jsonResponse({ merged: false, pending: false, error: 'PR is already closed.' }, 200, origin, env);
       }
 
@@ -1168,7 +1594,20 @@ export default {
         }
       }
 
-      const res = await trySquashMerge(repo, prNumber, prData.title, headRef, env);
+      if (request.method === 'DELETE') {
+        const closeResp = await ghFetch(`/repos/${repo}/pulls/${prNumber}`, env, {
+          method: 'PATCH',
+          body: JSON.stringify({ state: 'closed' })
+        });
+        if (!closeResp.ok) {
+          return jsonResponse({ error: `Could not close PR #${prNumber} (HTTP ${closeResp.status}).` }, closeResp.status, origin, env);
+        }
+        await deleteTempBranch(repo, headRef, env);
+        console.log(JSON.stringify({ event: 'pr_closed', actor: user.emailHash, prNumber }));
+        return jsonResponse({ closed: true, prNumber }, 200, origin, env);
+      }
+
+      const res = await trySquashMerge(repo, prNumber, prData.title, headRef, headSha, env);
       return jsonResponse(res, 200, origin, env);
     }
 

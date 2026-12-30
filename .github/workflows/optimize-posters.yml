@@ -7,6 +7,10 @@ on:
       - 'public/media/events/**'
       - 'scripts/check-posters.mjs'
 
+concurrency:
+  group: optimize-posters-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -14,6 +18,7 @@ jobs:
   optimize-posters:
     name: optimize-posters
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

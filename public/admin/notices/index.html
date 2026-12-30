@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>Admin Dashboard — NSUEEE</title>
     <link rel="icon" type="image/png" href="/brand/favicon-32.png" />
-    <link rel="stylesheet" href="/admin/notices/styles.css" />
+    <link rel="stylesheet" href="/admin/notices/styles.css?v=2" />
     <script src="https://accounts.google.com/gsi/client" async defer></script>
   </head>
   <body>
@@ -122,7 +122,7 @@
 
               <label class="ad-field">
                 <span>Source Label *</span>
-                <input id="fSource" name="sourceLabel" type="text" value="North South University" required />
+                <input id="fSource" name="sourceLabel" type="text" value="North South University" minlength="1" maxlength="120" required />
               </label>
 
               <label class="ad-field">
@@ -135,7 +135,7 @@
 
               <label class="ad-field">
                 <span>Extra Details <small>(optional Markdown)</small></span>
-                <textarea id="fBody" name="body" rows="3" placeholder="- Bullet points, timings, rooms..."></textarea>
+                <textarea id="fBody" name="body" rows="3" maxlength="8000" placeholder="- Bullet points, timings, rooms..."></textarea>
               </label>
 
               <div class="ad-checks">
@@ -155,7 +155,7 @@
                 <button id="publishBtn" class="ad-btn ad-btn-primary" type="submit">Publish Notice</button>
                 <button id="clearFormBtn" class="ad-btn ad-btn-ghost" type="button">Clear</button>
               </div>
-              <p class="ad-hint">Automatically merges to <strong>main</strong> — live on the site in ~30–60 seconds.</p>
+              <p class="ad-hint">Saves straight to <strong>main</strong> in ~1–2 seconds — live on the site in ~30–60s.</p>
             </form>
           </section>
 
@@ -164,6 +164,7 @@
               <h2>Existing Notices</h2>
               <button id="refreshBtn" class="ad-btn ad-btn-sm" type="button">Refresh</button>
             </div>
+            <div id="noticePendingWrap" class="ad-pending-wrap" hidden></div>
             <div class="ad-list-controls">
               <div class="ad-filter-tabs" role="tablist" aria-label="Filter notices">
                 <button type="button" class="ad-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
@@ -196,7 +197,7 @@
                 </label>
                 <label class="ad-field">
                   <span>Semester Tag *</span>
-                  <input id="evSemester" type="text" required placeholder="e.g., Spring 2027" />
+                  <input id="evSemester" type="text" minlength="4" maxlength="32" required placeholder="e.g., Spring 2027" />
                 </label>
               </div>
 
@@ -224,7 +225,7 @@
               <div class="ad-row-2">
                 <label class="ad-field">
                   <span>Registration Fee</span>
-                  <input id="evFee" type="text" value="Free" />
+                  <input id="evFee" type="text" value="Free" maxlength="60" />
                 </label>
                 <label class="ad-field">
                   <span>Target Audience</span>
@@ -284,7 +285,7 @@
 
               <label class="ad-field">
                 <span>Speakers &amp; Full Details <small>(optional Markdown)</small></span>
-                <textarea id="evBody" rows="3" placeholder="Speakers, agenda, requirements..."></textarea>
+                <textarea id="evBody" rows="3" maxlength="8000" placeholder="Speakers, agenda, requirements..."></textarea>
               </label>
 
               <p id="evFormStatus" class="ad-alert" role="status" aria-live="polite" hidden></p>
@@ -293,7 +294,7 @@
                 <button id="evPublishBtn" class="ad-btn ad-btn-primary" type="submit">Publish Event</button>
                 <button id="evClearBtn" class="ad-btn ad-btn-ghost" type="button">Clear</button>
               </div>
-              <p class="ad-hint">Automatically runs poster check &amp; merges to <strong>main</strong> — no manual GitHub steps.</p>
+              <p class="ad-hint">Saves straight to <strong>main</strong> in ~1–2 seconds — no manual GitHub steps.</p>
             </form>
           </section>
 
@@ -302,6 +303,7 @@
               <h2>Chapter Events</h2>
               <button id="evRefreshBtn" class="ad-btn ad-btn-sm" type="button">Refresh</button>
             </div>
+            <div id="eventPendingWrap" class="ad-pending-wrap" hidden></div>
             <div class="ad-list-controls">
               <div id="evChapterTabs" class="ad-filter-tabs" role="tablist" aria-label="Filter events by chapter"></div>
               <input id="evListSearch" class="ad-search" type="search" placeholder="Search events..." aria-label="Search existing events" />
@@ -313,6 +315,6 @@
       </section>
     </main>
 
-    <script src="/admin/notices/app.js" type="module"></script>
+    <script src="/admin/notices/app.js?v=2" type="module"></script>
   </body>
 </html>

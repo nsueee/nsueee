@@ -54,6 +54,7 @@ const formStatus = document.getElementById('formStatus');
 const refreshBtn = document.getElementById('refreshBtn');
 const listStatus = document.getElementById('listStatus');
 const noticesList = document.getElementById('noticesList');
+const noticePendingWrap = document.getElementById('noticePendingWrap');
 const listSearch = document.getElementById('listSearch');
 const filterTabs = document.querySelectorAll('#panelNotices .ad-tab');
 
@@ -104,6 +105,7 @@ const evRefreshBtn = document.getElementById('evRefreshBtn');
 const evChapterTabs = document.getElementById('evChapterTabs');
 const evListSearch = document.getElementById('evListSearch');
 const evListStatus = document.getElementById('evListStatus');
+const eventPendingWrap = document.getElementById('eventPendingWrap');
 const eventsList = document.getElementById('eventsList');
 
 function readToken() {
@@ -126,8 +128,10 @@ let activeNoticeFilter = 'all';
 
 let editingEvent = null;
 let cachedEvents = [];
+let cachedPendingPrs = [];
 let activeEventChapter = 'all';
 let preparedPoster = null;
+let currentPosterLabel = '';
 
 function todayDhaka() {
   try {
@@ -217,11 +221,50 @@ function parseDhakaDateMs(raw) {
   return Date.parse(hasOffset ? s : `${s}+06:00`);
 }
 
-function findUnsafeContentIssue(text, label) {
+function findUnsafeContentIssue(text, label, allowedDomains) {
   if (!text) return '';
   if (/<[a-z/!]/i.test(text)) return `${label} cannot contain raw HTML tags.`;
   if (/\b(?:javascript|vbscript|data)\s*:/i.test(text)) return `${label} contains a disallowed link scheme.`;
   if (/\bhttp:\/\//i.test(text)) return `Remove plain http:// links from ${label} (use https:// only).`;
+  if (Array.isArray(allowedDomains)) {
+    for (const m of text.matchAll(/https:\/\/[^\s"'<>]+/gi)) {
+      let cleaned = m[0].replace(/[.,;:!?]+$/, '');
+      while (cleaned.endsWith(')') && (cleaned.match(/\(/g) || []).length < (cleaned.match(/\)/g) || []).length) {
+        cleaned = cleaned.slice(0, -1);
+      }
+      if (!isAllowedUrl(cleaned, allowedDomains)) {
+        return `${label} contains a non-approved link (${cleaned.slice(0, 60)}).`;
+      }
+    }
+  }
+  return '';
+}
+
+function formatAgeShort(iso) {
+  const ms = Date.parse(iso || '');
+  if (Number.isNaN(ms)) return '';
+  const mins = Math.max(0, Math.floor((Date.now() - ms) / 60000));
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}h ${mins % 60}m ago`;
+  return `${Math.floor(hrs / 24)}d ago`;
+}
+
+function checkStateBadgeInfo(checks) {
+  const state = checks?.state || 'none';
+  if (state === 'failure') return { text: 'FAILED', cls: 'ad-pill is-urgent' };
+  if (state === 'in_progress') return { text: 'RUNNING', cls: 'ad-pill is-active' };
+  if (state === 'queued') return { text: 'QUEUED ON GITHUB', cls: 'ad-pill is-warn' };
+  if (state === 'success') return { text: 'READY TO MERGE', cls: 'ad-pill is-ok' };
+  return { text: 'WAITING', cls: 'ad-pill is-warn' };
+}
+
+function safeGithubUrl(href) {
+  try {
+    const parsed = new URL(href || '');
+    if (parsed.protocol === 'https:' && parsed.hostname.toLowerCase() === 'github.com') return parsed.href;
+  } catch { /* ignore invalid */ }
   return '';
 }
 
@@ -258,11 +301,20 @@ async function apiFetch(path, options = {}) {
   });
 }
 
-// Auto-finish squash-merge on the server when GitHub checks (like optimize-posters.yml) take > 20s
-async function finishAutoMerge(prNumber, statusEl, successMsg, prUrl) {
-  showAlert(statusEl, `PR #${prNumber} opened — waiting for GitHub checks to finish so it auto-merges...`, 'warn');
-  for (let i = 0; i < 30; i++) {
-    await new Promise((r) => setTimeout(r, 3000));
+// Fast check-aware auto-merge poll (stops immediately on failure or prolonged GitHub runner queueing)
+async function finishAutoMerge(prNumber, statusEl, successMsg, prUrl, initialChecks) {
+  const initState = initialChecks?.state || 'none';
+  if (initState === 'failure') {
+    showAlertWithLink(statusEl, initialChecks.summary || `GitHub check failed on PR #${prNumber}:`, prUrl, 'Open PR →', 'err');
+    await loadPendingPrs();
+    return false;
+  }
+  const initLabel = initialChecks?.summary ? `${initialChecks.summary}` : 'waiting for GitHub checks';
+  showAlertWithLink(statusEl, `PR #${prNumber} opened — ${initLabel}`, prUrl, 'Open PR →', 'warn');
+
+  let queuedPolls = initState === 'queued' ? 1 : 0;
+  for (let i = 0; i < 6; i++) {
+    await new Promise((r) => setTimeout(r, 3500));
     try {
       const mr = await apiFetch(`/merge-pr/${prNumber}`, { method: 'POST' });
       const mj = await mr.json().catch(() => ({}));
@@ -272,18 +324,217 @@ async function finishAutoMerge(prNumber, statusEl, successMsg, prUrl) {
       }
       if (mj.merged) {
         showAlert(statusEl, `${successMsg} Merged automatically — live in ~30–60s.`, 'ok');
+        await loadPendingPrs();
         return true;
       }
       if (!mj.pending) {
         showAlertWithLink(statusEl, mj.error || `Checks finished — please review PR #${prNumber}:`, prUrl, 'Open PR →', 'err');
+        await loadPendingPrs();
         return false;
+      }
+      const st = mj.checks?.state || 'none';
+      if (st === 'queued') {
+        queuedPolls++;
+        showAlertWithLink(
+          statusEl,
+          `PR #${prNumber} is waiting in GitHub's runner queue (${mj.checks?.summary || 'queued'}).`,
+          prUrl,
+          'Open PR →',
+          'warn'
+        );
+        if (queuedPolls >= 3) {
+          showAlertWithLink(
+            statusEl,
+            `GitHub's automated checker is delayed in queue for PR #${prNumber} — do NOT resubmit (it will make a duplicate). Use "Pending on GitHub" on the right to retry merge or close it:`,
+            prUrl,
+            'Open PR →',
+            'warn'
+          );
+          await loadPendingPrs();
+          return false;
+        }
+      } else if (mj.checks?.summary) {
+        showAlertWithLink(statusEl, `PR #${prNumber} — ${mj.checks.summary}`, prUrl, 'Open PR →', 'warn');
       }
     } catch {
       // Keep polling briefly on transient network hiccup
     }
   }
-  showAlertWithLink(statusEl, `PR #${prNumber} is still running checks on GitHub:`, prUrl, 'Open PR →', 'warn');
+  showAlertWithLink(
+    statusEl,
+    `PR #${prNumber} is still waiting on GitHub checks — do NOT resubmit. Use "Pending on GitHub" on the right to retry merge or close it:`,
+    prUrl,
+    'Open PR →',
+    'warn'
+  );
+  await loadPendingPrs();
   return false;
+}
+
+function renderPendingPrGroup(container, scopePrs, statusEl, reloadMain) {
+  if (!container) return;
+  container.replaceChildren();
+  if (!scopePrs.length) {
+    container.hidden = true;
+    return;
+  }
+
+  const head = document.createElement('div');
+  head.className = 'ad-pending-head';
+  const hTitle = document.createElement('strong');
+  hTitle.textContent = `Pending on GitHub (${scopePrs.length})`;
+  const hNote = document.createElement('span');
+  hNote.className = 'ad-muted';
+  hNote.textContent = 'Waiting for GitHub checks — avoid resubmitting duplicates.';
+  head.append(hTitle, hNote);
+  container.appendChild(head);
+
+  for (const pr of scopePrs) {
+    const row = document.createElement('div');
+    row.className = 'ad-pending-item';
+
+    const titleLine = document.createElement('div');
+    titleLine.className = 'ad-pending-title';
+    titleLine.textContent = `#${pr.number} · ${pr.title || pr.headRef}`;
+
+    const meta = document.createElement('div');
+    meta.className = 'ad-pending-meta';
+    const badgeInfo = checkStateBadgeInfo(pr.checks);
+    const pill = document.createElement('span');
+    pill.className = badgeInfo.cls;
+    pill.textContent = badgeInfo.text;
+    meta.appendChild(pill);
+    if (pr.scope !== 'notice') {
+      const chPill = document.createElement('span');
+      chPill.className = 'ad-pill is-cat';
+      chPill.textContent = CHAPTER_LABELS[pr.scope] || pr.scope;
+      meta.appendChild(chPill);
+    }
+    const age = formatAgeShort(pr.createdAt);
+    if (age) {
+      const ageEl = document.createElement('span');
+      ageEl.textContent = age;
+      meta.appendChild(ageEl);
+    }
+
+    if (pr.checks?.summary) {
+      const detail = document.createElement('div');
+      detail.className = 'ad-pending-detail';
+      detail.textContent = pr.checks.summary;
+      row.append(titleLine, meta, detail);
+    } else {
+      row.append(titleLine, meta);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'ad-pending-actions';
+
+    const retryBtn = document.createElement('button');
+    retryBtn.type = 'button';
+    retryBtn.className = 'ad-btn ad-btn-sm';
+    retryBtn.textContent = 'Retry Merge';
+    retryBtn.addEventListener('click', async () => {
+      retryBtn.disabled = true;
+      retryBtn.textContent = 'Checking...';
+      try {
+        const mr = await apiFetch(`/merge-pr/${pr.number}`, { method: 'POST' });
+        const mj = await mr.json().catch(() => ({}));
+        if (mj.merged) {
+          showAlert(statusEl, `PR #${pr.number} merged — live in ~30–60s.`, 'ok');
+          await Promise.all([loadPendingPrs(), reloadMain()]);
+        } else if (mj.checks?.state === 'failure') {
+          showAlertWithLink(statusEl, mj.error || mj.checks.summary, pr.url, 'Open PR →', 'err');
+          await loadPendingPrs();
+        } else {
+          showAlertWithLink(statusEl, mj.checks?.summary || mj.error || `PR #${pr.number} is still waiting on GitHub.`, pr.url, 'Open PR →', 'warn');
+          await loadPendingPrs();
+        }
+      } catch {
+        showAlert(statusEl, `Network error checking PR #${pr.number}.`, 'err');
+      } finally {
+        retryBtn.disabled = false;
+        retryBtn.textContent = 'Retry Merge';
+      }
+    });
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'ad-btn ad-btn-sm ad-btn-danger';
+    closeBtn.textContent = 'Close PR';
+    closeBtn.addEventListener('click', async () => {
+      if (!window.confirm(`Close pending PR #${pr.number} ("${pr.title}") and delete its temporary branch?`)) return;
+      closeBtn.disabled = true;
+      closeBtn.textContent = 'Closing...';
+      try {
+        const dr = await apiFetch(`/merge-pr/${pr.number}`, { method: 'DELETE' });
+        const dj = await dr.json().catch(() => ({}));
+        if (dr.ok && dj.closed) {
+          showAlert(statusEl, `Closed PR #${pr.number}.`, 'ok');
+          await loadPendingPrs();
+        } else {
+          showAlert(statusEl, dj.error || `Could not close PR #${pr.number}.`, 'err');
+          closeBtn.disabled = false;
+          closeBtn.textContent = 'Close PR';
+        }
+      } catch {
+        showAlert(statusEl, `Network error closing PR #${pr.number}.`, 'err');
+        closeBtn.disabled = false;
+        closeBtn.textContent = 'Close PR';
+      }
+    });
+
+    actions.append(retryBtn);
+    const safeUrl = safeGithubUrl(pr.url);
+    if (safeUrl) {
+      const link = document.createElement('a');
+      link.href = safeUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = 'ad-btn ad-btn-sm ad-btn-ghost';
+      link.textContent = 'Open ↗';
+      actions.append(link);
+    }
+    actions.append(closeBtn);
+    row.appendChild(actions);
+    container.appendChild(row);
+  }
+
+  container.hidden = false;
+}
+
+function renderPendingPrs() {
+  const noticePrs = cachedPendingPrs.filter((p) => p.scope === 'notice');
+  const eventPrs = cachedPendingPrs.filter((p) => p.scope !== 'notice');
+  renderPendingPrGroup(noticePendingWrap, noticePrs, formStatus, loadNotices);
+  renderPendingPrGroup(eventPendingWrap, eventPrs, evFormStatus, loadEvents);
+}
+
+async function loadPendingPrs() {
+  try {
+    const resp = await apiFetch('/pending-prs');
+    if (!resp.ok) return;
+    const json = await resp.json().catch(() => ({}));
+    cachedPendingPrs = Array.isArray(json.prs) ? json.prs : [];
+    renderPendingPrs();
+  } catch {
+    // Non-fatal: keep UI responsive
+  }
+}
+
+function handleWriteSuccess(json, titleLabel, statusEl, prUrl) {
+  if (json.mode === 'direct-commit') {
+    showAlert(statusEl, `${titleLabel} Saved straight to main — live in ~30–60s.`, 'ok');
+    return 'done';
+  }
+  if (json.mode === 'auto-merged') {
+    showAlert(statusEl, `${titleLabel} Merged automatically — live in ~30–60s.`, 'ok');
+    return 'done';
+  }
+  if (json.prNumber) {
+    return json.reused ? 'reused-pr' : 'pr';
+  }
+  showAlertWithLink(statusEl, 'Unexpected response while saving. Refresh to check the list before retrying.', prUrl, 'Open PR →', 'warn');
+  return 'unknown';
 }
 
 function switchMode(mode) {
@@ -305,9 +556,15 @@ function showSignedOut(errMsg) {
   editingEvent = null;
   cachedNotices = [];
   cachedEvents = [];
+  cachedPendingPrs = [];
   preparedPoster = null;
+  currentPosterLabel = '';
   noticesList?.replaceChildren();
   eventsList?.replaceChildren();
+  noticePendingWrap?.replaceChildren();
+  eventPendingWrap?.replaceChildren();
+  if (noticePendingWrap) noticePendingWrap.hidden = true;
+  if (eventPendingWrap) eventPendingWrap.hidden = true;
   if (signedInUser) signedInUser.textContent = '';
   if (roleSummary) roleSummary.textContent = '';
   authGate.hidden = false;
@@ -339,7 +596,7 @@ function syncUrlValidation() {
   return ok;
 }
 
-function resetNoticeForm() {
+function resetNoticeForm(skipRender = false) {
   editingNotice = null;
   form.reset();
   fPublished.value = todayDhaka();
@@ -351,7 +608,7 @@ function resetNoticeForm() {
   publishBtn.textContent = 'Publish Notice';
   cancelEditBtn.hidden = true;
   syncSummaryCount();
-  renderNoticesList();
+  if (!skipRender) renderNoticesList();
 }
 
 function startEditNotice(item) {
@@ -475,8 +732,12 @@ function renderNoticesList() {
           urgBtn.disabled = false;
           urgBtn.textContent = item.data.urgent ? 'Remove Important' : 'Mark Important';
         } else if (r.ok) {
-          if (rj.mode === 'auto-merged') showAlert(formStatus, `Updated "${item.data.title}"! Merged automatically.`, 'ok');
-          else if (rj.prNumber) await finishAutoMerge(rj.prNumber, formStatus, `Updated "${item.data.title}"!`, rj.prUrl);
+          const outcome = handleWriteSuccess(rj, `Updated "${item.data.title}"!`, formStatus, rj.prUrl);
+          if (outcome === 'pr') await finishAutoMerge(rj.prNumber, formStatus, `Updated "${item.data.title}"!`, rj.prUrl, rj.checks);
+          else if (outcome === 'reused-pr') {
+            showAlertWithLink(formStatus, `PR #${rj.prNumber} is already open for this notice — waiting on GitHub checks:`, rj.prUrl, 'Open PR →', 'warn');
+            await loadPendingPrs();
+          }
           await loadNotices();
         } else {
           showAlert(formStatus, rj.error || `Failed (HTTP ${r.status}).`, 'err');
@@ -509,9 +770,13 @@ function renderNoticesList() {
           delBtn.disabled = false;
           delBtn.textContent = 'Delete';
         } else if (r.ok) {
-          if (rj.mode === 'auto-merged') showAlert(formStatus, `Deleted "${item.data.title}"! Merged automatically.`, 'ok');
-          else if (rj.prNumber) await finishAutoMerge(rj.prNumber, formStatus, `Deleted "${item.data.title}"!`, rj.prUrl);
-          if (editingNotice?.filename === item.filename) resetNoticeForm();
+          const outcome = handleWriteSuccess(rj, `Deleted "${item.data.title}"!`, formStatus, rj.prUrl);
+          if (outcome === 'pr') await finishAutoMerge(rj.prNumber, formStatus, `Deleted "${item.data.title}"!`, rj.prUrl, rj.checks);
+          else if (outcome === 'reused-pr') {
+            showAlertWithLink(formStatus, `PR #${rj.prNumber} is already open for this notice — waiting on GitHub checks:`, rj.prUrl, 'Open PR →', 'warn');
+            await loadPendingPrs();
+          }
+          if (editingNotice?.filename === item.filename && outcome === 'done') resetNoticeForm();
           await loadNotices();
         } else {
           showAlert(formStatus, rj.error || `Delete failed (HTTP ${r.status}).`, 'err');
@@ -588,30 +853,33 @@ async function compressToWebp(file) {
       img.onerror = () => reject(new Error('Could not read that image file.'));
       img.src = objectUrl;
     });
-    const maxDim = 1600;
-    let w = img.naturalWidth;
-    let h = img.naturalHeight;
-    if (w > maxDim || h > maxDim) {
-      const ratio = Math.min(maxDim / w, maxDim / h);
-      w = Math.max(1, Math.round(w * ratio));
-      h = Math.max(1, Math.round(h * ratio));
-    }
     const canvas = document.createElement('canvas');
-    canvas.width = w;
-    canvas.height = h;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas unavailable in this browser.');
-    ctx.drawImage(img, 0, 0, w, h);
 
-    for (const q of [0.82, 0.72, 0.62, 0.5, 0.38]) {
-      const dataUrl = canvas.toDataURL('image/webp', q);
-      if (!dataUrl.startsWith('data:image/webp;base64,')) {
-        throw new Error('Your browser cannot encode WebP images. Try Chrome, Edge, or Firefox.');
+    for (const maxDim of [1600, 1280, 1080, 900]) {
+      let w = img.naturalWidth;
+      let h = img.naturalHeight;
+      if (w > maxDim || h > maxDim) {
+        const ratio = Math.min(maxDim / w, maxDim / h);
+        w = Math.max(1, Math.round(w * ratio));
+        h = Math.max(1, Math.round(h * ratio));
       }
-      const b64 = dataUrl.slice('data:image/webp;base64,'.length);
-      const bytes = Math.floor((b64.length * 3) / 4);
-      if (bytes <= 295 * 1024) {
-        return { base64: b64, dataUrl, sizeKb: Math.round(bytes / 1024), width: w, height: h };
+      canvas.width = w;
+      canvas.height = h;
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+
+      for (const q of [0.82, 0.72, 0.62, 0.5, 0.38]) {
+        const dataUrl = canvas.toDataURL('image/webp', q);
+        if (!dataUrl.startsWith('data:image/webp;base64,')) {
+          throw new Error('Your browser cannot encode WebP images. Try Chrome, Edge, or Firefox.');
+        }
+        const b64 = dataUrl.slice('data:image/webp;base64,'.length);
+        const bytes = Math.floor((b64.length * 3) / 4);
+        if (bytes <= 295 * 1024) {
+          return { base64: b64, dataUrl, sizeKb: Math.round(bytes / 1024), width: w, height: h };
+        }
       }
     }
     throw new Error('Poster is still over 300 KB after compression — try a smaller image.');
@@ -620,10 +888,41 @@ async function compressToWebp(file) {
   }
 }
 
+function setDefaultDropText(isEditing = false) {
+  evDropText.replaceChildren();
+  const strong = document.createElement('strong');
+  strong.textContent = 'Click to upload';
+  evDropText.append(strong, isEditing ? ' or drag & drop a new poster to replace (JPG, PNG, WebP)' : ' or drag & drop poster (JPG, PNG, WebP)');
+}
+
+function restorePosterPreviewState() {
+  if (isSafePosterPath(editingEvent?.poster, editingEvent?.chapter)) {
+    evPosterPreviewImg.hidden = false;
+    evPosterPreviewImg.onerror = () => {
+      evPosterPreviewImg.hidden = true;
+      evPosterInfo.textContent = `Current poster: ${editingEvent.poster} (upload a new file to replace)`;
+    };
+    evPosterPreviewImg.src = editingEvent.poster;
+    evPosterInfo.textContent = 'Current poster kept (upload a new file to replace)';
+    evPosterPreviewWrap.hidden = false;
+    evPosterClearBtn.hidden = true;
+  } else {
+    evPosterPreviewImg.onerror = null;
+    evPosterPreviewWrap.hidden = true;
+    evPosterClearBtn.hidden = true;
+  }
+  setDefaultDropText(Boolean(editingEvent));
+}
+
 async function handlePosterSelection(file) {
   hideAlert(evFormStatus);
-  if (!file) { preparedPoster = null; return; }
+  // Keep previous selection intact when user cancels the OS file dialog
+  if (!file) return;
   if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) {
+    preparedPoster = null;
+    currentPosterLabel = '';
+    evPosterFile.value = '';
+    restorePosterPreviewState();
     showAlert(evFormStatus, 'Please pick a JPG, PNG, or WebP poster image.', 'err');
     return;
   }
@@ -632,23 +931,26 @@ async function handlePosterSelection(file) {
   evPosterPreviewWrap.hidden = false;
   try {
     preparedPoster = await compressToWebp(file);
+    currentPosterLabel = file.name;
     evPosterPreviewImg.onerror = null;
     evPosterPreviewImg.src = preparedPoster.dataUrl;
     evPosterPreviewImg.hidden = false;
     evPosterInfo.textContent = `Ready: ${preparedPoster.sizeKb} KB WebP · ${preparedPoster.width}×${preparedPoster.height}px`;
-    evDropText.textContent = `Selected: ${file.name} (click to replace)`;
+    evDropText.textContent = `Selected: ${currentPosterLabel} (click to replace)`;
     evPosterClearBtn.hidden = false;
   } catch (err) {
     preparedPoster = null;
+    currentPosterLabel = '';
     evPosterFile.value = '';
-    evPosterPreviewWrap.hidden = true;
+    restorePosterPreviewState();
     showAlert(evFormStatus, err.message, 'err');
   }
 }
 
-function resetEventForm() {
+function resetEventForm(skipRender = false) {
   editingEvent = null;
   preparedPoster = null;
+  currentPosterLabel = '';
   eventForm.reset();
   if (sessionRoles.chapters.length > 0) evChapter.value = sessionRoles.chapters[0];
   evChapter.disabled = sessionRoles.chapters.length <= 1;
@@ -660,22 +962,20 @@ function resetEventForm() {
   evPosterPreviewImg.onerror = null;
   evPosterPreviewWrap.hidden = true;
   evPosterClearBtn.hidden = true;
-  evDropText.replaceChildren();
-  const strong = document.createElement('strong');
-  strong.textContent = 'Click to upload';
-  evDropText.append(strong, ' or drag & drop poster (JPG, PNG, WebP)');
+  setDefaultDropText(false);
   evFormHeading.textContent = sessionRoles.chapters.length === 1
     ? `New ${CHAPTER_LABELS[sessionRoles.chapters[0]] || ''} Event`
     : 'New Chapter Event';
   evPublishBtn.textContent = 'Publish Event';
   evCancelEditBtn.hidden = true;
   syncEvSummaryCount();
-  renderEventsList();
+  if (!skipRender) renderEventsList();
 }
 
 function startEditEvent(item) {
   editingEvent = { chapter: item.chapter, filename: item.filename, sha: item.sha, poster: item.data.poster || '' };
   preparedPoster = null;
+  currentPosterLabel = '';
   evPosterFile.value = '';
   evChapter.value = item.chapter;
   evChapter.disabled = true;
@@ -692,19 +992,7 @@ function startEditEvent(item) {
   evPosterAlt.value = item.data.posterAlt || '';
   evSummary.value = item.data.summary || '';
   evBody.value = item.body || '';
-  if (isSafePosterPath(item.data.poster, item.chapter)) {
-    evPosterPreviewImg.hidden = false;
-    evPosterPreviewImg.onerror = () => {
-      evPosterPreviewImg.hidden = true;
-      evPosterInfo.textContent = `Current poster: ${item.data.poster} (upload a new file to replace)`;
-    };
-    evPosterPreviewImg.src = item.data.poster;
-    evPosterInfo.textContent = 'Current poster kept (upload a new file to replace)';
-    evPosterPreviewWrap.hidden = false;
-    evPosterClearBtn.hidden = true;
-  } else {
-    evPosterPreviewWrap.hidden = true;
-  }
+  restorePosterPreviewState();
   syncEvSummaryCount();
   syncEvUrlValidation();
   evFormHeading.textContent = `Editing ${CHAPTER_LABELS[item.chapter] || item.chapter} Event`;
@@ -824,9 +1112,13 @@ function renderEventsList() {
           delBtn.disabled = false;
           delBtn.textContent = 'Delete';
         } else if (r.ok) {
-          if (rj.mode === 'auto-merged') showAlert(evFormStatus, `Deleted "${item.data.title}"! Merged automatically.`, 'ok');
-          else if (rj.prNumber) await finishAutoMerge(rj.prNumber, evFormStatus, `Deleted "${item.data.title}"!`, rj.prUrl);
-          if (editingEvent?.filename === item.filename && editingEvent?.chapter === item.chapter) resetEventForm();
+          const outcome = handleWriteSuccess(rj, `Deleted "${item.data.title}"!`, evFormStatus, rj.prUrl);
+          if (outcome === 'pr') await finishAutoMerge(rj.prNumber, evFormStatus, `Deleted "${item.data.title}"!`, rj.prUrl, rj.checks);
+          else if (outcome === 'reused-pr') {
+            showAlertWithLink(evFormStatus, `PR #${rj.prNumber} is already open for this event — waiting on GitHub checks:`, rj.prUrl, 'Open PR →', 'warn');
+            await loadPendingPrs();
+          }
+          if (editingEvent?.filename === item.filename && editingEvent?.chapter === item.chapter && outcome === 'done') resetEventForm();
           await loadEvents();
         } else {
           showAlert(evFormStatus, rj.error || `Delete failed (HTTP ${r.status}).`, 'err');
@@ -899,15 +1191,15 @@ async function verifyAndEnter(token) {
     sessionTimer = setInterval(checkSessionExpiry, 30000);
 
     setupChapterControls();
-    resetNoticeForm();
-    resetEventForm();
+    resetNoticeForm(true);
+    resetEventForm(true);
 
     if (sessionRoles.canNotices) {
       switchMode('notices');
-      await Promise.all([loadNotices(), loadEvents()]);
+      await Promise.all([loadNotices(), loadEvents(), loadPendingPrs()]);
     } else {
       switchMode('events');
-      await loadEvents();
+      await Promise.all([loadEvents(), loadPendingPrs()]);
     }
   } catch {
     showAlert(authError, 'Could not reach the sign-in worker. Check your connection and try again.', 'err');
@@ -990,25 +1282,9 @@ evRegUrl?.addEventListener('input', syncEvUrlValidation);
 evPosterFile?.addEventListener('change', () => handlePosterSelection(evPosterFile.files?.[0]));
 evPosterClearBtn?.addEventListener('click', () => {
   preparedPoster = null;
+  currentPosterLabel = '';
   evPosterFile.value = '';
-  evPosterClearBtn.hidden = true;
-  if (isSafePosterPath(editingEvent?.poster, editingEvent?.chapter)) {
-    evPosterPreviewImg.hidden = false;
-    evPosterPreviewImg.onerror = () => {
-      evPosterPreviewImg.hidden = true;
-      evPosterInfo.textContent = `Current poster: ${editingEvent.poster} (upload a new file to replace)`;
-    };
-    evPosterPreviewImg.src = editingEvent.poster;
-    evPosterInfo.textContent = 'Current poster kept (upload a new file to replace)';
-    evPosterPreviewWrap.hidden = false;
-  } else {
-    evPosterPreviewImg.onerror = null;
-    evPosterPreviewWrap.hidden = true;
-  }
-  evDropText.replaceChildren();
-  const strong = document.createElement('strong');
-  strong.textContent = 'Click to upload';
-  evDropText.append(strong, ' or drag & drop poster (JPG, PNG, WebP)');
+  restorePosterPreviewState();
 });
 evDropzone?.addEventListener('dragover', (e) => { e.preventDefault(); evDropzone.classList.add('is-dragover'); });
 evDropzone?.addEventListener('dragleave', () => evDropzone.classList.remove('is-dragover'));
@@ -1023,12 +1299,12 @@ signOutBtn?.addEventListener('click', () => {
   showSignedOut();
   if (window.google?.accounts?.id) window.google.accounts.id.disableAutoSelect();
 });
-cancelEditBtn?.addEventListener('click', resetNoticeForm);
-clearFormBtn?.addEventListener('click', resetNoticeForm);
-refreshBtn?.addEventListener('click', loadNotices);
-evCancelEditBtn?.addEventListener('click', resetEventForm);
-evClearBtn?.addEventListener('click', resetEventForm);
-evRefreshBtn?.addEventListener('click', loadEvents);
+cancelEditBtn?.addEventListener('click', () => resetNoticeForm());
+clearFormBtn?.addEventListener('click', () => resetNoticeForm());
+refreshBtn?.addEventListener('click', () => Promise.all([loadNotices(), loadPendingPrs()]));
+evCancelEditBtn?.addEventListener('click', () => resetEventForm());
+evClearBtn?.addEventListener('click', () => resetEventForm());
+evRefreshBtn?.addEventListener('click', () => Promise.all([loadEvents(), loadPendingPrs()]));
 
 form?.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -1046,15 +1322,17 @@ form?.addEventListener('submit', async (e) => {
     urgent: fUrgent.checked,
     pinned: fPinned.checked
   };
-  if (fields.title.length < 3) { showAlert(formStatus, 'Enter a Notice Title (min 3 characters).', 'err'); fTitle.focus(); return; }
+  if (fields.title.length < 3 || fields.title.length > 180) { showAlert(formStatus, 'Notice Title must be 3–180 characters.', 'err'); fTitle.focus(); return; }
   if (fields.startDate && fields.endDate && fields.endDate < fields.startDate) { showAlert(formStatus, 'End Date cannot be earlier than Start Date.', 'err'); return; }
   if (!syncUrlValidation() || !fields.officialUrl) { showAlert(formStatus, 'Enter a valid HTTPS allowlisted URL.', 'err'); fUrl.focus(); return; }
-  if (fields.summary.length < 5) { showAlert(formStatus, 'Enter a Short Summary (min 5 characters).', 'err'); fSummary.focus(); return; }
+  if (fields.sourceLabel.length < 1 || fields.sourceLabel.length > 120) { showAlert(formStatus, 'Source Label must be 1–120 characters.', 'err'); fSource.focus(); return; }
+  if (fields.summary.length < 5 || fields.summary.length > 600) { showAlert(formStatus, 'Short Summary must be 5–600 characters.', 'err'); fSummary.focus(); return; }
+  if (fields.body.length > 8000) { showAlert(formStatus, 'Extra Details must be under 8000 characters.', 'err'); fBody.focus(); return; }
   const contentIssue =
-    findUnsafeContentIssue(fields.title, 'Title') ||
-    findUnsafeContentIssue(fields.sourceLabel, 'Source Label') ||
-    findUnsafeContentIssue(fields.summary, 'Summary') ||
-    findUnsafeContentIssue(fields.body, 'Details');
+    findUnsafeContentIssue(fields.title, 'Title', ALLOWED_NOTICE_DOMAINS) ||
+    findUnsafeContentIssue(fields.sourceLabel, 'Source Label', ALLOWED_NOTICE_DOMAINS) ||
+    findUnsafeContentIssue(fields.summary, 'Summary', ALLOWED_NOTICE_DOMAINS) ||
+    findUnsafeContentIssue(fields.body, 'Details', ALLOWED_NOTICE_DOMAINS);
   if (contentIssue) {
     showAlert(formStatus, contentIssue, 'err');
     return;
@@ -1062,7 +1340,7 @@ form?.addEventListener('submit', async (e) => {
 
   const filename = editingNotice ? editingNotice.filename : `${fields.startDate || fields.publishedAt}-${slugify(fields.title)}.md`;
   publishBtn.disabled = true;
-  publishBtn.textContent = editingNotice ? 'Saving & merging...' : 'Publishing & merging...';
+  publishBtn.textContent = editingNotice ? 'Saving...' : 'Publishing...';
   try {
     const resp = await apiFetch(`/notices/${encodeURIComponent(filename)}`, {
       method: 'PUT',
@@ -1076,19 +1354,26 @@ form?.addEventListener('submit', async (e) => {
       return;
     }
     if (resp.ok) {
-      let merged = false;
-      if (json.mode === 'auto-merged') {
-        merged = true;
-        showAlert(formStatus, `Published "${fields.title}"! Merged automatically — live in ~30–60s.`, 'ok');
-      } else if (json.prNumber) {
-        merged = await finishAutoMerge(json.prNumber, formStatus, `Published "${fields.title}"!`, json.prUrl);
-      } else {
-        showAlert(formStatus, 'Unexpected response while publishing. Refresh to check the list before retrying.', 'warn');
+      let done = false;
+      const outcome = handleWriteSuccess(json, `Published "${fields.title}"!`, formStatus, json.prUrl);
+      if (outcome === 'done') {
+        done = true;
+      } else if (outcome === 'pr') {
+        done = await finishAutoMerge(json.prNumber, formStatus, `Published "${fields.title}"!`, json.prUrl, json.checks);
+      } else if (outcome === 'reused-pr') {
+        showAlertWithLink(
+          formStatus,
+          `PR #${json.prNumber} is already open for this notice — do NOT resubmit. Check "Pending on GitHub" on the right:`,
+          json.prUrl,
+          'Open PR →',
+          'warn'
+        );
+        await loadPendingPrs();
       }
       publishBtn.disabled = false;
-      if (merged) {
+      if (done) {
         resetNoticeForm();
-        await loadNotices();
+        await Promise.all([loadNotices(), loadPendingPrs()]);
       } else {
         publishBtn.textContent = editingNotice ? 'Save Changes' : 'Publish Notice';
       }
@@ -1118,21 +1403,30 @@ eventForm?.addEventListener('submit', async (e) => {
   const body = evBody.value.trim();
   const regUrl = evRegUrl.value.trim();
 
+  const fee = evFee.value.trim() || 'Free';
+  const regDeadline = evRegDeadline.value.trim();
+
   if (!chapter) { showAlert(evFormStatus, 'Choose a chapter.', 'err'); return; }
-  if (title.length < 3) { showAlert(evFormStatus, 'Enter an Event Title (min 3 characters).', 'err'); evTitle.focus(); return; }
+  if (semesterTag.length < 4 || semesterTag.length > 32) { showAlert(evFormStatus, 'Semester Tag must be 4–32 characters (e.g., Spring 2027).', 'err'); evSemester.focus(); return; }
+  if (title.length < 3 || title.length > 140) { showAlert(evFormStatus, 'Event Title must be 3–140 characters.', 'err'); evTitle.focus(); return; }
   if (!startAt) { showAlert(evFormStatus, 'Pick a Start Date & Time.', 'err'); evStart.focus(); return; }
   if (endAt && endAt < startAt) { showAlert(evFormStatus, 'End Date & Time cannot be earlier than Start Date & Time.', 'err'); evEnd.focus(); return; }
-  if (venue.length < 2) { showAlert(evFormStatus, 'Enter a Venue.', 'err'); evVenue.focus(); return; }
+  if (regDeadline && Number.isNaN(parseDhakaDateMs(regDeadline))) { showAlert(evFormStatus, 'Enter a valid Registration Deadline date and time.', 'err'); evRegDeadline.focus(); return; }
+  if (venue.length < 2 || venue.length > 160) { showAlert(evFormStatus, 'Venue must be 2–160 characters.', 'err'); evVenue.focus(); return; }
+  if (fee.length > 60) { showAlert(evFormStatus, 'Registration Fee must be under 60 characters.', 'err'); evFee.focus(); return; }
   if (!syncEvUrlValidation()) { showAlert(evFormStatus, 'Registration URL must use https:// and an approved domain.', 'err'); evRegUrl.focus(); return; }
   if (!editingEvent && !preparedPoster) { showAlert(evFormStatus, 'Please upload an event poster image (JPG, PNG, or WebP).', 'err'); return; }
-  if (posterAlt.length < 3) { showAlert(evFormStatus, 'Enter Poster Alt Text (short description).', 'err'); evPosterAlt.focus(); return; }
-  if (summary.length < 5) { showAlert(evFormStatus, 'Enter a Short Summary (min 5 characters).', 'err'); evSummary.focus(); return; }
+  if (posterAlt.length < 3 || posterAlt.length > 200) { showAlert(evFormStatus, 'Poster Alt Text must be 3–200 characters.', 'err'); evPosterAlt.focus(); return; }
+  if (summary.length < 5 || summary.length > 500) { showAlert(evFormStatus, 'Short Summary must be 5–500 characters.', 'err'); evSummary.focus(); return; }
+  if (body.length > 8000) { showAlert(evFormStatus, 'Full Details must be under 8000 characters.', 'err'); evBody.focus(); return; }
   const evContentIssue =
-    findUnsafeContentIssue(title, 'Event Title') ||
-    findUnsafeContentIssue(venue, 'Venue') ||
-    findUnsafeContentIssue(posterAlt, 'Poster Alt Text') ||
-    findUnsafeContentIssue(summary, 'Summary') ||
-    findUnsafeContentIssue(body, 'Details');
+    findUnsafeContentIssue(title, 'Event Title', ALLOWED_EVENT_DOMAINS) ||
+    findUnsafeContentIssue(venue, 'Venue', ALLOWED_EVENT_DOMAINS) ||
+    findUnsafeContentIssue(fee, 'Fee', ALLOWED_EVENT_DOMAINS) ||
+    findUnsafeContentIssue(semesterTag, 'Semester Tag', ALLOWED_EVENT_DOMAINS) ||
+    findUnsafeContentIssue(posterAlt, 'Poster Alt Text', ALLOWED_EVENT_DOMAINS) ||
+    findUnsafeContentIssue(summary, 'Summary', ALLOWED_EVENT_DOMAINS) ||
+    findUnsafeContentIssue(body, 'Details', ALLOWED_EVENT_DOMAINS);
   if (evContentIssue) {
     showAlert(evFormStatus, evContentIssue, 'err');
     return;
@@ -1149,11 +1443,11 @@ eventForm?.addEventListener('submit', async (e) => {
       startAt,
       endAt,
       venue,
-      fee: evFee.value.trim() || 'Free',
+      fee,
       audience: evAudience.value,
       semesterTag,
       registrationUrl: regUrl,
-      registrationDeadline: evRegDeadline.value,
+      registrationDeadline: regDeadline,
       poster: editingEvent?.poster || `/media/events/${chapter}/${posterFilename}`,
       posterAlt,
       summary,
@@ -1163,7 +1457,7 @@ eventForm?.addEventListener('submit', async (e) => {
   };
 
   evPublishBtn.disabled = true;
-  evPublishBtn.textContent = editingEvent ? 'Saving & merging...' : 'Uploading & merging...';
+  evPublishBtn.textContent = editingEvent ? 'Saving...' : 'Publishing...';
   try {
     const resp = await apiFetch(`/events/${encodeURIComponent(chapter)}/${encodeURIComponent(filename)}`, {
       method: 'PUT',
@@ -1177,19 +1471,26 @@ eventForm?.addEventListener('submit', async (e) => {
       return;
     }
     if (resp.ok) {
-      let merged = false;
-      if (json.mode === 'auto-merged') {
-        merged = true;
-        showAlert(evFormStatus, `Published "${title}" (${CHAPTER_LABELS[chapter]})! Merged automatically — live in ~30–60s.`, 'ok');
-      } else if (json.prNumber) {
-        merged = await finishAutoMerge(json.prNumber, evFormStatus, `Published "${title}" (${CHAPTER_LABELS[chapter]})!`, json.prUrl);
-      } else {
-        showAlert(evFormStatus, 'Unexpected response while uploading event. Refresh to check the list before retrying.', 'warn');
+      let done = false;
+      const outcome = handleWriteSuccess(json, `Published "${title}" (${CHAPTER_LABELS[chapter]})!`, evFormStatus, json.prUrl);
+      if (outcome === 'done') {
+        done = true;
+      } else if (outcome === 'pr') {
+        done = await finishAutoMerge(json.prNumber, evFormStatus, `Published "${title}" (${CHAPTER_LABELS[chapter]})!`, json.prUrl, json.checks);
+      } else if (outcome === 'reused-pr') {
+        showAlertWithLink(
+          evFormStatus,
+          `PR #${json.prNumber} is already open for this event — do NOT resubmit. Check "Pending on GitHub" on the right:`,
+          json.prUrl,
+          'Open PR →',
+          'warn'
+        );
+        await loadPendingPrs();
       }
       evPublishBtn.disabled = false;
-      if (merged) {
+      if (done) {
         resetEventForm();
-        await loadEvents();
+        await Promise.all([loadEvents(), loadPendingPrs()]);
       } else {
         evPublishBtn.textContent = editingEvent ? 'Save Changes' : 'Publish Event';
       }

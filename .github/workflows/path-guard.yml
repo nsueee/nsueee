@@ -5,6 +5,10 @@ on:
     branches: [main]
     types: [opened, synchronize, reopened]
 
+concurrency:
+  group: path-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
   pull-requests: write
@@ -13,6 +17,7 @@ jobs:
   path-guard:
     name: path-guard
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     # Only run on non-fork PRs to avoid exposing write token or auto-merging forks
     if: github.event.pull_request.head.repo.full_name == github.repository
     steps:
