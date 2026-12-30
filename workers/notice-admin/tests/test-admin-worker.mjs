@@ -342,12 +342,14 @@ try {
     assert.deepEqual(rAcm.json.chapters, ['acm']);
   });
 
-  await check('non-main-admin accounts are blocked 403 from ALL /chat-qa routes', async () => {
+  await check('non-main-admin accounts are blocked 403 from ALL /chat-qa and /all-questions routes', async () => {
     for (const tok of [chapterAdminToken, noticeOnlyToken, acmToken]) {
       assert.equal((await call('GET', '/chat-qa', tok)).status, 403);
       assert.equal((await call('POST', '/chat-qa/approve', tok, {})).status, 403);
       assert.equal((await call('DELETE', '/chat-qa/pending', tok, { key: 'x' })).status, 403);
       assert.equal((await call('DELETE', '/chat-qa/approved/abc123', tok)).status, 403);
+      assert.equal((await call('GET', '/all-questions', tok)).status, 403);
+      assert.equal((await call('DELETE', '/all-questions', tok, { key: 'x' })).status, 403);
     }
   });
 
@@ -524,6 +526,75 @@ try {
     assert.deepEqual(getSelect('fCategory').sort(), getArr('ALLOWED_CATEGORIES').sort());
     assert.deepEqual(getSelect('evAudience').sort(), getArr('EVENT_AUDIENCES').sort());
     assert.deepEqual(getSelect('qaTopic').sort(), getArr('ALLOWED_CHAT_TOPICS').sort());
+    assert.deepEqual(getSelect('allQTopic').sort(), getArr('ALLOWED_CHAT_TOPICS').sort());
+  });
+
+  await check('All Questions lifecycle: list -> publish (removes inboxKey + syncs KV) -> dismiss', async () => {
+    const qKey1 = 'qlog:v1:' + 'a'.repeat(32);
+    const qKey2 = 'qlog:v1:' + 'b'.repeat(32);
+    await kv.put(
+      qKey1,
+      JSON.stringify({
+        v: 1,
+        key: qKey1,
+        question: 'Where is the IEEE Robotics locker located?',
+        aiReply: 'I do not have verified info on that locker location.',
+        reason: 'no_info',
+        lang: 'en',
+        hasHistory: false,
+        count: 1,
+        firstSeenAt: '2026-12-31T01:00:00Z',
+        lastSeenAt: '2026-12-31T01:00:00Z',
+        expiresAt: '2027-01-30'
+      })
+    );
+    await kv.put(
+      qKey2,
+      JSON.stringify({
+        v: 1,
+        key: qKey2,
+        question: 'What happens if Gemini fails during advising rush?',
+        aiReply: '',
+        reason: 'ai_failed',
+        lang: 'en',
+        hasHistory: false,
+        count: 3,
+        firstSeenAt: '2026-12-31T01:00:00Z',
+        lastSeenAt: '2026-12-31T02:00:00Z',
+        expiresAt: '2027-01-30'
+      })
+    );
+
+    const list1 = await call('GET', '/all-questions', mainAdminToken);
+    assert.equal(list1.status, 200);
+    assert.equal(list1.json.items.length, 2);
+    assert.equal(list1.json.items[0].key, qKey2, 'Should sort newest lastSeenAt first');
+
+    // Publish qKey1 straight into GitHub + live KV and delete from inbox
+    const pub = await call('POST', '/chat-qa/approve', mainAdminToken, {
+      inboxKey: qKey1,
+      question: 'Where is the IEEE Robotics locker located?',
+      answer: 'Ask the IEEE NSU Student Branch officer desk in SAC for current locker details.',
+      lang: 'en',
+      topic: 'chapters',
+      sourceLabel: 'IEEE NSU SB',
+      sourceUrl: 'https://ieeensusb.org/',
+      expiry: null
+    });
+    assert.equal(pub.status, 200);
+    assert.equal(pub.json.kvSynced, true);
+    assert.equal(kv.store.has(qKey1), false, 'Published inbox item must be removed automatically');
+    const manifest = JSON.parse(kv.store.get('approved:manifest:v1'));
+    assert.ok(manifest.entries.some((e) => e.id === pub.json.id));
+
+    // Dismiss qKey2
+    const dis = await call('DELETE', '/all-questions', mainAdminToken, { key: qKey2 });
+    assert.equal(dis.status, 200);
+    assert.equal(kv.store.has(qKey2), false);
+
+    // Cleanup published entry
+    const del = await call('DELETE', `/chat-qa/approved/${pub.json.id}`, mainAdminToken);
+    assert.equal(del.status, 200);
   });
 
   await check('CORS normalizes trailing slash and case cleanly', async () => {

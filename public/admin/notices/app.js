@@ -62,12 +62,15 @@ const roleSummary = document.getElementById('roleSummary');
 const tabNotices = document.getElementById('tabNotices');
 const tabEvents = document.getElementById('tabEvents');
 const tabChatQa = document.getElementById('tabChatQa');
+const tabAllQ = document.getElementById('tabAllQ');
 const tabNoticesCount = document.getElementById('tabNoticesCount');
 const tabEventsCount = document.getElementById('tabEventsCount');
 const tabChatQaCount = document.getElementById('tabChatQaCount');
+const tabAllQCount = document.getElementById('tabAllQCount');
 const panelNotices = document.getElementById('panelNotices');
 const panelEvents = document.getElementById('panelEvents');
 const panelChatQa = document.getElementById('panelChatQa');
+const panelAllQ = document.getElementById('panelAllQ');
 
 // Notices DOM
 const formHeading = document.getElementById('formHeading');
@@ -160,6 +163,30 @@ const qaApprovedSearch = document.getElementById('qaApprovedSearch');
 const qaApprovedStatus = document.getElementById('qaApprovedStatus');
 const qaApprovedList = document.getElementById('qaApprovedList');
 
+// All Questions DOM (main admins only)
+const allQRefreshBtn = document.getElementById('allQRefreshBtn');
+const allQFilterTabs = document.querySelectorAll('#allQFilterTabs .ad-tab');
+const allQSearch = document.getElementById('allQSearch');
+const allQStatus = document.getElementById('allQStatus');
+const allQListStatus = document.getElementById('allQListStatus');
+const allQList = document.getElementById('allQList');
+const allQFormHeading = document.getElementById('allQFormHeading');
+const allQCancelBtn = document.getElementById('allQCancelBtn');
+const allQForm = document.getElementById('allQForm');
+const allQQuestion = document.getElementById('allQQuestion');
+const allQExtraVariants = document.getElementById('allQExtraVariants');
+const allQAnswer = document.getElementById('allQAnswer');
+const allQAnswerCount = document.getElementById('allQAnswerCount');
+const allQLang = document.getElementById('allQLang');
+const allQTopic = document.getElementById('allQTopic');
+const allQExpiryMode = document.getElementById('allQExpiryMode');
+const allQExpiryDateWrap = document.getElementById('allQExpiryDateWrap');
+const allQExpiryDate = document.getElementById('allQExpiryDate');
+const allQSourceLabel = document.getElementById('allQSourceLabel');
+const allQSourceUrl = document.getElementById('allQSourceUrl');
+const allQPublishBtn = document.getElementById('allQPublishBtn');
+const allQClearBtn = document.getElementById('allQClearBtn');
+
 function readToken() {
   try { return sessionStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; }
 }
@@ -183,7 +210,10 @@ let cachedEvents = [];
 let cachedPendingPrs = [];
 let cachedQaPending = [];
 let cachedQaApproved = [];
+let cachedAllQuestions = [];
 let activeQaCandidate = null;
+let activeAllQItem = null;
+let activeAllQFilter = 'all';
 let activeEventChapter = 'all';
 let preparedPoster = null;
 let currentPosterLabel = '';
@@ -597,12 +627,13 @@ function handleWriteSuccess(json, titleLabel, statusEl, prUrl) {
 }
 
 function switchMode(mode) {
-  if (mode === 'chat-qa' && !sessionRoles.isMainAdmin) mode = 'notices';
+  if ((mode === 'chat-qa' || mode === 'all-q') && !sessionRoles.isMainAdmin) mode = 'notices';
   if (mode === 'notices' && !sessionRoles.canNotices) mode = 'events';
   if (mode === 'events' && sessionRoles.chapters.length === 0) mode = sessionRoles.canNotices ? 'notices' : 'chat-qa';
   panelNotices.hidden = mode !== 'notices';
   panelEvents.hidden = mode !== 'events';
   if (panelChatQa) panelChatQa.hidden = mode !== 'chat-qa';
+  if (panelAllQ) panelAllQ.hidden = mode !== 'all-q';
   tabNotices.classList.toggle('is-active', mode === 'notices');
   tabNotices.setAttribute('aria-selected', String(mode === 'notices'));
   tabEvents.classList.toggle('is-active', mode === 'events');
@@ -610,6 +641,10 @@ function switchMode(mode) {
   if (tabChatQa) {
     tabChatQa.classList.toggle('is-active', mode === 'chat-qa');
     tabChatQa.setAttribute('aria-selected', String(mode === 'chat-qa'));
+  }
+  if (tabAllQ) {
+    tabAllQ.classList.toggle('is-active', mode === 'all-q');
+    tabAllQ.setAttribute('aria-selected', String(mode === 'all-q'));
   }
 }
 
@@ -620,17 +655,20 @@ function showSignedOut(errMsg) {
   editingNotice = null;
   editingEvent = null;
   activeQaCandidate = null;
+  activeAllQItem = null;
   cachedNotices = [];
   cachedEvents = [];
   cachedPendingPrs = [];
   cachedQaPending = [];
   cachedQaApproved = [];
+  cachedAllQuestions = [];
   preparedPoster = null;
   currentPosterLabel = '';
   noticesList?.replaceChildren();
   eventsList?.replaceChildren();
   qaPendingList?.replaceChildren();
   qaApprovedList?.replaceChildren();
+  allQList?.replaceChildren();
   noticePendingWrap?.replaceChildren();
   eventPendingWrap?.replaceChildren();
   chatQaPendingWrap?.replaceChildren();
@@ -638,9 +676,13 @@ function showSignedOut(errMsg) {
   if (eventPendingWrap) eventPendingWrap.hidden = true;
   if (chatQaPendingWrap) chatQaPendingWrap.hidden = true;
   if (tabChatQa) tabChatQa.hidden = true;
+  if (tabAllQ) tabAllQ.hidden = true;
   if (panelChatQa) panelChatQa.hidden = true;
+  if (panelAllQ) panelAllQ.hidden = true;
   hideAlert(qaStatus);
+  hideAlert(allQStatus);
   resetQaForm();
+  resetAllQForm();
   if (signedInUser) signedInUser.textContent = '';
   if (roleSummary) roleSummary.textContent = '';
   authGate.hidden = false;
@@ -1496,6 +1538,215 @@ async function loadChatQa() {
   }
 }
 
+// ==================== ALL QUESTIONS INBOX (strictly 4 main admins) ====================
+const Q_REASON_META = {
+  ai_failed: { label: 'AI FAILED', cls: 'ad-pill is-urgent' },
+  no_info: { label: 'NO INFO', cls: 'ad-pill is-warn' },
+  flagged_reply: { label: 'FLAGGED', cls: 'ad-pill is-warn' },
+  clarify: { label: 'UNCLEAR', cls: 'ad-pill is-active' },
+  new_question: { label: 'NEW QUESTION', cls: 'ad-pill is-cat' }
+};
+
+function syncAllQAnswerCount() {
+  if (!allQAnswer || !allQAnswerCount) return;
+  const len = allQAnswer.value.length;
+  allQAnswerCount.textContent = `${len} / 1800`;
+  allQAnswerCount.classList.toggle('is-near', len >= 1600);
+}
+
+function syncAllQExpiryInput() {
+  if (!allQExpiryMode || !allQExpiryDateWrap) return;
+  allQExpiryDateWrap.hidden = allQExpiryMode.value !== 'custom';
+}
+
+function computeSelectedAllQExpiry() {
+  const mode = allQExpiryMode?.value || 'evergreen';
+  if (mode === 'evergreen') return null;
+  if (mode === '14') return addDaysToTodayDhaka(14);
+  if (mode === '90') return addDaysToTodayDhaka(90);
+  const custom = (allQExpiryDate?.value || '').trim();
+  return custom || null;
+}
+
+function resetAllQForm() {
+  activeAllQItem = null;
+  allQForm?.reset();
+  if (allQLang) allQLang.value = 'en';
+  if (allQTopic) allQTopic.value = 'general';
+  if (allQExpiryMode) allQExpiryMode.value = 'evergreen';
+  if (allQExpiryDate) allQExpiryDate.value = '';
+  if (allQSourceLabel) allQSourceLabel.value = 'NSU ECE Department';
+  if (allQSourceUrl) allQSourceUrl.value = 'https://ece.northsouth.edu/';
+  if (allQFormHeading) allQFormHeading.textContent = 'Edit & Publish to Bot';
+  if (allQPublishBtn) allQPublishBtn.textContent = 'Publish & Add to Bot';
+  if (allQCancelBtn) allQCancelBtn.hidden = true;
+  syncAllQExpiryInput();
+  syncAllQAnswerCount();
+}
+
+function startEditAllQItem(item) {
+  activeAllQItem = item;
+  allQQuestion.value = item.question || '';
+  allQExtraVariants.value = '';
+  allQAnswer.value = item.aiReply && item.reason !== 'clarify' ? item.aiReply : '';
+  allQLang.value = item.lang === 'bn' ? 'bn' : 'en';
+  allQTopic.value = 'general';
+  allQSourceLabel.value = 'NSU ECE Department';
+  allQSourceUrl.value = 'https://ece.northsouth.edu/';
+  allQExpiryMode.value = 'evergreen';
+  allQExpiryDate.value = '';
+  allQFormHeading.textContent = 'Editing Logged Question';
+  allQPublishBtn.textContent = 'Publish & Add to Bot';
+  allQCancelBtn.hidden = false;
+  syncAllQExpiryInput();
+  syncAllQAnswerCount();
+  hideAlert(allQStatus);
+  allQForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  allQAnswer.focus();
+}
+
+function renderAllQuestionsList() {
+  if (!allQList) return;
+  allQList.replaceChildren();
+  if (tabAllQCount) tabAllQCount.textContent = String(cachedAllQuestions.length);
+
+  const q = (allQSearch?.value || '').trim().toLowerCase();
+  const filtered = cachedAllQuestions.filter((item) => {
+    if (activeAllQFilter !== 'all' && item.reason !== activeAllQFilter) return false;
+    if (q && !`${item.question || ''} ${item.aiReply || ''} ${item.reason || ''}`.toLowerCase().includes(q)) {
+      return false;
+    }
+    return true;
+  });
+
+  if (allQListStatus) {
+    allQListStatus.textContent = cachedAllQuestions.length === 0
+      ? 'No failed, unclear, or new questions waiting right now.'
+      : `Showing ${filtered.length} of ${cachedAllQuestions.length} logged question(s)`;
+  }
+
+  if (cachedAllQuestions.length > 0 && filtered.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'ad-empty';
+    empty.textContent = 'No logged questions match this filter or search.';
+    allQList.appendChild(empty);
+    return;
+  }
+
+  for (const item of filtered) {
+    const isEditing = activeAllQItem?.key === item.key;
+    const card = document.createElement('div');
+    card.className = `ad-item${item.reason === 'ai_failed' ? ' is-urgent' : ''}${isEditing ? ' is-editing' : ''}`;
+
+    const title = document.createElement('div');
+    title.className = 'ad-item-title';
+    title.textContent = item.question;
+
+    const meta = document.createElement('div');
+    meta.className = 'ad-item-meta';
+    const rMeta = Q_REASON_META[item.reason] || Q_REASON_META.new_question;
+    const reasonPill = document.createElement('span');
+    reasonPill.className = rMeta.cls;
+    reasonPill.textContent = rMeta.label;
+    const langPill = document.createElement('span');
+    langPill.className = 'ad-pill is-cat';
+    langPill.textContent = item.lang === 'bn' ? 'BANGLISH' : 'ENGLISH';
+    const countSpan = document.createElement('span');
+    countSpan.textContent = `Asked ${item.count}×`;
+    meta.append(reasonPill, langPill, countSpan);
+    if (item.hasHistory) {
+      const histPill = document.createElement('span');
+      histPill.className = 'ad-pill';
+      histPill.textContent = 'FOLLOW-UP';
+      meta.appendChild(histPill);
+    }
+    const age = formatAgeShort(item.lastSeenAt);
+    if (age) {
+      const ageSpan = document.createElement('span');
+      ageSpan.textContent = age;
+      meta.appendChild(ageSpan);
+    }
+
+    card.append(title, meta);
+
+    if (item.aiReply) {
+      const lbl = document.createElement('div');
+      lbl.className = 'ad-qa-reply-label';
+      lbl.textContent = item.reason === 'clarify' ? 'Bot clarification reply:' : 'AI reply preview:';
+      const ans = document.createElement('div');
+      ans.className = 'ad-qa-answer';
+      ans.textContent = item.aiReply;
+      card.append(lbl, ans);
+    } else {
+      const lbl = document.createElement('div');
+      lbl.className = 'ad-qa-reply-label';
+      lbl.textContent = 'No AI reply (failed / rate-limited / empty).';
+      card.appendChild(lbl);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'ad-item-actions';
+
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'ad-btn ad-btn-sm ad-btn-primary';
+    editBtn.textContent = isEditing ? 'Editing...' : 'Edit & Publish';
+    editBtn.addEventListener('click', () => startEditAllQItem(item));
+
+    const dismissBtn = document.createElement('button');
+    dismissBtn.type = 'button';
+    dismissBtn.className = 'ad-btn ad-btn-sm ad-btn-danger';
+    dismissBtn.textContent = 'Dismiss';
+    dismissBtn.addEventListener('click', async () => {
+      if (!window.confirm('Dismiss this logged question from All Questions?')) return;
+      dismissBtn.disabled = true;
+      dismissBtn.textContent = 'Removing...';
+      try {
+        const r = await apiFetch('/all-questions', {
+          method: 'DELETE',
+          body: JSON.stringify({ key: item.key })
+        });
+        const rj = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(rj.error || `HTTP ${r.status}`);
+        if (activeAllQItem?.key === item.key) resetAllQForm();
+        showAlert(allQStatus, 'Dismissed from All Questions.', 'ok');
+        await loadAllQuestions();
+      } catch (err) {
+        showAlert(allQStatus, `Could not dismiss: ${err.message}`, 'err');
+        dismissBtn.disabled = false;
+        dismissBtn.textContent = 'Dismiss';
+      }
+    });
+
+    actions.append(editBtn, dismissBtn);
+    card.appendChild(actions);
+    allQList.appendChild(card);
+  }
+}
+
+async function loadAllQuestions() {
+  if (!sessionRoles.isMainAdmin) return;
+  if (allQRefreshBtn) allQRefreshBtn.disabled = true;
+  if (allQListStatus) allQListStatus.textContent = 'Loading logged questions...';
+  try {
+    const resp = await apiFetch('/all-questions');
+    const json = await resp.json().catch(() => ({}));
+    if (resp.status === 401 || resp.status === 403) {
+      showAlert(allQStatus, json.error || 'Only main admins can access All Questions.', 'err');
+      if (allQListStatus) allQListStatus.textContent = 'Access denied.';
+      return;
+    }
+    if (!resp.ok) throw new Error(json.error || `HTTP ${resp.status}`);
+    cachedAllQuestions = Array.isArray(json.items) ? json.items : [];
+    renderAllQuestionsList();
+    if (json.partialError) showAlert(allQStatus, json.partialError, 'warn');
+  } catch (err) {
+    if (allQListStatus) allQListStatus.textContent = `Could not load All Questions: ${err.message}`;
+  } finally {
+    if (allQRefreshBtn) allQRefreshBtn.disabled = false;
+  }
+}
+
 // ==================== AUTH & BOOT ====================
 async function verifyAndEnter(token) {
   idToken = token;
@@ -1522,6 +1773,7 @@ async function verifyAndEnter(token) {
     tabNotices.hidden = !sessionRoles.canNotices;
     tabEvents.hidden = sessionRoles.chapters.length === 0;
     if (tabChatQa) tabChatQa.hidden = !sessionRoles.isMainAdmin;
+    if (tabAllQ) tabAllQ.hidden = !sessionRoles.isMainAdmin;
 
     authGate.hidden = true;
     dashboard.hidden = false;
@@ -1535,6 +1787,7 @@ async function verifyAndEnter(token) {
     resetNoticeForm(true);
     resetEventForm(true);
     resetQaForm();
+    resetAllQForm();
 
     if (sessionRoles.canNotices) {
       switchMode('notices');
@@ -1542,7 +1795,7 @@ async function verifyAndEnter(token) {
         loadNotices(),
         loadEvents(),
         loadPendingPrs(),
-        ...(sessionRoles.isMainAdmin ? [loadChatQa()] : [])
+        ...(sessionRoles.isMainAdmin ? [loadChatQa(), loadAllQuestions()] : [])
       ]);
     } else {
       switchMode('events');
@@ -1593,6 +1846,140 @@ tabChatQa?.addEventListener('click', () => {
   switchMode('chat-qa');
   if (sessionRoles.isMainAdmin && cachedQaPending.length === 0 && cachedQaApproved.length === 0) {
     loadChatQa();
+  }
+});
+tabAllQ?.addEventListener('click', () => {
+  switchMode('all-q');
+  if (sessionRoles.isMainAdmin && cachedAllQuestions.length === 0) {
+    loadAllQuestions();
+  }
+});
+
+allQRefreshBtn?.addEventListener('click', () => Promise.all([loadAllQuestions(), loadPendingPrs()]));
+allQCancelBtn?.addEventListener('click', () => { resetAllQForm(); renderAllQuestionsList(); });
+allQClearBtn?.addEventListener('click', () => { resetAllQForm(); renderAllQuestionsList(); });
+allQAnswer?.addEventListener('input', syncAllQAnswerCount);
+allQExpiryMode?.addEventListener('change', syncAllQExpiryInput);
+allQSearch?.addEventListener('input', renderAllQuestionsList);
+allQFilterTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    activeAllQFilter = tab.dataset.qfilter || 'all';
+    allQFilterTabs.forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    renderAllQuestionsList();
+  });
+});
+document.querySelectorAll('.allq-src-chip').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (allQSourceUrl) allQSourceUrl.value = btn.dataset.allqUrl || '';
+    if (allQSourceLabel) allQSourceLabel.value = btn.dataset.allqLabel || '';
+  });
+});
+
+allQForm?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  hideAlert(allQStatus);
+  const question = (allQQuestion?.value || '').trim();
+  const answer = (allQAnswer?.value || '').trim();
+  const sourceUrl = (allQSourceUrl?.value || '').trim();
+  const sourceLabel = (allQSourceLabel?.value || '').trim();
+  const expiry = computeSelectedAllQExpiry();
+  const extraVariants = (allQExtraVariants?.value || '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  if (question.length < 5 || question.length > 260) {
+    showAlert(allQStatus, 'Question must be 5–260 characters.', 'err');
+    allQQuestion?.focus();
+    return;
+  }
+  if (answer.length < 10 || answer.length > 1800) {
+    showAlert(allQStatus, 'Answer must be 10–1800 characters.', 'err');
+    allQAnswer?.focus();
+    return;
+  }
+  if (allQExpiryMode?.value === 'custom' && !expiry) {
+    showAlert(allQStatus, 'Pick a custom expiry date or switch Expiry mode.', 'err');
+    allQExpiryDate?.focus();
+    return;
+  }
+  if (extraVariants.length > 10) {
+    showAlert(allQStatus, 'Please keep extra question wordings to at most 10 lines.', 'err');
+    allQExtraVariants?.focus();
+    return;
+  }
+  const contentIssue =
+    findUnsafeContentIssue(question, 'Question', ALLOWED_CHAT_DOMAINS) ||
+    findUnsafeContentIssue(sourceLabel, 'Source Label', ALLOWED_CHAT_DOMAINS) ||
+    findUnsafeContentIssue(answer, 'Answer', ALLOWED_CHAT_DOMAINS) ||
+    extraVariants.map((v) => findUnsafeContentIssue(v, 'Extra wording', ALLOWED_CHAT_DOMAINS)).find(Boolean) ||
+    '';
+  if (contentIssue) {
+    showAlert(allQStatus, contentIssue, 'err');
+    return;
+  }
+  if (!isAllowedUrl(sourceUrl, ALLOWED_CHAT_DOMAINS) || isBannedChatSourceUrl(sourceUrl)) {
+    showAlert(allQStatus, 'Source URL must be an approved https:// page (not a generic login root or announcement listing).', 'err');
+    allQSourceUrl?.focus();
+    return;
+  }
+
+  allQPublishBtn.disabled = true;
+  allQPublishBtn.textContent = 'Publishing...';
+  try {
+    const resp = await apiFetch('/chat-qa/approve', {
+      method: 'POST',
+      body: JSON.stringify({
+        ...(activeAllQItem?.key ? { inboxKey: activeAllQItem.key } : {}),
+        question,
+        extraVariants,
+        answer,
+        lang: allQLang?.value === 'bn' ? 'bn' : 'en',
+        topic: allQTopic?.value || 'general',
+        sourceLabel,
+        sourceUrl,
+        expiry
+      })
+    });
+    const json = await resp.json().catch(() => ({}));
+    if (resp.status === 401 || resp.status === 403) {
+      showAlert(allQStatus, json.error || 'Only main admins can publish Q&A.', 'err');
+      return;
+    }
+    if (!resp.ok) {
+      showAlert(allQStatus, json.error || `Publish failed (HTTP ${resp.status}).`, 'err');
+      return;
+    }
+    let done = false;
+    const outcome = handleWriteSuccess(
+      json,
+      json.kvSynced
+        ? 'Published! Added straight to GitHub database AND live bot (0 Gemini calls).'
+        : 'Published to GitHub!',
+      allQStatus,
+      json.prUrl
+    );
+    if (outcome === 'done') {
+      done = true;
+      if (json.kvSynced === false) {
+        showAlert(allQStatus, 'Published to GitHub, but live bot KV sync failed. Retry or check KV.', 'warn');
+      }
+    } else if (outcome === 'pr') {
+      done = await finishAutoMerge(json.prNumber, allQStatus, 'Published & added to bot!', json.prUrl, json.checks);
+    }
+    if (done) {
+      resetAllQForm();
+      await Promise.all([loadAllQuestions(), loadChatQa(), loadPendingPrs()]);
+    }
+  } catch {
+    showAlert(allQStatus, 'Network error while publishing Q&A. Your edits are still here — try again.', 'err');
+  } finally {
+    allQPublishBtn.disabled = false;
+    allQPublishBtn.textContent = 'Publish & Add to Bot';
   }
 });
 

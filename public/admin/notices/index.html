@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>Admin Dashboard — NSUEEE</title>
     <link rel="icon" type="image/png" href="/brand/favicon-32.png" />
-    <link rel="stylesheet" href="/admin/notices/styles.css?v=4" />
+    <link rel="stylesheet" href="/admin/notices/styles.css?v=5" />
     <script src="https://accounts.google.com/gsi/client" async defer></script>
   </head>
   <body>
@@ -58,6 +58,10 @@
             <button id="tabChatQa" class="ad-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="panelChatQa" hidden>
               <span>Chat Q&amp;A</span>
               <span id="tabChatQaCount" class="ad-tab-count">0</span>
+            </button>
+            <button id="tabAllQ" class="ad-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="panelAllQ" hidden>
+              <span>All Questions</span>
+              <span id="tabAllQCount" class="ad-tab-count">0</span>
             </button>
           </div>
         </div>
@@ -345,7 +349,7 @@
               <div class="ad-card-head ad-head-tight">
                 <div>
                   <h3 id="qaManualHeading">Add Custom Q&amp;A Directly</h3>
-                  <p class="ad-card-sub">Or click <strong>Review &amp; Edit</strong> on a waiting question above.</p>
+                  <p class="ad-card-sub">Or click <strong>Review &amp; Approve</strong> on a waiting question above.</p>
                 </div>
                 <button id="qaCancelCandidateBtn" class="ad-btn ad-btn-sm" type="button" hidden>Cancel Review</button>
               </div>
@@ -451,9 +455,134 @@
             <div id="qaApprovedList" class="ad-notice-list"></div>
           </section>
         </div>
+        <!-- ==================== ALL QUESTIONS PANEL (strictly 4 main admins) ==================== -->
+        <div id="panelAllQ" class="ad-layout ad-panel" role="tabpanel" aria-labelledby="tabAllQ" hidden>
+          <section class="ad-card">
+            <div class="ad-card-head">
+              <div>
+                <h2>All Questions Queue</h2>
+                <p class="ad-card-sub">Failed, generic &ldquo;no info&rdquo;, flagged, unclear, and brand-new questions (30-day auto-expiry, personal info stripped).</p>
+              </div>
+              <button id="allQRefreshBtn" class="ad-btn ad-btn-sm" type="button">Refresh</button>
+            </div>
+
+            <div class="ad-list-controls">
+              <div id="allQFilterTabs" class="ad-filter-tabs" role="tablist" aria-label="Filter logged questions">
+                <button type="button" class="ad-tab is-active" data-qfilter="all" role="tab" aria-selected="true">All</button>
+                <button type="button" class="ad-tab" data-qfilter="ai_failed" role="tab" aria-selected="false">AI Failed</button>
+                <button type="button" class="ad-tab" data-qfilter="no_info" role="tab" aria-selected="false">No Info</button>
+                <button type="button" class="ad-tab" data-qfilter="flagged_reply" role="tab" aria-selected="false">Flagged</button>
+                <button type="button" class="ad-tab" data-qfilter="clarify" role="tab" aria-selected="false">Unclear</button>
+                <button type="button" class="ad-tab" data-qfilter="new_question" role="tab" aria-selected="false">New</button>
+              </div>
+              <input id="allQSearch" class="ad-search" type="search" placeholder="Search questions or AI replies..." aria-label="Search logged questions" />
+            </div>
+
+            <p id="allQStatus" class="ad-alert" role="status" aria-live="polite" hidden></p>
+            <p id="allQListStatus" class="ad-muted">Loading logged questions...</p>
+            <div id="allQList" class="ad-notice-list"></div>
+          </section>
+
+          <section class="ad-card ad-list-card">
+            <div class="ad-card-head">
+              <div>
+                <h2 id="allQFormHeading">Edit &amp; Publish to Bot</h2>
+                <p class="ad-card-sub">Click <strong>Edit &amp; Publish</strong> on any question, fix the answer, and publish straight to GitHub + live bot.</p>
+              </div>
+              <button id="allQCancelBtn" class="ad-btn ad-btn-sm" type="button" hidden>Cancel</button>
+            </div>
+
+            <form id="allQForm" class="ad-form" novalidate>
+              <label class="ad-field">
+                <span>Student Question *</span>
+                <input id="allQQuestion" type="text" required minlength="5" maxlength="260" placeholder="Pick a question on the left or type one..." />
+              </label>
+
+              <label class="ad-field">
+                <span>Extra Ways Students Might Ask <small>(optional, one per line)</small></span>
+                <textarea id="allQExtraVariants" rows="2" maxlength="1500" placeholder="Banglish or shorter phrasing..."></textarea>
+              </label>
+
+              <label class="ad-field">
+                <div class="ad-label-row">
+                  <span>Final Published Answer *</span>
+                  <small id="allQAnswerCount" class="ad-mono">0 / 1800</small>
+                </div>
+                <textarea id="allQAnswer" rows="4" required minlength="10" maxlength="1800" placeholder="Write the verified answer TIPOLI should reply with permanently."></textarea>
+              </label>
+
+              <div class="ad-row-2">
+                <label class="ad-field">
+                  <span>Language *</span>
+                  <select id="allQLang">
+                    <option value="en">English</option>
+                    <option value="bn">Banglish (Romanized)</option>
+                  </select>
+                </label>
+                <label class="ad-field">
+                  <span>Topic *</span>
+                  <select id="allQTopic">
+                    <option value="general">General</option>
+                    <option value="courses">Courses &amp; Curriculum</option>
+                    <option value="labs">Labs &amp; Rooms</option>
+                    <option value="advising">Advising &amp; Registration</option>
+                    <option value="exams">Exams &amp; Grades</option>
+                    <option value="fees">Fees &amp; Payments</option>
+                    <option value="waivers">Waivers &amp; Aid</option>
+                    <option value="graduation">Graduation &amp; 498R</option>
+                    <option value="conduct">Code of Conduct</option>
+                    <option value="calendar">Calendar &amp; Dates</option>
+                    <option value="contacts">Office Contacts</option>
+                    <option value="chapters">IEEE &amp; ACM Chapters</option>
+                    <option value="policies">Academic Policies</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="ad-row-2">
+                <label class="ad-field">
+                  <span>Expiry</span>
+                  <select id="allQExpiryMode">
+                    <option value="evergreen">No expiry (Evergreen rule)</option>
+                    <option value="14">14 days (Dates / Notices)</option>
+                    <option value="90">90 days (Term info)</option>
+                    <option value="custom">Custom date...</option>
+                  </select>
+                </label>
+                <label id="allQExpiryDateWrap" class="ad-field" hidden>
+                  <span>Expiry Date</span>
+                  <input id="allQExpiryDate" type="date" />
+                </label>
+              </div>
+
+              <div class="ad-row-2">
+                <label class="ad-field">
+                  <span>Source Label *</span>
+                  <input id="allQSourceLabel" type="text" required minlength="2" maxlength="100" value="NSU ECE Department" />
+                </label>
+                <label class="ad-field">
+                  <span>Source URL (HTTPS) *</span>
+                  <input id="allQSourceUrl" type="url" required value="https://ece.northsouth.edu/" placeholder="https://www.northsouth.edu/academic/" />
+                </label>
+              </div>
+              <div class="ad-quick-urls" aria-label="Quick fill official source links for All Questions">
+                <button type="button" class="ad-chip allq-src-chip" data-allq-url="https://ece.northsouth.edu/" data-allq-label="NSU ECE Department">ECE Dept</button>
+                <button type="button" class="ad-chip allq-src-chip" data-allq-url="https://www.northsouth.edu/academic/grading-policy.html" data-allq-label="NSU Grading Policy">Grading Policy</button>
+                <button type="button" class="ad-chip allq-src-chip" data-allq-url="https://www.northsouth.edu/academic/academic-calendar/" data-allq-label="NSU Academic Calendar">Academic Calendar</button>
+                <button type="button" class="ad-chip allq-src-chip" data-allq-url="https://nsueee.com/infos/" data-allq-label="NSUEEE Infos">NSUEEE Infos</button>
+              </div>
+
+              <div class="ad-form-actions">
+                <button id="allQPublishBtn" class="ad-btn ad-btn-primary" type="submit">Publish &amp; Add to Bot</button>
+                <button id="allQClearBtn" class="ad-btn ad-btn-ghost" type="button">Clear</button>
+              </div>
+              <p class="ad-hint">Saves straight to <strong>main</strong> (<strong>cms-custom-presets.json</strong>) and turns on live immediately — removes from this queue automatically.</p>
+            </form>
+          </section>
+        </div>
       </section>
     </main>
 
-    <script src="/admin/notices/app.js?v=4" type="module"></script>
+    <script src="/admin/notices/app.js?v=5" type="module"></script>
   </body>
 </html>

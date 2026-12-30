@@ -38,6 +38,7 @@ import {
   type CacheExpiryKind,
   type CacheRecord
 } from './cache';
+import { classifyAiReply, recordQuestionForReview } from './question-log';
 import presetIndexRaw from './generated/preset-index.json';
 
 interface MinimalKVNamespace {
@@ -599,6 +600,17 @@ export default {
       const matchedExpiry = match.matchedId
         ? (PRESET_INDEX.docs.find((d) => d.id === match.matchedId)?.expiry ?? null)
         : null;
+      if (match.action === 'clarify' && env.CHAT_CACHE_KV) {
+        const logTask = recordQuestionForReview(env.CHAT_CACHE_KV, {
+          question: message,
+          aiReply: rendered?.text || '',
+          reason: 'clarify',
+          lang: match.lang === 'bn' ? 'bn' : 'en',
+          hasHistory: history.length > 0
+        }).catch(() => {});
+        if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(logTask);
+        else await logTask;
+      }
       logEvent({
         event: 'chat_preset',
         status: 200,
@@ -789,6 +801,20 @@ export default {
       }
 
       const privacyWarning = hasLikelyPersonalInfo(message);
+      const replyClassification = classifyAiReply(rawReply ? reply : '', cleaned.stats);
+      if (env.CHAT_CACHE_KV && !privacyWarning) {
+        const qLogTask = recordQuestionForReview(env.CHAT_CACHE_KV, {
+          question: message,
+          aiReply: reply,
+          reason: replyClassification.reason,
+          lang: routed.detectedBanglish ? 'bn' : 'en',
+          hasHistory: history.length > 0,
+          model: targetModel,
+          flags: replyClassification.flags
+        }).catch(() => {});
+        if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(qLogTask);
+        else await qLogTask;
+      }
       if (
         env.CHAT_CACHE_KV &&
         cacheKey &&
@@ -854,6 +880,18 @@ export default {
     }
 
     // Both primary and backup free models hit limits or failed: return safe fallback with presets + page links.
+    if (env.CHAT_CACHE_KV && !hasLikelyPersonalInfo(message)) {
+      const failLogTask = recordQuestionForReview(env.CHAT_CACHE_KV, {
+        question: message,
+        aiReply: '',
+        reason: 'ai_failed',
+        lang: routed.detectedBanglish ? 'bn' : 'en',
+        hasHistory: history.length > 0,
+        flags: [`http_${lastStatus}`]
+      }).catch(() => {});
+      if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(failLogTask);
+      else await failLogTask;
+    }
     logEvent({ event: 'chat_fallback_all_failed', lastStatus, durationMs: Date.now() - startMs });
     return jsonResponse(
       {

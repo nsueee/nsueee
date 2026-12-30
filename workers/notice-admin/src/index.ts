@@ -56,6 +56,8 @@ const MEDIA_EVENTS_DIR = 'public/media/events';
 const CHAT_CUSTOM_PRESETS_PATH = 'workers/chat-bot/presets/cms-custom-presets.json';
 const CHAT_CANDIDATE_PREFIX = 'qa:v1:';
 const CHAT_CANDIDATE_KEY_RE = /^qa:v1:(?:en|bn):[0-9a-f]{32}$/;
+const QLOG_PREFIX = 'qlog:v1:';
+const QLOG_KEY_RE = /^qlog:v1:[0-9a-f]{32}$/;
 const APPROVED_MANIFEST_KEY = 'approved:manifest:v1';
 const CHAT_ID_RE = /^[a-z0-9][a-z0-9-]{2,80}$/;
 const MAX_APPROVED_MANIFEST_ENTRIES = 500;
@@ -1795,6 +1797,10 @@ export default {
         if (candidateKey && !CHAT_CANDIDATE_KEY_RE.test(candidateKey)) {
           return jsonResponse({ error: 'Invalid candidate cache key.' }, 400, origin, env);
         }
+        const inboxKey = typeof payload.inboxKey === 'string' ? payload.inboxKey.trim() : '';
+        if (inboxKey && !QLOG_KEY_RE.test(inboxKey)) {
+          return jsonResponse({ error: 'Invalid All Questions inbox key.' }, 400, origin, env);
+        }
         const question = cleanSingleLine(String(payload.question || ''), 261);
         const answer = String(payload.answer || '').replace(/\r\n/g, '\n').trim();
         const lang: 'en' | 'bn' = payload.lang === 'bn' ? 'bn' : 'en';
@@ -1951,6 +1957,9 @@ export default {
             if (candidateKey) {
               await env.CHAT_CACHE_KV.delete(candidateKey);
             }
+            if (inboxKey) {
+              await env.CHAT_CACHE_KV.delete(inboxKey);
+            }
             kvSynced = true;
           } catch {
             console.log(JSON.stringify({ event: 'chat_qa_kv_sync_error', id }));
@@ -2066,6 +2075,112 @@ export default {
       }
 
       return jsonResponse({ error: 'Not found' }, 404, origin, env);
+    }
+
+    // -------------------- ALL QUESTIONS INBOX ROUTES (strictly 4 main-admin emails in ALLOWED_EMAILS) --------------------
+    if (url.pathname === '/all-questions') {
+      if (!user.isMainAdmin) {
+        console.log(JSON.stringify({ event: 'all_questions_forbidden', actor: user.emailHash }));
+        return jsonResponse({ error: 'Only main admins can access All Questions.' }, 403, origin, env);
+      }
+
+      if (request.method === 'GET') {
+        const items: Array<{
+          key: string;
+          question: string;
+          aiReply: string;
+          reason: string;
+          lang: 'en' | 'bn';
+          hasHistory: boolean;
+          count: number;
+          firstSeenAt: string;
+          lastSeenAt: string;
+          expiresAt: string | null;
+          model: string;
+          flags: string[];
+        }> = [];
+        let partialError = '';
+
+        if (env.CHAT_CACHE_KV) {
+          try {
+            const listed = await env.CHAT_CACHE_KV.list({ prefix: QLOG_PREFIX, limit: 100 });
+            const today = todayDhakaIso();
+            const raws = await Promise.all(
+              listed.keys.map(async (k) => ({ key: k.name, val: await env.CHAT_CACHE_KV!.get(k.name) }))
+            );
+            for (const row of raws) {
+              if (!row.val || !QLOG_KEY_RE.test(row.key)) continue;
+              let rec: Record<string, unknown>;
+              try {
+                rec = JSON.parse(row.val) as Record<string, unknown>;
+              } catch {
+                continue;
+              }
+              if (rec.v !== 1) continue;
+              const q = typeof rec.question === 'string' ? rec.question.trim() : '';
+              const exp = typeof rec.expiresAt === 'string' ? rec.expiresAt : null;
+              if (!q) continue;
+              if (exp && today > exp) continue;
+              const rawReason = typeof rec.reason === 'string' ? rec.reason : 'new_question';
+              const reason = ['ai_failed', 'no_info', 'flagged_reply', 'clarify', 'new_question'].includes(rawReason)
+                ? rawReason
+                : 'new_question';
+              items.push({
+                key: row.key,
+                question: q,
+                aiReply: typeof rec.aiReply === 'string' ? rec.aiReply : '',
+                reason,
+                lang: rec.lang === 'bn' ? 'bn' : 'en',
+                hasHistory: rec.hasHistory === true,
+                count: typeof rec.count === 'number' ? rec.count : 1,
+                firstSeenAt: typeof rec.firstSeenAt === 'string' ? rec.firstSeenAt : '',
+                lastSeenAt: typeof rec.lastSeenAt === 'string' ? rec.lastSeenAt : '',
+                expiresAt: exp,
+                model: typeof rec.model === 'string' ? rec.model : '',
+                flags: Array.isArray(rec.flags) ? rec.flags.filter((f): f is string => typeof f === 'string') : []
+              });
+            }
+            items.sort((a, b) => b.lastSeenAt.localeCompare(a.lastSeenAt));
+          } catch {
+            partialError = 'Could not read All Questions log from Cloudflare KV.';
+          }
+        } else {
+          partialError = 'CHAT_CACHE_KV is not bound to this Worker yet.';
+        }
+
+        return jsonResponse(
+          {
+            cacheEnabled: Boolean(env.CHAT_CACHE_KV),
+            items,
+            ...(partialError ? { partialError } : {})
+          },
+          200,
+          origin,
+          env
+        );
+      }
+
+      if (request.method === 'DELETE') {
+        if (!env.CHAT_CACHE_KV) {
+          return jsonResponse({ error: 'CHAT_CACHE_KV is not configured.' }, 503, origin, env);
+        }
+        let payload: { key?: unknown };
+        try {
+          payload = await readJsonWithLimit(request, MAX_SMALL_BODY_BYTES);
+        } catch (e: unknown) {
+          const err = e as { status?: number; message?: string };
+          return jsonResponse({ error: err.message || 'Invalid JSON body.' }, err.status || 400, origin, env);
+        }
+        const key = typeof payload.key === 'string' ? payload.key.trim() : '';
+        if (!QLOG_KEY_RE.test(key)) {
+          return jsonResponse({ error: 'Invalid question log key.' }, 400, origin, env);
+        }
+        await env.CHAT_CACHE_KV.delete(key);
+        console.log(JSON.stringify({ event: 'all_questions_dismiss', actor: user.emailHash }));
+        return jsonResponse({ ok: true }, 200, origin, env);
+      }
+
+      return jsonResponse({ error: 'Method not allowed' }, 405, origin, env);
     }
 
     // List pending dashboard-created PRs visible to this user's role (strictly filtered)

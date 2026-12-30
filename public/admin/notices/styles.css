@@ -587,6 +587,12 @@ body {
 .ad-pill.is-ok { background: var(--ok-bg); color: var(--ok); }
 .ad-pill.is-warn { background: var(--warn-bg); color: var(--warn); }
 .ad-pill.is-cat { background: var(--elevated); color: var(--text); font-weight: 600; }
+.ad-qa-reply-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
 
 .ad-pending-wrap {
   display: grid;
