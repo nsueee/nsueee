@@ -130,12 +130,28 @@ const ALLOWED_CHAT_DOMAINS = [
   'nsuacmsc.org'
 ];
 
-const BANNED_CHAT_SOURCE_URLS = new Set([
+const BANNED_CHAT_SOURCE_ROOTS = new Set([
   'https://rds3.northsouth.edu',
-  'https://rds3.northsouth.edu/',
-  'https://www.northsouth.edu/nsu-announcements',
-  'https://www.northsouth.edu/nsu-announcements/'
+  'https://www.northsouth.edu/nsu-announcements'
 ]);
+
+function isBannedChatSourceUrl(raw: string): boolean {
+  try {
+    const parsed = new URL(raw);
+    const normalizedRoot = `${parsed.origin.toLowerCase()}${parsed.pathname.replace(/\/+$/, '').toLowerCase()}`;
+    return BANNED_CHAT_SOURCE_ROOTS.has(normalizedRoot);
+  } catch {
+    return true;
+  }
+}
+
+function normalizeChatVariantKey(raw: string): string {
+  return raw
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 const ALLOWED_CHAT_TOPICS = [
   'general',
@@ -278,7 +294,7 @@ function validateWebpBytes(bytes: Uint8Array): { ok: true; width: number; height
 function corsHeaders(origin: string | null, env: Env): HeadersInit {
   const allowed = (env.ALLOWED_ORIGINS || '')
     .split(',')
-    .map((s) => s.trim())
+    .map((s) => s.trim().replace(/\/+$/, '').toLowerCase())
     .filter(Boolean);
   const headers: Record<string, string> = {
     Vary: 'Origin',
@@ -286,7 +302,8 @@ function corsHeaders(origin: string | null, env: Env): HeadersInit {
     'Access-Control-Allow-Headers': 'Authorization, Content-Type',
     'Access-Control-Max-Age': '86400'
   };
-  if (origin && allowed.includes(origin)) {
+  const normOrigin = origin ? origin.trim().replace(/\/+$/, '').toLowerCase() : '';
+  if (origin && allowed.includes(normOrigin)) {
     headers['Access-Control-Allow-Origin'] = origin;
   }
   return headers;
@@ -1254,7 +1271,7 @@ async function loadChatPresetsFile(
 function toManifestEntry(entry: ChatPresetFileEntry): ApprovedQaManifestEntry {
   return {
     id: entry.id,
-    lang: entry.id.includes('-bn-') ? 'bn' : 'en',
+    lang: entry.id.startsWith('cms-auto-bn-') ? 'bn' : 'en',
     topic: entry.topic || 'general',
     variants: Array.isArray(entry.variants) ? entry.variants : [],
     answer: entry.payload?.statementEn || entry.payload?.statementBn || entry.shortSummary || '',
@@ -1570,6 +1587,9 @@ export default {
         let existingPosterName = '';
         if (sha) {
           const evResp = await ghFetch(`/repos/${repo}/contents/${EVENTS_DIR}/${chapter}/${encodeURIComponent(filename)}?ref=${encodeURIComponent(branch)}`, env);
+          if (!evResp.ok && evResp.status !== 404) {
+            return jsonResponse({ error: `Could not read existing event from GitHub (HTTP ${evResp.status}). Please retry.` }, 502, origin, env);
+          }
           if (evResp.ok) {
             const ej = (await evResp.json()) as { content?: string };
             const parsed = parseFrontmatter(base64ToUtf8(ej.content || ''));
@@ -1642,6 +1662,9 @@ export default {
 
         // Derive poster path strictly from GitHub's stored event markdown (never trust client-supplied poster path)
         const evResp = await ghFetch(`/repos/${repo}/contents/${EVENTS_DIR}/${chapter}/${encodeURIComponent(filename)}?ref=${encodeURIComponent(branch)}`, env);
+        if (!evResp.ok && evResp.status !== 404) {
+          return jsonResponse({ error: `Could not inspect existing event poster on GitHub (HTTP ${evResp.status}). Please retry so the poster is not orphaned.` }, 502, origin, env);
+        }
         if (evResp.ok) {
           const ej = (await evResp.json()) as { content?: string };
           const parsed = parseFrontmatter(base64ToUtf8(ej.content || ''));
@@ -1807,7 +1830,7 @@ export default {
         if (sourceLabel.length < 2 || sourceLabel.length > 100) {
           return jsonResponse({ error: 'Source Label must be 2–100 characters.' }, 400, origin, env);
         }
-        if (!isAllowedUrl(sourceUrl, ALLOWED_CHAT_DOMAINS) || BANNED_CHAT_SOURCE_URLS.has(sourceUrl)) {
+        if (!isAllowedUrl(sourceUrl, ALLOWED_CHAT_DOMAINS) || isBannedChatSourceUrl(sourceUrl)) {
           return jsonResponse(
             { error: 'Source URL must be an allowlisted https:// page (not a generic login root or announcement listing).' },
             400,
@@ -1825,19 +1848,30 @@ export default {
           validateSafeText(answer, 'Answer', ALLOWED_CHAT_DOMAINS);
         if (safeErr) return jsonResponse({ error: safeErr }, 400, origin, env);
 
+        const nonEmptyExtras = rawExtras
+          .map((x) => String(x || '').replace(/[\r\n\u0000-\u001f\u007f]+/g, ' ').trim())
+          .filter(Boolean);
+        if (nonEmptyExtras.length > 10) {
+          return jsonResponse({ error: 'Please keep extra question wordings to at most 10 lines.' }, 400, origin, env);
+        }
+
         const variants: string[] = [];
-        const seenLower = new Set<string>();
-        for (const rawV of [question, ...rawExtras.slice(0, 10)]) {
-          const v = cleanSingleLine(String(rawV || ''), 260);
+        const seenNorm = new Set<string>();
+        for (const rawV of [question, ...nonEmptyExtras]) {
+          if (rawV.length > 260) {
+            return jsonResponse({ error: 'Each extra question wording must be under 260 characters.' }, 400, origin, env);
+          }
+          const v = cleanSingleLine(rawV, 260);
           if (v.length < 4) continue;
           if (/[\u0900-\u097F\u0980-\u09FF]/.test(v) || hasChatQuestionPrivacySignal(v)) {
             return jsonResponse({ error: 'Extra wording variant contains disallowed script or personal info.' }, 400, origin, env);
           }
           const vErr = validateSafeText(v, 'Variant', ALLOWED_CHAT_DOMAINS);
           if (vErr) return jsonResponse({ error: vErr }, 400, origin, env);
-          const low = v.toLowerCase();
-          if (!seenLower.has(low)) {
-            seenLower.add(low);
+          const normKey = normalizeChatVariantKey(v);
+          if (!normKey) continue;
+          if (!seenNorm.has(normKey)) {
+            seenNorm.add(normKey);
             variants.push(v);
           }
         }
@@ -1855,7 +1889,8 @@ export default {
 
         for (const existing of currentFile.entries) {
           for (const ev of existing.variants || []) {
-            if (seenLower.has(String(ev).trim().toLowerCase())) {
+            const existingKey = normalizeChatVariantKey(String(ev));
+            if (existingKey && seenNorm.has(existingKey)) {
               return jsonResponse({ error: `Duplicate question already approved under "${existing.id}".` }, 409, origin, env);
             }
           }

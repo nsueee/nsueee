@@ -720,4 +720,6 @@ body {
 @media (max-width: 560px) {
   .ad-row-2 { grid-template-columns: 1fr; }
   .ad-header-row { height: auto; padding: 0.65rem 0; flex-wrap: wrap; }
+  .ad-mode-tabs { display: flex; flex-wrap: wrap; max-width: 100%; }
+  .ad-mode-tab { flex: 1 1 auto; justify-content: center; padding: 0.36rem 0.65rem; font-size: 0.8rem; }
 }

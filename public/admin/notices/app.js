@@ -35,12 +35,20 @@ const ALLOWED_CHAT_DOMAINS = [
   'dash.nsuacmsc.org', 'nsuacmsc.org'
 ];
 
-const BANNED_CHAT_SOURCES = new Set([
+const BANNED_CHAT_SOURCE_ROOTS = new Set([
   'https://rds3.northsouth.edu',
-  'https://rds3.northsouth.edu/',
-  'https://www.northsouth.edu/nsu-announcements',
-  'https://www.northsouth.edu/nsu-announcements/'
+  'https://www.northsouth.edu/nsu-announcements'
 ]);
+
+function isBannedChatSourceUrl(raw) {
+  try {
+    const parsed = new URL(raw);
+    const root = `${parsed.origin.toLowerCase()}${parsed.pathname.replace(/\/+$/, '').toLowerCase()}`;
+    return BANNED_CHAT_SOURCE_ROOTS.has(root);
+  } catch {
+    return true;
+  }
+}
 
 const authGate = document.getElementById('authGate');
 const authStatus = document.getElementById('authStatus');
@@ -631,6 +639,8 @@ function showSignedOut(errMsg) {
   if (chatQaPendingWrap) chatQaPendingWrap.hidden = true;
   if (tabChatQa) tabChatQa.hidden = true;
   if (panelChatQa) panelChatQa.hidden = true;
+  hideAlert(qaStatus);
+  resetQaForm();
   if (signedInUser) signedInUser.textContent = '';
   if (roleSummary) roleSummary.textContent = '';
   authGate.hidden = false;
@@ -1267,6 +1277,9 @@ function startReviewQaCandidate(item) {
   qaExtraVariants.value = '';
   qaAnswer.value = item.answer || '';
   qaLang.value = item.lang === 'bn' ? 'bn' : 'en';
+  qaTopic.value = 'general';
+  qaSourceLabel.value = 'NSU ECE Department';
+  qaSourceUrl.value = 'https://ece.northsouth.edu/';
   qaExpiryMode.value = item.expiryKind === 'evergreen' ? 'evergreen' : '14';
   qaExpiryDate.value = item.expiresAt || '';
   qaManualHeading.textContent = 'Reviewing Auto-Saved Question';
@@ -1432,7 +1445,17 @@ function renderChatQaLists() {
         const r = await apiFetch(`/chat-qa/approved/${encodeURIComponent(entry.id)}`, { method: 'DELETE' });
         const rj = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(rj.error || `HTTP ${r.status}`);
-        const outcome = handleWriteSuccess(rj, `Removed "${label}"!`, qaStatus, rj.prUrl);
+        const outcome = handleWriteSuccess(
+          rj,
+          rj.kvSynced === false
+            ? `Removed "${label}" from GitHub (live bot sync failed — click Refresh later or check KV).`
+            : `Removed "${label}"!`,
+          qaStatus,
+          rj.prUrl
+        );
+        if (outcome === 'done' && rj.kvSynced === false) {
+          showAlert(qaStatus, `Removed "${label}" from GitHub, but live bot KV sync failed. Retry later if it still appears.`, 'warn');
+        }
         if (outcome === 'pr') await finishAutoMerge(rj.prNumber, qaStatus, `Removed "${label}"!`, rj.prUrl, rj.checks);
         await loadChatQa();
       } catch (err) {
@@ -1467,6 +1490,7 @@ async function loadChatQa() {
     if (json.partialError) showAlert(qaStatus, json.partialError, 'warn');
   } catch (err) {
     if (qaPendingStatus) qaPendingStatus.textContent = `Could not load Chat Q&A: ${err.message}`;
+    if (qaApprovedStatus) qaApprovedStatus.textContent = `Could not load approved Q&A: ${err.message}`;
   } finally {
     if (qaRefreshBtn) qaRefreshBtn.disabled = false;
   }
@@ -1613,7 +1637,22 @@ qaForm?.addEventListener('submit', async (e) => {
     qaExpiryDate?.focus();
     return;
   }
-  if (!isAllowedUrl(sourceUrl, ALLOWED_CHAT_DOMAINS) || BANNED_CHAT_SOURCES.has(sourceUrl)) {
+  if (extraVariants.length > 10) {
+    showAlert(qaStatus, 'Please keep extra question wordings to at most 10 lines.', 'err');
+    qaExtraVariants?.focus();
+    return;
+  }
+  const qaContentIssue =
+    findUnsafeContentIssue(question, 'Question', ALLOWED_CHAT_DOMAINS) ||
+    findUnsafeContentIssue(sourceLabel, 'Source Label', ALLOWED_CHAT_DOMAINS) ||
+    findUnsafeContentIssue(answer, 'Answer', ALLOWED_CHAT_DOMAINS) ||
+    extraVariants.map((v) => findUnsafeContentIssue(v, 'Extra wording', ALLOWED_CHAT_DOMAINS)).find(Boolean) ||
+    '';
+  if (qaContentIssue) {
+    showAlert(qaStatus, qaContentIssue, 'err');
+    return;
+  }
+  if (!isAllowedUrl(sourceUrl, ALLOWED_CHAT_DOMAINS) || isBannedChatSourceUrl(sourceUrl)) {
     showAlert(qaStatus, 'Source URL must be an approved https:// page (not a generic login root or announcement listing).', 'err');
     qaSourceUrl?.focus();
     return;
@@ -1645,19 +1684,31 @@ qaForm?.addEventListener('submit', async (e) => {
       showAlert(qaStatus, json.error || `Approval failed (HTTP ${resp.status}).`, 'err');
       return;
     }
+    let done = false;
     const outcome = handleWriteSuccess(
       json,
       json.kvSynced
-        ? `Approved! Added to GitHub database AND live bot (0 Gemini calls).`
-        : `Approved on GitHub!`,
+        ? 'Approved! Added to GitHub database AND live bot (0 Gemini calls).'
+        : 'Approved on GitHub!',
       qaStatus,
       json.prUrl
     );
-    if (outcome === 'pr') {
-      await finishAutoMerge(json.prNumber, qaStatus, 'Approved & added to bot!', json.prUrl, json.checks);
+    if (outcome === 'done') {
+      done = true;
+      if (json.kvSynced === false) {
+        showAlert(
+          qaStatus,
+          'Saved permanently to GitHub, but live bot KV sync failed. The next approve/sync or preset rebuild will include it.',
+          'warn'
+        );
+      }
+    } else if (outcome === 'pr') {
+      done = await finishAutoMerge(json.prNumber, qaStatus, 'Approved & added to bot!', json.prUrl, json.checks);
     }
-    resetQaForm();
-    await Promise.all([loadChatQa(), loadPendingPrs()]);
+    if (done) {
+      resetQaForm();
+      await Promise.all([loadChatQa(), loadPendingPrs()]);
+    }
   } catch {
     showAlert(qaStatus, 'Network error while approving Q&A. Your edits are still here — try again.', 'err');
   } finally {
