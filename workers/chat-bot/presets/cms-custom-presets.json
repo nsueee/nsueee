@@ -1,3 +1,44 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "id": "cms-auto-en-explain-the-difference-between-a-cor-57a108",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Core courses are mandatory subjects that all students must complete to meet the foundational requirements of the degree program. Electives o",
+      "variants": [
+        "Explain the difference between a core course and an elective at NSU in one paragraph"
+      ],
+      "keywords": [
+        "explain",
+        "difference",
+        "between",
+        "core",
+        "course",
+        "elective",
+        "paragraph"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Core courses are mandatory subjects that all students must complete to meet the foundational requirements of the degree program. Electives offer students the flexibility to choose specific courses within predefined trails or groups to specialize in areas like Power Systems or Communications.",
+        "statementBn": "Core courses are mandatory subjects that all students must complete to meet the foundational requirements of the degree program. Electives offer students the flexibility to choose specific courses within predefined trails or groups to specialize in areas like Power Systems or Communications.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
+    }
+  ]
 }
