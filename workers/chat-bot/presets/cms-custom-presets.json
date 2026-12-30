@@ -153,6 +153,41 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-what-is-the-prerequisite-of-eee-241-851c3a",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "The prerequisite for EEE 241 is EEE 141.",
+      "variants": [
+        "what is the prerequisite of eee 241"
+      ],
+      "keywords": [
+        "prerequisite",
+        "241"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "The prerequisite for EEE 241 is EEE 141.",
+        "statementBn": "The prerequisite for EEE 241 is EEE 141.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
