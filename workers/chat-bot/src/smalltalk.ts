@@ -80,6 +80,9 @@ const TOKEN_CANON_MAP: Readonly<Record<string, string>> = {
   slam: 'salam',
   slm: 'salam',
   slaam: 'salam',
+  aoa: 'assalamualaikum',
+  asa: 'assalamualaikum',
+  aslm: 'assalamualaikum',
   assalamualaikum: 'assalamualaikum',
   assalamualikum: 'assalamualaikum',
   assalamwalikum: 'assalamualaikum',
@@ -156,6 +159,7 @@ const TOKEN_CANON_MAP: Readonly<Record<string, string>> = {
   dhonobad: 'dhonnobad',
   dhonyobad: 'dhonnobad',
   donnobad: 'dhonnobad',
+  dhonno: 'dhonnobad',
   dhanyabad: 'dhonnobad',
   danyabad: 'dhonnobad',
   // Acknowledgements
@@ -204,6 +208,9 @@ const TOKEN_CANON_MAP: Readonly<Record<string, string>> = {
   hmm: 'hmm',
   bujhlam: 'bujhlam',
   bujhechi: 'bujhechi',
+  bujhsi: 'bujhlam',
+  bujsi: 'bujhlam',
+  valoi: 'bhalo',
   darun: 'darun',
   oshadharon: 'oshadharon',
   // Pronouns & question words
@@ -224,6 +231,7 @@ const TOKEN_CANON_MAP: Readonly<Record<string, string>> = {
   obostha: 'obostha',
   khobor: 'khobor',
   kbr: 'khobor',
+  khbr: 'khobor',
   naam: 'name',
   nam: 'name',
   ke: 'ke',
@@ -456,7 +464,8 @@ const GOODBYE_PHRASES: ReadonlySet<string> = new Set([
 const THANKS_PHRASES: ReadonlySet<string> = new Set([
   'thanks', 'thank you', 'thankyou', 'tysm', 'thanks a lot', 'thanks so much',
   'thank you so much', 'many thanks', 'big thanks', 'appreciate it', 'appreciated',
-  'much appreciated', 'thanks for the help', 'thanks for helping',
+  'much appreciated', 'great help', 'big help', 'very helpful', 'helpful',
+  'thanks for the help', 'thanks for helping',
   'thanks for your help', 'thanks for everything', 'thanks for the info',
   'thanks for replying', 'thanks for the reply', 'thank you for the help',
   'thank you for your help', 'thank you for the info', 'thank you for everything',
@@ -466,24 +475,27 @@ const THANKS_PHRASES: ReadonlySet<string> = new Set([
 ]);
 
 const ACK_PHRASES: ReadonlySet<string> = new Set([
-  'ok', 'alright', 'got it', 'noted', 'understood', 'makes sense', 'fair enough',
+  'ok', 'alright', 'got it', 'got you', 'noted', 'understood', 'makes sense', 'fair enough',
   'sounds good', 'sounds great', 'nice', 'cool', 'great', 'good', 'awesome',
   'amazing', 'super', 'superb', 'perfect', 'sweet', 'lovely', 'wonderful', 'fine',
   'no problem', 'np', 'no worries', 'sure', 'yup', 'yep', 'yeah', 'yes', 'aye',
   'accha', 'thik', 'thik ache', 'bhalo', 'khub bhalo', 'darun', 'oshadharon',
   'shabash', 'bujhechi', 'bujhte perechi', 'bujhlam', 'ji', 'hmm', 'oh', 'ohh',
-  'oh ok', 'oh nice', 'oh cool', 'oh great', 'oh got it', 'oh alright', 'aha',
+  'oh ok', 'oh nice', 'oh cool', 'oh great', 'oh got it', 'oh alright', 'oh accha', 'aha',
   'ok then', 'ok cool', 'ok nice', 'ok good', 'ok great', 'accha thik ache',
-  'accha bhalo', 'all good', 'cool thanks', 'nice one', 'good job'
+  'accha bhalo', 'accha bujhlam', 'all good', 'cool thanks', 'nice one', 'good job',
+  'well done', 'bravo', 'kudos'
 ]);
 
 const WHO_ARE_YOU_PHRASES: ReadonlySet<string> = new Set([
   'who are you', 'what are you', 'what is tipoli', 'whats tipoli', 'who is tipoli',
+  'what does tipoli mean', 'tipoli mane ki', 'is this official', 'eta ki official',
+  'are you official nsu', 'official nsu bot',
   'your name', 'what is your name', 'whats your name', 'who r u',
   'introduce yourself', 'tell me about yourself', 'are you a bot', 'are you bot',
   'are you ai', 'are you an ai', 'are you a robot', 'are you real', 'are you human',
   'apni ke', 'apnar name ki', 'tumi ke', 'tomar name ki', 'tipoli ke', 'tipoli ki',
-  'apni ki bot', 'apni ki ai', 'tumi ki bot', 'tumi ki ai', 'porichoy din',
+  'apni ki bot', 'apni ki ai', 'apni ki robot', 'tumi ki bot', 'tumi ki ai', 'porichoy din',
   'parichoy den', 'apnar porichoy', 'tomar porichoy'
 ]);
 
@@ -504,8 +516,10 @@ const WHO_MADE_YOU_PHRASES: ReadonlySet<string> = new Set([
   'owner', 'developer', 'creator', 'maker', 'built by whom', 'made by whom',
   'who made tipoli', 'who built tipoli', 'who created tipoli', 'who made nsueee',
   'who built nsueee', 'who created nsueee', 'who developed nsueee',
+  'who runs this', 'who runs nsueee',
   'ke banaise', 'ke toiri koreche', 'apnake ke banaise', 'apnake ke toiri koreche',
   'tomake ke banaise', 'tomake ke toiri koreche', 'malik ke', 'owner ke',
+  'tomar malik ke', 'apnar malik ke',
   'developer ke', 'creator ke', 'tipoli ke banaise', 'nsueee ke banaise',
   'eta ke banaise', 'eta ke toiri koreche', 'apni ke banaise'
 ]);
@@ -514,9 +528,9 @@ const HOW_ARE_YOU_PHRASES: ReadonlySet<string> = new Set([
   'how are you', 'hru', 'wbu', 'how about you', 'how you doing',
   'how are you doing', 'how do you do', 'how is it going', 'hows it going',
   'how have you been', 'you ok', 'all good question', 'whats up', 'what is up',
-  'sup', 'kemon achen', 'kemon aso', 'kemon acho', 'kemon', 'ki obostha',
+  'sup', 'kemon achen', 'kemon aso', 'kemon acho', 'kemon', 'kemon cholche', 'ki obostha',
   'ki khobor', 'apni kemon achen', 'tumi kemon aso', 'tumi kemon acho',
-  'bhalo achen', 'bhalo aso', 'sob bhalo', 'shob bhalo', 'sob thik', 'shob thik',
+  'bhalo achen', 'bhalo aso', 'sob bhalo', 'shob bhalo', 'sob thik', 'shob thik', 'sob thik ache',
   'kemon achen apni', 'ki obostha apnar'
 ]);
 
@@ -524,7 +538,8 @@ const HELP_MENU_PHRASES: ReadonlySet<string> = new Set([
   'help', 'help me', 'can you help', 'can you help me', 'menu', 'options',
   'commands', 'start', 'guide', 'topics', 'info', 'instructions', 'usage',
   'how to use', 'how does this work', 'show menu', 'show options', 'main menu',
-  'ki jiggesh korbo', 'ki korbo', 'help korun', 'help koro', 'shahajjo',
+  'ki jiggesh korbo', 'ki korbo', 'help korun', 'help koro', 'help lagbe', 'help chai',
+  'ektu help', 'ektu shahajjo', 'shahajjo',
   'shahajjo korun', 'kivabe use korbo', 'kivabe babohar korbo',
   'kivabe bebohar korbo', 'menu dekhan', 'option dekhan', 'ki ki option ache',
   'ki jiggesh korte pari'

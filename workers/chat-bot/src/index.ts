@@ -12,6 +12,7 @@ import doc11 from '../knowledge/11-labs-site.txt';
 import doc12 from '../knowledge/12-notices-events.txt';
 
 import { indexKnowledgeDocs, selectKnowledge, type KnowledgeDoc } from './router';
+import { buildFacultyKnowledgeDoc } from './faculty';
 import { buildKnowledgeAllowlist } from './allowlist';
 import { buildSystemInstruction, sanitizePlainTextReplyWithStats, type ChatTurn } from './prompt';
 import { matchPreset, type PresetIndex } from './matcher';
@@ -77,7 +78,8 @@ const KNOWLEDGE_DOCS: KnowledgeDoc[] = [
   { file: '09-contacts.txt', content: doc09 },
   { file: '10-grading-policy.txt', content: doc10 },
   { file: '11-labs-site.txt', content: doc11 },
-  { file: '12-notices-events.txt', content: doc12 }
+  { file: '12-notices-events.txt', content: doc12 },
+  { file: '13-ece-faculty.txt', content: buildFacultyKnowledgeDoc() }
 ];
 const KNOWLEDGE_INDEX = indexKnowledgeDocs(KNOWLEDGE_DOCS);
 const KNOWLEDGE_ALLOWLIST = buildKnowledgeAllowlist(KNOWLEDGE_DOCS);

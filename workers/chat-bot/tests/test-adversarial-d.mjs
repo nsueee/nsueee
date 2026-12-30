@@ -143,7 +143,7 @@ function fmt(res) {
 }
 
 function isApprovedAllowedId(id) {
-  return Boolean(id && (APPROVED_ALLOWLIST.has(id) || id.startsWith('smalltalk:')));
+  return Boolean(id && (APPROVED_ALLOWLIST.has(id) || id.startsWith('smalltalk:') || id.startsWith('faculty:')));
 }
 
 function assertApprovedNoLeak(section, query, res) {

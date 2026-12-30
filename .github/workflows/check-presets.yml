@@ -50,6 +50,9 @@ jobs:
       - name: Test matching engine and CPU benchmark
         run: node workers/chat-bot/tests/test-matcher.mjs
 
+      - name: Test ECE faculty lookup (EN and Banglish)
+        run: node workers/chat-bot/tests/test-faculty.mjs
+
       - name: Check 14-day preset expiry warnings
         run: node scripts/check-preset-expiry.mjs
 

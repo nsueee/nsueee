@@ -8,6 +8,7 @@ import {
   type ChatHistoryTurn,
   type NormalizedQuery
 } from './normalize.ts';
+import { matchFacultyQuery } from './faculty.ts';
 import { handleSmallTalk } from './smalltalk.ts';
 import {
   CONFLICT_PAYLOADS,
@@ -747,10 +748,11 @@ export function matchPreset(
   let usedHistoryContext = false;
 
   const finish = (
-    partial: Omit<MatchResult, 'lang' | 'signals' | 'cpuMs'>
+    partial: Omit<MatchResult, 'lang' | 'signals' | 'cpuMs'>,
+    langOverride?: Lang
   ): MatchResult => ({
     ...partial,
-    lang,
+    lang: langOverride ?? lang,
     signals: {
       isFollowUp: baseQuery.isFollowUp,
       hasNegation: baseQuery.hasNegation,
@@ -836,7 +838,7 @@ export function matchPreset(
   let activeRaw = rawQuery;
   let activeQuery = baseQuery;
   const smallTalk = handleSmallTalk(rawQuery, history.length);
-  if (smallTalk.matched) {
+  if (smallTalk.matched && smallTalk.category !== 'gibberish') {
     return finish({
       action: 'preset_match',
       reason: 'smalltalk',
@@ -855,9 +857,50 @@ export function matchPreset(
       followUps: smallTalk.followUps
     });
   }
-  if (smallTalk.hadLeadingGreeting && smallTalk.strippedQuery.trim()) {
+  if (!smallTalk.matched && smallTalk.hadLeadingGreeting && smallTalk.strippedQuery.trim()) {
     activeRaw = smallTalk.strippedQuery.trim();
     activeQuery = analyzeQuery(activeRaw, history);
+  }
+
+  // Gate 2.55: Predefined NSU ECE faculty directory lookup (zero Gemini API call, EN + Banglish).
+  if (!activeQuery.isMultiQuestion && !activeQuery.hasExtraConditions) {
+    const facultyHit = matchFacultyQuery(activeRaw, activeQuery.isBanglish);
+    if (facultyHit) {
+      return finish(
+        {
+          action: 'preset_match',
+          reason: 'faculty_lookup',
+          score: 1,
+          secondScore: 0,
+          margin: 1,
+          matchedId: facultyHit.matchedId,
+          rendered: facultyHit.rendered,
+          candidates: [],
+          followUps: facultyHit.followUps
+        },
+        facultyHit.lang
+      );
+    }
+  }
+
+  if (smallTalk.matched) {
+    return finish({
+      action: 'preset_match',
+      reason: 'smalltalk',
+      score: 1,
+      secondScore: 0,
+      margin: 1,
+      matchedId: `smalltalk:${smallTalk.category}`,
+      rendered: {
+        type: 'greeting',
+        lang: smallTalk.lang,
+        dateState: 'none',
+        text: smallTalk.reply,
+        followUps: smallTalk.followUps
+      },
+      candidates: [],
+      followUps: smallTalk.followUps
+    });
   }
 
   if (!activeQuery.normalized) {

@@ -668,37 +668,37 @@ export function resolveMandatoryConflict(query: string): ConflictPayload | null 
   const q = query.toLowerCase().replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
 
   // 1. Retake rules / eligibility / attempts (EN + Banglish) — exclude pure fee/discount/waiver queries
-  const isRetakeQuery = /\b(retake|re take|repeat(?:ing)?\s+(?:a\s+)?course|improve\s+(?:my\s+)?grade|retake\s+dite|retake\s+kora|retake\s+newa)\b/i.test(q);
+  const isRetakeQuery = /\b(retake|retak|re take|repeat(?:ing)?\s+(?:a\s+)?course|course\s+repeat|improve\s+(?:my\s+)?grade|grade\s+improve|retake\s+(?:dite|kora|newa|niyom|policy|rule|koybar|koy\s+bar)|koy\s*bar\s+retake)\b/i.test(q);
   const isFeeDiscountOnly =
     /\b(fee|fees|discount|tuition|cost|waiver|scholarship|taka)\b/i.test(q) &&
-    !/\b(b\+|b-|b\s+paile|times?|koybar|eligib\w*|allow\w*|max(?:imum)?|limit|policy|rule|ekbar|tinbar|how\s+many)\b/i.test(q);
+    !/\b(b\+|b-|b\s+paile|times?|koybar|koy\s+bar|eligib\w*|allow\w*|max(?:imum)?|limit|policy|rule|niyom|ekbar|tinbar|how\s+many)\b/i.test(q);
   if (isRetakeQuery && !isFeeDiscountOnly) {
     return CONFLICT_PAYLOADS.retake;
   }
 
   // 2. External credit transfer (never trap internal CSE/ETE -> EEE major changes)
   const isInternalOnly =
-    /\b(internal\s+transfer|major\s+change|change\s+of\s+major|department\s+change|dept\s+change|cse\s+ba\s+ete|ete\s+theke)\b/i.test(q) &&
-    !/\b(credit\s+transfer|external\s+transfer|onno\s+(?:private|public)?\s*(?:university|varsity))\b/i.test(q);
+    /\b(internal\s+transfer|major\s+change|change\s+of\s+major|department\s+change|dept\s+change|cse\s+ba\s+ete|ete\s+theke|bba\s+to\s+eee|eco(?:nomics)?\s+to\s+eee)\b/i.test(q) &&
+    !/\b(credit\s+tran?sfer|external\s+tran?sfer|onno\s+(?:private|public)?\s*(?:university|varsity)|other\s+university|another\s+university)\b/i.test(q);
   if (
     !isInternalOnly &&
-    /\b(credit\s+transfer|external\s+transfer|transfer\s+credits?|credits?\s+(?:can\s+(?:i|we|you)\s+|can\s+)?transfer|onno\s+(?:private|public)?\s*(?:university|varsity))\b/i.test(q)
+    /\b(credit\s+tran?sfer|external\s+tran?sfer|tran?sfer\s+credits?|credits?\s+(?:can\s+(?:i|we|you)\s+|can\s+)?tran?sfer|onno\s+(?:private|public)?\s*(?:university|varsity)|(?:another|other|different)\s+university.*tran?sfer|tran?sfer\s+from\s+(?:another|other|a\s+different)\s+university)\b/i.test(q)
   ) {
     return CONFLICT_PAYLOADS.external_transfer;
   }
 
   // 3. EEE 498 / 498R internship credit requirement or credit value (EN + Banglish)
   // Do NOT hijack pure CGPA/GPA queries ("498R minimum cgpa requirement")!
-  const mentions498 = /\b(498r?|intern(?:ship)?|co op|coop)\b/i.test(q);
+  const mentions498 = /\b(498r?|intern(?:ship|shp)?|intership|co op|coop)\b/i.test(q);
   const mentionsCgpaOnly = /\b(cgpa|gpa)\b/i.test(q) && !/\b(credits?|koy\s*credit|koto\s*credit|0 credit|1 credit|non credit)\b/i.test(q);
-  const mentionsCreditOrElig = /\b(credits?|koy\s*credit|koto\s*credit|eligib\w*|minimum|min|lagbe|0 credit|1 credit|non credit|how many)\b/i.test(q);
+  const mentionsCreditOrElig = /\b(credits?|koy\s*credit|koto\s*credit|koy\s+cr|koto\s+cr|eligib\w*|minimum|min|lagbe|0 credit|1 credit|non credit|how many)\b/i.test(q);
   if (mentions498 && mentionsCreditOrElig && !mentionsCgpaOnly) {
     return CONFLICT_PAYLOADS.eee_498_credits;
   }
 
   // 4. English completion deadline / registration hold semester (EN + Banglish)
   const mentionsEnglish = /\b(english|eng\s*105|eng\s*102|eng\s*103|eng\s*111)\b/i.test(q);
-  const mentionsHoldDeadline = /\b(hold|lock|block|deadline|4th\s*term|5th\s*semester|by\s+which\s+semester|kon\s+semester|sesh\s+na\s+korle|baki\s+thakle)\b/i.test(q);
+  const mentionsHoldDeadline = /\b(hold|lock|block|deadline|4th\s*term|5th\s*semester|by\s+which\s+semester|kon\s+semester|sesh\s+na\s+korle|sesh\s+korte\s+hoy|baki\s+thakle)\b/i.test(q);
   if (mentionsEnglish && mentionsHoldDeadline) {
     return CONFLICT_PAYLOADS.english_hold;
   }

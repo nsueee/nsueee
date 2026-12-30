@@ -358,6 +358,11 @@ const TOPIC_RULES: TopicRule[] = [
     ],
     weight: 10
   },
+  {
+    test: /\b(faculty|initial|initials|professor|lecturer|adjunct|on leave|chair|chairman|coordinator|dean|sir|mam|madam|dmp|mathematics|physics|math faculty)\b/i,
+    include: [{ filePrefix: '13-' }],
+    weight: 9
+  },
   // Site guide / tools / credits / electives overview
   {
     test: /\b(nsueee|this website|this site|ei site|cover page|assignment maker|lab cover|calculator|tool|tools|report outdated|submit resource|form|unofficial|who made|privacy|saved|localstorage)\b/i,

@@ -13,7 +13,26 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'rds spring 27 phase 2 date',
     'spring 2027 phase 2 advizing kobe sesh',
     'phase 2 advising spring 27 confirm ki',
-    'spring27 phase2 advising dates'
+    'spring27 phase2 advising dates',
+    'sp27 p2 advisng schedule',
+    'sp27 p2 advising date',
+    'spring 2027 phase 2 advising schedule',
+    'spring 2027 p2 advising kobe',
+    'spring 2027 p2 advising date',
+    'phase 2 advising spring 2027 kobe',
+    'phase 2 advising spring 2027 date',
+    'sp 27 phase 2 kobe',
+    'sp27 phase 2 date',
+    'sp27 phase 2 tarikh',
+    'spring 2027 phase 2 advising dates',
+    'spring 2027 phase 2 kobe shuru',
+    'spring 2027 phase 2 kobe sesh',
+    'phase 2 registration spring 2027',
+    'spring 2027 phase 2 registration date',
+    'online advising phase 2 spring 2027',
+    'spring 2027 phase 2 5 7 january',
+    'when is sp27 phase 2',
+    'when is phase 2 advising'
   ],
   'adv-spring27-phase3': [
     'sp27 phase 3 advising',
@@ -24,7 +43,22 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'chair advising date spring 27',
     'spring 2027 phase 3 advizing tarikh kobe',
     'phase 3 chair advising spring 27',
-    'spring27 phase3 advising dates'
+    'spring27 phase3 advising dates',
+    'sp27 p3 advising schedule',
+    'sp27 p3 advising date',
+    'spring 2027 phase 3 advising schedule',
+    'spring 2027 p3 advising kobe',
+    'phase 3 advising spring 2027 kobe',
+    'phase 3 advising spring 2027 date',
+    'sp27 phase 3 kobe',
+    'sp27 phase 3 date',
+    'phase 3 registration spring 2027',
+    'spring 2027 phase 3 20 26 january',
+    'department chair advising spring 2027',
+    'chair er maddhome advising kobe spring 2027',
+    'when is sp27 phase 3',
+    'when is phase 3 advising',
+    'phase 3 advising date kobe'
   ],
   'pol-advising-3-phases': [
     'nsu 3 phase advising system',
@@ -34,7 +68,19 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'advising phase 3 auto slot niyom',
     'faculty evaluation mandatory before advising phase 1',
     'pre-advised chara phase 1 e course dekhabe',
-    'nsu advisng 3 phase kivabe chole'
+    'nsu advisng 3 phase kivabe chole',
+    'nsu advising 3 phase kivabe kaj kore',
+    'is faculty evaluation needed before phase 1 advising',
+    'how do 3 phases of advising work',
+    'how does nsu online advising work',
+    'difference between phase 1 phase 2 phase 3',
+    'phase 1 phase 2 phase 3 ki',
+    'advising er 3 ta phase ki ki',
+    'online advising er niyom ki',
+    'faculty evaluation chara advising hoy',
+    'faculty evaluation mandatory for advising',
+    'pre advising rules nsu',
+    'advising phase er difference ki'
   ],
 
   // === 2. Fees (7) ===
@@ -47,7 +93,25 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'batch 261 er 1 credit tution koto',
     'new batch 261 credit cost nsu',
     'spring 2026 per cr tution eee',
-    '261 batch tution fee per credit koto'
+    '261 batch tution fee per credit koto',
+    'what is the current per credit tuition fee for bs eee at nsu effective from spring 2026',
+    'per credit tuition fee effective spring 2026',
+    'id 261+ tuition fee per credit',
+    'sp26 1 credit tuition fee eee',
+    'batch 261 1 credit fee',
+    '261 er per credit fee',
+    '261 batch tuition koto',
+    '261 batch credit koto',
+    'eee per credit fee 261',
+    'nsu eee per credit fee 261',
+    'per credit fee koto 261 batch',
+    'new tuition fee batch 261',
+    'current tuition per credit nsu eee',
+    'tuition fee per credit spring 2026',
+    '1 credit koto taka batch 261',
+    '1 cr fee batch 261',
+    'id 261 per credit cost',
+    '8000 taka per credit batch 261'
   ],
   'fee-fixed-semester': [
     'fixed non tuition fee per sem',
@@ -57,7 +121,21 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'fixed semster fee breakdown nsu',
     'proti sem e lab library activity fee',
     'tuition bade sem e 10500 tk',
-    'science lab fee 2500 computer lab 3000'
+    'science lab fee 2500 computer lab 3000',
+    'science lab library activity fee per semester',
+    'proti semester e tuition chara extra ki ki fixed fee dite hoy like computer lab ba science lab fee',
+    'tuition chara fixed fee koto',
+    'tuition chara semester e ar ki ki fee',
+    'fixed fees per semester nsu',
+    'semester fixed fee koto',
+    'non tuition fee per semester',
+    'computer lab fee koto',
+    'science lab fee koto',
+    'library fee koto nsu',
+    'student activity fee koto nsu',
+    '10500 fixed fee breakdown',
+    'what fixed fees every semester nsu',
+    'extra semester charges besides tuition'
   ],
   'fee-total-130-261': [
     'total 130 cr cost batch 261',
@@ -67,7 +145,17 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'eee 130 credit total khoroch 261',
     'full bs-eee tution 1,040,000 bdt fixed 126k',
     '261 batch 4 bochor eee total tk',
-    '130 credit degree total fee 261'
+    '130 credit degree total fee 261',
+    'total 130 credit bs eee cost for batch 261',
+    '261 batch total 130 cr khoroch koto',
+    'bs eee er total 130 credits complete korte approximate cost koto taka pore including semester fees',
+    '4 year total cost bs eee 261',
+    'full eee degree cost batch 261',
+    'nsu eee total cost 4 years',
+    '130 credit total fee eee',
+    'eee sesh korte koto taka lagbe 261',
+    '4 year bs eee total tuition cost batch 261',
+    'bs eee total tuition cost batch 261'
   ],
   'fee-refund-drop': [
     'drop course refund window nsu',
@@ -77,7 +165,18 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'drop korle 50% tk ferot kobe',
     'week 3 er por drop e ferot pabo',
     'are admission fixed fees refundable drop',
-    'nsu tution refund percent on drop'
+    'nsu tution refund percent on drop',
+    'tuition refund percent if i drop before week 3',
+    'drop refund policy nsu',
+    'refund percentage on course drop',
+    'how much refund if i drop a course',
+    'course drop refund koto percent',
+    'drop korle koto taka refund',
+    '100% refund cutoff drop',
+    '50% refund week 2 week 3',
+    'no refund after 3 weeks drop',
+    'refund policy nsu course drop',
+    'week 2 drop refund koto'
   ],
   'fee-payment-modes': [
     'accepted tution payment methods nsu',
@@ -87,7 +186,14 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'account transfer diye tution deya jabe',
     'nsu fee payment bank mode gulo ki',
     'cash ba card e tution pay kora jay',
-    'pay order diye nsu tution joma'
+    'pay order diye nsu tution joma',
+    'accepted tuition payment methods pay order nsu',
+    'tuition payment bank list nsu',
+    'which banks take nsu tuition',
+    'how to pay nsu tuition',
+    'kon bank e nsu tuition joma',
+    'credit card diye nsu fee deya jay',
+    'debit card diye tuition fee'
   ],
   'fee-admission-one-time': [
     'one time admision fee nsu',
@@ -97,7 +203,19 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'o a level cert verification 700',
     'notun vorti one time fee koto tk',
     'admision er somoy caution money koto',
-    'nsu addmision fee 25000 non refundable'
+    'nsu addmision fee 25000 non refundable',
+    'admission er somoy caution money koto tk',
+    'one time admission fee nsu',
+    'freshman admission fee breakdown',
+    'how much is admission fee at nsu',
+    'nsu admission fee koto',
+    'vorti fee koto nsu',
+    'caution money amount admission',
+    'rfid card fee koto',
+    '36000 admission fee nsu',
+    '25000 admission fee nsu',
+    'notun vorti admission fee koto tk',
+    'vorti admission fee koto taka'
   ],
   'fee-retake-full-tuition': [
     'separate retake fee nsu',
@@ -107,10 +225,43 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'retake korle kom taka lage ki',
     'course retak e alada kono fee ache',
     '261 batch retake 1 credit fee koto',
-    'repeat course full tuition fee nsu'
+    'repeat course full tuition fee nsu',
+    'is there a separate retake fee for batch 261',
+    'retake korle kom taka lage naki full tuition',
+    'retake fee koto 261 batch',
+    'retake course discount ache ki',
+    'do i pay full tuition for retake'
+  ],
+  'fee-pre261-unverified': [
+    'pre 261 batch 252 per credit tuition fee',
+    'batch 242 tuition fee per credit',
+    'batch 251 tuition fee per credit',
+    'batch 253 tuition fee per credit',
+    'batch 241 tuition fee per credit',
+    'batch 232 tuition fee per credit',
+    'batch 231 tuition fee per credit',
+    'batch 221 tuition fee per credit',
+    'up to batch 253 tuition fee',
+    '6500 bdt per credit batch 253',
+    '253 batch er per credit koto',
+    '252 batch er tuition fee koto',
+    '242 batch er per credit koto',
+    'ager batch der per credit fee koto',
+    'old batch tuition rate nsu',
+    'pre 261 per credit 6500 bdt'
+  ],
+  'fee-late-payment-unverified': [
+    'late payment fine amount spring 2027',
+    'late tuition fee fine nsu',
+    'late payment penalty nsu',
+    'late fee koto nsu te',
+    'tuition late dile fine koto',
+    'deri kore tuition dile koto fine',
+    'late fee 2000 plus 100 per day',
+    'tuition payment deadline miss korle fine'
   ],
 
-  // === 3. Waivers (7) ===
+  // === 3. Waivers (7+) ===
   'waiver-100-merit-renewal': [
     '100% merit waivar 3.25 cgpa',
     'full merit scholarship below 3.25 cgpa',
@@ -119,7 +270,21 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     '100% waiver 24 cr yearly 500 renewal',
     '100% merit waivar e lab fee lage',
     '100 percent merit waiver cgpa koto',
-    '100% merit waiver rakhte 3.25 lagbe'
+    '100% merit waiver rakhte 3.25 lagbe',
+    '100% merit waiver renewal cgpa rule',
+    '100 percent merit waiver rakhte cgpa koto lagbe',
+    'does a 100% tuition waiver also cover the computer lab science lab library and student activity fees',
+    'does 100% waiver cover lab fees',
+    'does 100% tuition waiver cover fixed fees',
+    'does 100% waiver cover library and activity fee',
+    '100% waiver e ki fixed fee dite hoy',
+    '100% waiver e lab library activity fee cover kore',
+    '100% merit waiver minimum cgpa',
+    'how to keep 100% merit waiver',
+    '100% waiver 3.25 na thakle ki hoy',
+    '100% waiver cgpa drop rule',
+    'below 3.25 cgpa 100% waiver',
+    'full tuition waiver lab fee rule'
   ],
   'waiver-categories-tiers': [
     '7 nsu waiver categories list',
@@ -129,7 +294,15 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'disbursed waivar percentage tiers',
     'ki ki type er waivar dey nsu',
     'work study ar need based aid category',
-    'nsu te scholership tier gulo ki'
+    'nsu te scholership tier gulo ki',
+    'list of nsu waiver categories and percentage tiers',
+    'ki ki category te waiver dey nsu',
+    'what waivers does nsu offer',
+    'types of tuition waivers at nsu',
+    'nsu financial aid categories',
+    'waiver percentages at nsu',
+    'nsu te ki ki waiver ache',
+    'scholarship types at nsu'
   ],
   'waiver-siblings': [
     'nsu siblings facility 25%',
@@ -139,7 +312,14 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'dui bhai bon porle 25% waivar',
     'sibling discount duijoner jonnoi ki',
     'bon er sathe nsu te sibling waivar',
-    'bhai bon eksathe porar waiver niyom'
+    'bhai bon eksathe porar waiver niyom',
+    'bhai bon duijon porle 25% waiver pabo',
+    'sibling waiver rule nsu',
+    'brother sister discount nsu',
+    'sibling waiver percentage',
+    'dui bhai bon nsu te porle waiver koto',
+    'bhai bon waiver koto percent',
+    'dui bhai bon eksathe porle waiver koto'
   ],
   'waiver-woff-rules': [
     'woff quota 2.75 cgpa ug',
@@ -149,7 +329,13 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'woff first come first served rule',
     'liberation war quota waivar nsu',
     'woff quota te 2 sem e 27 credit',
-    'freedom fighter waivar cgpa koto ug'
+    'freedom fighter waivar cgpa koto ug',
+    'freedom fighter quota te ug cgpa koto lagbe',
+    'woff waiver eligibility nsu',
+    'woff quota renewal cgpa',
+    'muktijoddha quota waiver nsu',
+    'freedom fighter waiver lab fee',
+    'woff 27 credit 2 semester'
   ],
   'waiver-admission-merit': [
     'top 10 admission test 100% waivar',
@@ -159,7 +345,12 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'excl 4th subject hsc 4.80 waiver',
     'addmision test top 10 full waiver',
     'o a level koto A te admission waivar',
-    'vorti porikkhay top 10 100% waivar'
+    'vorti porikkhay top 10 100% waivar',
+    'vorti porikkhay top 10 waiver koto',
+    'ssc hsc golden gpa waiver nsu',
+    'admission merit scholarship nsu',
+    'freshman waiver requirements nsu',
+    'o level a level merit waiver nsu'
   ],
   'waiver-alumni-ms': [
     'nsu alumni 50% masters waivar',
@@ -169,7 +360,32 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'alumni scholership nsu grad program',
     'nsu undergrad 3.80 ms waivar koto',
     'alumni der ms-eee te 50% discount',
-    'nsu masters alumni waiver cgpa'
+    'nsu masters alumni waiver cgpa',
+    'nsu alumni 50% ms eee waiver cgpa',
+    'alumni waiver masters nsu',
+    'ms eee alumni discount 50%'
+  ],
+  'waiver-renewal-fee-500': [
+    'waiver renewal fee 500 bdt',
+    'nsu waiver renewal fee per semester',
+    'waiver renew korte koto taka lage',
+    '500 taka waiver renewal fee',
+    'every semester waiver renewal charge'
+  ],
+  'waiver-renewal-general-50-75': [
+    '50% waiver cgpa requirement nsu',
+    '75% waiver cgpa requirement nsu',
+    '50% 75% waiver maintain cgpa 3.00',
+    '50% waiver rakhte koto cgpa lagbe',
+    '75% waiver rakhte koto cgpa lagbe',
+    'cgpa below 3.00 waiver cancelled'
+  ],
+  'waiver-time-bar-12sem': [
+    '12 semester time bar waiver limit',
+    'maximum semesters for waiver bs eee',
+    '4 years 12 semesters waiver limit',
+    'koy semester porjonto waiver thake',
+    'waiver koto semester porjonto pawa jay'
   ],
   'proc-fao-apply': [
     'prime bank bashundhara fao form',
@@ -179,10 +395,29 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'kotha theke financial aid form kinbo',
     'fao form er dam 1000 tk naki',
     'continuing student aid apply 9 cr',
-    'prime bank theke fao form kine submit'
+    'prime bank theke fao form kine submit',
+    'how to apply for financial aid at nsu',
+    'financial aid apply korbo kivabe',
+    'financial aid form kothay pawa jay',
+    'fao form price 1000 bdt',
+    'minimum cgpa to apply financial aid nsu',
+    'minimum credits to apply financial aid',
+    'fao form dam koto'
   ],
 
-  // === 4. Retake (2) ===
+  // === 4. Retake (3) ===
+  'conflict-retake': [
+    'retake policy nsu eee',
+    'retake rules nsu',
+    'how many times retake nsu',
+    'can i retake a course at nsu',
+    'koybar retake kora jay',
+    'retake er niyom ki',
+    'b+ retake kora jay',
+    'b- retake kora jay',
+    'can i retake b plus',
+    'ece vs central nsu retake rule'
+  ],
   'pol-retake-grade-counting': [
     'best grade counts after retake',
     'lower retake grade hurts cgpa',
@@ -191,7 +426,12 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'retake er por kon grade count hoy',
     'retak e kharap grade pele problem hobe',
     'ager grade transcript theke muche jay',
-    'retake best grade rule transcript nsu'
+    'retake best grade rule transcript nsu',
+    'retake korle best grade count hoy',
+    'which grade counts after retake',
+    'does old grade stay on transcript after retake',
+    'retake e kom grade pele kon ta count hoy',
+    'best grade counted cgpa retake'
   ],
   'pol-retake-waiver-excluded': [
     'waiver exclude extra courses beyond degree',
@@ -201,7 +441,10 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'degree er baire extra course waivar',
     'retake course er taka waivar dey na',
     '100% waiver e retake er taka lagbe',
-    'waiver scholarship ki repeat course fee cover'
+    'waiver scholarship ki repeat course fee cover',
+    'does scholarship waiver cover retake repeat courses',
+    'does waiver cover retake courses',
+    'waiver ki retake cover kore'
   ],
 
   // === 5. Drop (1) ===
@@ -213,7 +456,15 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'course withdraw w transcript rule',
     'week 3 er age drop korle transcript e thake',
     'w grade er jonno last week 12 naki',
-    'drop korle kokhon w grade pore'
+    'drop korle kokhon w grade pore',
+    'when do you get a w grade',
+    'drop deadline for w grade nsu',
+    'how long can i drop without w',
+    'without w drop week 3',
+    'w grade drop cutoff week 6 week 12',
+    'kobe drop korle w ashe',
+    'course drop korle transcript e ki ashe',
+    'w grade gpa te affect kore'
   ],
 
   // === 6. Transfer (3) ===
@@ -225,7 +476,13 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'ece dept er moddhe major change',
     'cse ba ete theke eee tranfer niyom',
     'within ece change of major minimum',
-    'ete theke bs-eee te shift form'
+    'ete theke bs-eee te shift form',
+    'internal transfer from cse to eee form',
+    'switch ete to bs eee within ece',
+    'cse theke eee te major change korar niyom',
+    'how to change major cse to eee',
+    'ete to eee major change',
+    'cse to eee transfer nsu'
   ],
   'proc-internal-transfer-other-dept': [
     'non-ece to bseee major change',
@@ -235,7 +492,12 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'other dept to eee head request',
     'onno department theke eee te tranfer',
     'non ece dept major change approvals',
-    'bba ba eco theke eee te 3.00 cgpa'
+    'bba ba eco theke eee te 3.00 cgpa',
+    'bba to eee major change requirements',
+    'onno department theke eee te internal transfer',
+    'change major from bba to eee',
+    'switch from non ece to bs eee',
+    'internal transfer 27 credits 3.00 cgpa'
   ],
   'proc-external-transfer-steps': [
     'external tranfer documents to ece',
@@ -257,7 +519,17 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     '1 sem e maximum 14 cr eee',
     '3.50 cgpa hole 15 credit newa jay',
     '15 cr er beshi overload rule ece',
-    'eee max credit per semister koto'
+    'eee max credit per semister koto',
+    '1 sem e maximum koy credit nite parbo eee',
+    'maximum credits per semester ece',
+    'max credit limit per semester bs eee',
+    'how many credits can i take in one semester eee',
+    'can i take 15 credits in eee',
+    'can i take 16 credits in eee',
+    'credit overload rule ece',
+    'ek semester e max koy credit eee',
+    '14 credit naki 15 credit ece',
+    '3.50 cgpa 15 credits rule'
   ],
 
   // === 8. Internship (4) ===
@@ -269,7 +541,10 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     '498r er sathe class nite noc',
     'intership sem e onno course allow',
     'both company ece noc rule 498r',
-    'another course during 498r semester'
+    'another course during 498r semester',
+    'can i take another course during 498r internship noc',
+    '498r er sathe onno course newa jabe',
+    'extra course with internship 498r'
   ],
   'curr-498r-hours-ineligible': [
     '498r 320 hours 8-12 weeks',
@@ -279,7 +554,10 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'student org non-eng political 498r',
     'intership e 320 ghonta 8 12 shoptaho',
     '20% er beshi remote 498r hobe',
-    '40 din lagatar kaj 498r e count hoy na'
+    '40 din lagatar kaj 498r e count hoy na',
+    '498r e 20% er beshi remote allow kore',
+    '498r total hours weeks requirement',
+    'remote internship limit 498r'
   ],
   'curr-498r-assessment': [
     '498r grading percentages breakdown',
@@ -289,7 +567,10 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'weekly email reports 20% 498r',
     'missing 4-week meeting 498r fail',
     '498r viva report meeting marks koto',
-    '498r assessment form gulo ki ki'
+    '498r assessment form gulo ki ki',
+    '498r grading assessment percentages viva report',
+    '498r marks distribution',
+    '498r evaluation breakdown'
   ],
   'curr-498r-directed-research': [
     'dr001 form directed research 498r',
@@ -299,7 +580,8 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'dr001.pdf study plan deliverables',
     'faculty under e directed research 498r',
     'company bade directed research 498r process',
-    'ece directed research 498r form'
+    'ece directed research 498r form',
+    'how to do directed research 498r'
   ],
 
   // === 9. Capstone (3) ===
@@ -311,7 +593,8 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     '499a prerequsite 5 specific eee courses',
     'eee 499 page ar cse 499 page prereq',
     '499a er age 452 321 312 362 342 lagbe',
-    'ethics language prereq eee 499a conflict'
+    'ethics language prereq eee 499a conflict',
+    'eee 499a prereq conflict'
   ],
   'curr-499b-eligibility-conflict': [
     'eee 499b 1.5 cr offered list',
@@ -331,7 +614,9 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     '499b final report template kothay',
     'eee 499 report template download link',
     'capstone report format ece website',
-    '499 final report doc template link'
+    '499 final report doc template link',
+    'senior design 499 final report template download',
+    '499 report template link'
   ],
 
   // === 10. Labs (5) ===
@@ -343,7 +628,14 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'theory ar lab eksathe register niyom',
     '0 credit lab theory chara nite parbo',
     'ece lab co-registration policy',
-    'lab alada sem e newa jabe ece'
+    'lab alada sem e newa jabe ece',
+    'must theory and 0 credit lab be registered together',
+    'theory and lab together mandatory ece',
+    'do i have to take lab with theory',
+    'theory ar lab ekshathe nite hoy',
+    '0 credit lab mandatory naki',
+    'lab and theory same semester rule',
+    'coregistration rule theory lab ece'
   ],
   'lab-instructor-offices': [
     'sac 1052 lab instructor office',
@@ -373,7 +665,9 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'eee 141l 111l sac 508 room',
     '211l sac 801 lab room',
     'kon sac room e kon eee lab hoy',
-    '2025 sheet sac hardware lab rooms'
+    '2025 sheet sac hardware lab rooms',
+    'eee hardware lab room numbers sac',
+    'sac 501 504 506 508 801 lab rooms'
   ],
   'conflict-lab-credits-211-312-362': [
     'eee 211l 312l 362l 0 or 1 credit',
@@ -386,7 +680,7 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'bs-eee page vs 2025 sheet lab credit'
   ],
 
-  // === 11. Contacts & Office Hours (7) ===
+  // === 11. Contacts & Office Hours (7+) ===
   'contact-ece-dept': [
     'sac 943 942 ece dept office',
     'ece office ext 1526 1530',
@@ -395,7 +689,10 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'nsu ece dept email extension',
     'ece office room 943 kon floor',
     'ece department phone ext koto',
-    'ece dept office kokhon bondho khola'
+    'ece dept office kokhon bondho khola',
+    'ece department office room sac 943 phone ext',
+    'ece department email address',
+    'ece office contact info'
   ],
   'contact-ece-advising': [
     'sac 940 942 938 advising room conflict',
@@ -405,7 +702,12 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'ece advisng friday khola kina',
     'advising room 940 na 942 kon ta thik',
     'ece undergrad advising time conflict',
-    'program officer advising hour sac 9th'
+    'program officer advising hour sac 9th',
+    'ece advising room hours',
+    'ece advising office room number',
+    'friday te ece advising khola',
+    'ece advising timing',
+    'advising office room ece'
   ],
   'contact-registrar': [
     'admin building level 3 registar',
@@ -415,7 +717,11 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'registar office contact nsu',
     'registrar office extension 1167 naki',
     'admin level 3 registar hours',
-    'registrar office kobe khola thake'
+    'registrar office kobe khola thake',
+    'registrar office admin level 3 ext hours',
+    'registrar office email nsu',
+    'registrar phone extension',
+    'registrar office phone ext admin level 3'
   ],
   'contact-controller': [
     'c of e office hours 10-4',
@@ -425,7 +731,10 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'contoler of exam contact nsu',
     'c of e break 1 theke 2 pm',
     'controller office extension 6830',
-    'controller office days unconfirmed hours'
+    'controller office days unconfirmed hours',
+    'controller office hours nsu',
+    'controller of examinations office location',
+    'controller office email'
   ],
   'contact-it-canvas': [
     'library level 5 6 it office',
@@ -435,7 +744,10 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'helpdesk hours 8 am 10 pm',
     'it helpdesk 24/7 hotline info',
     'lib level 5 6 helpdesk email',
-    'canvas problem helpdesk ext koto'
+    'canvas problem helpdesk ext koto',
+    'it helpdesk canvas login issue ext 1400',
+    'canvas login problem helpdesk',
+    'rds login issue helpdesk'
   ],
   'contact-proctor': [
     'admin building level 5 proctor',
@@ -445,7 +757,9 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'proctor office exact hours unlisted',
     'proctor extension 6768 naki',
     'disciplinary complaint proctor contact',
-    'admin level 5 proctor kothay'
+    'admin level 5 proctor kothay',
+    'nsu proctor office admin level 5 ext',
+    'proctor office email nsu'
   ],
   'contact-fao': [
     'admin building level 3 fao',
@@ -455,10 +769,23 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'fao sun-thu 10-4 nsu',
     'fao office extension 6018',
     'admin level 3 financial aid office',
-    'fao jogajog email ar ext'
+    'fao jogajog email ar ext',
+    'financial aid office hours nsu',
+    'fao office contact email'
+  ],
+  'contact-nsu-main-address-pabx': [
+    'nsu campus address bashundhara',
+    'nsu main pabx number 55668200',
+    'north south university address dhaka',
+    'nsu er address ar pabx number'
+  ],
+  'contact-cpc-na': [
+    'nsu cpc career placement center contact',
+    'cpc office room email nsu',
+    'career and placement center email'
   ],
 
-  // === 12. Calendar (5) ===
+  // === 12. Calendar (6) ===
   'cal-2027-not-published': [
     'official 2027 trimester calendar nsu',
     '2027 academic calendar released yet',
@@ -467,7 +794,15 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'spring 2027 official calendar pdf',
     '2027 calendar ber hoyeche nsu website e',
     'summer 27 fall 27 academic calendar',
-    '2027 er trimester calendar kobe dibe'
+    '2027 er trimester calendar kobe dibe',
+    '2027 academic calendar published',
+    'is 2027 academic calendar out',
+    'academic calendar 2027 nsu',
+    'spring 2027 academic calendar pdf',
+    '2027 er academic calendar ber hoyeche',
+    '2027 academic calendar kobe dibe',
+    'spring 2027 calendar released',
+    'nsu 2027 holiday list'
   ],
   'cal-spring27-start-tentative': [
     'spring 2027 tentative orientation 17 jan',
@@ -477,7 +812,15 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'spring 27 class shuru 20 january',
     'ug orientation 17 jan spring 2027',
     'admissions portal spring 2027 start date',
-    'spring 2027 shuru kobe tentative'
+    'spring 2027 shuru kobe tentative',
+    'spring 2027 er orientation ar class kobe theke shuru howar kotha ache',
+    'spring 2027 orientation ar class start kobe',
+    'spring 2027 class kobe shuru',
+    'spring 2027 orientation kobe',
+    'sp27 class start date',
+    'sp27 orientation date',
+    'when do spring 2027 classes start tentatively',
+    'spring 2027 first day of class'
   ],
   'cal-fall26-finals-past': [
     'fall 2026 final exam 22-28 dec',
@@ -497,7 +840,12 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'fall 2026 grade submission last day',
     '31 dec 2026 grade submit fall 26',
     'fall 26 grade kobe submit korbe faculty',
-    'fall 2026 result deadline memo 2039'
+    'fall 2026 result deadline memo 2039',
+    'fall 26 final grades submit last date kobe',
+    'fall 2026 grade submission deadline kobe',
+    'fall 2026 result kobe dibe',
+    'grade submission fall 2026 date',
+    'fall 26 grade submit kobe'
   ],
   'cal-class-day-codes': [
     'st sun tue mw mon wed ra thu sat',
@@ -507,10 +855,17 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'sunday tuesday st class code',
     'routine e st mw ra mane ki',
     'mon wed kon code e nsu',
-    'ra mane ki thu sat class'
+    'ra mane ki thu sat class',
+    'st mw ra meaning nsu'
+  ],
+  'cal-trimester-vs-bisemester': [
+    'bs eee trimester or bi semester',
+    'ece trimester naki bi semester',
+    'nsu engineering trimester calendar',
+    'trimester vs bi semester nsu eee'
   ],
 
-  // === 13. Grades (3) ===
+  // === 13. Grades (4) ===
   'pol-grading-scale-summary': [
     '93+ a 4.00 nsu grading scale',
     'd grade 60-66 1.00 nsu',
@@ -519,7 +874,14 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'i and w 0.00 excluded gpa',
     'koto mark e a- b+ c d nsu',
     'grading policy chart percentage gpa',
-    'nsu letter grade percentage list'
+    'nsu letter grade percentage list',
+    'nsu grading scale letter grade percentage gpa table',
+    'nsu grading scale table',
+    'nsu letter grade scale',
+    'nsu gpa grading scale',
+    'nsu marks to grade table',
+    'koto percent e kon grade nsu',
+    'a a- b+ b b- c+ c c- d+ d f nsu'
   ],
   'pol-probation-undergrad': [
     'ug academic probassion below 2.00',
@@ -529,7 +891,14 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'probassion dismissal rule undergrad nsu',
     '2.00 er niche 3 sem thakle dismissal',
     '4th term dismissal fresh start nai',
-    'undergrad probasion max 3 semester'
+    'undergrad probasion max 3 semester',
+    'cgpa 2.00 er niche koy term thakle dismissal',
+    'probation cgpa rule nsu',
+    'what happens on academic probation nsu',
+    'how many semesters probation before dismissal',
+    'probation rule nsu undergrad',
+    'cgpa below 2.00 probation nsu',
+    'dismissal rule nsu probation'
   ],
   'pol-incomplete-deadline-na': [
     'general incomplete i grade clearance deadline',
@@ -541,8 +910,15 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'is 1-month incomplete deadline for all courses',
     'general i grade deadline verified ache'
   ],
+  'pol-academic-honesty': [
+    'cheating plagiarism penalty nsu',
+    'exam cheating punishment nsu',
+    'nokol korle ki shasti nsu',
+    'academic dishonesty rule nsu',
+    'exam dishonesty expulsion nsu'
+  ],
 
-  // === 14. Convocation (6) ===
+  // === 14. Convocation & Graduation (8) ===
   'proc-convocation-28-fall26': [
     '28th convacation fall 2026 deadline',
     '31 march 2027 degree app rds',
@@ -551,7 +927,12 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     '28th convocation rds deadline fall 2026',
     'fall 2026 degree application 31 mar',
     '28th convocation sims forward 7 apr',
-    'convocation 28 fall 26 tarikh'
+    'convocation 28 fall 26 tarikh',
+    '28th convocation fall 2026 apply last date',
+    '28th convocation degree application deadline',
+    '28th convocation deadline fall 2026',
+    'fall 2026 convocation rds deadline',
+    'convocation apply last date fall 2026'
   ],
   'proc-id-digit-6': [
     'id 3rd digit from right is 6',
@@ -571,7 +952,9 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     '110+ cr por degree analysis form',
     'bseee 130 credits template verification',
     'mandatory advising after 110 cr ece',
-    '110 credit seshe program officer check'
+    '110 credit seshe program officer check',
+    'degree analysis template after 110 credits ece',
+    '110 credit hoye gele degree analysis form'
   ],
   'grad-cert-transcript-fees': [
     'provisional certifcate 2000 bdt',
@@ -581,7 +964,9 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'moi migration certificate 100 tk',
     'provisional degree 2000 transcript 300',
     'c of e rds certificate fee list',
-    'certifcate transcript fee koto tk'
+    'certifcate transcript fee koto tk',
+    'provisional certificate and official transcript fees',
+    'transcript fee nsu official unofficial'
   ],
   'grad-main-cert-collection': [
     'original main degree certifcate docs',
@@ -591,7 +976,21 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'main certifcate nite nsu id copy',
     'onno keu coe form-9 diye certificate',
     'main degree cert collection documnts',
-    'attested copies original certificate pickup'
+    'attested copies original certificate pickup',
+    'original main degree certificate collection documents',
+    'original main certificate collection docs',
+    'documents to collect main degree certificate'
+  ],
+  'grad-academic-requirements': [
+    'minimum cgpa to graduate bs eee',
+    'graduation minimum cgpa and major core cgpa',
+    'bs eee graduation requirements 130 credits',
+    'graduate hote minimum cgpa koto lagbe'
+  ],
+  'grad-degree-app-ix-grades': [
+    'i or x grade during degree application',
+    'pending i or x grade graduation',
+    'degree apply korar somoy i x grade'
   ],
   'cal-28th-conv-summer26-dept': [
     'summer 2026 28th convacation sims',
@@ -604,7 +1003,7 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'dept sims 7 jan 2027 summer 26'
   ],
 
-  // === 15. Clubs (6) ===
+  // === 15. Clubs (6+) ===
   'club-ieee-sb-overview': [
     'ieee nsu sb est 2007 ece',
     'insb pes ias ras wie subunits',
@@ -613,7 +1012,14 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'ieee nsu sb koto sale sthapito',
     'insb te 3 chapter 1 affinity group',
     'ieee nsu ece student branch intro',
-    'pes ias ras wie under ieee nsu'
+    'pes ias ras wie under ieee nsu',
+    'ieee nsu sb koto sale toiri hoyeche',
+    'ieee nsu student branch overview'
+  ],
+  'club-ieee-sb-contact': [
+    'ieee nsu student branch email',
+    'insb contact email facebook',
+    'info@ieeensusb.org contact'
   ],
   'club-ieee-pes-join': [
     'ieee nsu pes sbc us$1 membership',
@@ -633,7 +1039,9 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'ieee nsu recruitment soon updated mar 2026',
     'spring 27 ieee nsu recruitment kobe',
     'ieeensusb join page status ekhon ki',
-    'ieee nsu te ekhon recruitment open kina'
+    'ieee nsu te ekhon recruitment open kina',
+    'ieee nsu sb join page recruitment status',
+    'is ieee nsu recruiting now'
   ],
   'club-acm-join': [
     'nsu acm sc 4 step join flow',
@@ -663,7 +1071,23 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'nsu acm activities 2027 event status',
     '2027 e acm sc er event post hoyeche',
     'nsu acm upcoming 2027 event date',
-    'nsusc.acm.org 2027 event ache ki'
+    'nsusc.acm.org 2027 event ache ki',
+    'nsu acm 2027 upcoming events schedule',
+    'acm 2027 events list'
+  ],
+
+  // === 16. Curriculum & Key Courses ===
+  'curr-eng-105-not-required': [
+    'is eng 105 required for bs eee',
+    'bs eee te eng 105 lage ki',
+    'eng 105 vs eng 102 103 111 bs eee',
+    'do eee students take eng 105'
+  ],
+  'course-elective-trails': [
+    'bs eee 5 elective trails list',
+    'eee major elective trails nsu',
+    'how many elective trails in bs eee',
+    'bs eee te koyta trail ache'
   ]
 };
 
