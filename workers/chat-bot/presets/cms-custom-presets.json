@@ -39,6 +39,45 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-compare-eee-241-and-eee-312-briefly--be4ab6",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "These are two diffrent EEE course. There you go explained in simple words",
+      "variants": [
+        "Compare EEE 241 and EEE 312 briefly in simple words"
+      ],
+      "keywords": [
+        "compare",
+        "241",
+        "312",
+        "briefly",
+        "simple",
+        "words"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "These are two diffrent EEE course. There you go explained in simple words",
+        "statementBn": "These are two diffrent EEE course. There you go explained in simple words",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
