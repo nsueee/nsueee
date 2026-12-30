@@ -116,6 +116,43 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-how-do-i-join-nsu-acm-student-chapte-60fbfc",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "To join the NSU ACM Student Chapter, please follow the 4-step workflow on their official website:  1. Explore the teams at https://nsusc.acm",
+      "variants": [
+        "How do I join NSU ACM Student Chapter?"
+      ],
+      "keywords": [
+        "join",
+        "acm",
+        "student",
+        "chapter"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "To join the NSU ACM Student Chapter, please follow the 4-step workflow on their official website: \n1. Explore the teams at https://nsusc.acm.org/\n2. Choose your areas of interest. \n3. Submit an application through their portal at https://dash.nsuacmsc.org/\n4. Meet the community as instructed by the chapter.\n\nPlease note that information regarding specific recruitment dates for Spring 2027 and membership fees is not currently available. For further confirmation or questions regarding eligibility, you may contact the chapter directly at acm.sc@northsouth.edu or check for updates on their portal.",
+        "statementBn": "To join the NSU ACM Student Chapter, please follow the 4-step workflow on their official website: \n1. Explore the teams at https://nsusc.acm.org/\n2. Choose your areas of interest. \n3. Submit an application through their portal at https://dash.nsuacmsc.org/\n4. Meet the community as instructed by the chapter.\n\nPlease note that information regarding specific recruitment dates for Spring 2027 and membership fees is not currently available. For further confirmation or questions regarding eligibility, you may contact the chapter directly at acm.sc@northsouth.edu or check for updates on their portal.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
