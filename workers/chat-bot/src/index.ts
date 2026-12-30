@@ -24,6 +24,18 @@ import {
   verifyBearerToken,
   type StoredReport
 } from './reports';
+import {
+  checkCacheEligibility,
+  isCacheRecordFresh,
+  isCacheableReply,
+  makeCacheKey,
+  matchApprovedManifest,
+  readApprovedManifest,
+  readCacheRecord,
+  recordAnswerForCache,
+  type CacheExpiryKind,
+  type CacheRecord
+} from './cache';
 import presetIndexRaw from './generated/preset-index.json';
 
 interface MinimalKVNamespace {
@@ -47,6 +59,8 @@ export interface Env {
   // Optional Phase 5 free-tier KV binding (30-day auto-deleted reported questions) & owner-only read secret
   REPORT_KV?: MinimalKVNamespace;
   REPORT_ADMIN_TOKEN?: string;
+  // Optional free-tier KV binding for auto-caching repeated safe Gemini answers (2nd-ask promotion, 14-day TTL)
+  CHAT_CACHE_KV?: MinimalKVNamespace;
 }
 
 const PRESET_INDEX = presetIndexRaw as unknown as PresetIndex;
@@ -278,15 +292,20 @@ function logEvent(data: Record<string, unknown>): void {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(
+    request: Request,
+    env: Env,
+    ctx?: { waitUntil(promise: Promise<unknown>): void }
+  ): Promise<Response> {
     const startMs = Date.now();
     const url = new URL(request.url);
     const origin = request.headers.get('Origin');
     const allowedOrigins = parseAllowedOrigins(env.ALLOWED_ORIGINS);
     const reportsEnabled = Boolean(env.REPORT_KV);
+    const cacheEnabled = Boolean(env.CHAT_CACHE_KV);
 
     if (url.pathname === '/health' && request.method === 'GET') {
-      return new Response(JSON.stringify({ ok: true, service: 'nsueee-chat', reportsEnabled }), {
+      return new Response(JSON.stringify({ ok: true, service: 'nsueee-chat', reportsEnabled, cacheEnabled }), {
         status: 200,
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
@@ -525,6 +544,80 @@ export default {
       );
     }
 
+    // Optional free-tier KV lookups after built-in presets miss:
+    // 1) Main-admin approved Q&As (`approved:manifest:v1`, 60s isolate memo, zero Gemini calls)
+    // 2) Temporary 2nd-ask auto-cache (`qa:v1:<lang>:<hash>`, 14d changing / 90d evergreen)
+    let cacheKey: string | null = null;
+    let cacheLang: 'en' | 'bn' = 'en';
+    let cacheExpiryKind: CacheExpiryKind = 'short';
+    let existingCacheRecord: CacheRecord | null = null;
+    let cacheReadFailed = false;
+    if (env.CHAT_CACHE_KV) {
+      const approvedManifest = await readApprovedManifest(env.CHAT_CACHE_KV);
+      const approvedHit = matchApprovedManifest(message, history, approvedManifest);
+      if (approvedHit) {
+        logEvent({
+          event: 'chat_approved_hit',
+          status: 200,
+          matchedId: approvedHit.id,
+          lang: approvedHit.lang,
+          durationMs: Date.now() - startMs
+        });
+        return jsonResponse(
+          {
+            reply: approvedHit.answer,
+            source: 'preset',
+            matchedId: approvedHit.id,
+            ...(approvedHit.sourceLabel ? { sourceLabel: approvedHit.sourceLabel } : {}),
+            ...(approvedHit.sourceUrl ? { sourceUrl: approvedHit.sourceUrl } : {}),
+            ...(approvedHit.lastVerified ? { lastVerified: approvedHit.lastVerified } : {}),
+            expiry: approvedHit.expiry ?? null,
+            followUps: [],
+            privacyWarning: false,
+            reportsEnabled
+          },
+          200,
+          origin,
+          allowedOrigins
+        );
+      }
+
+      const eligibility = checkCacheEligibility(message, history);
+      if (eligibility.eligible) {
+        cacheLang = eligibility.lang;
+        cacheExpiryKind = eligibility.expiryKind;
+        cacheKey = await makeCacheKey(eligibility.analysis, eligibility.lang);
+        const lookup = await readCacheRecord(env.CHAT_CACHE_KV, cacheKey);
+        existingCacheRecord = lookup.record;
+        cacheReadFailed = lookup.error;
+        if (lookup.error) {
+          logEvent({ event: 'chat_cache_read_error', status: 200 });
+        } else if (existingCacheRecord && isCacheRecordFresh(existingCacheRecord)) {
+          logEvent({
+            event: 'chat_cache_hit',
+            status: 200,
+            lang: existingCacheRecord.lang,
+            expiryKind: existingCacheRecord.expiryKind,
+            durationMs: Date.now() - startMs
+          });
+          return jsonResponse(
+            {
+              reply: existingCacheRecord.reply,
+              source: 'ai',
+              cached: true,
+              expiry: existingCacheRecord.expiresAt ?? null,
+              privacyWarning: false,
+              followUps: [],
+              reportsEnabled
+            },
+            200,
+            origin,
+            allowedOrigins
+          );
+        }
+      }
+    }
+
     if (!env.GEMINI_API_KEY) {
       logEvent({ event: 'chat_missing_secret', status: 503 });
       return jsonResponse(
@@ -612,6 +705,39 @@ export default {
       }
 
       const privacyWarning = hasLikelyPersonalInfo(message);
+      if (
+        env.CHAT_CACHE_KV &&
+        cacheKey &&
+        !cacheReadFailed &&
+        !privacyWarning &&
+        isCacheableReply(reply, cleaned.stats)
+      ) {
+        const kv = env.CHAT_CACHE_KV;
+        const keyToWrite = cacheKey;
+        const langToWrite = cacheLang;
+        const kindToWrite = cacheExpiryKind;
+        const prior = existingCacheRecord;
+        const writeTask = recordAnswerForCache(
+          kv,
+          keyToWrite,
+          langToWrite,
+          kindToWrite,
+          message,
+          prior,
+          reply,
+          targetModel
+        ).then((outcome) => {
+          if (outcome === 'saved_pending' || outcome === 'promoted_cached' || outcome === 'error') {
+            logEvent({ event: `chat_cache_${outcome}`, lang: langToWrite, expiryKind: kindToWrite });
+          }
+        });
+        if (ctx && typeof ctx.waitUntil === 'function') {
+          ctx.waitUntil(writeTask);
+        } else {
+          await writeTask;
+        }
+      }
+
       logEvent({
         event: 'chat_ok',
         status: 200,

@@ -659,6 +659,59 @@ body {
 
 [hidden] { display: none !important; }
 
+.ad-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1.15rem 0;
+}
+
+.ad-head-tight {
+  margin-bottom: 0.25rem;
+}
+
+.ad-head-tight h3,
+.ad-qa-section-head h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ad-qa-section {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
+.ad-qa-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+
+.ad-qa-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.ad-qa-answer {
+  font-size: 0.82rem;
+  color: var(--body);
+  white-space: pre-wrap;
+  line-height: 1.42;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.48rem 0.65rem;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
 @media (max-width: 880px) {
   .ad-layout { grid-template-columns: 1fr; }
   .ad-list-card { position: static; }

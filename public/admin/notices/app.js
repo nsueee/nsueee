@@ -28,6 +28,20 @@ const ALLOWED_EVENT_DOMAINS = [
   'instagram.com', 'www.instagram.com', 'linkedin.com', 'www.linkedin.com'
 ];
 
+const ALLOWED_CHAT_DOMAINS = [
+  ...ALLOWED_EVENT_DOMAINS,
+  'nsueee.com', 'www.nsueee.com', 'northsouth.instructure.com',
+  'ieeensusb.org', 'portal.ieeensusb.org', 'nsusc.acm.org',
+  'dash.nsuacmsc.org', 'nsuacmsc.org'
+];
+
+const BANNED_CHAT_SOURCES = new Set([
+  'https://rds3.northsouth.edu',
+  'https://rds3.northsouth.edu/',
+  'https://www.northsouth.edu/nsu-announcements',
+  'https://www.northsouth.edu/nsu-announcements/'
+]);
+
 const authGate = document.getElementById('authGate');
 const authStatus = document.getElementById('authStatus');
 const authError = document.getElementById('authError');
@@ -39,10 +53,13 @@ const signedInUser = document.getElementById('signedInUser');
 const roleSummary = document.getElementById('roleSummary');
 const tabNotices = document.getElementById('tabNotices');
 const tabEvents = document.getElementById('tabEvents');
+const tabChatQa = document.getElementById('tabChatQa');
 const tabNoticesCount = document.getElementById('tabNoticesCount');
 const tabEventsCount = document.getElementById('tabEventsCount');
+const tabChatQaCount = document.getElementById('tabChatQaCount');
 const panelNotices = document.getElementById('panelNotices');
 const panelEvents = document.getElementById('panelEvents');
+const panelChatQa = document.getElementById('panelChatQa');
 
 // Notices DOM
 const formHeading = document.getElementById('formHeading');
@@ -108,6 +125,33 @@ const evListStatus = document.getElementById('evListStatus');
 const eventPendingWrap = document.getElementById('eventPendingWrap');
 const eventsList = document.getElementById('eventsList');
 
+// Chat Q&A DOM (main admins only)
+const qaRefreshBtn = document.getElementById('qaRefreshBtn');
+const chatQaPendingWrap = document.getElementById('chatQaPendingWrap');
+const qaStatus = document.getElementById('qaStatus');
+const qaPendingCount = document.getElementById('qaPendingCount');
+const qaPendingStatus = document.getElementById('qaPendingStatus');
+const qaPendingList = document.getElementById('qaPendingList');
+const qaForm = document.getElementById('qaForm');
+const qaManualHeading = document.getElementById('qaManualHeading');
+const qaCancelCandidateBtn = document.getElementById('qaCancelCandidateBtn');
+const qaQuestion = document.getElementById('qaQuestion');
+const qaExtraVariants = document.getElementById('qaExtraVariants');
+const qaAnswer = document.getElementById('qaAnswer');
+const qaAnswerCount = document.getElementById('qaAnswerCount');
+const qaLang = document.getElementById('qaLang');
+const qaTopic = document.getElementById('qaTopic');
+const qaExpiryMode = document.getElementById('qaExpiryMode');
+const qaExpiryDateWrap = document.getElementById('qaExpiryDateWrap');
+const qaExpiryDate = document.getElementById('qaExpiryDate');
+const qaSourceLabel = document.getElementById('qaSourceLabel');
+const qaSourceUrl = document.getElementById('qaSourceUrl');
+const qaApproveBtn = document.getElementById('qaApproveBtn');
+const qaClearBtn = document.getElementById('qaClearBtn');
+const qaApprovedSearch = document.getElementById('qaApprovedSearch');
+const qaApprovedStatus = document.getElementById('qaApprovedStatus');
+const qaApprovedList = document.getElementById('qaApprovedList');
+
 function readToken() {
   try { return sessionStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; }
 }
@@ -119,7 +163,7 @@ function clearToken() {
 }
 
 let idToken = readToken();
-let sessionRoles = { canNotices: false, chapters: [] };
+let sessionRoles = { canNotices: false, isMainAdmin: false, chapters: [] };
 let sessionTimer = null;
 
 let editingNotice = null;
@@ -129,6 +173,9 @@ let activeNoticeFilter = 'all';
 let editingEvent = null;
 let cachedEvents = [];
 let cachedPendingPrs = [];
+let cachedQaPending = [];
+let cachedQaApproved = [];
+let activeQaCandidate = null;
 let activeEventChapter = 'all';
 let preparedPoster = null;
 let currentPosterLabel = '';
@@ -504,9 +551,13 @@ function renderPendingPrGroup(container, scopePrs, statusEl, reloadMain) {
 
 function renderPendingPrs() {
   const noticePrs = cachedPendingPrs.filter((p) => p.scope === 'notice');
-  const eventPrs = cachedPendingPrs.filter((p) => p.scope !== 'notice');
+  const chatQaPrs = cachedPendingPrs.filter((p) => p.scope === 'chat-qa');
+  const eventPrs = cachedPendingPrs.filter((p) => p.scope !== 'notice' && p.scope !== 'chat-qa');
   renderPendingPrGroup(noticePendingWrap, noticePrs, formStatus, loadNotices);
   renderPendingPrGroup(eventPendingWrap, eventPrs, evFormStatus, loadEvents);
+  if (sessionRoles.isMainAdmin) {
+    renderPendingPrGroup(chatQaPendingWrap, chatQaPrs, qaStatus, loadChatQa);
+  }
 }
 
 async function loadPendingPrs() {
@@ -538,14 +589,20 @@ function handleWriteSuccess(json, titleLabel, statusEl, prUrl) {
 }
 
 function switchMode(mode) {
+  if (mode === 'chat-qa' && !sessionRoles.isMainAdmin) mode = 'notices';
   if (mode === 'notices' && !sessionRoles.canNotices) mode = 'events';
-  if (mode === 'events' && sessionRoles.chapters.length === 0) mode = 'notices';
+  if (mode === 'events' && sessionRoles.chapters.length === 0) mode = sessionRoles.canNotices ? 'notices' : 'chat-qa';
   panelNotices.hidden = mode !== 'notices';
   panelEvents.hidden = mode !== 'events';
+  if (panelChatQa) panelChatQa.hidden = mode !== 'chat-qa';
   tabNotices.classList.toggle('is-active', mode === 'notices');
   tabNotices.setAttribute('aria-selected', String(mode === 'notices'));
   tabEvents.classList.toggle('is-active', mode === 'events');
   tabEvents.setAttribute('aria-selected', String(mode === 'events'));
+  if (tabChatQa) {
+    tabChatQa.classList.toggle('is-active', mode === 'chat-qa');
+    tabChatQa.setAttribute('aria-selected', String(mode === 'chat-qa'));
+  }
 }
 
 function showSignedOut(errMsg) {
@@ -554,17 +611,26 @@ function showSignedOut(errMsg) {
   idToken = '';
   editingNotice = null;
   editingEvent = null;
+  activeQaCandidate = null;
   cachedNotices = [];
   cachedEvents = [];
   cachedPendingPrs = [];
+  cachedQaPending = [];
+  cachedQaApproved = [];
   preparedPoster = null;
   currentPosterLabel = '';
   noticesList?.replaceChildren();
   eventsList?.replaceChildren();
+  qaPendingList?.replaceChildren();
+  qaApprovedList?.replaceChildren();
   noticePendingWrap?.replaceChildren();
   eventPendingWrap?.replaceChildren();
+  chatQaPendingWrap?.replaceChildren();
   if (noticePendingWrap) noticePendingWrap.hidden = true;
   if (eventPendingWrap) eventPendingWrap.hidden = true;
+  if (chatQaPendingWrap) chatQaPendingWrap.hidden = true;
+  if (tabChatQa) tabChatQa.hidden = true;
+  if (panelChatQa) panelChatQa.hidden = true;
   if (signedInUser) signedInUser.textContent = '';
   if (roleSummary) roleSummary.textContent = '';
   authGate.hidden = false;
@@ -1161,6 +1227,251 @@ async function loadEvents() {
   }
 }
 
+// ==================== CHAT Q&A APPROVAL (strictly 4 main admins) ====================
+function addDaysToTodayDhaka(days) {
+  const base = Date.parse(`${todayDhaka()}T00:00:00Z`);
+  return new Date(base + days * 86400000).toISOString().slice(0, 10);
+}
+
+function syncQaAnswerCount() {
+  if (!qaAnswer || !qaAnswerCount) return;
+  const len = qaAnswer.value.length;
+  qaAnswerCount.textContent = `${len} / 1800`;
+  qaAnswerCount.classList.toggle('is-near', len >= 1600);
+}
+
+function syncQaExpiryInput() {
+  if (!qaExpiryMode || !qaExpiryDateWrap) return;
+  qaExpiryDateWrap.hidden = qaExpiryMode.value !== 'custom';
+}
+
+function resetQaForm() {
+  activeQaCandidate = null;
+  qaForm?.reset();
+  if (qaLang) qaLang.value = 'en';
+  if (qaTopic) qaTopic.value = 'general';
+  if (qaExpiryMode) qaExpiryMode.value = 'evergreen';
+  if (qaExpiryDate) qaExpiryDate.value = '';
+  if (qaSourceLabel) qaSourceLabel.value = 'NSU ECE Department';
+  if (qaSourceUrl) qaSourceUrl.value = 'https://ece.northsouth.edu/';
+  if (qaManualHeading) qaManualHeading.textContent = 'Add Custom Q&A Directly';
+  if (qaApproveBtn) qaApproveBtn.textContent = 'Approve & Add to Bot';
+  if (qaCancelCandidateBtn) qaCancelCandidateBtn.hidden = true;
+  syncQaExpiryInput();
+  syncQaAnswerCount();
+}
+
+function startReviewQaCandidate(item) {
+  activeQaCandidate = item;
+  qaQuestion.value = item.question || '';
+  qaExtraVariants.value = '';
+  qaAnswer.value = item.answer || '';
+  qaLang.value = item.lang === 'bn' ? 'bn' : 'en';
+  qaExpiryMode.value = item.expiryKind === 'evergreen' ? 'evergreen' : '14';
+  qaExpiryDate.value = item.expiresAt || '';
+  qaManualHeading.textContent = 'Reviewing Auto-Saved Question';
+  qaApproveBtn.textContent = 'Approve & Add to Bot';
+  qaCancelCandidateBtn.hidden = false;
+  syncQaExpiryInput();
+  syncQaAnswerCount();
+  hideAlert(qaStatus);
+  qaForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  qaAnswer.focus();
+}
+
+function computeSelectedQaExpiry() {
+  const mode = qaExpiryMode?.value || 'evergreen';
+  if (mode === 'evergreen') return null;
+  if (mode === '14') return addDaysToTodayDhaka(14);
+  if (mode === '90') return addDaysToTodayDhaka(90);
+  const custom = (qaExpiryDate?.value || '').trim();
+  return custom || null;
+}
+
+function renderChatQaLists() {
+  if (!qaPendingList || !qaApprovedList) return;
+  qaPendingList.replaceChildren();
+  qaApprovedList.replaceChildren();
+
+  if (tabChatQaCount) tabChatQaCount.textContent = String(cachedQaPending.length);
+  if (qaPendingCount) qaPendingCount.textContent = String(cachedQaPending.length);
+  if (qaPendingStatus) {
+    qaPendingStatus.textContent = cachedQaPending.length === 0
+      ? 'No repeated student questions waiting right now.'
+      : `${cachedQaPending.length} repeated question(s) ready to review.`;
+  }
+
+  for (const item of cachedQaPending) {
+    const card = document.createElement('div');
+    card.className = 'ad-item';
+
+    const title = document.createElement('div');
+    title.className = 'ad-item-title';
+    title.textContent = item.question;
+
+    const meta = document.createElement('div');
+    meta.className = 'ad-item-meta';
+    const langPill = document.createElement('span');
+    langPill.className = 'ad-pill is-active';
+    langPill.textContent = item.lang === 'bn' ? 'BANGLISH' : 'ENGLISH';
+    const kindPill = document.createElement('span');
+    kindPill.className = item.expiryKind === 'evergreen' ? 'ad-pill is-ok' : 'ad-pill is-warn';
+    kindPill.textContent = item.expiryKind === 'evergreen' ? '90D EVERGREEN' : '14D EXPIRING';
+    const countSpan = document.createElement('span');
+    countSpan.textContent = `Asked ${item.count}×`;
+    meta.append(langPill, kindPill, countSpan);
+    if (item.expiresAt) {
+      const expSpan = document.createElement('span');
+      expSpan.textContent = `Auto-deletes ${item.expiresAt}`;
+      meta.appendChild(expSpan);
+    }
+
+    const ans = document.createElement('div');
+    ans.className = 'ad-qa-answer';
+    ans.textContent = item.answer;
+
+    const actions = document.createElement('div');
+    actions.className = 'ad-item-actions';
+
+    const reviewBtn = document.createElement('button');
+    reviewBtn.type = 'button';
+    reviewBtn.className = 'ad-btn ad-btn-sm ad-btn-primary';
+    reviewBtn.textContent = 'Review & Approve';
+    reviewBtn.addEventListener('click', () => startReviewQaCandidate(item));
+
+    const ignoreBtn = document.createElement('button');
+    ignoreBtn.type = 'button';
+    ignoreBtn.className = 'ad-btn ad-btn-sm ad-btn-danger';
+    ignoreBtn.textContent = 'Ignore & Delete';
+    ignoreBtn.addEventListener('click', async () => {
+      if (!window.confirm('Remove this waiting question from the cache?')) return;
+      ignoreBtn.disabled = true;
+      ignoreBtn.textContent = 'Removing...';
+      try {
+        const r = await apiFetch('/chat-qa/pending', {
+          method: 'DELETE',
+          body: JSON.stringify({ key: item.key })
+        });
+        const rj = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(rj.error || `HTTP ${r.status}`);
+        if (activeQaCandidate?.key === item.key) resetQaForm();
+        showAlert(qaStatus, 'Removed from waiting list.', 'ok');
+        await loadChatQa();
+      } catch (err) {
+        showAlert(qaStatus, `Could not remove: ${err.message}`, 'err');
+        ignoreBtn.disabled = false;
+        ignoreBtn.textContent = 'Ignore & Delete';
+      }
+    });
+
+    actions.append(reviewBtn, ignoreBtn);
+    card.append(title, meta, ans, actions);
+    qaPendingList.appendChild(card);
+  }
+
+  const q = (qaApprovedSearch?.value || '').trim().toLowerCase();
+  const today = todayDhaka();
+  const filteredApproved = cachedQaApproved.filter((entry) => {
+    if (!q) return true;
+    const hay = `${entry.id || ''} ${entry.topic || ''} ${(entry.variants || []).join(' ')} ${entry.payload?.statementEn || ''}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (qaApprovedStatus) {
+    qaApprovedStatus.textContent = cachedQaApproved.length === 0
+      ? 'No dashboard-approved Q&A added yet.'
+      : `${filteredApproved.length} of ${cachedQaApproved.length} approved Q&A(s)`;
+  }
+
+  if (cachedQaApproved.length > 0 && filteredApproved.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'ad-empty';
+    empty.textContent = 'No approved Q&A matches your search.';
+    qaApprovedList.appendChild(empty);
+    return;
+  }
+
+  for (const entry of filteredApproved) {
+    const isExpired = Boolean(entry.expiry && today > entry.expiry);
+    const card = document.createElement('div');
+    card.className = `ad-item${isExpired ? ' is-archived' : ''}`;
+
+    const title = document.createElement('div');
+    title.className = 'ad-item-title';
+    title.textContent = (entry.variants && entry.variants[0]) || entry.id;
+
+    const meta = document.createElement('div');
+    meta.className = 'ad-item-meta';
+    const stPill = document.createElement('span');
+    stPill.className = `ad-pill${isExpired ? '' : ' is-ok'}`;
+    stPill.textContent = isExpired ? 'EXPIRED' : 'LIVE';
+    const topicPill = document.createElement('span');
+    topicPill.className = 'ad-pill is-cat';
+    topicPill.textContent = (entry.topic || 'general').toUpperCase();
+    const expSpan = document.createElement('span');
+    expSpan.textContent = entry.expiry ? `Expires ${entry.expiry}` : 'Evergreen';
+    meta.append(stPill, topicPill, expSpan);
+
+    const ans = document.createElement('div');
+    ans.className = 'ad-qa-answer';
+    ans.textContent = entry.payload?.statementEn || entry.shortSummary || '';
+
+    const actions = document.createElement('div');
+    actions.className = 'ad-item-actions';
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'ad-btn ad-btn-sm ad-btn-danger';
+    delBtn.textContent = 'Delete';
+    delBtn.addEventListener('click', async () => {
+      const label = (entry.variants && entry.variants[0]) || entry.id;
+      if (!window.confirm(`Remove "${label}" from the chatbot database and GitHub?`)) return;
+      delBtn.disabled = true;
+      delBtn.textContent = 'Deleting...';
+      try {
+        const r = await apiFetch(`/chat-qa/approved/${encodeURIComponent(entry.id)}`, { method: 'DELETE' });
+        const rj = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(rj.error || `HTTP ${r.status}`);
+        const outcome = handleWriteSuccess(rj, `Removed "${label}"!`, qaStatus, rj.prUrl);
+        if (outcome === 'pr') await finishAutoMerge(rj.prNumber, qaStatus, `Removed "${label}"!`, rj.prUrl, rj.checks);
+        await loadChatQa();
+      } catch (err) {
+        showAlert(qaStatus, `Delete failed: ${err.message}`, 'err');
+        delBtn.disabled = false;
+        delBtn.textContent = 'Delete';
+      }
+    });
+
+    actions.appendChild(delBtn);
+    card.append(title, meta, ans, actions);
+    qaApprovedList.appendChild(card);
+  }
+}
+
+async function loadChatQa() {
+  if (!sessionRoles.isMainAdmin) return;
+  if (qaRefreshBtn) qaRefreshBtn.disabled = true;
+  if (qaPendingStatus) qaPendingStatus.textContent = 'Loading waiting questions...';
+  if (qaApprovedStatus) qaApprovedStatus.textContent = 'Loading approved Q&A...';
+  try {
+    const resp = await apiFetch('/chat-qa');
+    const json = await resp.json().catch(() => ({}));
+    if (resp.status === 401 || resp.status === 403) {
+      showAlert(qaStatus, json.error || 'Only main admins can access Chat Q&A.', 'err');
+      return;
+    }
+    if (!resp.ok) throw new Error(json.error || `HTTP ${resp.status}`);
+    cachedQaPending = Array.isArray(json.pending) ? json.pending : [];
+    cachedQaApproved = Array.isArray(json.approved) ? json.approved : [];
+    renderChatQaLists();
+    if (json.partialError) showAlert(qaStatus, json.partialError, 'warn');
+  } catch (err) {
+    if (qaPendingStatus) qaPendingStatus.textContent = `Could not load Chat Q&A: ${err.message}`;
+  } finally {
+    if (qaRefreshBtn) qaRefreshBtn.disabled = false;
+  }
+}
+
 // ==================== AUTH & BOOT ====================
 async function verifyAndEnter(token) {
   idToken = token;
@@ -1171,16 +1482,22 @@ async function verifyAndEnter(token) {
     if (resp.status === 401 || resp.status === 403) { showSignedOut(json.error || 'This Google account is not authorized.'); return; }
     if (!resp.ok) { showAlert(authError, json.error || 'Sign-in check failed. Please try again.', 'err'); return; }
     writeToken(idToken);
-    sessionRoles = { canNotices: Boolean(json.canNotices), chapters: Array.isArray(json.chapters) ? json.chapters : [] };
+    sessionRoles = {
+      canNotices: Boolean(json.canNotices),
+      isMainAdmin: Boolean(json.isMainAdmin),
+      chapters: Array.isArray(json.chapters) ? json.chapters : []
+    };
     signedInUser.textContent = json.email;
 
     const parts = [];
     if (sessionRoles.canNotices) parts.push('Notices');
     if (sessionRoles.chapters.length) parts.push(sessionRoles.chapters.map((c) => CHAPTER_LABELS[c] || c).join(', '));
+    if (sessionRoles.isMainAdmin) parts.push('Chat Q&A');
     roleSummary.textContent = `· ${parts.join(' + ')}`;
 
     tabNotices.hidden = !sessionRoles.canNotices;
     tabEvents.hidden = sessionRoles.chapters.length === 0;
+    if (tabChatQa) tabChatQa.hidden = !sessionRoles.isMainAdmin;
 
     authGate.hidden = true;
     dashboard.hidden = false;
@@ -1193,10 +1510,16 @@ async function verifyAndEnter(token) {
     setupChapterControls();
     resetNoticeForm(true);
     resetEventForm(true);
+    resetQaForm();
 
     if (sessionRoles.canNotices) {
       switchMode('notices');
-      await Promise.all([loadNotices(), loadEvents(), loadPendingPrs()]);
+      await Promise.all([
+        loadNotices(),
+        loadEvents(),
+        loadPendingPrs(),
+        ...(sessionRoles.isMainAdmin ? [loadChatQa()] : [])
+      ]);
     } else {
       switchMode('events');
       await Promise.all([loadEvents(), loadPendingPrs()]);
@@ -1242,6 +1565,106 @@ async function initGoogleSignIn() {
 // Event listeners
 tabNotices?.addEventListener('click', () => switchMode('notices'));
 tabEvents?.addEventListener('click', () => switchMode('events'));
+tabChatQa?.addEventListener('click', () => {
+  switchMode('chat-qa');
+  if (sessionRoles.isMainAdmin && cachedQaPending.length === 0 && cachedQaApproved.length === 0) {
+    loadChatQa();
+  }
+});
+
+qaRefreshBtn?.addEventListener('click', () => Promise.all([loadChatQa(), loadPendingPrs()]));
+qaCancelCandidateBtn?.addEventListener('click', () => resetQaForm());
+qaClearBtn?.addEventListener('click', () => resetQaForm());
+qaAnswer?.addEventListener('input', syncQaAnswerCount);
+qaExpiryMode?.addEventListener('change', syncQaExpiryInput);
+qaApprovedSearch?.addEventListener('input', renderChatQaLists);
+document.querySelectorAll('.qa-src-chip').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (qaSourceUrl) qaSourceUrl.value = btn.dataset.qaUrl || '';
+    if (qaSourceLabel) qaSourceLabel.value = btn.dataset.qaLabel || '';
+  });
+});
+
+qaForm?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  hideAlert(qaStatus);
+  const question = (qaQuestion?.value || '').trim();
+  const answer = (qaAnswer?.value || '').trim();
+  const sourceUrl = (qaSourceUrl?.value || '').trim();
+  const sourceLabel = (qaSourceLabel?.value || '').trim();
+  const expiry = computeSelectedQaExpiry();
+  const extraVariants = (qaExtraVariants?.value || '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  if (question.length < 5 || question.length > 260) {
+    showAlert(qaStatus, 'Question must be 5–260 characters.', 'err');
+    qaQuestion?.focus();
+    return;
+  }
+  if (answer.length < 10 || answer.length > 1800) {
+    showAlert(qaStatus, 'Answer must be 10–1800 characters.', 'err');
+    qaAnswer?.focus();
+    return;
+  }
+  if (qaExpiryMode?.value === 'custom' && !expiry) {
+    showAlert(qaStatus, 'Pick a custom expiry date or switch Expiry mode.', 'err');
+    qaExpiryDate?.focus();
+    return;
+  }
+  if (!isAllowedUrl(sourceUrl, ALLOWED_CHAT_DOMAINS) || BANNED_CHAT_SOURCES.has(sourceUrl)) {
+    showAlert(qaStatus, 'Source URL must be an approved https:// page (not a generic login root or announcement listing).', 'err');
+    qaSourceUrl?.focus();
+    return;
+  }
+
+  qaApproveBtn.disabled = true;
+  qaApproveBtn.textContent = 'Saving...';
+  try {
+    const resp = await apiFetch('/chat-qa/approve', {
+      method: 'POST',
+      body: JSON.stringify({
+        ...(activeQaCandidate?.key ? { candidateKey: activeQaCandidate.key } : {}),
+        question,
+        extraVariants,
+        answer,
+        lang: qaLang?.value === 'bn' ? 'bn' : 'en',
+        topic: qaTopic?.value || 'general',
+        sourceLabel,
+        sourceUrl,
+        expiry
+      })
+    });
+    const json = await resp.json().catch(() => ({}));
+    if (resp.status === 401 || resp.status === 403) {
+      showAlert(qaStatus, json.error || 'Only main admins can approve Chat Q&A.', 'err');
+      return;
+    }
+    if (!resp.ok) {
+      showAlert(qaStatus, json.error || `Approval failed (HTTP ${resp.status}).`, 'err');
+      return;
+    }
+    const outcome = handleWriteSuccess(
+      json,
+      json.kvSynced
+        ? `Approved! Added to GitHub database AND live bot (0 Gemini calls).`
+        : `Approved on GitHub!`,
+      qaStatus,
+      json.prUrl
+    );
+    if (outcome === 'pr') {
+      await finishAutoMerge(json.prNumber, qaStatus, 'Approved & added to bot!', json.prUrl, json.checks);
+    }
+    resetQaForm();
+    await Promise.all([loadChatQa(), loadPendingPrs()]);
+  } catch {
+    showAlert(qaStatus, 'Network error while approving Q&A. Your edits are still here — try again.', 'err');
+  } finally {
+    qaApproveBtn.disabled = false;
+    qaApproveBtn.textContent = 'Approve & Add to Bot';
+  }
+});
 
 document.querySelectorAll('[data-url]').forEach((btn) => {
   btn.addEventListener('click', () => {

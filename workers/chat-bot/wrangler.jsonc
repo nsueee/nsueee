@@ -22,6 +22,13 @@
   // "kv_namespaces": [
   //   { "binding": "REPORT_KV", "id": "<REAL_NAMESPACE_ID>" }
   // ],
+  // Free-tier KV auto-cache for repeated safe Gemini answers (2nd-ask promotion, 14-day auto-expiry).
+  "kv_namespaces": [
+    {
+      "binding": "CHAT_CACHE_KV",
+      "id": "53ac757f56344c7ca729da48f75eb798"
+    }
+  ],
   "vars": {
     "ALLOWED_ORIGINS": "https://nsueee.com,https://www.nsueee.com,https://nsueee.nsueee2009.workers.dev",
     "GEMINI_MODEL": "gemini-3.1-flash-lite",

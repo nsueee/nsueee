@@ -1,3 +1,10 @@
+interface MinimalAdminKV {
+  get(key: string): Promise<string | null>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+  delete(key: string): Promise<void>;
+  list(options?: { prefix?: string; limit?: number }): Promise<{ keys: Array<{ name: string }> }>;
+}
+
 interface Env {
   ALLOWED_ORIGINS: string;
   GITHUB_REPO: string;
@@ -7,12 +14,15 @@ interface Env {
   ALLOWED_EMAILS: string;
   CHAPTER_ACCESS?: string; // Optional JSON: {"acm":["..."],"ieee-sb":["..."],"ieee-pes":["..."],"ieee-wie":["..."],"ieee-ias":["..."]}
   GITHUB_TOKEN: string;
+  // Shared free-tier KV binding with nsueee-chat (auto-saved 2nd-ask candidates + live approved manifest)
+  CHAT_CACHE_KV?: MinimalAdminKV;
 }
 
 interface UserSession {
   emailHash: string;
   name: string;
   canNotices: boolean;
+  isMainAdmin: boolean;
   chapters: ChapterSlug[];
 }
 
@@ -43,6 +53,12 @@ interface GoogleTokenPayload {
 const NOTICES_DIR = 'src/content/notices';
 const EVENTS_DIR = 'src/content/events';
 const MEDIA_EVENTS_DIR = 'public/media/events';
+const CHAT_CUSTOM_PRESETS_PATH = 'workers/chat-bot/presets/cms-custom-presets.json';
+const CHAT_CANDIDATE_PREFIX = 'qa:v1:';
+const CHAT_CANDIDATE_KEY_RE = /^qa:v1:(?:en|bn):[0-9a-f]{32}$/;
+const APPROVED_MANIFEST_KEY = 'approved:manifest:v1';
+const CHAT_ID_RE = /^[a-z0-9][a-z0-9-]{2,80}$/;
+const MAX_APPROVED_MANIFEST_ENTRIES = 500;
 const FILENAME_RE = /^[a-z0-9][a-z0-9-]{1,80}\.md$/;
 const POSTER_RE = /^[a-z0-9][a-z0-9-]{1,80}\.webp$/;
 const SHA_RE = /^[a-f0-9]{40}$/i;
@@ -101,6 +117,49 @@ const ALLOWED_EVENT_REG_DOMAINS = [
   'linkedin.com',
   'www.linkedin.com'
 ];
+
+const ALLOWED_CHAT_DOMAINS = [
+  ...ALLOWED_EVENT_REG_DOMAINS,
+  'nsueee.com',
+  'www.nsueee.com',
+  'northsouth.instructure.com',
+  'ieeensusb.org',
+  'portal.ieeensusb.org',
+  'nsusc.acm.org',
+  'dash.nsuacmsc.org',
+  'nsuacmsc.org'
+];
+
+const BANNED_CHAT_SOURCE_URLS = new Set([
+  'https://rds3.northsouth.edu',
+  'https://rds3.northsouth.edu/',
+  'https://www.northsouth.edu/nsu-announcements',
+  'https://www.northsouth.edu/nsu-announcements/'
+]);
+
+const ALLOWED_CHAT_TOPICS = [
+  'general',
+  'courses',
+  'labs',
+  'advising',
+  'exams',
+  'fees',
+  'waivers',
+  'graduation',
+  'conduct',
+  'calendar',
+  'contacts',
+  'chapters',
+  'policies'
+];
+
+const CHAT_STOPWORDS = new Set([
+  'the', 'and', 'for', 'are', 'but', 'not', 'you', 'all', 'can', 'her', 'was', 'one', 'our', 'out',
+  'has', 'have', 'had', 'this', 'that', 'with', 'from', 'what', 'when', 'where', 'which', 'who',
+  'why', 'how', 'does', 'did', 'will', 'would', 'should', 'could', 'about', 'into', 'than', 'then',
+  'them', 'they', 'been', 'also', 'more', 'some', 'such', 'only', 'over', 'very', 'tell', 'know',
+  'need', 'give', 'please', 'nsu', 'eee', 'ece', 'unverified'
+]);
 
 let jwksCache: CachedKeys | null = null;
 let jwksLastFetchedAt = 0;
@@ -308,14 +367,14 @@ async function verifySignature(jwk: GoogleJwk, parts: string[]): Promise<void> {
   if (!ok) throw { status: 401, message: 'Invalid Google token signature.' };
 }
 
-function resolveRoles(email: string, env: Env): { canNotices: boolean; chapters: ChapterSlug[] } {
+function resolveRoles(email: string, env: Env): { canNotices: boolean; isMainAdmin: boolean; chapters: ChapterSlug[] } {
   const admins = (env.ALLOWED_EMAILS || '')
     .split(',')
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean);
 
   if (admins.includes(email)) {
-    return { canNotices: true, chapters: [...EVENT_CHAPTERS] };
+    return { canNotices: true, isMainAdmin: true, chapters: [...EVENT_CHAPTERS] };
   }
 
   const assigned = new Set<ChapterSlug>();
@@ -328,7 +387,7 @@ function resolveRoles(email: string, env: Env): { canNotices: boolean; chapters:
           canNotices = true;
         }
         if (Array.isArray(map.admin) && map.admin.some((e) => typeof e === 'string' && e.trim().toLowerCase() === email)) {
-          return { canNotices: true, chapters: [...EVENT_CHAPTERS] };
+          return { canNotices: true, isMainAdmin: false, chapters: [...EVENT_CHAPTERS] };
         }
         for (const ch of EVENT_CHAPTERS) {
           const list = map[ch];
@@ -341,7 +400,7 @@ function resolveRoles(email: string, env: Env): { canNotices: boolean; chapters:
       console.log(JSON.stringify({ event: 'chapter_access_parse_error' }));
     }
   }
-  return { canNotices, chapters: [...assigned] };
+  return { canNotices, isMainAdmin: false, chapters: [...assigned] };
 }
 
 async function verifyGoogleSession(authHeader: string | null, env: Env): Promise<{ user: UserSession; email: string }> {
@@ -401,7 +460,7 @@ async function verifyGoogleSession(authHeader: string | null, env: Env): Promise
   const name = typeof payload.name === 'string' && payload.name.trim() ? payload.name.trim().slice(0, 120) : email;
   return {
     email,
-    user: { emailHash, name, canNotices: roles.canNotices, chapters: roles.chapters }
+    user: { emailHash, name, canNotices: roles.canNotices, isMainAdmin: roles.isMainAdmin, chapters: roles.chapters }
   };
 }
 
@@ -614,12 +673,12 @@ interface OpenPrSummary {
   url: string;
   createdAt: string;
   updatedAt: string;
-  scope: 'notice' | ChapterSlug;
+  scope: 'notice' | 'chat-qa' | ChapterSlug;
   checks: CheckStatusSummary;
 }
 
 async function deleteTempBranch(repo: string, headBranch: string, env: Env): Promise<void> {
-  if (!headBranch.startsWith('notice/') && !headBranch.startsWith('event-')) return;
+  if (!headBranch.startsWith('notice/') && !headBranch.startsWith('chat-qa/') && !headBranch.startsWith('event-')) return;
   await ghFetch(`/repos/${repo}/git/refs/heads/${encodeGitRef(headBranch)}`, env, { method: 'DELETE' }).catch(() => {});
 }
 
@@ -738,6 +797,9 @@ function isAllowedDashboardPath(repoPath: string, scopePrefix: string): boolean 
   if (scopePrefix === 'notice') {
     return repoPath.startsWith(`${NOTICES_DIR}/`) && FILENAME_RE.test(repoPath.slice(NOTICES_DIR.length + 1));
   }
+  if (scopePrefix === 'chat-qa') {
+    return repoPath === CHAT_CUSTOM_PRESETS_PATH;
+  }
   if (!EVENT_CHAPTERS.includes(scopePrefix as ChapterSlug)) return false;
   if (repoPath.startsWith(`${EVENTS_DIR}/${scopePrefix}/`)) {
     return FILENAME_RE.test(repoPath.slice(`${EVENTS_DIR}/${scopePrefix}/`.length));
@@ -817,7 +879,7 @@ async function findMatchingOpenPr(
 async function commitOrOpenPr(
   repo: string,
   baseBranch: string,
-  scopePrefix: 'notice' | ChapterSlug,
+  scopePrefix: 'notice' | 'chat-qa' | ChapterSlug,
   branchPrefix: string,
   slugHint: string,
   commitTitle: string,
@@ -1074,6 +1136,9 @@ function isAllowedPrFileForPrefix(filename: string, headRef: string): boolean {
   if (headRef.startsWith('notice/')) {
     return filename.startsWith(`${NOTICES_DIR}/`) && FILENAME_RE.test(filename.slice(NOTICES_DIR.length + 1));
   }
+  if (headRef.startsWith('chat-qa/')) {
+    return filename === CHAT_CUSTOM_PRESETS_PATH;
+  }
   const ch = EVENT_CHAPTERS.find((c) => headRef.startsWith(`event-${c}/`));
   if (!ch) return false;
   if (filename.startsWith(`${EVENTS_DIR}/${ch}/`)) {
@@ -1083,6 +1148,130 @@ function isAllowedPrFileForPrefix(filename: string, headRef: string): boolean {
     return POSTER_RE.test(filename.slice(`${MEDIA_EVENTS_DIR}/${ch}/`.length));
   }
   return false;
+}
+
+interface ChatPresetFileEntry {
+  id: string;
+  type: 'fact';
+  topic: string;
+  status: 'active';
+  shortSummary: string;
+  variants: string[];
+  keywords: string[];
+  synonyms: string[];
+  blockerWords: string[];
+  sourceUrl: string;
+  lastVerified: string;
+  expiry: string | null;
+  followUps: string[];
+  verification: { status: 'user_verified_exception'; checkedAt: string; note: string };
+  payload: {
+    type: 'fact';
+    statementEn: string;
+    statementBn: string;
+    source: { label: string; url: string; lastVerified: string };
+  };
+}
+
+interface ApprovedQaManifestEntry {
+  id: string;
+  lang: 'en' | 'bn';
+  topic: string;
+  variants: string[];
+  answer: string;
+  sourceLabel: string;
+  sourceUrl: string;
+  lastVerified: string;
+  expiry: string | null;
+}
+
+function todayDhakaIso(): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Dhaka',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
+}
+
+function slugifyChatId(raw: string): string {
+  return (
+    raw
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 36) || 'qa'
+  );
+}
+
+function extractChatKeywords(question: string, topic: string): string[] {
+  const words = question
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 3 && !CHAT_STOPWORDS.has(w));
+  const out = [...new Set(words)].slice(0, 12);
+  if (out.length === 0) out.push(topic || 'general');
+  return out;
+}
+
+function hasChatQuestionPrivacySignal(text: string): boolean {
+  return (
+    /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(text) ||
+    /(?<!\d)(?:\+?88[\s-]?)?01[3-9](?:[\s-]?\d{4}[\s-]?\d{4}|\d{2}[\s-]?\d{6})(?!\d)/.test(text) ||
+    /(?<![A-Za-z0-9])\d{3}[\s-]\d{4}[\s-]\d{3}(?![A-Za-z0-9])/.test(text) ||
+    /(?<![A-Za-z0-9])\d{7,10}(?![A-Za-z0-9]|\s*(?:tk|taka|bdt)\b)/i.test(text) ||
+    /\b(?:password|passwd|passcode|otp|pin\s*code|api[\s-]*key|secret[\s-]*key|access\s*token)\b/i.test(text)
+  );
+}
+
+function hasSensitiveAnswerSignal(text: string): boolean {
+  return (
+    /(?<!\d)(?:\+?88[\s-]?)?01[3-9](?:[\s-]?\d{4}[\s-]?\d{4}|\d{2}[\s-]?\d{6})(?!\d)/.test(text) ||
+    /(?<![A-Za-z0-9])\d{3}[\s-]\d{4}[\s-]\d{3}(?![A-Za-z0-9])/.test(text) ||
+    /(?<![A-Za-z0-9])\d{7,10}(?![A-Za-z0-9]|\s*(?:tk|taka|bdt)\b)/i.test(text) ||
+    /\b(?:password|passwd|passcode|otp|api[\s-]*key|secret[\s-]*key|access\s*token)\b/i.test(text)
+  );
+}
+
+async function loadChatPresetsFile(
+  repo: string,
+  branch: string,
+  env: Env
+): Promise<{ entries: ChatPresetFileEntry[]; sha?: string }> {
+  const resp = await ghFetch(
+    `/repos/${repo}/contents/${CHAT_CUSTOM_PRESETS_PATH}?ref=${encodeURIComponent(branch)}`,
+    env
+  );
+  if (resp.status === 404) return { entries: [] };
+  if (!resp.ok) throw { status: 502, message: `GitHub read failed (HTTP ${resp.status}).` };
+  const j = (await resp.json()) as { content?: string; sha?: string };
+  const parsed = JSON.parse(base64ToUtf8(j.content || '{"entries":[]}')) as { entries?: unknown };
+  const entries = Array.isArray(parsed.entries) ? (parsed.entries as ChatPresetFileEntry[]) : [];
+  return { entries, sha: j.sha };
+}
+
+function toManifestEntry(entry: ChatPresetFileEntry): ApprovedQaManifestEntry {
+  return {
+    id: entry.id,
+    lang: entry.id.includes('-bn-') ? 'bn' : 'en',
+    topic: entry.topic || 'general',
+    variants: Array.isArray(entry.variants) ? entry.variants : [],
+    answer: entry.payload?.statementEn || entry.payload?.statementBn || entry.shortSummary || '',
+    sourceLabel: entry.payload?.source?.label || 'NSU Official Info',
+    sourceUrl: entry.sourceUrl || entry.payload?.source?.url || '',
+    lastVerified: entry.lastVerified || todayDhakaIso(),
+    expiry: entry.expiry ?? null
+  };
+}
+
+async function syncApprovedManifest(kv: MinimalAdminKV, entries: ChatPresetFileEntry[]): Promise<void> {
+  const manifest = {
+    v: 1,
+    updatedAt: new Date().toISOString(),
+    entries: entries.slice(-MAX_APPROVED_MANIFEST_ENTRIES).map(toManifestEntry)
+  };
+  await kv.put(APPROVED_MANIFEST_KEY, JSON.stringify(manifest));
 }
 
 export default {
@@ -1114,7 +1303,13 @@ export default {
 
     if (request.method === 'GET' && url.pathname === '/me') {
       return jsonResponse(
-        { email: userEmail, name: user.name, canNotices: user.canNotices, chapters: user.chapters },
+        {
+          email: userEmail,
+          name: user.name,
+          canNotices: user.canNotices,
+          isMainAdmin: user.isMainAdmin,
+          chapters: user.chapters
+        },
         200,
         origin,
         env
@@ -1479,6 +1674,365 @@ export default {
       }
     }
 
+    // -------------------- CHAT Q&A APPROVAL ROUTES (strictly 4 main-admin emails in ALLOWED_EMAILS) --------------------
+    if (url.pathname === '/chat-qa' || url.pathname.startsWith('/chat-qa/')) {
+      if (!user.isMainAdmin) {
+        console.log(JSON.stringify({ event: 'chat_qa_forbidden', actor: user.emailHash }));
+        return jsonResponse({ error: 'Only main admins can access Chat Q&A auto-add.' }, 403, origin, env);
+      }
+
+      if (request.method === 'GET' && url.pathname === '/chat-qa') {
+        const pending: Array<{
+          key: string;
+          question: string;
+          answer: string;
+          lang: 'en' | 'bn';
+          expiryKind: 'short' | 'evergreen';
+          count: number;
+          cachedAt: string;
+          expiresAt: string | null;
+          model: string;
+        }> = [];
+        let partialError = '';
+
+        if (env.CHAT_CACHE_KV) {
+          try {
+            const listed = await env.CHAT_CACHE_KV.list({ prefix: CHAT_CANDIDATE_PREFIX, limit: 100 });
+            const today = todayDhakaIso();
+            const raws = await Promise.all(
+              listed.keys.map(async (k) => ({ key: k.name, val: await env.CHAT_CACHE_KV!.get(k.name) }))
+            );
+            for (const row of raws) {
+              if (!row.val || !CHAT_CANDIDATE_KEY_RE.test(row.key)) continue;
+              let rec: Record<string, unknown>;
+              try {
+                rec = JSON.parse(row.val) as Record<string, unknown>;
+              } catch {
+                continue;
+              }
+              if (rec.v !== 1 || rec.status !== 'cached') continue;
+              const q = typeof rec.question === 'string' ? rec.question.trim() : '';
+              const ans = typeof rec.reply === 'string' ? rec.reply.trim() : '';
+              const exp = typeof rec.expiresAt === 'string' ? rec.expiresAt : null;
+              if (!q || !ans) continue;
+              if (exp && today > exp) continue;
+              pending.push({
+                key: row.key,
+                question: q,
+                answer: ans,
+                lang: rec.lang === 'bn' ? 'bn' : 'en',
+                expiryKind: rec.expiryKind === 'evergreen' ? 'evergreen' : 'short',
+                count: typeof rec.count === 'number' ? rec.count : 2,
+                cachedAt: typeof rec.cachedAt === 'string' ? rec.cachedAt : '',
+                expiresAt: exp,
+                model: typeof rec.model === 'string' ? rec.model : ''
+              });
+            }
+            pending.sort((a, b) => b.cachedAt.localeCompare(a.cachedAt));
+          } catch {
+            partialError = 'Could not read pending Chat Q&A cache from Cloudflare KV.';
+          }
+        } else {
+          partialError = 'CHAT_CACHE_KV is not bound to this Worker yet.';
+        }
+
+        let approved: ChatPresetFileEntry[] = [];
+        try {
+          const fileData = await loadChatPresetsFile(repo, branch, env);
+          approved = fileData.entries;
+        } catch {
+          partialError = partialError
+            ? `${partialError} Could not load approved Q&A file from GitHub.`
+            : 'Could not load approved Q&A file from GitHub.';
+        }
+
+        return jsonResponse(
+          {
+            cacheEnabled: Boolean(env.CHAT_CACHE_KV),
+            pending,
+            approved,
+            ...(partialError ? { partialError } : {})
+          },
+          200,
+          origin,
+          env
+        );
+      }
+
+      if (request.method === 'POST' && url.pathname === '/chat-qa/approve') {
+        let payload: Record<string, unknown>;
+        try {
+          payload = await readJsonWithLimit(request, MAX_SMALL_BODY_BYTES);
+        } catch (e: unknown) {
+          const err = e as { status?: number; message?: string };
+          return jsonResponse({ error: err.message || 'Invalid JSON body.' }, err.status || 400, origin, env);
+        }
+
+        const candidateKey = typeof payload.candidateKey === 'string' ? payload.candidateKey.trim() : '';
+        if (candidateKey && !CHAT_CANDIDATE_KEY_RE.test(candidateKey)) {
+          return jsonResponse({ error: 'Invalid candidate cache key.' }, 400, origin, env);
+        }
+        const question = cleanSingleLine(String(payload.question || ''), 261);
+        const answer = String(payload.answer || '').replace(/\r\n/g, '\n').trim();
+        const lang: 'en' | 'bn' = payload.lang === 'bn' ? 'bn' : 'en';
+        const topic = String(payload.topic || 'general').trim().toLowerCase();
+        const sourceUrl = String(payload.sourceUrl || '').trim();
+        const sourceLabel = cleanSingleLine(String(payload.sourceLabel || 'NSU Official Info'), 101);
+        const rawExpiry = payload.expiry === null || payload.expiry === '' || payload.expiry === undefined
+          ? null
+          : String(payload.expiry).trim();
+        const rawExtras = Array.isArray(payload.extraVariants) ? payload.extraVariants : [];
+
+        if (question.length < 5 || question.length > 260) {
+          return jsonResponse({ error: 'Question must be 5–260 characters.' }, 400, origin, env);
+        }
+        if (answer.length < 10 || answer.length > 1800) {
+          return jsonResponse({ error: 'Answer must be 10–1800 characters.' }, 400, origin, env);
+        }
+        if (/[\u0900-\u097F\u0980-\u09FF]/.test(question) || /[\u0900-\u097F\u0980-\u09FF]/.test(answer)) {
+          return jsonResponse({ error: 'Use English or Romanized Banglish only (no Bengali/Devanagari script).' }, 400, origin, env);
+        }
+        if (/\bSTATUS\s*:/i.test(answer)) {
+          return jsonResponse({ error: 'Remove internal "STATUS:" labels from the answer.' }, 400, origin, env);
+        }
+        if (hasChatQuestionPrivacySignal(question)) {
+          return jsonResponse({ error: 'Question looks like it contains personal info (ID, email, phone, or password).' }, 400, origin, env);
+        }
+        if (hasSensitiveAnswerSignal(answer)) {
+          return jsonResponse({ error: 'Answer looks like it contains a phone number, student ID, or password.' }, 400, origin, env);
+        }
+        if (!ALLOWED_CHAT_TOPICS.includes(topic)) {
+          return jsonResponse({ error: 'Invalid topic.' }, 400, origin, env);
+        }
+        if (sourceLabel.length < 2 || sourceLabel.length > 100) {
+          return jsonResponse({ error: 'Source Label must be 2–100 characters.' }, 400, origin, env);
+        }
+        if (!isAllowedUrl(sourceUrl, ALLOWED_CHAT_DOMAINS) || BANNED_CHAT_SOURCE_URLS.has(sourceUrl)) {
+          return jsonResponse(
+            { error: 'Source URL must be an allowlisted https:// page (not a generic login root or announcement listing).' },
+            400,
+            origin,
+            env
+          );
+        }
+        if (rawExpiry !== null && !isValidIsoDate(rawExpiry)) {
+          return jsonResponse({ error: 'Expiry must be blank (evergreen) or a valid YYYY-MM-DD date.' }, 400, origin, env);
+        }
+
+        const safeErr =
+          validateSafeText(question, 'Question', ALLOWED_CHAT_DOMAINS) ||
+          validateSafeText(sourceLabel, 'Source Label', ALLOWED_CHAT_DOMAINS) ||
+          validateSafeText(answer, 'Answer', ALLOWED_CHAT_DOMAINS);
+        if (safeErr) return jsonResponse({ error: safeErr }, 400, origin, env);
+
+        const variants: string[] = [];
+        const seenLower = new Set<string>();
+        for (const rawV of [question, ...rawExtras.slice(0, 10)]) {
+          const v = cleanSingleLine(String(rawV || ''), 260);
+          if (v.length < 4) continue;
+          if (/[\u0900-\u097F\u0980-\u09FF]/.test(v) || hasChatQuestionPrivacySignal(v)) {
+            return jsonResponse({ error: 'Extra wording variant contains disallowed script or personal info.' }, 400, origin, env);
+          }
+          const vErr = validateSafeText(v, 'Variant', ALLOWED_CHAT_DOMAINS);
+          if (vErr) return jsonResponse({ error: vErr }, 400, origin, env);
+          const low = v.toLowerCase();
+          if (!seenLower.has(low)) {
+            seenLower.add(low);
+            variants.push(v);
+          }
+        }
+        if (variants.length === 0) {
+          return jsonResponse({ error: 'At least one valid question wording is required.' }, 400, origin, env);
+        }
+
+        let currentFile: { entries: ChatPresetFileEntry[]; sha?: string };
+        try {
+          currentFile = await loadChatPresetsFile(repo, branch, env);
+        } catch (e: unknown) {
+          const err = e as { status?: number; message?: string };
+          return jsonResponse({ error: err.message || 'Could not read existing presets file.' }, err.status || 502, origin, env);
+        }
+
+        for (const existing of currentFile.entries) {
+          for (const ev of existing.variants || []) {
+            if (seenLower.has(String(ev).trim().toLowerCase())) {
+              return jsonResponse({ error: `Duplicate question already approved under "${existing.id}".` }, 409, origin, env);
+            }
+          }
+        }
+
+        const today = todayDhakaIso();
+        const randHex = crypto.randomUUID().replace(/-/g, '').slice(0, 6);
+        const id = `cms-auto-${lang}-${slugifyChatId(question)}-${randHex}`;
+        const newEntry: ChatPresetFileEntry = {
+          id,
+          type: 'fact',
+          topic,
+          status: 'active',
+          shortSummary: cleanSingleLine(answer, 140),
+          variants,
+          keywords: extractChatKeywords(question, topic),
+          synonyms: [],
+          blockerWords: [],
+          sourceUrl,
+          lastVerified: today,
+          expiry: rawExpiry,
+          followUps: [],
+          verification: {
+            status: 'user_verified_exception',
+            checkedAt: today,
+            note: 'Approved by main admin via NSUEEE Admin Dashboard.'
+          },
+          payload: {
+            type: 'fact',
+            statementEn: answer,
+            statementBn: answer,
+            source: {
+              label: sourceLabel,
+              url: sourceUrl,
+              lastVerified: today
+            }
+          }
+        };
+
+        const updatedEntries = [...currentFile.entries, newEntry];
+        const contentB64 = utf8ToBase64(`${JSON.stringify({ entries: updatedEntries }, null, 2)}\n`);
+        const commitMsg = `Approve chatbot Q&A: ${cleanSingleLine(question, 72)}`;
+        const pr = await commitOrOpenPr(
+          repo,
+          branch,
+          'chat-qa',
+          'chat-qa',
+          id.slice(0, 32),
+          commitMsg,
+          [{ action: 'put', repoPath: CHAT_CUSTOM_PRESETS_PATH, contentB64, sha: currentFile.sha }],
+          env
+        );
+
+        let kvSynced = false;
+        if (pr.ok && (pr.mode === 'direct-commit' || pr.mode === 'auto-merged') && env.CHAT_CACHE_KV) {
+          try {
+            await syncApprovedManifest(env.CHAT_CACHE_KV, updatedEntries);
+            if (candidateKey) {
+              await env.CHAT_CACHE_KV.delete(candidateKey);
+            }
+            kvSynced = true;
+          } catch {
+            console.log(JSON.stringify({ event: 'chat_qa_kv_sync_error', id }));
+          }
+        }
+
+        console.log(
+          JSON.stringify({
+            event: 'chat_qa_approve',
+            actor: user.emailHash,
+            id,
+            ok: pr.ok,
+            mode: pr.ok ? pr.mode : 'error',
+            kvSynced
+          })
+        );
+        if (!pr.ok) return jsonResponse({ error: pr.error }, pr.status, origin, env);
+        return jsonResponse(
+          {
+            ok: true,
+            mode: pr.mode,
+            id,
+            kvSynced,
+            entry: newEntry,
+            ...(pr.commitUrl ? { commitUrl: pr.commitUrl } : {}),
+            ...(pr.prUrl ? { prUrl: pr.prUrl, prNumber: pr.prNumber } : {}),
+            ...(pr.checks ? { checks: pr.checks } : {})
+          },
+          200,
+          origin,
+          env
+        );
+      }
+
+      if (request.method === 'DELETE' && url.pathname === '/chat-qa/pending') {
+        if (!env.CHAT_CACHE_KV) {
+          return jsonResponse({ error: 'CHAT_CACHE_KV is not configured.' }, 503, origin, env);
+        }
+        let payload: { key?: unknown };
+        try {
+          payload = await readJsonWithLimit(request, MAX_SMALL_BODY_BYTES);
+        } catch (e: unknown) {
+          const err = e as { status?: number; message?: string };
+          return jsonResponse({ error: err.message || 'Invalid JSON body.' }, err.status || 400, origin, env);
+        }
+        const key = typeof payload.key === 'string' ? payload.key.trim() : '';
+        if (!CHAT_CANDIDATE_KEY_RE.test(key)) {
+          return jsonResponse({ error: 'Invalid pending cache key.' }, 400, origin, env);
+        }
+        await env.CHAT_CACHE_KV.delete(key);
+        console.log(JSON.stringify({ event: 'chat_qa_dismiss', actor: user.emailHash }));
+        return jsonResponse({ ok: true }, 200, origin, env);
+      }
+
+      const approvedDelMatch = url.pathname.match(/^\/chat-qa\/approved\/([^/]+)$/);
+      if (request.method === 'DELETE' && approvedDelMatch) {
+        let entryId: string;
+        try {
+          entryId = decodeURIComponent(approvedDelMatch[1]);
+        } catch {
+          return jsonResponse({ error: 'Invalid Q&A id.' }, 400, origin, env);
+        }
+        if (!CHAT_ID_RE.test(entryId)) {
+          return jsonResponse({ error: 'Invalid Q&A id.' }, 400, origin, env);
+        }
+        let currentFile: { entries: ChatPresetFileEntry[]; sha?: string };
+        try {
+          currentFile = await loadChatPresetsFile(repo, branch, env);
+        } catch (e: unknown) {
+          const err = e as { status?: number; message?: string };
+          return jsonResponse({ error: err.message || 'Could not read presets file.' }, err.status || 502, origin, env);
+        }
+        const remaining = currentFile.entries.filter((e) => e.id !== entryId);
+        if (remaining.length === currentFile.entries.length) {
+          return jsonResponse({ error: 'Approved Q&A not found (it may already be deleted).' }, 404, origin, env);
+        }
+        const contentB64 = utf8ToBase64(`${JSON.stringify({ entries: remaining }, null, 2)}\n`);
+        const pr = await commitOrOpenPr(
+          repo,
+          branch,
+          'chat-qa',
+          'chat-qa',
+          entryId.slice(0, 32),
+          `Delete chatbot Q&A: ${entryId}`,
+          [{ action: 'put', repoPath: CHAT_CUSTOM_PRESETS_PATH, contentB64, sha: currentFile.sha }],
+          env
+        );
+        let kvSynced = false;
+        if (pr.ok && (pr.mode === 'direct-commit' || pr.mode === 'auto-merged') && env.CHAT_CACHE_KV) {
+          try {
+            await syncApprovedManifest(env.CHAT_CACHE_KV, remaining);
+            kvSynced = true;
+          } catch {
+            console.log(JSON.stringify({ event: 'chat_qa_kv_sync_error', id: entryId }));
+          }
+        }
+        console.log(JSON.stringify({ event: 'chat_qa_delete', actor: user.emailHash, id: entryId, ok: pr.ok, kvSynced }));
+        if (!pr.ok) return jsonResponse({ error: pr.error }, pr.status, origin, env);
+        return jsonResponse(
+          {
+            ok: true,
+            mode: pr.mode,
+            id: entryId,
+            kvSynced,
+            ...(pr.commitUrl ? { commitUrl: pr.commitUrl } : {}),
+            ...(pr.prUrl ? { prUrl: pr.prUrl, prNumber: pr.prNumber } : {}),
+            ...(pr.checks ? { checks: pr.checks } : {})
+          },
+          200,
+          origin,
+          env
+        );
+      }
+
+      return jsonResponse({ error: 'Not found' }, 404, origin, env);
+    }
+
     // List pending dashboard-created PRs visible to this user's role (strictly filtered)
     if (request.method === 'GET' && url.pathname === '/pending-prs') {
       const listResp = await ghFetch(`/repos/${repo}/pulls?state=open&base=${encodeURIComponent(branch)}&per_page=30`, env);
@@ -1500,8 +2054,9 @@ export default {
           const headRef = p.head?.ref || '';
           const headRepo = p.head?.repo?.full_name || '';
           if (headRepo.toLowerCase() !== repo.toLowerCase()) return null;
-          let scope: 'notice' | ChapterSlug | null = null;
+          let scope: 'notice' | 'chat-qa' | ChapterSlug | null = null;
           if (headRef.startsWith('notice/') && user.canNotices) scope = 'notice';
+          else if (headRef.startsWith('chat-qa/') && user.isMainAdmin) scope = 'chat-qa';
           else if (headRef.startsWith('event-')) {
             const ch = EVENT_CHAPTERS.find((c) => headRef.startsWith(`event-${c}/`));
             if (ch && user.chapters.includes(ch)) scope = ch;
@@ -1559,6 +2114,8 @@ export default {
 
       if (headRef.startsWith('notice/')) {
         if (!user.canNotices) return jsonResponse({ error: 'Forbidden' }, 403, origin, env);
+      } else if (headRef.startsWith('chat-qa/')) {
+        if (!user.isMainAdmin) return jsonResponse({ error: 'Forbidden' }, 403, origin, env);
       } else if (headRef.startsWith('event-')) {
         const ch = EVENT_CHAPTERS.find((c) => headRef.startsWith(`event-${c}/`));
         if (!ch || !user.chapters.includes(ch)) return jsonResponse({ error: 'Forbidden' }, 403, origin, env);
@@ -1608,6 +2165,14 @@ export default {
       }
 
       const res = await trySquashMerge(repo, prNumber, prData.title, headRef, headSha, env);
+      if (res.merged && headRef.startsWith('chat-qa/') && env.CHAT_CACHE_KV) {
+        try {
+          const synced = await loadChatPresetsFile(repo, branch, env);
+          await syncApprovedManifest(env.CHAT_CACHE_KV, synced.entries);
+        } catch {
+          console.log(JSON.stringify({ event: 'chat_qa_merge_kv_sync_error', prNumber }));
+        }
+      }
       return jsonResponse(res, 200, origin, env);
     }
 

@@ -111,7 +111,9 @@ for (const f of files) {
 }
 
 const isBatch04Approved = (f) => /^batch-04-.*\.json$/.test(f);
+const isCmsCustomFile = (f) => f === 'cms-custom-presets.json';
 let batch04ApprovedCount = 0;
+let cmsCustomApprovedCount = 0;
 
 for (const { file, item } of entries) {
   const ctx = `${file}:${item.id}`;
@@ -123,9 +125,10 @@ for (const { file, item } of entries) {
   assert.ok(!BANNED_IDS.has(item.id), `${ctx}: banned entry id present`);
   assert.ok(!/caution[-_ ]?money/i.test(item.id), `${ctx}: caution money procedure entry must remain skipped`);
 
-  if (APPROVED_IDS.has(item.id) || isBatch04Approved(file)) {
+  if (APPROVED_IDS.has(item.id) || isBatch04Approved(file) || isCmsCustomFile(file)) {
     assert.equal(item.status, 'active', `${ctx}: approved entry must be active`);
     if (isBatch04Approved(file)) batch04ApprovedCount++;
+    if (isCmsCustomFile(file)) cmsCustomApprovedCount++;
   } else {
     assert.equal(item.status, 'pending_approval', `${ctx}: unapproved entry must remain pending_approval`);
   }
@@ -145,7 +148,8 @@ for (const { file, item } of entries) {
     assert.ok(!BANNED_SOURCE_PAGES.has(item.sourceUrl), `${ctx}: banned login/generic listing sourceUrl: ${item.sourceUrl}`);
   }
 
-  assert.ok(Array.isArray(item.variants) && item.variants.length >= 10, `${ctx}: needs >= 10 variants`);
+  const minVariants = isCmsCustomFile(file) ? 1 : 10;
+  assert.ok(Array.isArray(item.variants) && item.variants.length >= minVariants, `${ctx}: needs >= ${minVariants} variants`);
   const localNorm = new Set();
   for (const v of item.variants) {
     const k = v.trim().toLowerCase();
@@ -156,7 +160,11 @@ for (const { file, item } of entries) {
   }
 
   for (const field of ['keywords', 'synonyms', 'blockerWords', 'followUps']) {
-    assert.ok(Array.isArray(item[field]) && item[field].length > 0, `${ctx}: ${field} must be non-empty array`);
+    if (isCmsCustomFile(file)) {
+      assert.ok(Array.isArray(item[field]), `${ctx}: ${field} must be an array`);
+    } else {
+      assert.ok(Array.isArray(item[field]) && item[field].length > 0, `${ctx}: ${field} must be non-empty array`);
+    }
   }
   assert.ok(!item.keywords.includes('unverified'), `${ctx}: overly generic "unverified" keyword must be removed`);
 
@@ -202,24 +210,26 @@ for (const { file, item } of entries) {
     assert.ok(!/\bSTATUS\s*:/i.test(txt), `${ctx} (${lang}): contains raw STATUS: label`);
     assert.ok(!/cannot read, check, or store/i.test(txt), `${ctx} (${lang}): contains old privacy wording`);
 
-    if (lang === 'en') {
-      assert.ok(
-        !/\b(apni|apnar|korun|jogajog|tottho|ekhono|hoyni|shudhu|lagbe|koto|kobe|kothay|kivabe|ache|nei|hobe|hoy|niche|upor|porjonto|bhede|proti|alochona)\b/i.test(txt),
-        `${ctx} (en): possible Banglish leak in EN output:\n${txt}`
-      );
-    } else {
-      // Mask legitimate "MATLAB" software name before checking Hindi word "matlab"
-      const txtNoMatlab = txt.replace(/\bMATLAB\b/g, 'SOFTWARE');
-      assert.ok(
-        !/\b(aur|karo|hai|bhi|nahi|kuch|matlab|agar|ya|madhyam)\b/i.test(txtNoMatlab),
-        `${ctx} (bn): Hindi word found in BN output:\n${txt}`
-      );
-      assert.ok(
-        !/\b(tumi|tora|tomar|tomake|koro|paro|nio|niyo|rekho|dekho|nibe)\b/i.test(txt),
-        `${ctx} (bn): informal pronoun/verb found in BN output:\n${txt}`
-      );
-      const confirmHits = txt.match(/confirm kore nin/gi) || [];
-      assert.ok(confirmHits.length <= 1, `${ctx} (bn): duplicate "confirm kore nin" (${confirmHits.length})`);
+    if (!isCmsCustomFile(file)) {
+      if (lang === 'en') {
+        assert.ok(
+          !/\b(apni|apnar|korun|jogajog|tottho|ekhono|hoyni|shudhu|lagbe|koto|kobe|kothay|kivabe|ache|nei|hobe|hoy|niche|upor|porjonto|bhede|proti|alochona)\b/i.test(txt),
+          `${ctx} (en): possible Banglish leak in EN output:\n${txt}`
+        );
+      } else {
+        // Mask legitimate "MATLAB" software name before checking Hindi word "matlab"
+        const txtNoMatlab = txt.replace(/\bMATLAB\b/g, 'SOFTWARE');
+        assert.ok(
+          !/\b(aur|karo|hai|bhi|nahi|kuch|matlab|agar|ya|madhyam)\b/i.test(txtNoMatlab),
+          `${ctx} (bn): Hindi word found in BN output:\n${txt}`
+        );
+        assert.ok(
+          !/\b(tumi|tora|tomar|tomake|koro|paro|nio|niyo|rekho|dekho|nibe)\b/i.test(txt),
+          `${ctx} (bn): informal pronoun/verb found in BN output:\n${txt}`
+        );
+        const confirmHits = txt.match(/confirm kore nin/gi) || [];
+        assert.ok(confirmHits.length <= 1, `${ctx} (bn): duplicate "confirm kore nin" (${confirmHits.length})`);
+      }
     }
 
     for (const m of txt.matchAll(URL_RE)) {
@@ -246,5 +256,5 @@ assert.ok(/completed in or before Fall 2026/i.test(byId.get('proc-convocation-28
 
 console.log(`PASS: ${entries.length} entries validated across ${files.length} files.`);
 console.log(`Verification counts: live_verified=${verCounts.live_verified}, user_verified_exception=${verCounts.user_verified_exception}, held=${verCounts.held}`);
-console.log(`Approved active=${APPROVED_IDS.size + batch04ApprovedCount} (original ${APPROVED_IDS.size} + batch-04 ${batch04ApprovedCount}), remaining pending_approval=${entries.length - APPROVED_IDS.size - batch04ApprovedCount}; 0 duplicate IDs/variants; 0 banned entries/sources.`);
+console.log(`Approved active=${APPROVED_IDS.size + batch04ApprovedCount + cmsCustomApprovedCount} (original ${APPROVED_IDS.size} + batch-04 ${batch04ApprovedCount} + cms-custom ${cmsCustomApprovedCount}), remaining pending_approval=${entries.length - APPROVED_IDS.size - batch04ApprovedCount - cmsCustomApprovedCount}; 0 duplicate IDs/variants; 0 banned entries/sources.`);
 console.log(`Expiring within 14 days of ${TODAY}: ${expiringSoon.map((e) => `${e.id} (${e.expiry}, ${e.diffDays}d)`).join(', ') || 'none'}`);

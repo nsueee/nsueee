@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>Admin Dashboard — NSUEEE</title>
     <link rel="icon" type="image/png" href="/brand/favicon-32.png" />
-    <link rel="stylesheet" href="/admin/notices/styles.css?v=2" />
+    <link rel="stylesheet" href="/admin/notices/styles.css?v=3" />
     <script src="https://accounts.google.com/gsi/client" async defer></script>
   </head>
   <body>
@@ -54,6 +54,10 @@
             <button id="tabEvents" class="ad-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="panelEvents" hidden>
               <span>Chapter Events</span>
               <span id="tabEventsCount" class="ad-tab-count">0</span>
+            </button>
+            <button id="tabChatQa" class="ad-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="panelChatQa" hidden>
+              <span>Chat Q&amp;A</span>
+              <span id="tabChatQaCount" class="ad-tab-count">0</span>
             </button>
           </div>
         </div>
@@ -312,9 +316,144 @@
             <div id="eventsList" class="ad-notice-list"></div>
           </section>
         </div>
+        <!-- ==================== CHAT Q&A PANEL (strictly 4 main admins) ==================== -->
+        <div id="panelChatQa" class="ad-layout ad-panel" role="tabpanel" aria-labelledby="tabChatQa" hidden>
+          <section class="ad-card">
+            <div class="ad-card-head">
+              <div>
+                <h2 id="qaFormHeading">Approve / Add Chat Q&amp;A</h2>
+                <p class="ad-card-sub">Main admins only. Approving saves straight to the 662+ database &amp; live bot.</p>
+              </div>
+              <button id="qaRefreshBtn" class="ad-btn ad-btn-sm" type="button">Refresh</button>
+            </div>
+
+            <div id="chatQaPendingWrap" class="ad-pending-wrap" hidden></div>
+            <p id="qaStatus" class="ad-alert" role="status" aria-live="polite" hidden></p>
+
+            <div class="ad-qa-section">
+              <div class="ad-qa-section-head">
+                <h3>Waiting for Approval <span id="qaPendingCount" class="ad-pill is-warn">0</span></h3>
+                <span class="ad-muted">Auto-saved after 2nd student ask (personal info stripped)</span>
+              </div>
+              <p id="qaPendingStatus" class="ad-muted">Open this tab after signing in to load waiting questions.</p>
+              <div id="qaPendingList" class="ad-qa-list"></div>
+            </div>
+
+            <hr class="ad-divider" />
+
+            <form id="qaForm" class="ad-form" novalidate>
+              <div class="ad-card-head ad-head-tight">
+                <div>
+                  <h3 id="qaManualHeading">Add Custom Q&amp;A Directly</h3>
+                  <p class="ad-card-sub">Or click <strong>Review &amp; Edit</strong> on a waiting question above.</p>
+                </div>
+                <button id="qaCancelCandidateBtn" class="ad-btn ad-btn-sm" type="button" hidden>Cancel Review</button>
+              </div>
+
+              <label class="ad-field">
+                <span>Student Question *</span>
+                <input id="qaQuestion" type="text" required minlength="5" maxlength="260" placeholder="e.g., How do I collect my ID card after admission?" />
+              </label>
+
+              <label class="ad-field">
+                <span>Extra Ways Students Might Ask <small>(optional, one per line)</small></span>
+                <textarea id="qaExtraVariants" rows="2" maxlength="1500" placeholder="ID card kothay pabo?&#10;Where to get new NSU student ID card?"></textarea>
+              </label>
+
+              <label class="ad-field">
+                <div class="ad-label-row">
+                  <span>Approved Answer *</span>
+                  <small id="qaAnswerCount" class="ad-mono">0 / 1800</small>
+                </div>
+                <textarea id="qaAnswer" rows="4" required minlength="10" maxlength="1800" placeholder="Short, clear plain-text answer (English or Romanized Banglish only)."></textarea>
+              </label>
+
+              <div class="ad-row-2">
+                <label class="ad-field">
+                  <span>Language *</span>
+                  <select id="qaLang">
+                    <option value="en">English</option>
+                    <option value="bn">Banglish (Romanized)</option>
+                  </select>
+                </label>
+                <label class="ad-field">
+                  <span>Topic *</span>
+                  <select id="qaTopic">
+                    <option value="general">General</option>
+                    <option value="courses">Courses &amp; Curriculum</option>
+                    <option value="labs">Labs &amp; Rooms</option>
+                    <option value="advising">Advising &amp; Registration</option>
+                    <option value="exams">Exams &amp; Grades</option>
+                    <option value="fees">Fees &amp; Payments</option>
+                    <option value="waivers">Waivers &amp; Aid</option>
+                    <option value="graduation">Graduation &amp; 498R</option>
+                    <option value="conduct">Code of Conduct</option>
+                    <option value="calendar">Calendar &amp; Dates</option>
+                    <option value="contacts">Office Contacts</option>
+                    <option value="chapters">IEEE &amp; ACM Chapters</option>
+                    <option value="policies">Academic Policies</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="ad-row-2">
+                <label class="ad-field">
+                  <span>Expiry</span>
+                  <select id="qaExpiryMode">
+                    <option value="evergreen">No expiry (Evergreen rule)</option>
+                    <option value="14">14 days (Dates / Notices)</option>
+                    <option value="90">90 days (Term info)</option>
+                    <option value="custom">Custom date...</option>
+                  </select>
+                </label>
+                <label id="qaExpiryDateWrap" class="ad-field" hidden>
+                  <span>Expiry Date</span>
+                  <input id="qaExpiryDate" type="date" />
+                </label>
+              </div>
+
+              <div class="ad-row-2">
+                <label class="ad-field">
+                  <span>Source Label *</span>
+                  <input id="qaSourceLabel" type="text" required minlength="2" maxlength="100" value="NSU ECE Department" />
+                </label>
+                <label class="ad-field">
+                  <span>Source URL (HTTPS) *</span>
+                  <input id="qaSourceUrl" type="url" required value="https://ece.northsouth.edu/" placeholder="https://www.northsouth.edu/academic/" />
+                </label>
+              </div>
+              <div class="ad-quick-urls" aria-label="Quick fill official source links for Chat QA">
+                <button type="button" class="ad-chip qa-src-chip" data-qa-url="https://ece.northsouth.edu/" data-qa-label="NSU ECE Department">ECE Dept</button>
+                <button type="button" class="ad-chip qa-src-chip" data-qa-url="https://www.northsouth.edu/academic/grading-policy.html" data-qa-label="NSU Grading Policy">Grading Policy</button>
+                <button type="button" class="ad-chip qa-src-chip" data-qa-url="https://www.northsouth.edu/academic/academic-calendar/" data-qa-label="NSU Academic Calendar">Academic Calendar</button>
+                <button type="button" class="ad-chip qa-src-chip" data-qa-url="https://nsueee.com/infos/" data-qa-label="NSUEEE Infos">NSUEEE Infos</button>
+              </div>
+
+              <div class="ad-form-actions">
+                <button id="qaApproveBtn" class="ad-btn ad-btn-primary" type="submit">Approve &amp; Add to Bot</button>
+                <button id="qaClearBtn" class="ad-btn ad-btn-ghost" type="button">Clear</button>
+              </div>
+              <p class="ad-hint">Saves straight to <strong>cms-custom-presets.json</strong> on GitHub and turns on live immediately — <strong>0 Gemini calls</strong> after that.</p>
+            </form>
+          </section>
+
+          <section class="ad-card ad-list-card">
+            <div class="ad-card-head">
+              <div>
+                <h2>Approved in Database</h2>
+                <p class="ad-card-sub">Added via this dashboard (live + permanent GitHub backup).</p>
+              </div>
+            </div>
+            <div class="ad-list-controls">
+              <input id="qaApprovedSearch" class="ad-search" type="search" placeholder="Search approved Q&amp;A..." aria-label="Search approved Chat QA" />
+            </div>
+            <p id="qaApprovedStatus" class="ad-muted">Loading approved Q&amp;A...</p>
+            <div id="qaApprovedList" class="ad-notice-list"></div>
+          </section>
+        </div>
       </section>
     </main>
 
-    <script src="/admin/notices/app.js?v=2" type="module"></script>
+    <script src="/admin/notices/app.js?v=3" type="module"></script>
   </body>
 </html>
