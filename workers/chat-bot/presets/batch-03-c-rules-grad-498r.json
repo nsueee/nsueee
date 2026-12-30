@@ -1,0 +1,1191 @@
+[
+  {
+    "id": "grad-academic-requirements",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "pending_approval",
+    "shortSummary": "BS-EEE graduation requires 130 approved credits within 6 years, overall CGPA >= 2.00, and EEE Major Core CGPA >= 2.00.",
+    "variants": [
+      "What are the academic requirements to graduate from BS-EEE at NSU?",
+      "What minimum CGPA do I need to graduate with a BS-EEE degree?",
+      "Do I need 2.00 CGPA in both overall and major core courses to graduate?",
+      "How many years do I have to finish my BS-EEE degree at NSU?",
+      "What is the maximum time limit for completing an undergraduate degree at NSU?",
+      "BS-EEE graduate korte minimum koto CGPA ar koy credit lagbe?",
+      "Graduation er jonno major core e alada kore 2.00 CGPA lagbe ki?",
+      "NSU te BS-EEE sesh korte maximum koto bochor somoy pawa jay?",
+      "6 bochor er beshi lege gele degree complete korar niyom ki?",
+      "EEE graduation requirement ki ki?"
+    ],
+    "keywords": [
+      "graduation requirement",
+      "130 credits",
+      "6 years",
+      "major core cgpa",
+      "overall cgpa",
+      "academic council"
+    ],
+    "synonyms": [
+      "graduate",
+      "degree requirement",
+      "max duration",
+      "time limit",
+      "minimum cgpa to graduate"
+    ],
+    "blockerWords": [
+      "28th convocation",
+      "31 march",
+      "degree analysis",
+      "110",
+      "provisional",
+      "transcript fee",
+      "caution money",
+      "5,000"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/policies/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What should I do after completing 110 credits in BS-EEE?",
+      "When is the 28th Convocation degree application deadline?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "To graduate with a BS-EEE degree from NSU, you must complete at least 130 approved credits (per the BS-EEE 130-credit curriculum) within 6 years from initial enrollment (per Central NSU Academic Information and Policies, 19 July 2026; extensions require Academic Council approval), with an overall CGPA of at least 2.00 AND a Major Core CGPA of at least 2.00 (per ECE Undergraduate Policies).",
+      "statementBn": "NSU theke BS-EEE graduate korte apnake minimum 130 approved credit complete korte hobe (BS-EEE 130-credit curriculum onujayi) ebong enrollment er por 6 bochor er moddhe sesh korte hobe (Central NSU policy, 19 July 2026; somoy barate Academic Council approval lage). Ete overall CGPA minimum 2.00 ebong EEE Major Core CGPA o minimum 2.00 thakte hobe (ECE Undergraduate Policies).",
+      "caveatEn": "No conflict was found between ECE and central policies on the 2.00 CGPA threshold or 6-year limit. Cross-sources: https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/ and https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf.",
+      "caveatBn": "2.00 CGPA ba 6 bochor somoy sima niye ECE ebong central policy te kono conflict pawa jayni. Onno source: https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/ ebong https://www.northsouth.edu/newassets/images/Registrs%20Office/updated-19-07-2026-academic-information-and-policies.pdf.",
+      "source": {
+        "label": "ECE Undergraduate Policies (cross-checked with Central NSU 19 July 2026 PDF)",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/policies/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "grad-degree-app-profile-match",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "pending_approval",
+    "shortSummary": "28th Convocation Step 2: check RDS profile so photo, Name, Date of Birth, and Parents' Name match SSC Certificate (or Passport for O/A-Level).",
+    "variants": [
+      "What document should my RDS profile match when applying for graduation?",
+      "Do O-Level and A-Level students match their RDS name to their passport?",
+      "Should I update my photo and parents' name on RDS before applying for 28th Convocation?",
+      "How do I fix a spelling mismatch in my RDS profile for graduation?",
+      "Step 2 of the NSU 28th Convocation degree application checklist",
+      "Degree apply korar age RDS profile kon document er sathe milate hoy?",
+      "O-Level ba A-Level student der RDS nam kiser sathe milte hobe?",
+      "RDS e photo ba baba mayer nam bhul thakle kon office e jogajog korbo?",
+      "Convocation er age SSC certificate er sathe RDS profile check korte hoy?",
+      "28th Convocation e profile verification er niyom ki?"
+    ],
+    "keywords": [
+      "rds profile",
+      "ssc certificate",
+      "passport",
+      "o-level",
+      "a-level",
+      "parents' name",
+      "date of birth",
+      "photo"
+    ],
+    "synonyms": [
+      "name mismatch",
+      "spelling correction",
+      "profile check",
+      "step 2",
+      "degree application profile"
+    ],
+    "blockerWords": [
+      "waiver",
+      "mat 112",
+      "mat 116",
+      "eng 102",
+      "digit 6",
+      "incomplete",
+      "x grade",
+      "5,000",
+      "caution money"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/nsu-announcements/28th-convocation-date-of-degree-application-by-candidates-who-completed-their-degree-in-or-before-fall-2026.html",
+    "lastVerified": "2026-12-24",
+    "expiry": "2027-04-08",
+    "followUps": [
+      "When is the 28th Convocation degree application deadline?",
+      "What if my MAT 112, MAT 116, or ENG 102 waiver is missing on RDS?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Before submitting your 28th Convocation degree application, verify your RDS profile and contact the Office of the Registrar to update your photo (if needed) and ensure your Name, Date of Birth, and Parents' Name match your SSC Certificate (or your Passport for O/A-Level students).",
+      "statementBn": "28th Convocation er degree application submit korar age apnar RDS profile check korun ebong dorkar hole Office of the Registrar e jogajog kore photo update korun; apnar Name, Date of Birth, ebong Parents' Name jeno SSC Certificate er sathe mile (O/A-Level student der jonno Passport er sathe).",
+      "source": {
+        "label": "NSU 28th Convocation Notice (24 December 2026)",
+        "url": "https://www.northsouth.edu/nsu-announcements/28th-convocation-date-of-degree-application-by-candidates-who-completed-their-degree-in-or-before-fall-2026.html",
+        "lastVerified": "2026-12-24"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "grad-degree-app-waivers-rds",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "pending_approval",
+    "shortSummary": "28th Convocation Step 4: if admission waivers in MAT 112, MAT 116, or ENG 102 are missing in RDS, contact the Registrar's Office.",
+    "variants": [
+      "What if my MAT 112 or MAT 116 waiver is not showing in RDS for graduation?",
+      "What should I do if my ENG 102 admission waiver is missing from RDS?",
+      "Who updates waived foundation courses before degree clearance at NSU?",
+      "Missing admission waiver on RDS before applying for convocation",
+      "Step 4 of the 28th Convocation degree application instructions",
+      "MAT 112 ba MAT 116 waiver RDS e na dekhale kon office e jabo?",
+      "ENG 102 waiver RDS e update na thakle degree apply er age ki korbo?",
+      "Admission waiver RDS e missing thakle ki Registrar office e jogajog korte hobe?",
+      "Waived course degree clearance e problem korle kar kache jabo?",
+      "28th Convocation er age waiver update korar niyom ki?"
+    ],
+    "keywords": [
+      "mat 112",
+      "mat 116",
+      "eng 102",
+      "admission waiver",
+      "not reflected",
+      "rds",
+      "registrar"
+    ],
+    "synonyms": [
+      "waiver missing",
+      "step 4",
+      "update waiver",
+      "foundation waiver",
+      "degree clearance waiver"
+    ],
+    "blockerWords": [
+      "tuition waiver",
+      "100% waiver",
+      "financial aid",
+      "sibling",
+      "woff",
+      "prime bank",
+      "digit 6",
+      "ssc certificate"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/nsu-announcements/28th-convocation-date-of-degree-application-by-candidates-who-completed-their-degree-in-or-before-fall-2026.html",
+    "lastVerified": "2026-12-24",
+    "expiry": "2027-04-08",
+    "followUps": [
+      "What if my student ID has 6 as the 3rd digit from the right?",
+      "What should I do if I still have an I or X grade before graduation?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "For the 28th Convocation degree application, students with admission waivers in MAT 112, MAT 116, or ENG 102 that are not reflected in RDS must contact the Office of the Registrar to have their records updated.",
+      "statementBn": "28th Convocation degree application er jonno jader MAT 112, MAT 116, ba ENG 102 te admission waiver ache kintu ta RDS e show korche na, tader record update korar jonno Office of the Registrar e jogajog korte hobe.",
+      "source": {
+        "label": "NSU 28th Convocation Notice (24 December 2026)",
+        "url": "https://www.northsouth.edu/nsu-announcements/28th-convocation-date-of-degree-application-by-candidates-who-completed-their-degree-in-or-before-fall-2026.html",
+        "lastVerified": "2026-12-24"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "grad-degree-app-ix-grades",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "pending_approval",
+    "shortSummary": "28th Convocation Step 5: resolve any \"I\" (Incomplete) or \"X\" (Extension) grade with the Registrar's Office or respective departments.",
+    "variants": [
+      "What if I have an I or X grade when applying for graduation?",
+      "Who do I contact to clear an Incomplete or Extension grade before convocation?",
+      "Can I finish my 28th Convocation degree application with an X grade?",
+      "Resolving I and X grades for NSU degree clearance",
+      "Step 5 of the 28th Convocation notice for I and X grades",
+      "Degree apply korar somoy I ba X grade thakle ki korbo?",
+      "Incomplete ba Extension grade clear korte kon office e jogajog korte hobe?",
+      "X grade thakle ki 28th Convocation e apply kora jay?",
+      "Graduation er age I ar X grade resolve korar niyom ki?",
+      "Registrar office naki department kothay I grade fix korbo?"
+    ],
+    "keywords": [
+      "i grade",
+      "x grade",
+      "incomplete",
+      "extension",
+      "resolve",
+      "degree application",
+      "convocation"
+    ],
+    "synonyms": [
+      "step 5",
+      "clear i grade",
+      "clear x grade",
+      "pending grade",
+      "grade resolution"
+    ],
+    "blockerWords": [
+      "498r",
+      "1st month",
+      "general deadline",
+      "how long",
+      "koy mash",
+      "waiver",
+      "digit 6",
+      "ssc certificate"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/nsu-announcements/28th-convocation-date-of-degree-application-by-candidates-who-completed-their-degree-in-or-before-fall-2026.html",
+    "lastVerified": "2026-12-24",
+    "expiry": "2027-04-08",
+    "followUps": [
+      "Is there a verified general deadline to clear an I grade?",
+      "When is the 28th Convocation degree application deadline?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "For the 28th Convocation degree application, students with any \"I\" (Incomplete) or \"X\" (Extension) grade must resolve it with the Office of the Registrar or their respective departments.",
+      "statementBn": "28th Convocation degree application er jonno kono student er \"I\" (Incomplete) ba \"X\" (Extension) grade thakle ta Office of the Registrar ba nij nij department er sathe jogajog kore resolve korte hobe.",
+      "source": {
+        "label": "NSU 28th Convocation Notice (24 December 2026)",
+        "url": "https://www.northsouth.edu/nsu-announcements/28th-convocation-date-of-degree-application-by-candidates-who-completed-their-degree-in-or-before-fall-2026.html",
+        "lastVerified": "2026-12-24"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "grad-fee-clearance-conflict",
+    "type": "conflict",
+    "topic": "graduation",
+    "status": "pending_approval",
+    "shortSummary": "Conflicting/unclear graduation fee & clearance rules: 2018 PDF cites 5,000 BDT + physical slips; 24 Dec 2026 notice omits fee and slip steps.",
+    "variants": [
+      "How much is the NSU graduation application fee?",
+      "Do I still need physical clearance slips from Accounts, Library, and Lab for graduation?",
+      "Is the 5,000 BDT degree application fee still active for the 28th Convocation?",
+      "Does the 2026 convocation notice list a graduation fee amount?",
+      "NSU degree clearance fee and slip requirements",
+      "Graduation apply korte ki ekhono 5,000 taka fee dite hoy?",
+      "Accounts, Library ar Lab theke ki physical clearance slip nite hoy ekhono?",
+      "28th Convocation notice e ki graduation fee lekha ache?",
+      "Degree clearance fee koto NSU te?",
+      "2018 er 5,000 taka rule ki ekhono chole?"
+    ],
+    "keywords": [
+      "5,000",
+      "5000",
+      "graduation fee",
+      "convocation fee",
+      "clearance slip",
+      "accounts",
+      "library",
+      "laboratory"
+    ],
+    "synonyms": [
+      "degree application fee",
+      "degree clearance",
+      "physical clearance",
+      "payment verification"
+    ],
+    "blockerWords": [
+      "provisional",
+      "2,000",
+      "transcript",
+      "300",
+      "100 bdt",
+      "caution money",
+      "form-9"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/nsu-announcements/28th-convocation-date-of-degree-application-by-candidates-who-completed-their-degree-in-or-before-fall-2026.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "oldDocFlag": "Summer 2018 degree application PDF (12 September 2018) is outdated; the 24 December 2026 28th Convocation notice omits any fee amount and physical clearance slip steps.",
+    "followUps": [
+      "What are the Provisional Certificate and transcript fees?",
+      "How do I contact the Office of the Controller of Examinations?"
+    ],
+    "payload": {
+      "type": "conflict",
+      "topicEn": "graduation application fee and physical clearance slip requirements",
+      "topicBn": "graduation application fee ebong physical clearance slip er niyom",
+      "versions": [
+        {
+          "sourceLabel": "Summer 2018 Degree Application Notice PDF (12 September 2018 — old doc)",
+          "sourceUrl": "https://www.northsouth.edu/newassets/images/IT/Last%20date%20of%20degree%20application%20-%20Summer%202018.pdf",
+          "valueEn": "Required a 5,000 BDT graduation application fee receipt plus clearance from NSU Accounts Office, Library, and Laboratory before departmental submission.",
+          "valueBn": "5,000 BDT graduation application fee receipt ebong department e joma deyar age NSU Accounts Office, Library, o Laboratory theke clearance lagto."
+        },
+        {
+          "sourceLabel": "Spring 2024 Orientation Package",
+          "sourceUrl": "https://www.northsouth.edu/newassets/images/Registrs%20Office/orientation-package-spring-2024.pdf",
+          "valueEn": "References \"Payment verification for degree clearance and approval\" without listing a fee amount.",
+          "valueBn": "\"Payment verification for degree clearance and approval\" er kotha ache, kintu kono fee amount lekha nei."
+        },
+        {
+          "sourceLabel": "28th Convocation Notice (24 December 2026)",
+          "sourceUrl": "https://www.northsouth.edu/nsu-announcements/28th-convocation-date-of-degree-application-by-candidates-who-completed-their-degree-in-or-before-fall-2026.html",
+          "valueEn": "Omits any graduation/convocation fee amount and does not list physical clearance slip steps under the current online RDS workflow.",
+          "valueBn": "Kono graduation/convocation fee amount lekha nei ebong bortoman online RDS workflow te physical clearance slip er step o deya nei."
+        }
+      ],
+      "confirmWithEn": "Active RDS degree application billing or the Office of the Controller of Examinations (controller@northsouth.edu).",
+      "confirmWithBn": "Bortoman RDS degree application screen ba Office of the Controller of Examinations (controller@northsouth.edu) e check korun."
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\"). Conflict versions: https://www.northsouth.edu/newassets/images/IT/Last%20date%20of%20degree%20application%20-%20Summer%202018.pdf => captcha (403); https://www.northsouth.edu/newassets/images/Registrs%20Office/orientation-package-spring-2024.pdf => captcha (403); https://www.northsouth.edu/nsu-announcements/28th-convocation-date-of-degree-application-by-candidates-who-completed-their-degree-in-or-before-fall-2026.html => captcha (403)"
+    }
+  },
+  {
+    "id": "curr-498r-pre-enrollment",
+    "type": "procedure",
+    "topic": "internship_498r",
+    "status": "pending_approval",
+    "shortSummary": "498R pre-enrollment: secure internship in the prior semester, get NOC.001 + letterhead offer letter, register 498R, submit INF.001 + advising slip.",
+    "variants": [
+      "What are the steps to enroll in EEE 498R internship?",
+      "When should I secure an internship before registering for 498R?",
+      "What must be on the company offer letter for 498R?",
+      "How do I submit NOC.001 and INF.001 for EEE 498R?",
+      "Pre-enrollment procedure for NSU ECE 498R internship",
+      "EEE 498R internship register korar ager step gulo ki ki?",
+      "498R er jonno company offer letter e ki ki thakte hoy?",
+      "NOC.001 ar INF.001 form kokhon joma dite hoy?",
+      "Internship kon semester er age khuje rakhte hoy 498R nite?",
+      "498R pre-enrollment process ta ki?"
+    ],
+    "keywords": [
+      "pre-enrollment",
+      "noc.001",
+      "inf.001",
+      "offer letter",
+      "letterhead",
+      "advising slip",
+      "prior semester",
+      "498r"
+    ],
+    "synonyms": [
+      "register 498r",
+      "apply internship",
+      "application package",
+      "498r steps"
+    ],
+    "blockerWords": [
+      "110",
+      "100",
+      "80",
+      "0 credit",
+      "1 credit",
+      "320",
+      "remote",
+      "int.eval.001",
+      "loaf.001",
+      "viva",
+      "directed research",
+      "dr001",
+      "cgpa"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "oldDocFlag": "ECE Internship (498R) Guideline matches INT.GUIDE_.001.pdf (October 2018); confirm current semester form versions and submission instructions with ECE Advising.",
+    "followUps": [
+      "What are the conflicting credit rules for EEE 498 / 498R?",
+      "Is there a minimum CGPA required for 498R?"
+    ],
+    "payload": {
+      "type": "procedure",
+      "introEn": "Pre-enrollment steps for EEE 498R industry internship:",
+      "introBn": "EEE 498R industry internship e enroll korar ager step gulo:",
+      "stepsEn": [
+        "Search for and secure a major-related engineering internship in the semester PRIOR to enrolling in 498R.",
+        "Collect the Application Package and NOC form (Form ID: NOC.001) from the ECE Department.",
+        "Obtain an official company offer letter on letterhead showing your name, start and end dates, and contact person.",
+        "Register for EEE 498R during advising.",
+        "Submit Form INF.001 together with your advising slip to the ECE Department."
+      ],
+      "stepsBn": [
+        "498R e enroll korar AGER semester e major-related engineering internship khuje confirm korun.",
+        "ECE Department theke Application Package ebong NOC form (Form ID: NOC.001) collect korun.",
+        "Company letterhead e official offer letter nin (student er nam, start/end date, ebong contact person ullekh thakte hobe).",
+        "Advising er somoy EEE 498R register korun.",
+        "Advising slip soho Form INF.001 ECE Department e joma din."
+      ],
+      "caveatEn": "Note: Credit requirements and credit value conflict across official pages (110 vs 100 vs 80 credits; 0 vs 1.0 credit), and INT.GUIDE_.001.pdf dates from October 2018 — confirm active rules on RDS or with ECE Advising.",
+      "caveatBn": "Official page gulote 498R er credit requirement ar credit value niye conflict ache (110 vs 100 vs 80 credit; 0 vs 1.0 credit), ebong INT.GUIDE_.001.pdf October 2018 er — RDS ba ECE Advising e confirm kore nin.",
+      "source": {
+        "label": "ECE Internship (498R) Guideline (matches INT.GUIDE_.001.pdf, Oct 2018)",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "curr-498r-min-cgpa-na",
+    "type": "not_available",
+    "topic": "internship_498r",
+    "status": "pending_approval",
+    "shortSummary": "No minimum CGPA requirement is stated for 498R on ece.northsouth.edu/internship/ or directed-research-498r/.",
+    "variants": [
+      "What is the minimum CGPA required for EEE 498R internship?",
+      "Is there a CGPA cutoff to take Directed Research 498R?",
+      "Can I do 498R with a low CGPA?",
+      "Does the ECE internship guideline list a minimum CGPA?",
+      "498R CGPA requirement NSU",
+      "EEE 498R internship nite minimum koto CGPA lagbe?",
+      "Directed Research 498R er jonno kono CGPA requirement ache ki?",
+      "Internship guideline e ki minimum CGPA lekha ache?",
+      "Kom CGPA niye ki 498R kora jay?",
+      "498R er jonno CGPA cutoff koto?"
+    ],
+    "keywords": [
+      "498r cgpa",
+      "minimum cgpa",
+      "internship cgpa",
+      "directed research cgpa",
+      "cgpa cutoff"
+    ],
+    "synonyms": [
+      "498 cgpa",
+      "min cgpa internship",
+      "koto cgpa 498r"
+    ],
+    "blockerWords": [
+      "499a",
+      "499b",
+      "capstone",
+      "senior design",
+      "110",
+      "100",
+      "80",
+      "320",
+      "noc.001",
+      "waiver"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "oldDocFlag": "ECE Internship (498R) Guideline matches INT.GUIDE_.001.pdf (October 2018); confirm whether any active semester CGPA rule applies.",
+    "followUps": [
+      "What are the conflicting credit rules for EEE 498 / 498R?",
+      "How do I contact ECE Advising?"
+    ],
+    "payload": {
+      "type": "not_available",
+      "whatEn": "a published minimum CGPA requirement for EEE 498R (neither ece.northsouth.edu/internship/ nor ece.northsouth.edu/directed-research-498r/ states one)",
+      "whatBn": "EEE 498R er jonno kono published minimum CGPA (ece.northsouth.edu/internship/ ba directed-research-498r/ kono page ei lekha nei)",
+      "officeEn": "ECE Advising (SAC 9th Floor)",
+      "officeBn": "ECE Advising (SAC 9th Floor)",
+      "contactEmail": "ece@northsouth.edu",
+      "source": {
+        "label": "ECE Internship (498R) & Directed Research (498R) Pages",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "curr-498r-forms-templates",
+    "type": "list",
+    "topic": "internship_498r",
+    "status": "pending_approval",
+    "shortSummary": "Official 498R downloads on ECE Forms & Templates: Internship application, Guideline, Direct Research application, and Final Report template.",
+    "variants": [
+      "Where can I download the 498R internship application form and report template?",
+      "Where is the Direct Research 498R form hosted?",
+      "Official NSU ECE 498R final report template link",
+      "List all 498R forms and guidelines on the ECE website",
+      "Where do I find the Internship 498R guideline PDF?",
+      "498R internship application form ar final report template kothay pabo?",
+      "Direct research 498R er form download korbo kivabe?",
+      "ECE website e 498R er ki ki form ar guideline ache?",
+      "498R report template link kothay?",
+      "Internship guideline PDF kotha theke pabo?"
+    ],
+    "keywords": [
+      "498r form",
+      "498r template",
+      "forms_templates",
+      "final report template",
+      "direct research form",
+      "guideline"
+    ],
+    "synonyms": [
+      "download 498r",
+      "internship form",
+      "498r pdf",
+      "498r report"
+    ],
+    "blockerWords": [
+      "499",
+      "capstone",
+      "degree analysis",
+      "110",
+      "100",
+      "80",
+      "320",
+      "assessment",
+      "viva"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "oldDocFlag": "The linked Internship (498R) Guideline PDF (INT.GUIDE_.001.pdf) is dated October 2018; verify current semester forms with the ECE Department.",
+    "followUps": [
+      "What are the steps to enroll in EEE 498R internship?",
+      "Where can I download the Capstone 499 Final Report Template?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "Official 498R documents hosted on the ECE Forms & Templates page:",
+      "introBn": "ECE Forms & Templates page e thaka official 498R document gulo:",
+      "itemsEn": [
+        "Application Form for Internship (498R)",
+        "Internship (498R) Guideline",
+        "Application Form for Direct Research (498R)",
+        "CSE/EEE/ETE 498R Final Report Template"
+      ],
+      "itemsBn": [
+        "Application Form for Internship (498R)",
+        "Internship (498R) Guideline",
+        "Application Form for Direct Research (498R)",
+        "CSE/EEE/ETE 498R Final Report Template"
+      ],
+      "caveatEn": "Note: The linked INT.GUIDE_.001.pdf guideline is dated October 2018; confirm with the ECE Office if any updated packet is used this semester.",
+      "caveatBn": "Link kora INT.GUIDE_.001.pdf guideline ti October 2018 er; ei semester e notun kono packet lage kina ta ECE Office theke confirm kore nin.",
+      "source": {
+        "label": "ECE Forms and Templates",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "curr-499a-min-cgpa-na",
+    "type": "not_available",
+    "topic": "capstone_499",
+    "status": "pending_approval",
+    "shortSummary": "No specific minimum CGPA beyond good academic standing is stated for EEE 499A on ece.northsouth.edu/courses/eee-499/.",
+    "variants": [
+      "What is the minimum CGPA needed to take EEE 499A?",
+      "Is there a CGPA requirement for Senior Design Project I?",
+      "Can I enroll in EEE 499A with a low CGPA?",
+      "Does the EEE 499 page list a CGPA cutoff?",
+      "EEE 499A capstone CGPA eligibility",
+      "EEE 499A nite minimum koto CGPA lagbe?",
+      "Senior design 499A er jonno kono CGPA cutoff ache ki?",
+      "Capstone 499A te ki specific CGPA lage?",
+      "Kom CGPA hole ki EEE 499A register kora jay?",
+      "EEE 499 course page e ki minimum CGPA deya ache?"
+    ],
+    "keywords": [
+      "499a cgpa",
+      "eee 499 cgpa",
+      "minimum cgpa",
+      "capstone cgpa",
+      "senior design cgpa"
+    ],
+    "synonyms": [
+      "499 cgpa",
+      "min cgpa capstone",
+      "koto cgpa 499a"
+    ],
+    "blockerWords": [
+      "498",
+      "498r",
+      "internship",
+      "report template",
+      "499b",
+      "eee 452",
+      "eee 321",
+      "waiver"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/courses/eee-499/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What are the conflicting prerequisite lists for EEE 499A?",
+      "Where can I download the Capstone 499 Final Report Template?"
+    ],
+    "payload": {
+      "type": "not_available",
+      "whatEn": "a specific minimum CGPA beyond good academic standing for EEE 499A (not stated on ece.northsouth.edu/courses/eee-499/)",
+      "whatBn": "EEE 499A er jonno good academic standing chara kono specific minimum CGPA (ece.northsouth.edu/courses/eee-499/ page e lekha nei)",
+      "officeEn": "ECE Advising (SAC 9th Floor)",
+      "officeBn": "ECE Advising (SAC 9th Floor)",
+      "contactEmail": "ece@northsouth.edu",
+      "source": {
+        "label": "ECE EEE 499 Course Page",
+        "url": "https://ece.northsouth.edu/courses/eee-499/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "curr-499b-eligibility-conflict",
+    "type": "conflict",
+    "topic": "capstone_499",
+    "status": "pending_approval",
+    "shortSummary": "Outdated 2015 Senior Design II page omits credits and formal 499A prerequisite, while Fall 2025 offered list confirms EEE 499B is 1.5 credits.",
+    "variants": [
+      "What are the credits and eligibility rules for EEE 499B?",
+      "Why does the official 499B course page not list credits or 499A prerequisite?",
+      "Is EEE 499B worth 1.5 credits?",
+      "EEE 499B Senior Design Project II requirements",
+      "How many credits is the full 499A and 499B capstone sequence?",
+      "EEE 499B koy credit ar er prerequisite ki?",
+      "Senior design 499B er official page e credit lekha nei keno?",
+      "499B ki 1.5 credit course?",
+      "EEE 499A ar 499B mile total koy credit?",
+      "499B register korar current rule kothay pabo?"
+    ],
+    "keywords": [
+      "499b",
+      "senior design ii",
+      "senior design project ii",
+      "1.5 credits",
+      "2015",
+      "offered courses"
+    ],
+    "synonyms": [
+      "eee 499b",
+      "cse-499b",
+      "499b eligibility",
+      "499b credits"
+    ],
+    "blockerWords": [
+      "498",
+      "498r",
+      "internship",
+      "report template",
+      "eee 452",
+      "eee 321",
+      "cgpa"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/courses/cse-499b-senior-design-project-ii/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "oldDocFlag": "Official combined Senior Design II page (courses/cse-499b-senior-design-project-ii/) was last updated 14 September 2015; Fall 2025 offered-courses PDF is dated 11 Sep 2025 (filename uses \"252\" for semester code 253).",
+    "followUps": [
+      "What are the conflicting prerequisite lists for EEE 499A?",
+      "Where can I download the Capstone 499 Final Report Template?"
+    ],
+    "payload": {
+      "type": "conflict",
+      "topicEn": "EEE 499B (Senior Design Project II) credit hours and formal prerequisite listing",
+      "topicBn": "EEE 499B (Senior Design Project II) er credit ebong formal prerequisite tottho",
+      "versions": [
+        {
+          "sourceLabel": "ECE Combined Senior Design II Page (last updated 14 September 2015 — old doc)",
+          "sourceUrl": "https://ece.northsouth.edu/courses/cse-499b-senior-design-project-ii/",
+          "valueEn": "Omits explicit credit hours and formal EEE 499A prerequisite fields; describes it as a senior-level capstone after major core, math, and science courses.",
+          "valueBn": "Explicit credit ebong formal EEE 499A prerequisite field nei; shudhu major core, math, o science sesh korar por senior-level capstone hishebe ullekh ache."
+        },
+        {
+          "sourceLabel": "NSU Offered Courses Sheet (11 Sep 2025; semester code 253 / Fall 2025)",
+          "sourceUrl": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list-110925-v1.pdf",
+          "valueEn": "Lists EEE 499B as 1.5 credits.",
+          "valueBn": "EEE 499B ke 1.5 credit hishebe dekhano ache."
+        },
+        {
+          "sourceLabel": "ECE Capstone Showcase Notice (14 May 2025)",
+          "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/5/",
+          "valueEn": "Confirms the two-semester 499A + 499B capstone sequence.",
+          "valueBn": "Dui semester er 499A + 499B capstone sequence confirm kore."
+        }
+      ],
+      "confirmWithEn": "Active RDS listing or the ECE Department Office (ece@northsouth.edu) for current semester 499B enrollment instructions.",
+      "confirmWithBn": "Current semester er 499B enrollment nirdeshonar jonno RDS ba ECE Department Office (ece@northsouth.edu) e check korun."
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed). Conflict versions: https://ece.northsouth.edu/courses/cse-499b-senior-design-project-ii/ => error; https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list-110925-v1.pdf => captcha (403); https://ece.northsouth.edu/author/lutfe-elahi/page/5/ => error"
+    }
+  },
+  {
+    "id": "curr-499-report-template",
+    "type": "fact",
+    "topic": "capstone_499",
+    "status": "pending_approval",
+    "shortSummary": "Official CSE/EEE/ETE 499 Capstone Final Report Template is hosted on ece.northsouth.edu/resources/forms_templates/.",
+    "variants": [
+      "Where can I download the EEE 499 Capstone Final Report Template?",
+      "Official NSU senior design report template link",
+      "Is there a shared final report template for CSE, EEE, and ETE 499?",
+      "Where do I get the formatting template for my 499B final report?",
+      "ECE 499 capstone report template download",
+      "EEE 499 Capstone Final Report Template kotha theke download korbo?",
+      "Senior design report er official template link kothay?",
+      "CSE EEE ETE 499 er report template ki ekta?",
+      "499B final report format template kothay pabo?",
+      "Capstone report template download korar page konta?"
+    ],
+    "keywords": [
+      "499 report template",
+      "capstone final report",
+      "forms_templates",
+      "senior design report",
+      "template"
+    ],
+    "synonyms": [
+      "499 template",
+      "capstone format",
+      "499b report",
+      "499a report"
+    ],
+    "blockerWords": [
+      "498",
+      "498r",
+      "internship",
+      "degree analysis",
+      "similarity",
+      "plagiarism",
+      "16%",
+      "15%"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "Where can I find the 498R internship forms and report template?",
+      "What are the conflicting prerequisite lists for EEE 499A?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "The official \"CSE/EEE/ETE 499 Capstone Final Report Template\" is hosted on the ECE Forms & Templates page at https://ece.northsouth.edu/resources/forms_templates/.",
+      "statementBn": "Official \"CSE/EEE/ETE 499 Capstone Final Report Template\" ECE Forms & Templates page e pawa jabe: https://ece.northsouth.edu/resources/forms_templates/.",
+      "caveatEn": "Confirm any extra formatting, deadline, or similarity requirements directly with your Capstone supervisor (faculty evaluation sheets vary).",
+      "caveatBn": "Extra formatting, deadline, ba similarity rule apnar Capstone supervisor er kach theke confirm kore nin (faculty bhede rubric alada hote pare).",
+      "source": {
+        "label": "ECE Forms and Templates",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "pol-advising-3-phases",
+    "type": "list",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "NSU 3-phase advising (per Fall 2026 PDF): Phase 1 pre-advised only, Phase 2 all offered courses, Phase 3 enrolled students with auto slots.",
+    "variants": [
+      "How do the 3 phases of NSU online advising work?",
+      "What is the difference between Phase 1, Phase 2, and Phase 3 advising?",
+      "Which courses can I see in Phase 1 vs Phase 2 advising?",
+      "Do I need to complete faculty evaluation before Phase 1 advising?",
+      "Who can use Phase 3 advising at NSU?",
+      "NSU online advising er 3 ta phase kivabe kaj kore?",
+      "Phase 1 ar Phase 2 advising er moddhe parthokko ki?",
+      "Phase 1 e ki shudhu pre-advised course dekha jay?",
+      "Phase 1 o Phase 2 miss korle Phase 3 te ki auto slot dey?",
+      "Faculty evaluation na korle ki advising kora jay?"
+    ],
+    "keywords": [
+      "phase 1",
+      "phase 2",
+      "phase 3",
+      "pre-advised",
+      "faculty evaluation",
+      "auto slot",
+      "3 phases"
+    ],
+    "synonyms": [
+      "advising process",
+      "online advising",
+      "advising phases",
+      "two 20-minute slots"
+    ],
+    "blockerWords": [
+      "spring 2027 date",
+      "5-7 january",
+      "20-26 january",
+      "summer 2027",
+      "fall 2027",
+      "110 credits"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/advising-process-fall-2026.pdf",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "oldDocFlag": "Fall 2026 advising process PDF; verify 2027 rules once posted",
+    "followUps": [
+      "When is Spring 2027 Phase-2 advising?",
+      "Has NSU published the official 2027 Academic Calendar?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "How NSU's 3-phase online advising structure works (per the Fall 2026 advising process PDF):",
+      "introBn": "NSU er 3-phase online advising process jevabe kaj kore (Fall 2026 PDF onujayi):",
+      "itemsEn": [
+        "Phase 1 (pre-advised courses only): requires completed Pre-Advising, no Accounts dues, Enrolled status, and prior-semester Faculty Evaluation; two 20-minute slots; add/drop/section change allowed.",
+        "Phase 2 (all offered courses): same eligibility requirements as Phase 1; pre-advised restriction lifted; two 20-minute slots; add/drop/section change allowed.",
+        "Phase 3 (enrolled students who missed Phases 1 & 2): all offered courses; add/drop/section change allowed; automatic system-generated time slots."
+      ],
+      "itemsBn": [
+        "Phase 1 (shudhu pre-advised course): Pre-Advising complete, Accounts e kono due nei, Enrolled status, ebong ager semester er Faculty Evaluation lagbe; duti 20-minute slot; add/drop/section change kora jay.",
+        "Phase 2 (shob offered course): Phase 1 er eki eligibility; pre-advised restriction thake na; duti 20-minute slot; add/drop/section change kora jay.",
+        "Phase 3 (jara Phase 1 o 2 miss korechen): Enrolled student der jonno shob offered course; add/drop/section change kora jay; system automatic time slot dey."
+      ],
+      "caveatEn": "This reflects the Fall 2026 advising process PDF (note: the separate Spring 2027 Phase-3 site notice mentions advising through Department Chair). Verify official 2027 advising rules once posted.",
+      "caveatBn": "Eta Fall 2026 advising process PDF er niyom (Spring 2027 Phase-3 er alada site notice e Department Chair er kotha ache). Official 2027 niyom ber hole confirm kore nin.",
+      "source": {
+        "label": "NSU Fall 2026 Advising Process PDF (Sep 2026)",
+        "url": "https://www.northsouth.edu/newassets/images/advising-process-fall-2026.pdf",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "pol-incomplete-deadline-na",
+    "type": "not_available",
+    "topic": "grades_retake",
+    "status": "pending_approval",
+    "shortSummary": "General \"I\" (Incomplete) grade clearance deadline is not in our verified local notes; do NOT generalize the 498R 1-month rule.",
+    "variants": [
+      "What is the general deadline to clear an I (Incomplete) grade at NSU?",
+      "How many weeks or months do I get to remove an Incomplete grade in a regular course?",
+      "Does the 498R 1-month Incomplete deadline apply to all NSU courses?",
+      "When does an I grade turn into an F grade at NSU?",
+      "General NSU Incomplete grade clearance timeline",
+      "Sadharon course e I grade clear korar deadline koto din?",
+      "498R er 1 masher Incomplete rule ki shob course er jonno?",
+      "Incomplete grade koy semester er moddhe remove korte hoy?",
+      "I grade clear na korle kokhon F hoye jay?",
+      "General I grade deadline ki verified note e ache?"
+    ],
+    "keywords": [
+      "incomplete deadline",
+      "i grade deadline",
+      "clear i grade",
+      "remove incomplete",
+      "turns into f",
+      "1-month"
+    ],
+    "synonyms": [
+      "i grade timeline",
+      "incomplete expiry",
+      "general incomplete"
+    ],
+    "blockerWords": [
+      "498r assessment",
+      "loaf.001",
+      "int.eval.001",
+      "28th convocation",
+      "x grade",
+      "w grade",
+      "drop"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/grading-policy.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What is the NSU letter grading scale and GPA points?",
+      "What should I do if I have an I or X grade before the 28th Convocation?"
+    ],
+    "payload": {
+      "type": "not_available",
+      "whatEn": "the verified general deadline to clear an \"I\" (Incomplete) grade for regular courses in our local notes (do NOT assume the 498R internship 1-month deadline applies to regular courses)",
+      "whatBn": "sadharon course e \"I\" (Incomplete) grade clear korar verified general deadline (498R internship er 1-month deadline shob course er jonno dhorben na)",
+      "officeEn": "the Office of the Registrar (Admin Building, Level 3) or your course instructor",
+      "officeBn": "Office of the Registrar (Admin Building, Level 3) ba apnar course instructor",
+      "contactEmail": "registrarsoffice@northsouth.edu",
+      "source": {
+        "label": "NSU Grading Policy Webpage (verify exact Incomplete deadline directly)",
+        "url": "https://www.northsouth.edu/academic/grading-policy.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "pol-grading-scale-summary",
+    "type": "list",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "Official NSU grading scale: A (93+) = 4.00 down to D (60-66) = 1.00, F (<60) = 0.00; I and W carry 0.00 and are excluded from GPA.",
+    "variants": [
+      "What is the NSU letter grading scale and grade points?",
+      "What percentage is needed for an A or A- at NSU?",
+      "How many GPA points are B+, B, and C at NSU?",
+      "Do I (Incomplete) and W (Withdrawal) grades count in NSU CGPA?",
+      "What score is failing (F) at North South University?",
+      "NSU er grading scale ar GPA point chart ki?",
+      "A paite minimum koto percent mark lagbe NSU te?",
+      "B+ ar A- te koto grade point hoy?",
+      "I ar W grade ki CGPA calculation e count hoy?",
+      "Koto er niche mark pele F grade ashe NSU te?"
+    ],
+    "keywords": [
+      "grading scale",
+      "grade points",
+      "93",
+      "a-",
+      "b+",
+      "gpa chart",
+      "i and w"
+    ],
+    "synonyms": [
+      "letter grade",
+      "cgpa scale",
+      "percentage to grade",
+      "4.00"
+    ],
+    "blockerWords": [
+      "retake",
+      "koybar",
+      "probation",
+      "cgpa calculator",
+      "drop deadline",
+      "week 3",
+      "incomplete deadline"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/grading-policy.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "When does a dropped course show W on the transcript?",
+      "How does a retake affect my transcript and CGPA?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "Official NSU letter grading scale and grade points (instructor discretion applies to exact cut-offs and +/- modifiers):",
+      "introBn": "NSU er official letter grading scale ebong grade point (exact cut-off o +/- modifier instructor er upor nirbhor kore):",
+      "itemsEn": [
+        "A (93 and above): 4.00 | A- (90-92): 3.70 | B+ (87-89): 3.30",
+        "B (83-86): 3.00 | B- (80-82): 2.70 | C+ (77-79): 2.30",
+        "C (73-76): 2.00 | C- (70-72): 1.70 | D+ (67-69): 1.30",
+        "D (60-66): 1.00 | F (below 60): 0.00 (no credit toward graduation)",
+        "I (Incomplete) and W (Withdrawal): 0.00 (excluded from GPA/CGPA and graduation credits)"
+      ],
+      "itemsBn": [
+        "A (93 ar tar upor): 4.00 | A- (90-92): 3.70 | B+ (87-89): 3.30",
+        "B (83-86): 3.00 | B- (80-82): 2.70 | C+ (77-79): 2.30",
+        "C (73-76): 2.00 | C- (70-72): 1.70 | D+ (67-69): 1.30",
+        "D (60-66): 1.00 | F (60 er niche): 0.00 (graduation credit e jog hoy na)",
+        "I (Incomplete) ar W (Withdrawal): 0.00 (GPA/CGPA o graduation credit theke bad thake)"
+      ],
+      "source": {
+        "label": "NSU Grading Policy",
+        "url": "https://www.northsouth.edu/academic/grading-policy.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "conflict-capstone-499a-prereqs",
+    "type": "conflict",
+    "topic": "capstone_499",
+    "status": "pending_approval",
+    "shortSummary": "Conflicting EEE 499A prerequisite lists: eee-499/ names EEE 452, 321, 312/ETE 312, 362, 342 + 100 cr; cse-499/ lists 100 cr + broad core/GED groups.",
+    "variants": [
+      "Do the EEE 499 and CSE 499 webpages list different prerequisites for EEE 499A?",
+      "Are EEE 452, 321, 312, 362, and 342 strictly required before EEE 499A?",
+      "Why does one ECE page list 5 specific EEE courses for 499A while another does not?",
+      "Conflicting prerequisites for NSU Senior Design I (EEE 499A)",
+      "Must I finish Ethics, Language, and Communication courses before EEE 499A?",
+      "EEE 499 ar CSE 499 page e 499A er prerequisite alada keno?",
+      "499A nite ki EEE 452, 321, 312, 362, 342 shobgulo lagbei?",
+      "Senior Design I er prerequisite niye kon ECE page ta thik?",
+      "499A te 100 credit er sathe ar ki ki course sesh korte hoy?",
+      "EEE 499A prerequisite niye conflict ta ki?"
+    ],
+    "keywords": [
+      "499a conflict",
+      "eee 452",
+      "eee 321",
+      "eee 312",
+      "eee 362",
+      "eee 342",
+      "cse-499",
+      "eee-499",
+      "ethics"
+    ],
+    "synonyms": [
+      "499a prerequisite difference",
+      "capstone prereq conflict",
+      "different prerequisites"
+    ],
+    "blockerWords": [
+      "498",
+      "498r",
+      "internship",
+      "report template",
+      "499b",
+      "cgpa"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/courses/eee-499/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "Is there a minimum CGPA required for EEE 499A?",
+      "What are the credits and eligibility rules for EEE 499B?"
+    ],
+    "payload": {
+      "type": "conflict",
+      "topicEn": "exact prerequisite courses for EEE 499A (Senior Design Project I)",
+      "topicBn": "EEE 499A (Senior Design Project I) er exact prerequisite course list",
+      "versions": [
+        {
+          "sourceLabel": "ECE EEE 499 Course Page",
+          "sourceUrl": "https://ece.northsouth.edu/courses/eee-499/",
+          "valueEn": "Requires at least 100 completed credits plus specific courses EEE 452, EEE 321, EEE 312/ETE 312, EEE 362, and EEE 342 (after core EEE, core Math, and core Science courses).",
+          "valueBn": "Minimum 100 completed credit ebong specific course EEE 452, EEE 321, EEE 312/ETE 312, EEE 362, o EEE 342 lagbe (core EEE, Math, o Science sesh korar por)."
+        },
+        {
+          "sourceLabel": "ECE Combined CSE/EEE/ETE 499 Course Page",
+          "sourceUrl": "https://ece.northsouth.edu/courses/cse-499/",
+          "valueEn": "Requires at least 100 completed credit hours including all major core courses, math and science courses, and Ethics, Language, and Communication related courses (omits the 5 specific EEE course codes).",
+          "valueBn": "Minimum 100 credit shoho shob major core, math, science, ebong Ethics, Language, o Communication related course lagbe (5 ti specific EEE course code lekha nei)."
+        }
+      ],
+      "confirmWithEn": "Your active RDS registration screen or ECE Advising (ece@northsouth.edu, SAC 9th Floor) before advising.",
+      "confirmWithBn": "Advising er age apnar RDS screen ba ECE Advising (ece@northsouth.edu, SAC 9th Floor) e check korun."
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed). Conflict versions: https://ece.northsouth.edu/courses/eee-499/ => error; https://ece.northsouth.edu/courses/cse-499/ => error"
+    }
+  },
+  {
+    "id": "conflict-his-ban-rules",
+    "type": "conflict",
+    "topic": "curriculum",
+    "status": "pending_approval",
+    "shortSummary": "Discrepancy on HIS/BAN courses: ECE FAQ says batch 163+ uses HIS 103 & BAN 205; legacy bs-eee/ accordions keep LBA 101/102 and site courses.json keeps choice groups.",
+    "variants": [
+      "Why do different NSU pages disagree on HIS 101, HIS 103, ENG 115, BAN 205, and LBA 101?",
+      "Is BAN 205 listed as BEN 205 on the BS-EEE curriculum sheet?",
+      "Do BS-EEE students still have a choice between HIS 101 and HIS 103?",
+      "Are LBA 101 and LBA 102 still valid instead of HIS 103 and HIS 102?",
+      "Conflicting HIS and BAN course rules for BS-EEE",
+      "HIS 101 ar HIS 103 niye choice group naki mandatory rule thik?",
+      "BAN 205 ar BEN 205 ki eki course?",
+      "ECE FAQ ar BS-EEE page e HIS/BAN ar LBA 101 alada dekhay keno?",
+      "ENG 115 naki BAN 205 kon rule ekhon chole?",
+      "HIS 103 ar BAN 205 er conflict ta ki?"
+    ],
+    "keywords": [
+      "his 101 conflict",
+      "his 103",
+      "ban 205",
+      "ben 205",
+      "eng 115",
+      "lba 101",
+      "lba 102",
+      "choice group"
+    ],
+    "synonyms": [
+      "his/ban conflict",
+      "ban vs ben",
+      "his 101 vs 103",
+      "legacy lba"
+    ],
+    "blockerWords": [
+      "eng 105",
+      "4th term",
+      "5th semester",
+      "phi 101",
+      "phi 104",
+      "498r",
+      "499"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/faq/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "Does BS-EEE require ENG 105?",
+      "How do I contact ECE Advising?"
+    ],
+    "payload": {
+      "type": "conflict",
+      "topicEn": "HIS 101 vs HIS 103, ENG 115 vs BAN 205 (BEN 205), and legacy LBA 101/102 codes in BS-EEE",
+      "topicBn": "BS-EEE te HIS 101 vs HIS 103, ENG 115 vs BAN 205 (BEN 205), ebong purono LBA 101/102 code",
+      "versions": [
+        {
+          "sourceLabel": "ECE Department FAQ",
+          "sourceUrl": "https://ece.northsouth.edu/faq/",
+          "valueEn": "States batch 163 and onwards must take HIS 103 (replacing HIS 101) and BAN 205 (replacing ENG 115); HIS 101 and ENG 115 apply only to legacy batches up to 162 or retakes.",
+          "valueBn": "Batch 163 ebong tar porer student der HIS 101 er bodole HIS 103 ebong ENG 115 er bodole BAN 205 nite hobe; HIS 101 o ENG 115 shudhu 162 batch porjonto (ba retake) projojjo."
+        },
+        {
+          "sourceLabel": "ECE BS-EEE 130-Credit Program Page",
+          "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+          "valueEn": "Active Humanities/Language tables list HIS 103, HIS 102, and BAN 205, while older course-description accordions lower on the page still retain LBA 101 and LBA 102 (and NSUEEE's local Course Map keeps HIS 101/103 and BEN 205/ENG 115 as choice groups, noting the BEN 205 vs BAN 205 PDF/web code mismatch).",
+          "valueBn": "Active Humanities/Language table e HIS 103, HIS 102, ar BAN 205 ache, kintu page er nicher purono accordion e ekhono LBA 101 o LBA 102 ache (ar NSUEEE Course Map e HIS 101/103 o BEN 205/ENG 115 choice group hishebe rakha ache ebong BEN 205 vs BAN 205 code mismatch note ache)."
+        },
+        {
+          "sourceLabel": "ECE Legacy LBA 101 Course Page",
+          "sourceUrl": "https://ece.northsouth.edu/courses/lba-101/",
+          "valueEn": "Remains live as a legacy course page (Bangladesh Culture and Heritage, historically tied to HIS 101) even though current tables use HIS 103.",
+          "valueBn": "Purono course page (Bangladesh Culture and Heritage, ja age HIS 101 er sathe jukto chilo) ekhono live ache, jodio current table e HIS 103 dekhano hoy."
+        }
+      ],
+      "confirmWithEn": "Your active RDS degree audit or ECE Advising (ece@northsouth.edu, SAC 9th Floor) before registering.",
+      "confirmWithBn": "Register korar age apnar RDS degree audit ba ECE Advising (ece@northsouth.edu, SAC 9th Floor) e check korun."
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed). Conflict versions: https://ece.northsouth.edu/faq/ => error; https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/ => error; https://ece.northsouth.edu/courses/lba-101/ => error"
+    }
+  }
+]

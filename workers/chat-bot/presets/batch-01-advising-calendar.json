@@ -1,0 +1,427 @@
+[
+  {
+    "id": "adv-spring27-phase2",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring 2027 Phase-2 Advising: 5-7 January 2027 (verified on RDS, 30 Dec 2026; covers these dates only).",
+    "variants": [
+      "When is Spring 2027 Phase-2 advising?",
+      "Spring 2027 Phase 2 advising date",
+      "What dates does Spring 2027 Phase-2 run?",
+      "Is Spring 2027 Phase-2 advising confirmed on RDS?",
+      "When does Phase 2 advising start for Spring 2027?",
+      "Spring 2027 Phase-2 advising kobe?",
+      "Phase 2 advising er date koto Spring 2027 er?",
+      "Spring 27 phase-2 kobe theke kobe?",
+      "Spring 2027 er phase 2 advising confirm hoyeche?",
+      "RDS e Spring 2027 Phase-2 advising date ki?"
+    ],
+    "keywords": [
+      "spring 2027",
+      "phase 2",
+      "phase-2",
+      "advising"
+    ],
+    "synonyms": [
+      "spring 27",
+      "p2 advising",
+      "phase two"
+    ],
+    "blockerWords": [
+      "phase 3",
+      "phase-3",
+      "phase 1",
+      "phase-1",
+      "summer 2027",
+      "fall 2027",
+      "midterm",
+      "final exam",
+      "payment"
+    ],
+    "sourceUrl": "https://rds3.northsouth.edu/",
+    "lastVerified": "2026-12-30",
+    "expiry": "2027-01-08",
+    "followUps": [
+      "Has NSU published the official 2027 Academic Calendar?",
+      "When do Spring 2027 classes tentatively start?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-01-05",
+        "endDate": "2027-01-07",
+        "label": "5-7 January 2027",
+        "confirmed": true,
+        "verificationNote": "verified on RDS, 30 December 2026",
+        "eventEn": "Spring 2027 Phase-2 Advising",
+        "eventBn": "Spring 2027 Phase-2 Advising"
+      },
+      "statementEn": "Check RDS for your personal advising slot and eligibility.",
+      "statementBn": "Apnar personal advising slot ar eligibility dekhte RDS check korun.",
+      "caveatEn": "This verification covers the 5-7 January 2027 Phase-2 dates only.",
+      "caveatBn": "Ei verification shudhu 5-7 January 2027 Phase-2 tarikh er jonno.",
+      "source": {
+        "label": "NSU RDS (checked by maintainer)",
+        "url": "https://rds3.northsouth.edu/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "User explicitly verified 5-7 Jan 2027 on RDS on 30 Dec 2026. Live GET to rds3.northsouth.edu returns HTTP 403 \"Access is currently restricted within NSU Premises only.\""
+    }
+  },
+  {
+    "id": "adv-spring27-phase3",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring 2027 Phase-3 Advising: 20-26 January 2027 through the Department Chair (verified by maintainer, 30 Dec 2026; covers Phase-3 only).",
+    "variants": [
+      "When is Spring 2027 Phase-3 advising?",
+      "Spring 2027 Phase 3 advising date",
+      "When does Department Chair advising happen for Spring 2027?",
+      "Is Spring 2027 Phase-3 advising confirmed?",
+      "Phase 3 advising Spring 2027",
+      "Spring 2027 Phase-3 advising kobe?",
+      "Department Chair diye advising kobe Spring 2027 e?",
+      "Phase 3 er date koto?",
+      "Spring 27 phase-3 advising kobe theke?",
+      "Phase-3 advising ki confirm hoyeche?"
+    ],
+    "keywords": [
+      "spring 2027",
+      "phase 3",
+      "phase-3",
+      "advising",
+      "department chair"
+    ],
+    "synonyms": [
+      "spring 27",
+      "p3 advising",
+      "phase three",
+      "chair advising"
+    ],
+    "blockerWords": [
+      "phase 2",
+      "phase-2",
+      "phase 1",
+      "phase-1",
+      "summer 2027",
+      "fall 2027",
+      "orientation",
+      "class start"
+    ],
+    "sourceUrl": "https://rds3.northsouth.edu/",
+    "lastVerified": "2026-12-30",
+    "expiry": "2027-01-27",
+    "followUps": [
+      "When is Spring 2027 Phase-2 advising?",
+      "How do I contact the ECE Department Office?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Verified by maintainer on 30 Dec 2026: Spring 2027 Phase-3 Advising runs 20-26 Jan 2027 through the Department Chair (covers Phase-3 only, not class start or orientation)."
+    },
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-01-20",
+        "endDate": "2027-01-26",
+        "label": "20-26 January 2027",
+        "confirmed": true,
+        "verificationNote": "checked by maintainer, 30 December 2026",
+        "eventEn": "Spring 2027 Phase-3 Advising (through your Department Chair)",
+        "eventBn": "Spring 2027 Phase-3 Advising (Department Chair er maddhome)"
+      },
+      "statementEn": "Check with your Department Chair office or RDS for department-specific instructions. For ECE students, the current Department Chair is Dr. Sifat Momen [SfM1] (SFM1; previously MTN).",
+      "statementBn": "Department-specific nirdeshona ba schedule dekhte Department Chair office ba RDS check korun. ECE student der jonno bortoman Department Chair Dr. Sifat Momen [SfM1] (SFM1; age chilen MTN).",
+      "caveatEn": "This verification covers the 20-26 January 2027 Phase-3 dates only, not class start or orientation.",
+      "caveatBn": "Ei verification shudhu 20-26 January 2027 Phase-3 tarikh er jonno, class start ba orientation er jonno na.",
+      "source": {
+        "label": "checked by maintainer",
+        "url": "https://rds3.northsouth.edu/",
+        "lastVerified": "2026-12-30"
+      }
+    }
+  },
+  {
+    "id": "cal-fall26-finals-past",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "pending_approval",
+    "shortSummary": "Fall 2026 UG final exams already ended (22-28 Dec 2026); ST/MW/RA slots; 3+ same-day conflict rule.",
+    "variants": [
+      "When are Fall 2026 final exams?",
+      "Fall 2026 final exam schedule",
+      "Did Fall 2026 finals already end?",
+      "What was the Fall 2026 final exam date for ST/RA/MW?",
+      "Fall 2026 exam conflict rule",
+      "Fall 2026 final exam kobe?",
+      "Fall 2026 er final ki shesh hoye geche?",
+      "Fall 26 final schedule ki chilo?",
+      "Ek dine 3 tar beshi exam porle ki korte hoy?",
+      "Fall 2026 er last exam date kobe chilo?"
+    ],
+    "keywords": [
+      "fall 2026",
+      "final",
+      "exam schedule",
+      "finals",
+      "conflict"
+    ],
+    "synonyms": [
+      "fall 26",
+      "final exam",
+      "3 exams same day",
+      "exam clash"
+    ],
+    "blockerWords": [
+      "spring 2027",
+      "summer 2027",
+      "fall 2027",
+      "midterm"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+    "lastVerified": "2026-12-08",
+    "expiry": "2027-01-31",
+    "followUps": [
+      "When is the Fall 2026 grade submission deadline?",
+      "When is Spring 2027 Phase-2 advising?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2026-12-22",
+        "endDate": "2026-12-28",
+        "label": "22-28 December 2026",
+        "confirmed": true,
+        "eventEn": "Fall 2026 undergraduate final exams",
+        "eventBn": "Fall 2026 undergraduate final exam"
+      },
+      "statementEn": "On-campus exams followed ST (22 & 27 Dec), MW (23 & 28 Dec), and RA (24 & 26 Dec) slots. Students with more than 3 exams on one day had to inform instructors for rescheduling.",
+      "statementBn": "On-campus exam ST (22 o 27 Dec), MW (23 o 28 Dec), ebong RA (24 o 26 Dec) slot e hoyechilo. Ek dine 3 tar beshi exam porle rescheduling er jonno instructor ke janate hoto.",
+      "source": {
+        "label": "NSU C of E Memo NSU/C of E/24 (AC/CS/ES) V-2/2039",
+        "url": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+        "lastVerified": "2026-12-08"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "cal-fall26-grades",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Fall 2026 final grade submission deadline: 31 December 2026 (memo NSU/C of E/24 (AC/CS/ES) V-2/2039; expires 1 Jan 2027).",
+    "variants": [
+      "When is the Fall 2026 grade submission deadline?",
+      "When will Fall 2026 grades be submitted?",
+      "Fall 2026 result submission date",
+      "What day is Fall 2026 grade submission?",
+      "Where do I check Fall 2026 grades?",
+      "Fall 2026 grade submit kobe?",
+      "Fall 2026 er grade kobe dibe?",
+      "Grade submission deadline kobe Fall 26?",
+      "Fall 2026 er result RDS e kobe ashbe?",
+      "31 December grade submission ki confirmed?"
+    ],
+    "keywords": [
+      "fall 2026",
+      "grade submission",
+      "grades",
+      "deadline",
+      "31 december"
+    ],
+    "synonyms": [
+      "fall 26",
+      "result submit",
+      "grade deadline"
+    ],
+    "blockerWords": [
+      "spring 2027",
+      "summer 2027",
+      "fall 2027",
+      "incomplete",
+      "i grade"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+    "lastVerified": "2026-12-08",
+    "expiry": "2027-01-01",
+    "followUps": [
+      "When is Spring 2027 Phase-2 advising?",
+      "How does a retake affect my CGPA?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2026-12-31",
+        "endDate": "2026-12-31",
+        "label": "31 December 2026 (Thursday)",
+        "confirmed": true,
+        "eventEn": "Fall 2026 grade submission deadline",
+        "eventBn": "Fall 2026 grade submission deadline"
+      },
+      "statementEn": "Per NSU C of E memo NSU/C of E/24 (AC/CS/ES) V-2/2039. Check RDS after grades are posted.",
+      "statementBn": "NSU C of E memo NSU/C of E/24 (AC/CS/ES) V-2/2039 onujayi. Grade post howar por RDS e check korun.",
+      "source": {
+        "label": "NSU C of E Memo NSU/C of E/24 (AC/CS/ES) V-2/2039",
+        "url": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+        "lastVerified": "2026-12-08"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "cal-2027-not-published",
+    "type": "not_available",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Official 2027 Trimester Academic Calendars (Spring, Summer, Fall) are not yet published on NSU's calendar page as of 30 Dec 2026.",
+    "variants": [
+      "Has NSU published the official 2027 Academic Calendar?",
+      "Where is the Spring 2027 Academic Calendar?",
+      "When are Summer 2027 holidays and exams?",
+      "Fall 2027 academic calendar dates",
+      "Spring 2027 add/drop and tuition payment deadlines",
+      "2027 er official academic calendar ki ber hoyeche?",
+      "Spring 2027 er midterm final ar payment date kobe?",
+      "Summer 2027 ar Fall 2027 er chuti list kothay?",
+      "Academic calendar 2027 PDF kobe ashbe?",
+      "Spring 2027 er add drop deadline kobe?"
+    ],
+    "keywords": [
+      "2027",
+      "academic calendar",
+      "summer 2027",
+      "fall 2027",
+      "spring 2027",
+      "holiday",
+      "midterm",
+      "add drop"
+    ],
+    "synonyms": [
+      "trimester calendar",
+      "calendar 2027",
+      "chuti",
+      "payment deadline 2027"
+    ],
+    "blockerWords": [
+      "phase 2",
+      "phase-2",
+      "phase 3",
+      "phase-3",
+      "orientation",
+      "class start",
+      "convocation"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-30",
+    "expiry": "2027-01-31",
+    "followUps": [
+      "When is Spring 2027 Phase-2 advising?",
+      "What are the tentative Spring 2027 orientation and class start dates?"
+    ],
+    "payload": {
+      "type": "not_available",
+      "whatEn": "Official 2027 Trimester Academic Calendars (Spring, Summer, and Fall 2027 add/drop, holiday, exam, and payment dates)",
+      "whatBn": "Official 2027 Trimester Academic Calendar (Spring, Summer, Fall 2027 er add/drop, chuti, exam ar payment tarikh)",
+      "officeEn": "the Office of the Registrar (Admin Building, Level 3)",
+      "officeBn": "Office of the Registrar (Admin Building, Level 3)",
+      "contactEmail": "registrarsoffice@northsouth.edu",
+      "source": {
+        "label": "NSU Academic Calendar Portal (latest posted: Fall 2026)",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "cal-spring27-start-tentative",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring 2027 tentative UG orientation (17 Jan) & class start (20 Jan 2027) on Admissions portal — not yet officially confirmed.",
+    "variants": [
+      "When do Spring 2027 classes start?",
+      "When is Spring 2027 undergraduate orientation?",
+      "Spring 2027 class start date",
+      "Tentative start date for Spring 2027 at NSU",
+      "Orientation date Spring 2027",
+      "Spring 2027 er class kobe shuru hobe?",
+      "Spring 2027 er orientation kobe?",
+      "Notun semester Spring 2027 kobe theke shuru?",
+      "Class start 20 January ki confirmed?",
+      "Spring 27 orientation date koto?"
+    ],
+    "keywords": [
+      "spring 2027",
+      "orientation",
+      "class start",
+      "classes start",
+      "shuru"
+    ],
+    "synonyms": [
+      "spring 27",
+      "20 january",
+      "17 january",
+      "tentative start"
+    ],
+    "blockerWords": [
+      "phase 2",
+      "phase-2",
+      "phase 3",
+      "phase-3",
+      "summer 2027",
+      "fall 2027"
+    ],
+    "sourceUrl": "https://admissions.northsouth.edu/deadline",
+    "lastVerified": "2026-12-30",
+    "expiry": "2027-01-25",
+    "followUps": [
+      "When is Spring 2027 Phase-2 advising?",
+      "Has NSU published the official 2027 Academic Calendar?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-01-17",
+        "endDate": "2027-01-20",
+        "label": "Orientation 17 January 2027 / Class Start 20 January 2027",
+        "confirmed": false,
+        "verificationNote": "marked Tentative on Admissions portal",
+        "eventEn": "Spring 2027 undergraduate orientation and class start",
+        "eventBn": "Spring 2027 undergraduate orientation ar class shuru"
+      },
+      "statementEn": "These dates are NOT officially confirmed until the Registrar publishes the Spring 2027 Academic Calendar.",
+      "statementBn": "Registrar Office official Spring 2027 Academic Calendar prokash na kora porjonto ei tarikh gulo confirm na.",
+      "source": {
+        "label": "NSU Admissions Deadlines Portal",
+        "url": "https://admissions.northsouth.edu/deadline",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  }
+]

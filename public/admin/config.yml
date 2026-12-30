@@ -164,3 +164,37 @@ collections:
       - { label: "Official Source URL (HTTPS allowlisted)", name: "officialUrl", widget: "string", required: true, pattern: ["^https://.+", "Must start with https://"] }
       - { label: "Source Label (e.g., NSU ECE Dept.)", name: "sourceLabel", widget: "string", default: "North South University", required: true }
       - { label: "Additional Notes", name: "body", widget: "markdown", required: false }
+  - name: "tipoli-presets"
+    label: "TIPOLI Presets (Maintainer Only)"
+    files:
+      - name: "cms-custom-presets"
+        label: "Custom Preset Answers (CI-gated)"
+        file: "workers/chat-bot/presets/cms-custom-presets.json"
+        fields:
+          - label: "Preset Entries"
+            name: "entries"
+            widget: "list"
+            summary: "{{fields.id}} — {{fields.status}}"
+            fields:
+              - { label: "ID (unique slug)", name: "id", widget: "string", required: true, pattern: ["^[a-z0-9-]+$", "Lowercase letters, numbers, and hyphens only"] }
+              - { label: "Type", name: "type", widget: "select", options: ["fact", "procedure", "list", "eligibility", "calculation", "conflict", "not_available", "contact", "greeting", "out_of_scope", "privacy_refusal", "clarify"], default: "fact", required: true }
+              - { label: "Topic", name: "topic", widget: "string", required: true }
+              - { label: "Status", name: "status", widget: "select", options: ["pending_approval", "disabled", "active"], default: "pending_approval", required: true }
+              - { label: "Short English Summary", name: "shortSummary", widget: "string", required: true }
+              - { label: "Question Variants (10+ EN/Banglish)", name: "variants", widget: "list", field: { label: "Variant", name: "variant", widget: "string" }, required: true }
+              - { label: "Keywords", name: "keywords", widget: "list", field: { label: "Keyword", name: "keyword", widget: "string" }, required: true }
+              - { label: "Synonyms", name: "synonyms", widget: "list", field: { label: "Synonym", name: "synonym", widget: "string" }, required: true }
+              - { label: "Blocker Words", name: "blockerWords", widget: "list", field: { label: "Blocker", name: "blocker", widget: "string" }, required: true }
+              - { label: "Official Source URL (HTTPS)", name: "sourceUrl", widget: "string", required: true, pattern: ["^https://.+", "Must start with https://"] }
+              - { label: "Last Verified (YYYY-MM-DD)", name: "lastVerified", widget: "datetime", format: "YYYY-MM-DD", time_format: false, required: true }
+              - { label: "Expiry Date (optional YYYY-MM-DD)", name: "expiry", widget: "datetime", format: "YYYY-MM-DD", time_format: false, required: false }
+              - { label: "Follow-up Questions", name: "followUps", widget: "list", field: { label: "Follow-up", name: "followUp", widget: "string" }, required: true }
+              - label: "Verification"
+                name: "verification"
+                widget: "object"
+                fields:
+                  - { label: "Verification Status", name: "status", widget: "select", options: ["held", "live_verified", "user_verified_exception"], default: "held", required: true }
+                  - { label: "Checked At (YYYY-MM-DD)", name: "checkedAt", widget: "datetime", format: "YYYY-MM-DD", time_format: false, required: true }
+                  - { label: "Verbatim Quote", name: "quote", widget: "text", required: false }
+                  - { label: "Note", name: "note", widget: "text", required: false }
+              - { label: "Payload (JSON text matching schema)", name: "payload", widget: "code", default_language: "json", output_code_only: true, required: true }

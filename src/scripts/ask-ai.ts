@@ -1,0 +1,1025 @@
+interface HistoryTurn {
+  role: 'user' | 'model';
+  text: string;
+}
+
+interface PageLink {
+  label: string;
+  url: string;
+}
+
+interface CachedReply {
+  reply: string;
+  source: string;
+  matchedId?: string;
+  sourceLabel?: string;
+  sourceUrl?: string;
+  lastVerified?: string;
+  expiry: string | null;
+  followUps: string[];
+  pageLinks: PageLink[];
+}
+
+interface ChatResponsePayload {
+  reply?: unknown;
+  error?: unknown;
+  privacyWarning?: unknown;
+  source?: unknown;
+  matchedId?: unknown;
+  sourceLabel?: unknown;
+  sourceUrl?: unknown;
+  lastVerified?: unknown;
+  expiry?: unknown;
+  reportsEnabled?: unknown;
+  followUps?: unknown;
+  pageLinks?: unknown;
+}
+
+function isSafeRelativePageLink(rawUrl: string): string | null {
+  return /^\/[a-z0-9/_-]*$/i.test(rawUrl) ? rawUrl : null;
+}
+
+const ALLOWED_LINK_HOSTS = [
+  'nsueee.com',
+  'northsouth.edu',
+  'northsouth.instructure.com',
+  'ieeensusb.org',
+  'nsusc.acm.org',
+  'dash.nsuacmsc.org',
+  'facebook.com',
+  'docs.google.com',
+  'forms.gle'
+];
+
+const URL_RE = /https:\/\/[^\s<>")']+/g;
+const MAX_LOCAL_HISTORY = 4;
+const MAX_CHARS = 500;
+const SHOW_COUNT_AT = 380;
+const REQUEST_TIMEOUT_MS = 25000;
+const MOBILE_QUERY = '(max-width: 640px)';
+const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
+const REPEAT_COMMANDS = new Set([
+  'again',
+  'repeat',
+  'repeat please',
+  'say that again',
+  'abar',
+  'abar bolo',
+  'abar bolun'
+]);
+const CACHEABLE_SOURCES = new Set(['preset', 'conflict', 'ai', 'clarify']);
+
+function normalizeCacheKey(raw: string): string {
+  return raw
+    .toLowerCase()
+    .replace(/[^\w\s%+.-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isRepeatCommand(raw: string): boolean {
+  const key = raw
+    .toLowerCase()
+    .replace(/[^\w\s]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return REPEAT_COMMANDS.has(key);
+}
+
+function getDhakaToday(): string {
+  try {
+    const fmt = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Dhaka',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    });
+    const parts = fmt.formatToParts(new Date());
+    const y = parts.find((p) => p.type === 'year')?.value;
+    const m = parts.find((p) => p.type === 'month')?.value;
+    const d = parts.find((p) => p.type === 'day')?.value;
+    if (y && m && d) return `${y}-${m}-${d}`;
+  } catch {
+    // Fallback to fixed UTC+6 offset
+  }
+  const dhakaMs = Date.now() + 6 * 60 * 60 * 1000;
+  return new Date(dhakaMs).toISOString().slice(0, 10);
+}
+
+function isExpiryValid(expiry: string | null): boolean {
+  return !expiry || expiry >= getDhakaToday();
+}
+
+function isAllowedLink(rawUrl: string): string | null {
+  let cleaned = rawUrl.replace(/[.,;:!?]+$/, '');
+  while (cleaned.endsWith(')') && (cleaned.match(/\(/g) || []).length < (cleaned.match(/\)/g) || []).length) {
+    cleaned = cleaned.slice(0, -1);
+  }
+  try {
+    const parsed = new URL(cleaned);
+    if (parsed.protocol !== 'https:') return null;
+    const host = parsed.hostname.toLowerCase();
+    const ok = ALLOWED_LINK_HOSTS.some((d) => host === d || host.endsWith(`.${d}`));
+    return ok ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+// Removes the trailing duplicate "Source: ... \nhttps://..." footer line when .askai-meta renders it below.
+function stripDuplicateTrailingSource(
+  text: string,
+  sourceUrl?: string,
+  sourceLabel?: string
+): string {
+  if (!sourceUrl && !sourceLabel) return text;
+  const lines = text.split('\n');
+  while (lines.length > 0 && !lines[lines.length - 1].trim()) {
+    lines.pop();
+  }
+  if (lines.length < 2) return text;
+
+  const last = lines[lines.length - 1].trim();
+  const prev = lines[lines.length - 2].trim();
+  const lastMatchesUrl = Boolean(sourceUrl && last === sourceUrl);
+  const prevIsSourceHeader = /^Source:\s*/i.test(prev);
+
+  if (lastMatchesUrl && prevIsSourceHeader) {
+    lines.splice(lines.length - 2, 2);
+    while (lines.length > 0 && !lines[lines.length - 1].trim()) {
+      lines.pop();
+    }
+    return lines.join('\n').trim() || text;
+  }
+
+  if (prevIsSourceHeader && sourceUrl && last.startsWith('https://') && last.includes(sourceUrl)) {
+    lines.splice(lines.length - 2, 2);
+    while (lines.length > 0 && !lines[lines.length - 1].trim()) {
+      lines.pop();
+    }
+    return lines.join('\n').trim() || text;
+  }
+
+  return text;
+}
+
+// Safely populates a bubble using DOM text nodes and allowlisted HTTPS links only.
+function renderSafePlainText(target: HTMLElement, text: string): void {
+  target.textContent = '';
+  let lastIndex = 0;
+  for (const match of text.matchAll(URL_RE)) {
+    const start = match.index ?? 0;
+    const raw = match[0];
+    if (start > lastIndex) {
+      target.appendChild(document.createTextNode(text.slice(lastIndex, start)));
+    }
+    const safeUrl = isAllowedLink(raw);
+    if (safeUrl) {
+      const a = document.createElement('a');
+      a.href = safeUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = safeUrl;
+      target.appendChild(a);
+    } else {
+      target.appendChild(document.createTextNode(raw));
+    }
+    lastIndex = start + raw.length;
+  }
+  if (lastIndex < text.length) {
+    target.appendChild(document.createTextNode(text.slice(lastIndex)));
+  }
+}
+
+function initTipoli(): void {
+  // Belt-and-suspenders guard: never initialize on /admin or /admin/*
+  if (/^\/admin(\/|$)/.test(window.location.pathname)) {
+    const existing = document.getElementById('askAiRoot');
+    if (existing) existing.remove();
+    return;
+  }
+
+  const root = document.getElementById('askAiRoot');
+  const launcher = document.getElementById('askAiLauncher') as HTMLButtonElement | null;
+  const backdrop = document.getElementById('askAiBackdrop');
+  const panel = document.getElementById('askAiPanel');
+  const grabber = document.getElementById('askAiGrabber');
+  const header = document.getElementById('askAiHeader');
+  const closeBtn = document.getElementById('askAiClose') as HTMLButtonElement | null;
+  const clearBtn = document.getElementById('askAiClear') as HTMLButtonElement | null;
+  const messages = document.getElementById('askAiMessages');
+  const starters = document.getElementById('askAiStarters');
+  const form = document.getElementById('askAiForm') as HTMLFormElement | null;
+  const input = document.getElementById('askAiInput') as HTMLTextAreaElement | null;
+  const sendBtn = document.getElementById('askAiSend') as HTMLButtonElement | null;
+  const charCount = document.getElementById('askAiCharCount');
+
+  if (!root || !launcher || !panel || !messages || !form || !input || !sendBtn) return;
+
+  const mobileMql = window.matchMedia(MOBILE_QUERY);
+  const finePointerMql = window.matchMedia(FINE_POINTER_QUERY);
+
+  const apiUrl = root.dataset.apiUrl?.trim() || '';
+  const reportUrl = apiUrl ? apiUrl.replace(/\/api\/chat\/?$/, '/api/report') : '';
+  const defaultStarters = starters
+    ? Array.from(starters.querySelectorAll('button')).map((b) => ({
+        label: b.dataset.askaiLabel || b.textContent?.trim() || '',
+        prompt: b.dataset.askaiStarter || ''
+      }))
+    : [];
+
+  let history: HistoryTurn[] = [];
+  let busy = false;
+  let activeController: AbortController | null = null;
+  let activeTimeoutId: number | null = null;
+  let chatGeneration = 0;
+  const replyCache = new Map<string, CachedReply>();
+  let lastValidReply: CachedReply | null = null;
+  let reportsAvailable = false;
+
+  function canAutoFocus(): boolean {
+    return finePointerMql.matches && !mobileMql.matches;
+  }
+
+  function clearMobileViewportStyles(): void {
+    if (!panel) return;
+    panel.style.height = '';
+    panel.style.maxHeight = '';
+    panel.style.bottom = '';
+    panel.style.top = '';
+    panel.style.transform = '';
+    panel.style.transition = '';
+  }
+
+  function syncMobileViewport(): void {
+    if (!panel || panel.hidden || !mobileMql.matches) {
+      clearMobileViewportStyles();
+      return;
+    }
+
+    const vv = window.visualViewport;
+    if (!vv) {
+      clearMobileViewportStyles();
+      return;
+    }
+
+    const layoutH = window.innerHeight || document.documentElement.clientHeight;
+    const keyboardOpen = layoutH - vv.height > 110;
+    const bottomGap = Math.max(0, Math.round(layoutH - (vv.height + vv.offsetTop)));
+
+    if (keyboardOpen) {
+      const targetH = Math.max(220, Math.round(vv.height));
+      panel.style.height = `${targetH}px`;
+      panel.style.maxHeight = `${targetH}px`;
+      panel.style.bottom = `${bottomGap}px`;
+      panel.style.top = 'auto';
+      scrollToBottom();
+    } else {
+      clearMobileViewportStyles();
+    }
+  }
+
+  function syncScrollLock(open: boolean): void {
+    const lock = open && mobileMql.matches;
+    document.documentElement.classList.toggle('askai-scroll-locked', lock);
+    document.body.classList.toggle('askai-scroll-locked', lock);
+    if (backdrop) {
+      backdrop.hidden = !lock;
+    }
+  }
+
+  function hideAllFeedbackElements(): void {
+    messages?.querySelectorAll<HTMLElement>('.askai-feedback, .askai-report-box').forEach((el) => {
+      el.hidden = true;
+      el.style.display = 'none';
+    });
+  }
+
+  function syncComposerState(): void {
+    if (!input || !sendBtn || !panel) return;
+    const len = input.value.length;
+    const hasText = input.value.trim().length > 0;
+    sendBtn.disabled = busy || !hasText;
+
+    if (charCount) {
+      charCount.hidden = len < SHOW_COUNT_AT;
+      charCount.textContent = `${len}/${MAX_CHARS}`;
+    }
+
+    if (panel.hidden || len === 0) {
+      input.style.height = '';
+      return;
+    }
+
+    input.style.height = 'auto';
+    input.style.height = `${Math.min(input.scrollHeight, 112)}px`;
+  }
+
+  function cancelActiveRequest(): void {
+    if (activeTimeoutId !== null) {
+      window.clearTimeout(activeTimeoutId);
+      activeTimeoutId = null;
+    }
+    if (activeController) {
+      activeController.abort();
+      activeController = null;
+    }
+  }
+
+  function setOpen(open: boolean): void {
+    if (!root || !panel || !launcher) return;
+    panel.hidden = !open;
+    root.classList.toggle('is-open', open);
+    launcher.setAttribute('aria-expanded', String(open));
+    launcher.setAttribute('aria-label', open ? 'Close TIPOLI' : 'Open TIPOLI');
+    panel.setAttribute('aria-modal', open && mobileMql.matches ? 'true' : 'false');
+    syncScrollLock(open);
+
+    if (open) {
+      syncMobileViewport();
+      requestAnimationFrame(() => {
+        syncComposerState();
+        if (canAutoFocus()) {
+          input?.focus();
+        }
+      });
+    } else {
+      clearMobileViewportStyles();
+      if (canAutoFocus()) {
+        launcher.focus();
+      }
+    }
+  }
+
+  function scrollToBottom(): void {
+    if (!messages) return;
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function scrollAfterBotReply(botRow: HTMLElement): void {
+    if (!messages) return;
+    const viewportH = messages.clientHeight;
+    if (viewportH > 0 && botRow.offsetHeight > viewportH * 0.7) {
+      messages.scrollTop = Math.max(0, botRow.offsetTop - 10);
+    } else {
+      scrollToBottom();
+    }
+  }
+
+  function appendMetaAndActions(
+    row: HTMLElement,
+    options: {
+      sourceLabel?: string;
+      sourceUrl?: string;
+      lastVerified?: string;
+      followUps?: string[];
+      pageLinks?: PageLink[];
+      retryPrompt?: string;
+      retryRows?: HTMLElement[];
+      feedback?: { question: string; source: string; matchedId?: string };
+    }
+  ): void {
+    const safeSourceUrl = options.sourceUrl ? isAllowedLink(options.sourceUrl) : null;
+    if (safeSourceUrl || options.lastVerified) {
+      const meta = document.createElement('div');
+      meta.className = 'askai-meta';
+      if (safeSourceUrl) {
+        const a = document.createElement('a');
+        a.href = safeSourceUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = options.sourceLabel || 'Source';
+        meta.appendChild(a);
+      } else if (options.sourceLabel) {
+        const span = document.createElement('span');
+        span.textContent = options.sourceLabel;
+        meta.appendChild(span);
+      }
+      if (options.lastVerified) {
+        const ver = document.createElement('span');
+        ver.className = 'askai-verified';
+        ver.textContent = `Verified ${options.lastVerified}`;
+        meta.appendChild(ver);
+      }
+      row.appendChild(meta);
+    }
+
+    if (options.followUps && options.followUps.length > 0) {
+      const wrap = document.createElement('div');
+      wrap.className = 'askai-chips';
+      wrap.setAttribute('aria-label', 'Related questions');
+      for (const q of options.followUps.slice(0, 3)) {
+        const clean = q.trim();
+        if (!clean) continue;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'askai-chip';
+        btn.textContent = clean;
+        btn.addEventListener('click', () => {
+          void sendQuestion(clean);
+        });
+        wrap.appendChild(btn);
+      }
+      row.appendChild(wrap);
+    }
+
+    if (options.pageLinks && options.pageLinks.length > 0) {
+      const wrap = document.createElement('div');
+      wrap.className = 'askai-chips';
+      wrap.setAttribute('aria-label', 'Useful pages');
+      for (const pl of options.pageLinks) {
+        const safePath = isSafeRelativePageLink(pl.url);
+        if (!safePath || !pl.label) continue;
+        const a = document.createElement('a');
+        a.className = 'askai-chip askai-chip--link';
+        a.href = safePath;
+        a.textContent = pl.label;
+        wrap.appendChild(a);
+      }
+      row.appendChild(wrap);
+    }
+
+    if (options.retryPrompt && options.retryRows) {
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'askai-retry';
+      retryBtn.textContent = 'Retry';
+      retryBtn.setAttribute('aria-label', 'Retry last question');
+      retryBtn.addEventListener('click', () => {
+        if (!busy) void sendQuestion(options.retryPrompt!, options.retryRows);
+      });
+      row.appendChild(retryBtn);
+    }
+
+    if (
+      reportsAvailable &&
+      options.feedback &&
+      reportUrl &&
+      options.feedback.source !== 'guard' &&
+      options.feedback.source !== 'fallback' &&
+      options.feedback.source !== 'smalltalk' &&
+      options.feedback.source !== 'cache'
+    ) {
+      const fb = options.feedback;
+      const fbWrap = document.createElement('div');
+      fbWrap.className = 'askai-feedback';
+
+      const status = document.createElement('span');
+      status.className = 'askai-fb-status';
+      status.setAttribute('aria-live', 'polite');
+
+      const upBtn = document.createElement('button');
+      upBtn.type = 'button';
+      upBtn.className = 'askai-fb-btn';
+      upBtn.textContent = 'Helpful';
+      upBtn.setAttribute('aria-label', 'Mark answer helpful');
+
+      const downBtn = document.createElement('button');
+      downBtn.type = 'button';
+      downBtn.className = 'askai-fb-btn';
+      downBtn.textContent = 'Not helpful';
+      downBtn.setAttribute('aria-label', 'Mark answer not helpful');
+
+      const reportBox = document.createElement('div');
+      reportBox.className = 'askai-report-box';
+      reportBox.hidden = true;
+
+      const notice = document.createElement('p');
+      notice.className = 'askai-report-note';
+      notice.textContent =
+        'Optional: report this question to improve TIPOLI. Student IDs, emails, and phones are removed; auto-deleted after 30 days.';
+
+      const reportBtn = document.createElement('button');
+      reportBtn.type = 'button';
+      reportBtn.className = 'askai-report-btn';
+      reportBtn.textContent = 'Report';
+
+      reportBox.appendChild(notice);
+      reportBox.appendChild(reportBtn);
+
+      upBtn.addEventListener('click', () => {
+        upBtn.disabled = true;
+        downBtn.disabled = true;
+        reportBox.hidden = true;
+        status.textContent = 'Thanks for the feedback.';
+      });
+
+      downBtn.addEventListener('click', () => {
+        upBtn.disabled = true;
+        downBtn.disabled = true;
+        reportBox.hidden = false;
+        scrollToBottom();
+      });
+
+      reportBtn.addEventListener('click', () => {
+        reportBtn.disabled = true;
+        status.textContent = 'Sending...';
+        void (async () => {
+          try {
+            const resp = await fetch(reportUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                question: fb.question,
+                source: fb.source,
+                matchedId: fb.matchedId || null,
+                reason: 'thumbs_down_report'
+              })
+            });
+            if (resp.ok) {
+              reportBox.hidden = true;
+              status.textContent = 'Reported (auto-deletes in 30 days).';
+            } else if (resp.status === 503) {
+              reportsAvailable = false;
+              hideAllFeedbackElements();
+            } else {
+              let errData: { error?: unknown } = {};
+              try {
+                errData = (await resp.json()) as { error?: unknown };
+              } catch {
+                errData = {};
+              }
+              reportBtn.disabled = false;
+              status.textContent =
+                typeof errData.error === 'string' && errData.error.trim()
+                  ? errData.error.trim()
+                  : 'Could not save report right now.';
+            }
+          } catch {
+            reportBtn.disabled = false;
+            status.textContent = 'Could not reach report service.';
+          }
+        })();
+      });
+
+      fbWrap.appendChild(upBtn);
+      fbWrap.appendChild(downBtn);
+      fbWrap.appendChild(status);
+      row.appendChild(fbWrap);
+      row.appendChild(reportBox);
+    }
+  }
+
+  function appendMessage(role: 'user' | 'bot' | 'error' | 'note', text: string): HTMLElement {
+    const row = document.createElement('div');
+    row.className = `askai-row ${role === 'user' ? 'askai-row--user' : 'askai-row--bot'}`;
+
+    const bubble = document.createElement('div');
+    bubble.className =
+      role === 'user'
+        ? 'askai-bubble askai-bubble--user'
+        : role === 'error'
+          ? 'askai-bubble askai-bubble--bot askai-bubble--error'
+          : role === 'note'
+            ? 'askai-bubble askai-bubble--bot askai-bubble--note'
+            : 'askai-bubble askai-bubble--bot';
+    renderSafePlainText(bubble, text);
+    row.appendChild(bubble);
+
+    messages!.appendChild(row);
+    scrollToBottom();
+    return row;
+  }
+
+  function appendTyping(): HTMLElement {
+    const row = document.createElement('div');
+    row.className = 'askai-row askai-row--bot';
+    const bubble = document.createElement('div');
+    bubble.className = 'askai-bubble askai-bubble--bot askai-typing';
+    bubble.setAttribute('role', 'status');
+    bubble.setAttribute('aria-label', 'TIPOLI is typing');
+    for (let i = 0; i < 3; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'askai-dot';
+      bubble.appendChild(dot);
+    }
+    row.appendChild(bubble);
+    messages!.appendChild(row);
+    scrollToBottom();
+    return row;
+  }
+
+  function buildWelcomeAndStarters(): void {
+    if (!messages) return;
+    messages.textContent = '';
+
+    const welcome = document.createElement('div');
+    welcome.className = 'askai-welcome';
+    const p = document.createElement('p');
+    p.className = 'askai-welcome-text';
+    p.textContent = "Hi, I'm TIPOLI. Ask about NSU BS-EEE courses, policies, labs, or notices.";
+    welcome.appendChild(p);
+    messages.appendChild(welcome);
+
+    const starterWrap = document.createElement('div');
+    starterWrap.id = 'askAiStarters';
+    starterWrap.className = 'askai-starters';
+    starterWrap.setAttribute('role', 'group');
+    starterWrap.setAttribute('aria-label', 'Quick categories');
+
+    for (const item of defaultStarters) {
+      if (!item.prompt) continue;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'askai-starter';
+      btn.dataset.askaiStarter = item.prompt;
+      btn.dataset.askaiLabel = item.label;
+      btn.textContent = item.label || item.prompt;
+      btn.addEventListener('click', () => {
+        void sendQuestion(item.prompt);
+      });
+      starterWrap.appendChild(btn);
+    }
+    messages.appendChild(starterWrap);
+  }
+
+  function setBusy(state: boolean): void {
+    busy = state;
+    if (input) input.disabled = state;
+    syncComposerState();
+  }
+
+  function replayCachedReply(entry: CachedReply, questionForHistory?: string): void {
+    const displayText = stripDuplicateTrailingSource(entry.reply, entry.sourceUrl, entry.sourceLabel);
+    const botRow = appendMessage('bot', displayText);
+    appendMetaAndActions(botRow, {
+      sourceLabel: entry.sourceLabel,
+      sourceUrl: entry.sourceUrl,
+      lastVerified: entry.lastVerified,
+      followUps: entry.followUps,
+      pageLinks: entry.pageLinks
+    });
+    scrollAfterBotReply(botRow);
+
+    if (
+      questionForHistory &&
+      (history.length === 0 ||
+        history[history.length - 1].role !== 'model' ||
+        history[history.length - 1].text !== entry.reply)
+    ) {
+      history.push({ role: 'user', text: questionForHistory });
+      history.push({ role: 'model', text: entry.reply });
+      if (history.length > MAX_LOCAL_HISTORY) {
+        history = history.slice(-MAX_LOCAL_HISTORY);
+      }
+    }
+  }
+
+  async function sendQuestion(rawQuestion: string, replaceRows?: HTMLElement[]): Promise<void> {
+    const question = rawQuestion.trim();
+    if (!question || busy) return;
+    if (question.length > MAX_CHARS) {
+      appendMessage('error', `Please keep your question under ${MAX_CHARS} characters.`);
+      return;
+    }
+
+    if (replaceRows && replaceRows.length > 0) {
+      for (const el of replaceRows) el.remove();
+    }
+
+    const activeStarters = document.getElementById('askAiStarters');
+    if (activeStarters) activeStarters.hidden = true;
+
+    const userRow = appendMessage('user', question);
+    if (input) {
+      input.value = '';
+      syncComposerState();
+      if (!canAutoFocus()) {
+        input.blur();
+      }
+    }
+
+    if (isRepeatCommand(question)) {
+      if (lastValidReply && isExpiryValid(lastValidReply.expiry)) {
+        replayCachedReply(lastValidReply);
+      } else {
+        lastValidReply = null;
+        appendMessage('note', 'Nothing to repeat yet. Please ask a question first.');
+      }
+      if (canAutoFocus()) input?.focus();
+      return;
+    }
+
+    const cacheKey = normalizeCacheKey(question);
+    if (cacheKey) {
+      const cached = replyCache.get(cacheKey);
+      if (cached) {
+        if (isExpiryValid(cached.expiry)) {
+          lastValidReply = cached;
+          replayCachedReply(cached, question);
+          if (canAutoFocus()) input?.focus();
+          return;
+        }
+        replyCache.delete(cacheKey);
+      }
+    }
+
+    if (!apiUrl) {
+      appendMessage('error', 'TIPOLI is not connected yet. Please browse Course Map, Notices, and Infos.');
+      return;
+    }
+
+    const myGeneration = chatGeneration;
+    cancelActiveRequest();
+    const controller = new AbortController();
+    activeController = controller;
+    let timedOut = false;
+    activeTimeoutId = window.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, REQUEST_TIMEOUT_MS);
+
+    setBusy(true);
+    const typingRow = appendTyping();
+
+    try {
+      const resp = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          message: question,
+          history: history.slice(-MAX_LOCAL_HISTORY)
+        })
+      });
+
+      if (myGeneration !== chatGeneration) return;
+      typingRow.remove();
+
+      let data: ChatResponsePayload = {};
+      try {
+        data = (await resp.json()) as ChatResponsePayload;
+      } catch {
+        data = {};
+      }
+
+      if (myGeneration !== chatGeneration) return;
+
+      if (!resp.ok) {
+        const friendly =
+          typeof data.error === 'string' && data.error.trim()
+            ? data.error.trim()
+            : resp.status === 429
+              ? 'TIPOLI is busy right now. Please wait a few seconds and try again.'
+              : 'TIPOLI could not reply right now. Please try again shortly.';
+        const errRow = appendMessage('error', friendly);
+        appendMetaAndActions(errRow, { retryPrompt: question, retryRows: [userRow, errRow] });
+        scrollToBottom();
+        return;
+      }
+
+      if (typeof data.reportsEnabled === 'boolean') {
+        reportsAvailable = data.reportsEnabled;
+        if (!reportsAvailable) {
+          hideAllFeedbackElements();
+        }
+      }
+
+      const replyText = typeof data.reply === 'string' ? data.reply.trim() : '';
+      if (!replyText) {
+        const errRow = appendMessage('error', 'No reply received. Please try again.');
+        appendMetaAndActions(errRow, { retryPrompt: question, retryRows: [userRow, errRow] });
+        scrollToBottom();
+        return;
+      }
+
+      const followUps = Array.isArray(data.followUps)
+        ? data.followUps.filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
+        : [];
+      const pageLinks = Array.isArray(data.pageLinks)
+        ? data.pageLinks.filter(
+            (x): x is PageLink =>
+              Boolean(x) &&
+              typeof x === 'object' &&
+              typeof (x as PageLink).label === 'string' &&
+              typeof (x as PageLink).url === 'string'
+          )
+        : [];
+      const sourceStr = typeof data.source === 'string' ? data.source : 'ai';
+      const sourceLabel = typeof data.sourceLabel === 'string' ? data.sourceLabel : undefined;
+      const sourceUrl = typeof data.sourceUrl === 'string' ? data.sourceUrl : undefined;
+      const lastVerified = typeof data.lastVerified === 'string' ? data.lastVerified : undefined;
+      const matchedId = typeof data.matchedId === 'string' ? data.matchedId : undefined;
+      const rawExpiry = data.expiry;
+      const hasValidExpiryField = rawExpiry === undefined || rawExpiry === null;
+      const expiry =
+        typeof rawExpiry === 'string' && /^\d{4}-\d{2}-\d{2}/.test(rawExpiry.trim())
+          ? rawExpiry.trim().slice(0, 10)
+          : null;
+      const canTrustExpiry = hasValidExpiryField || expiry !== null;
+
+      const displayText = stripDuplicateTrailingSource(replyText, sourceUrl, sourceLabel);
+      const botRow = appendMessage('bot', displayText);
+
+      appendMetaAndActions(botRow, {
+        sourceLabel,
+        sourceUrl,
+        lastVerified,
+        followUps,
+        pageLinks,
+        feedback:
+          reportsAvailable &&
+          sourceStr !== 'guard' &&
+          sourceStr !== 'fallback' &&
+          sourceStr !== 'smalltalk' &&
+          sourceStr !== 'cache'
+            ? {
+                question,
+                source: sourceStr,
+                matchedId
+              }
+            : undefined
+      });
+      scrollAfterBotReply(botRow);
+
+      if (
+        cacheKey &&
+        CACHEABLE_SOURCES.has(sourceStr) &&
+        data.privacyWarning !== true &&
+        canTrustExpiry &&
+        isExpiryValid(expiry)
+      ) {
+        const entry: CachedReply = {
+          reply: replyText,
+          source: sourceStr,
+          matchedId,
+          sourceLabel,
+          sourceUrl,
+          lastVerified,
+          expiry,
+          followUps,
+          pageLinks
+        };
+        replyCache.set(cacheKey, entry);
+        lastValidReply = entry;
+      }
+
+      if (data.privacyWarning === true) {
+        appendMessage('note', "Reminder: Don't share student IDs, phone numbers, emails, or passwords.");
+      }
+
+      if (data.source !== 'fallback') {
+        history.push({ role: 'user', text: question });
+        history.push({ role: 'model', text: replyText });
+        if (history.length > MAX_LOCAL_HISTORY) {
+          history = history.slice(-MAX_LOCAL_HISTORY);
+        }
+      }
+    } catch {
+      if (myGeneration !== chatGeneration) return;
+      typingRow.remove();
+      const errMsg = timedOut
+        ? 'TIPOLI took too long to reply. Please try again.'
+        : 'TIPOLI is temporarily unreachable. Please try again in a moment.';
+      const errRow = appendMessage('error', errMsg);
+      appendMetaAndActions(errRow, { retryPrompt: question, retryRows: [userRow, errRow] });
+      scrollToBottom();
+    } finally {
+      if (myGeneration === chatGeneration) {
+        cancelActiveRequest();
+        setBusy(false);
+        if (canAutoFocus()) {
+          input?.focus();
+        }
+      }
+    }
+  }
+
+  // Swipe-down gesture on mobile grabber/header to dismiss sheet naturally.
+  function attachSwipeClose(el: HTMLElement | null): void {
+    if (!el || !panel) return;
+    let startY: number | null = null;
+    let currentDelta = 0;
+
+    el.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!mobileMql.matches || panel.hidden) return;
+        const target = e.target as HTMLElement | null;
+        if (target && target.closest('button')) return;
+        startY = e.touches[0]?.clientY ?? null;
+        currentDelta = 0;
+        panel.style.transition = 'none';
+      },
+      { passive: true }
+    );
+
+    el.addEventListener(
+      'touchmove',
+      (e) => {
+        if (startY === null || !mobileMql.matches) return;
+        const y = e.touches[0]?.clientY ?? startY;
+        const delta = Math.max(0, y - startY);
+        currentDelta = delta;
+        panel.style.transform = delta > 0 ? `translateY(${delta}px)` : '';
+      },
+      { passive: true }
+    );
+
+    const endSwipe = () => {
+      if (startY === null) return;
+      startY = null;
+      panel.style.transition = 'transform 160ms ease';
+      if (currentDelta > 72) {
+        panel.style.transform = '';
+        panel.style.transition = '';
+        setOpen(false);
+      } else {
+        panel.style.transform = '';
+        window.setTimeout(() => {
+          if (panel) panel.style.transition = '';
+        }, 170);
+      }
+      currentDelta = 0;
+    };
+
+    el.addEventListener('touchend', endSwipe, { passive: true });
+    el.addEventListener('touchcancel', endSwipe, { passive: true });
+  }
+
+  launcher.addEventListener('click', () => {
+    setOpen(panel.hidden);
+  });
+
+  backdrop?.addEventListener('click', () => {
+    setOpen(false);
+  });
+  backdrop?.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault();
+    },
+    { passive: false }
+  );
+  backdrop?.addEventListener(
+    'touchmove',
+    (e) => {
+      e.preventDefault();
+    },
+    { passive: false }
+  );
+
+  closeBtn?.addEventListener('click', () => {
+    setOpen(false);
+  });
+
+  clearBtn?.addEventListener('click', () => {
+    chatGeneration += 1;
+    cancelActiveRequest();
+    history = [];
+    replyCache.clear();
+    lastValidReply = null;
+    setBusy(false);
+    buildWelcomeAndStarters();
+    if (canAutoFocus()) {
+      input.focus();
+    }
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    void sendQuestion(input.value);
+  });
+
+  input.addEventListener('input', syncComposerState);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      void sendQuestion(input.value);
+    }
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-askai-starter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const q = btn.dataset.askaiStarter || '';
+      void sendQuestion(q);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panel.hidden) {
+      setOpen(false);
+    }
+  });
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncMobileViewport);
+    window.visualViewport.addEventListener('scroll', syncMobileViewport);
+  }
+  mobileMql.addEventListener('change', () => {
+    if (!panel.hidden) {
+      syncScrollLock(true);
+      syncMobileViewport();
+      panel.setAttribute('aria-modal', mobileMql.matches ? 'true' : 'false');
+    } else {
+      syncScrollLock(false);
+      clearMobileViewportStyles();
+    }
+  });
+
+  attachSwipeClose(grabber);
+  attachSwipeClose(header);
+  syncComposerState();
+}
+
+initTipoli();

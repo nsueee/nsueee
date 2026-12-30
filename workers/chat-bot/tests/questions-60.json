@@ -1,0 +1,422 @@
+[
+  {
+    "id": 1,
+    "section": "TUITION AND FEES",
+    "topic": "tuition",
+    "lang": "English",
+    "question": "What is the current per-credit tuition fee for BS-EEE at NSU effective from Spring 2026?"
+  },
+  {
+    "id": 2,
+    "section": "TUITION AND FEES",
+    "topic": "tuition",
+    "lang": "Banglish",
+    "question": "Bhai 261 batch theke BS-EEE te per credit tuition fee koto kore hoyeche?"
+  },
+  {
+    "id": 3,
+    "section": "TUITION AND FEES",
+    "topic": "tuition",
+    "lang": "Mixed",
+    "question": "BS-EEE er total 130 credits complete korte approximate cost koto taka pore including semester fees?"
+  },
+  {
+    "id": 4,
+    "section": "TUITION AND FEES",
+    "topic": "tuition",
+    "lang": "Banglish",
+    "question": "Proti semester e tuition chara extra ki ki fixed fee dite hoy, like computer lab ba science lab fee?"
+  },
+  {
+    "id": 5,
+    "section": "TUITION AND FEES",
+    "topic": "tuition",
+    "lang": "English",
+    "question": "Does the 8,000 BDT per-credit tuition rate apply to older batches before Student ID 261, or only to 261 and onwards?"
+  },
+  {
+    "id": 6,
+    "section": "TUITION AND FEES",
+    "topic": "tuition",
+    "lang": "Mixed",
+    "question": "Course drop korle 100% ar 50% tuition refund policy ta ki ar koto din er moddhe drop korte hoy?"
+  },
+  {
+    "id": 7,
+    "section": "WAIVERS AND SCHOLARSHIPS",
+    "topic": "scholarships_waivers",
+    "lang": "English",
+    "question": "What CGPA do I need to maintain to keep a 100% merit tuition waiver at NSU, and what happens if I drop below it?"
+  },
+  {
+    "id": 8,
+    "section": "WAIVERS AND SCHOLARSHIPS",
+    "topic": "scholarships_waivers",
+    "lang": "Banglish",
+    "question": "Financial aid apply korar jonno minimum koy credit ar koto CGPA lagbe?"
+  },
+  {
+    "id": 9,
+    "section": "WAIVERS AND SCHOLARSHIPS",
+    "topic": "scholarships_waivers",
+    "lang": "Mixed",
+    "question": "Siblings quota te duijon bhai-bon NSU te porle koto percent tuition waiver pawa jay?"
+  },
+  {
+    "id": 10,
+    "section": "WAIVERS AND SCHOLARSHIPS",
+    "topic": "scholarships_waivers",
+    "lang": "Banglish",
+    "question": "Proti semester e waiver renew korte ki 500 taka fee dite hoy ar yearly koy credit nite hoy?"
+  },
+  {
+    "id": 11,
+    "section": "WAIVERS AND SCHOLARSHIPS",
+    "topic": "scholarships_waivers",
+    "lang": "English",
+    "question": "Does a 100% tuition waiver also cover the Computer Lab, Science Lab, Library, and Student Activity fees?"
+  },
+  {
+    "id": 12,
+    "section": "WAIVERS AND SCHOLARSHIPS",
+    "topic": "scholarships_waivers",
+    "lang": "Mixed",
+    "question": "Financial aid form kotha theke kinte hoy ar Freedom Fighter quota (WoFF) er jonno minimum CGPA koto?"
+  },
+  {
+    "id": 13,
+    "section": "WAIVERS AND SCHOLARSHIPS",
+    "topic": "scholarships_waivers",
+    "lang": "Banglish",
+    "question": "BS-EEE theke 3.80 CGPA niye graduate korle NSU MS-EEE te ki kono alumni tuition waiver ache?"
+  },
+  {
+    "id": 14,
+    "section": "CREDIT TRANSFER AND CHANGE OF MAJOR",
+    "topic": "credit_transfer",
+    "lang": "English",
+    "question": "How many credits can I transfer from another university into NSU BS-EEE, and what is the minimum grade required?"
+  },
+  {
+    "id": 15,
+    "section": "CREDIT TRANSFER AND CHANGE OF MAJOR",
+    "topic": "credit_transfer",
+    "lang": "Banglish",
+    "question": "Onno private university theke NSU EEE te credit transfer korte gele kon grade lagbe ar deadline kobe?"
+  },
+  {
+    "id": 16,
+    "section": "CREDIT TRANSFER AND CHANGE OF MAJOR",
+    "topic": "credit_transfer",
+    "lang": "Mixed",
+    "question": "Ami ekhon NSU te onno department e achi, BS-EEE te major change korte koy credit ar koto CGPA lagbe?"
+  },
+  {
+    "id": 17,
+    "section": "CREDIT TRANSFER AND CHANGE OF MAJOR",
+    "topic": "credit_transfer",
+    "lang": "Banglish",
+    "question": "CSE ba ETE theke EEE te department change korle ki 27 credit complete kora mandatory?"
+  },
+  {
+    "id": 18,
+    "section": "CREDIT TRANSFER AND CHANGE OF MAJOR",
+    "topic": "credit_transfer",
+    "lang": "English",
+    "question": "Do transferred credits from my previous university count toward my NSU CGPA, or can I exclude old courses after changing major?"
+  },
+  {
+    "id": 19,
+    "section": "RETAKES, GRADES, AND PROBATION",
+    "topic": "retakes",
+    "lang": "English",
+    "question": "If I retake a course in BS-EEE, do I have to pay full tuition again, and does my scholarship waiver cover a retake?"
+  },
+  {
+    "id": 20,
+    "section": "RETAKES, GRADES, AND PROBATION",
+    "topic": "retakes",
+    "lang": "Banglish",
+    "question": "Kono course e B- paile ki retake newa jabe, ar ekta course maximum koybar retake kora jay?"
+  },
+  {
+    "id": 21,
+    "section": "RETAKES, GRADES, AND PROBATION",
+    "topic": "retakes",
+    "lang": "Mixed",
+    "question": "Retake dile ki transcript e ager grade thake naki shudhu best grade ta CGPA te count hoy?"
+  },
+  {
+    "id": 22,
+    "section": "RETAKES, GRADES, AND PROBATION",
+    "topic": "retakes",
+    "lang": "Banglish",
+    "question": "ECE website e lekha maximum ekbar retake kora jay, kintu NSU policy te tinbar lekha — konta thik?"
+  },
+  {
+    "id": 23,
+    "section": "RETAKES, GRADES, AND PROBATION",
+    "topic": "probation_credit_limit",
+    "lang": "English",
+    "question": "What is the maximum credit limit per semester in ECE, and when does a student go on academic probation?"
+  },
+  {
+    "id": 24,
+    "section": "RETAKES, GRADES, AND PROBATION",
+    "topic": "grades_withdrawal",
+    "lang": "Mixed",
+    "question": "Course withdraw korle \"W\" grade kokhon ashe ar \"I\" grade thakle koto semester er moddhe clear korte hoy?"
+  },
+  {
+    "id": 25,
+    "section": "BS-EEE CURRICULUM, ENGLISH, AND COURSE STATUS",
+    "topic": "english_requirement",
+    "lang": "English",
+    "question": "Does the current 130-credit BS-EEE curriculum require ENG 105, or do I take ENG 102, ENG 103, and ENG 111?"
+  },
+  {
+    "id": 26,
+    "section": "BS-EEE CURRICULUM, ENGLISH, AND COURSE STATUS",
+    "topic": "english_requirement",
+    "lang": "Mixed",
+    "question": "BS-EEE te English courses kon semester er moddhe sesh na korle registration block hoye jay?"
+  },
+  {
+    "id": 27,
+    "section": "BS-EEE CURRICULUM, ENGLISH, AND COURSE STATUS",
+    "topic": "course_status_his_eng",
+    "lang": "Banglish",
+    "question": "Amar ki HIS 101 ar ENG 115 nite hobe naki HIS 103 ar BAN 205 nibo?"
+  },
+  {
+    "id": 28,
+    "section": "BS-EEE CURRICULUM, ENGLISH, AND COURSE STATUS",
+    "topic": "course_status_his",
+    "lang": "Mixed",
+    "question": "HIS 102 ki ekhono BS-EEE er mandatory GED course naki baad geche?"
+  },
+  {
+    "id": 29,
+    "section": "BS-EEE CURRICULUM, ENGLISH, AND COURSE STATUS",
+    "topic": "course_status_phi",
+    "lang": "English",
+    "question": "Is PHI 101 required for BS-EEE Humanities, or should I take PHI 104 instead?"
+  },
+  {
+    "id": 30,
+    "section": "BS-EEE CURRICULUM, ENGLISH, AND COURSE STATUS",
+    "topic": "course_status_lba",
+    "lang": "Banglish",
+    "question": "Old curriculum e LBA 101 ar LBA 102 dekhi, egulo ki ekhon offer hoy naki HIS 102 ar HIS 103 diye replace hoyeche?"
+  },
+  {
+    "id": 31,
+    "section": "BS-EEE CURRICULUM, ENGLISH, AND COURSE STATUS",
+    "topic": "course_status_mat116",
+    "lang": "Mixed",
+    "question": "MAT 116 ki BS-EEE te non-credit course, ar financial aid ki MAT 116 cover kore?"
+  },
+  {
+    "id": 32,
+    "section": "BS-EEE CURRICULUM, ENGLISH, AND COURSE STATUS",
+    "topic": "course_status_eee154",
+    "lang": "Banglish",
+    "question": "Engineering Drawing er jonno ami ki EEE 154 nibo naki CEE 110 nibo — credit ki ek naki tin?"
+  },
+  {
+    "id": 33,
+    "section": "BS-EEE CURRICULUM, ENGLISH, AND COURSE STATUS",
+    "topic": "course_status_eee299_424",
+    "lang": "English",
+    "question": "What is the current status and prerequisite of EEE 299 and the elective EEE 424 in BS-EEE?"
+  },
+  {
+    "id": 34,
+    "section": "BS-EEE CURRICULUM, ENGLISH, AND COURSE STATUS",
+    "topic": "course_status_cse225_332",
+    "lang": "Mixed",
+    "question": "CSE 225 ar CSE 332 (ba EEE 336) ki BS-EEE te compulsory course naki shudhu elective er prereq hishebe lage?"
+  },
+  {
+    "id": 35,
+    "section": "CAPSTONE (EEE 499A/B) AND INTERNSHIP (EEE 498R)",
+    "topic": "capstone_499",
+    "lang": "English",
+    "question": "How many credits and which core courses must I complete before registering for EEE 499A Senior Design Project I?"
+  },
+  {
+    "id": 36,
+    "section": "CAPSTONE (EEE 499A/B) AND INTERNSHIP (EEE 498R)",
+    "topic": "capstone_499",
+    "lang": "Banglish",
+    "question": "EEE 499A ar 499B mile mot koy credit ar capstone report template kotha theke download korbo?"
+  },
+  {
+    "id": 37,
+    "section": "CAPSTONE (EEE 499A/B) AND INTERNSHIP (EEE 498R)",
+    "topic": "internship_498r",
+    "lang": "Mixed",
+    "question": "EEE 498R internship korte minimum koy credit lagbe — 100 naki 110 — ar internship semester e onno course newa jabe?"
+  },
+  {
+    "id": 38,
+    "section": "CAPSTONE (EEE 499A/B) AND INTERNSHIP (EEE 498R)",
+    "topic": "internship_498r",
+    "lang": "Banglish",
+    "question": "498R internship e minimum koy ghonta ar koy shoptaho kaj korte hoy, ar remote job ki accept kore?"
+  },
+  {
+    "id": 39,
+    "section": "CAPSTONE (EEE 499A/B) AND INTERNSHIP (EEE 498R)",
+    "topic": "internship_498r",
+    "lang": "English",
+    "question": "Is EEE 498R a 0-credit or 1-credit course, and how is my grade evaluated between reports, manager feedback, and exit viva?"
+  },
+  {
+    "id": 40,
+    "section": "CAPSTONE (EEE 499A/B) AND INTERNSHIP (EEE 498R)",
+    "topic": "directed_research_498r",
+    "lang": "Mixed",
+    "question": "Industry internship chara ki faculty er under e Directed Research (498R) kora jay, ar process ta ki?"
+  },
+  {
+    "id": 41,
+    "section": "GRADUATION CLEARANCE AND CONVOCATION",
+    "topic": "graduation_clearance",
+    "lang": "English",
+    "question": "What minimum overall CGPA and major core CGPA are needed to graduate with a BS-EEE degree from NSU?"
+  },
+  {
+    "id": 42,
+    "section": "GRADUATION CLEARANCE AND CONVOCATION",
+    "topic": "graduation_clearance",
+    "lang": "Banglish",
+    "question": "110 credit hoye gele ki degree analysis form fill up kore ECE Program Officer ke dekhate hoy?"
+  },
+  {
+    "id": 43,
+    "section": "GRADUATION CLEARANCE AND CONVOCATION",
+    "topic": "graduation_clearance",
+    "lang": "Mixed",
+    "question": "28th Convocation er jonno RDS e degree application submit korar deadline kobe ar ID er 3rd last digit 6 thakle ki korte hoy?"
+  },
+  {
+    "id": 44,
+    "section": "GRADUATION CLEARANCE AND CONVOCATION",
+    "topic": "graduation_clearance",
+    "lang": "Banglish",
+    "question": "MAT 116 ba ENG 102 waiver RDS e show na korle degree clearance er age kon office e jete hobe?"
+  },
+  {
+    "id": 45,
+    "section": "GRADUATION CLEARANCE AND CONVOCATION",
+    "topic": "graduation_clearance",
+    "lang": "English",
+    "question": "How do I apply for a Provisional Degree Certificate, Official Transcript, and Caution Money refund after graduation?"
+  },
+  {
+    "id": 46,
+    "section": "ECE LABORATORIES",
+    "topic": "ece_labs",
+    "lang": "English",
+    "question": "Which SAC and LIB lab rooms are used for EEE 141L, EEE 111L, EEE 241L, EEE 312L, EEE 362L, and EEE 363L?"
+  },
+  {
+    "id": 47,
+    "section": "ECE LABORATORIES",
+    "topic": "ece_labs",
+    "lang": "Banglish",
+    "question": "SAC 501, SAC 504 ar SAC 508 e kon kon EEE lab class hoy ar hardware lab er time slot gulo ki?"
+  },
+  {
+    "id": 48,
+    "section": "ECE LABORATORIES",
+    "topic": "ece_labs",
+    "lang": "Mixed",
+    "question": "ECE labs gulo class er baire open thake naki ar official lab safety rules kothay pabo?"
+  },
+  {
+    "id": 49,
+    "section": "ECE LABORATORIES",
+    "topic": "ece_labs",
+    "lang": "Banglish",
+    "question": "Lab e components nite gele ki NSU ID card joma dite hoy ar kono device damage hole ki hoy?"
+  },
+  {
+    "id": 50,
+    "section": "ECE LABORATORIES",
+    "topic": "ece_labs",
+    "lang": "English",
+    "question": "Are there official departmental submission rules for weekly EEE lab reports, and must I register for theory and lab together?"
+  },
+  {
+    "id": 51,
+    "section": "2027 ACADEMIC CALENDAR AND ADVISING",
+    "topic": "calendar_2027",
+    "lang": "English",
+    "question": "Has NSU published the official Academic Calendar for Spring 2027, Summer 2027, or Fall 2027 yet?"
+  },
+  {
+    "id": 52,
+    "section": "2027 ACADEMIC CALENDAR AND ADVISING",
+    "topic": "calendar_2027",
+    "lang": "Banglish",
+    "question": "Spring 2027 er orientation ar class kobe theke shuru howar kotha ache?"
+  },
+  {
+    "id": 53,
+    "section": "2027 ACADEMIC CALENDAR AND ADVISING",
+    "topic": "calendar_2027",
+    "lang": "Mixed",
+    "question": "Spring 2027 er add/drop deadline, midterm/final exam dates ar tuition payment last date kobe?"
+  },
+  {
+    "id": 54,
+    "section": "2027 ACADEMIC CALENDAR AND ADVISING",
+    "topic": "calendar_2027",
+    "lang": "Banglish",
+    "question": "Summer 2027 ar Fall 2027 er holiday list ar exam schedule ki ber hoyeche?"
+  },
+  {
+    "id": 55,
+    "section": "2027 ACADEMIC CALENDAR AND ADVISING",
+    "topic": "advising_process",
+    "lang": "English",
+    "question": "How does NSU's three-phase online advising work, and what do the ST, MW, and RA class day codes mean?"
+  },
+  {
+    "id": 56,
+    "section": "STUDENT CHAPTERS AND CAMPUS CONTACTS",
+    "topic": "ieee_chapters",
+    "lang": "English",
+    "question": "How can I join the IEEE NSU Student Branch, PES, WIE, or IAS chapters, and are any 2027 events announced yet?"
+  },
+  {
+    "id": 57,
+    "section": "STUDENT CHAPTERS AND CAMPUS CONTACTS",
+    "topic": "ieee_pes",
+    "lang": "Mixed",
+    "question": "IEEE NSU PES SBC te join korte ki age IEEE member howa lage ar PES fee koto dollar?"
+  },
+  {
+    "id": 58,
+    "section": "STUDENT CHAPTERS AND CAMPUS CONTACTS",
+    "topic": "acm_chapter",
+    "lang": "Banglish",
+    "question": "NSU ACM Student Chapter e kivabe join korbo, kon portal e apply korte hoy ar 2027 er kono event ache ki?"
+  },
+  {
+    "id": 59,
+    "section": "STUDENT CHAPTERS AND CAMPUS CONTACTS",
+    "topic": "contacts_academic",
+    "lang": "Mixed",
+    "question": "ECE department office, advising room, Registrar office ar Controller of Examinations er room, hours ar official email ki?"
+  },
+  {
+    "id": 60,
+    "section": "STUDENT CHAPTERS AND CAMPUS CONTACTS",
+    "topic": "contacts_support",
+    "lang": "Banglish",
+    "question": "RDS ba Canvas e problem hole IT Helpdesk er extension ar email ki, ar Proctor office ar Financial Aid office kon floor e?"
+  }
+]

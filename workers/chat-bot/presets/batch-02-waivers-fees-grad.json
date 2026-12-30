@@ -1,0 +1,552 @@
+[
+  {
+    "id": "fee-admission-one-time",
+    "type": "list",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "One-time admission fees: 25,000 BDT admission (non-refundable), 10,000 BDT refundable caution money, 1,000 BDT RFID = 36,000 BDT (+ 700/cert O/A-Level).",
+    "variants": [
+      "What are the one-time admission fees at NSU?",
+      "How much is the NSU admission fee and RFID card fee?",
+      "Total admission-time fee at NSU",
+      "How much is the refundable caution money deposit?",
+      "How much does O-Level or A-Level certificate verification cost?",
+      "NSU admission er shomoy one-time koto taka lage?",
+      "Admission fee, caution money ar RFID card fee koto?",
+      "Admission er somoy total koto taka dite hoy?",
+      "O-Level A-Level certificate verification fee koto?",
+      "Caution money deposit amount koto?"
+    ],
+    "keywords": [
+      "admission fee",
+      "rfid",
+      "36,000",
+      "36000",
+      "25,000",
+      "one-time"
+    ],
+    "synonyms": [
+      "admission-time",
+      "verification fee",
+      "700 bdt",
+      "rfid card"
+    ],
+    "blockerWords": [
+      "refund form",
+      "cheque book",
+      "blank cheque",
+      "procedure",
+      "how to claim",
+      "reclaim"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "What are the fixed semester fees?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "One-time NSU admission-time fees (excluded from the 1,166,000 BDT 4-year estimate):",
+      "introBn": "NSU admission er somoy one-time fee (1,166,000 BDT 4-year estimate er baire):",
+      "itemsEn": [
+        "Admission Fee (non-refundable): 25,000 BDT",
+        "Caution Money (refundable after degree completion): 10,000 BDT",
+        "RFID Card Fee: 1,000 BDT",
+        "Total: 36,000 BDT (+ 700 BDT per certificate for O-Level / A-Level verification, if applicable)"
+      ],
+      "itemsBn": [
+        "Admission Fee (non-refundable): 25,000 BDT",
+        "Caution Money (degree sheshe refundable): 10,000 BDT",
+        "RFID Card Fee: 1,000 BDT",
+        "Total: 36,000 BDT (O-Level / A-Level verification thakle certificate proti aro 700 BDT)"
+      ],
+      "caveatEn": "Note: detailed caution-money refund form steps are held separately pending confirmation of the official refund PDF.",
+      "caveatBn": "Caution money refund form er step gulo official PDF confirm na howa porjonto alada bhabe hold kora ache.",
+      "source": {
+        "label": "NSU Tuition & Fees (Spring 2026)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "waiver-categories-tiers",
+    "type": "list",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "7 main NSU waiver categories under Private University Act 2010 and disbursed percentage tiers (100%, 75%, 50%, 35%, 30%, 25%, 20%).",
+    "variants": [
+      "What financial aid and waiver categories does NSU offer?",
+      "What percentage tuition waivers are available at NSU?",
+      "Types of scholarships at North South University",
+      "Does NSU offer need-based or work-study financial aid?",
+      "List all NSU tuition waiver categories",
+      "NSU te ki ki category te waiver ba scholarship pawa jay?",
+      "Koto percent porjonto tuition waiver dey NSU?",
+      "Need-based ba work-study scholarship ache ki NSU te?",
+      "Waiver percentage tier gulo ki ki?",
+      "Financial aid category list ki NSU te?"
+    ],
+    "keywords": [
+      "waiver categories",
+      "scholarship categories",
+      "tiers",
+      "need-based",
+      "work-study",
+      "35%"
+    ],
+    "synonyms": [
+      "types of waiver",
+      "financial aid types",
+      "private university act"
+    ],
+    "blockerWords": [
+      "prime bank",
+      "1,000",
+      "renewal fee",
+      "3.25",
+      "alumni",
+      "ms-eee",
+      "top-10"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What is the sibling waiver percentage at NSU?",
+      "What are the WoFF quota waiver rules?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "Under the Private University Act 2010, NSU offers 7 main waiver/aid categories (tiers: 100%, 75%, 50%, 35%, 30%, 25%, 20%):",
+      "introBn": "Private University Act 2010 onujayi NSU 7 ti main waiver/aid category dey (tier: 100%, 75%, 50%, 35%, 30%, 25%, 20%):",
+      "itemsEn": [
+        "Wards of Freedom Fighters (WoFF) quota-based waiver",
+        "Merit-based waiver (previous academic attainment & admission test)",
+        "Merit-based waiver (high academic achievement at NSU)",
+        "Financial need-based aid (humanitarian grounds)",
+        "Merit-Need based waiver (including remote/underdeveloped areas)",
+        "Siblings Facility (25% tuition waiver each)",
+        "Work-Study / Student Employment at NSU"
+      ],
+      "itemsBn": [
+        "Wards of Freedom Fighters (WoFF) quota waiver",
+        "Merit-based waiver (ager academic result o admission test)",
+        "Merit-based waiver (NSU te high academic result)",
+        "Financial need-based aid (humanitarian grounds)",
+        "Merit-Need based waiver (remote/underdeveloped elaka shoho)",
+        "Siblings Facility (prottek sibling 25% tuition waiver)",
+        "Work-Study / Student Employment at NSU"
+      ],
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "waiver-siblings",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "Siblings Facility gives a 25% tuition waiver for each sibling studying together at NSU (formal application and eligibility required).",
+    "variants": [
+      "What is the sibling waiver percentage at NSU?",
+      "If my brother or sister studies at NSU, do we get a waiver?",
+      "How much discount is the NSU siblings facility?",
+      "Do both siblings get 25% tuition waiver?",
+      "NSU sibling scholarship rule",
+      "Duijon bhai-bon NSU te porle koto percent waiver pawa jay?",
+      "Sibling quota te koto taka discount pawa jay?",
+      "Bhai bon eksathe porle ki 25% waiver dey?",
+      "Siblings facility waiver koto percent?",
+      "Bon NSU te pore, ami waiver pabo?"
+    ],
+    "keywords": [
+      "sibling",
+      "siblings",
+      "bhai-bon",
+      "brother",
+      "sister",
+      "25%"
+    ],
+    "synonyms": [
+      "sibling waiver",
+      "sibling quota",
+      "siblings facility"
+    ],
+    "blockerWords": [
+      "woff",
+      "freedom fighter",
+      "alumni",
+      "100% merit"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What other waiver categories does NSU offer?",
+      "How do I contact the Financial Aid Office?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Under NSU's Siblings Facility, each sibling studying together at NSU receives a 25% tuition waiver, subject to formal application and eligibility.",
+      "statementBn": "NSU er Siblings Facility er under e eksathe pora prottek sibling 25% tuition waiver pay (formal application ar eligibility sapekkhe).",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "waiver-woff-rules",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "WoFF quota: min CGPA >= 2.75 (UG) / >= 3.00 (grad), 27 cr across 2 consecutive semesters, Ministry verification, first-come first-served.",
+    "variants": [
+      "What CGPA do Freedom Fighter quota (WoFF) students need at NSU?",
+      "How many credits per year must WoFF quota holders take?",
+      "Do WoFF waiver students have to pay lab and library fees?",
+      "NSU Wards of Freedom Fighters waiver rules",
+      "Freedom fighter quota verification requirement",
+      "WoFF ba Freedom Fighter quota te minimum koto CGPA lagbe?",
+      "WoFF quota te 2 semester e koy credit nite hoy?",
+      "Freedom fighter quota r ki lab fee maf thake?",
+      "WoFF quota renewal rules ki?",
+      "Freedom fighter waiver er priority kake dey?"
+    ],
+    "keywords": [
+      "woff",
+      "freedom fighter",
+      "27 credits",
+      "ministry",
+      "liberation war"
+    ],
+    "synonyms": [
+      "wards of freedom fighters",
+      "ff quota",
+      "muktijoddha"
+    ],
+    "blockerWords": [
+      "sibling",
+      "alumni",
+      "100% merit",
+      "3.25",
+      "top-10"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I contact the Financial Aid Office?",
+      "What other waiver categories does NSU offer?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Wards of Freedom Fighters (WoFF) quota recipients must maintain CGPA >= 2.75 (undergraduate; >= 3.00 graduate) and register for at least 27 credits across 2 consecutive semesters, subject to Ministry of Liberation War Affairs verification. It is handled first-come, first-served (priority for orphans and children of deceased, wounded, or critically ill freedom fighters), and is the exception to fixed-fee exclusions on 100% waivers.",
+      "statementBn": "Wards of Freedom Fighters (WoFF) quota te undergraduate CGPA >= 2.75 (graduate >= 3.00) ebong 2 consecutive semester e minimum 27 credit nite hoy, Ministry of Liberation War Affairs verification sapekkhe. First-come, first-served bhittite deya hoy (priority: orphan ebong deceased, wounded ba critically ill freedom fighter er shontan), ar fixed fee exclusion er exception hishebe eta cover pay.",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "waiver-admission-merit",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "Top-10 in NSU Admission Test get 100% tuition waiver; merit eligibility also covers SSC/HSC (5.00 + >= 4.80 excl. 4th) or 7 A's O-Level + 3 A's A-Level.",
+    "variants": [
+      "How do incoming students get a 100% admission merit waiver at NSU?",
+      "Do top 10 in the NSU admission test get a full tuition waiver?",
+      "What SSC HSC or O/A-Level grades qualify for admission merit waiver?",
+      "Is there a published cutoff rank for 50% or 25% admission waivers?",
+      "Admission test scholarship criteria NSU",
+      "NSU admission test e top 10 hole ki 100% waiver pawa jay?",
+      "SSC ar HSC te koto GPA thakle admission waiver e apply kora jay?",
+      "O-Level A-Level e koyta A lagbe merit waiver er jonno?",
+      "50% ba 25% admission waiver er cutoff rank koto?",
+      "Admission waiver er criteria ki?"
+    ],
+    "keywords": [
+      "top-10",
+      "top 10",
+      "admission test",
+      "ssc",
+      "hsc",
+      "7 a",
+      "3 a",
+      "4.80"
+    ],
+    "synonyms": [
+      "admission waiver",
+      "entry scholarship",
+      "o-level waiver"
+    ],
+    "blockerWords": [
+      "alumni",
+      "ms-eee",
+      "renewal",
+      "prime bank",
+      "sibling",
+      "woff"
+    ],
+    "sourceUrl": "https://admissions.northsouth.edu/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What CGPA is required to keep a 100% merit waiver?",
+      "What are the one-time admission fees at NSU?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Top-10 finishers in the NSU Admission Test receive a 100% tuition waiver. Additional merit eligibility covers GPA 5.00 in either SSC or HSC and at least 4.80 in the other (excluding the 4th subject), or 7 A's in O-Level and 3 A's in A-Level, with satisfactory admission test performance. Exact rank/score cutoffs for 75%, 50%, or 25% waivers are not publicly published.",
+      "statementBn": "NSU Admission Test e top-10 hole 100% tuition waiver pawa jay. Aro eligibility: SSC ba HSC te 5.00 ebong onnotite minimum 4.80 (4th subject chara), othoba O-Level e 7 ti A ebong A-Level e 3 ti A, satisfactory admission test score soho. 75%, 50% ba 25% waiver er exact rank/score cutoff public page e deya nei.",
+      "source": {
+        "label": "NSU Admissions Portal",
+        "url": "https://admissions.northsouth.edu/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "waiver-alumni-ms",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "NSU UG graduates (including BS-EEE alumni) with CGPA >= 3.80 get a 50% tuition waiver in any NSU graduate program (including MS-EEE).",
+    "variants": [
+      "Is there an NSU alumni waiver for MS-EEE?",
+      "What CGPA gives NSU graduates a 50% waiver in graduate programs?",
+      "BS-EEE graduate pursuing MS-EEE tuition waiver",
+      "NSU alumni scholarship for masters",
+      "Do NSU undergrads with 3.80 CGPA get masters discount?",
+      "BS-EEE theke 3.80 CGPA niye MS-EEE te kono waiver ache?",
+      "NSU alumni masters waiver koto percent?",
+      "Masters e 50% waiver pete undergrad CGPA koto lagbe?",
+      "NSU graduate program alumni discount koto?",
+      "Undergrad 3.80 hole MS-EEE te ki waiver pabo?"
+    ],
+    "keywords": [
+      "alumni",
+      "ms-eee",
+      "3.80",
+      "graduate program",
+      "masters"
+    ],
+    "synonyms": [
+      "alumni waiver",
+      "50% ms",
+      "postgraduate waiver"
+    ],
+    "blockerWords": [
+      "admission test",
+      "ssc",
+      "hsc",
+      "sibling",
+      "woff"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/Grad%20Office/updated-tuition-fees-brochure-2026-compressed.pdf",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What other waiver categories does NSU offer?",
+      "How do I contact the Financial Aid Office?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU undergraduate graduates (including BS-EEE alumni) with CGPA 3.80 or above receive a 50% tuition waiver in any NSU graduate program (including MS-EEE).",
+      "statementBn": "CGPA 3.80 ba tar upore thaka NSU undergraduate graduate ra (BS-EEE alumni shoho) NSU er je kono graduate program e (MS-EEE shoho) 50% tuition waiver pan.",
+      "source": {
+        "label": "NSU Graduate Tuition Fees Brochure 2026",
+        "url": "https://www.northsouth.edu/newassets/images/Grad%20Office/updated-tuition-fees-brochure-2026-compressed.pdf",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "grad-cert-transcript-fees",
+    "type": "list",
+    "topic": "graduation",
+    "status": "pending_approval",
+    "shortSummary": "C of E fees via RDS: Provisional Degree Certificate 2,000 BDT, Official Transcript 300 BDT, Unofficial Transcript & listed certificates 100 BDT each.",
+    "variants": [
+      "How much is a Provisional Degree Certificate at NSU?",
+      "What is the fee for an official transcript at NSU?",
+      "How much does a Medium of Instruction or Migration certificate cost?",
+      "NSU transcript and certificate fee list",
+      "How do I apply for an official transcript without RDS access?",
+      "Provisional certificate tolar fee koto?",
+      "Official transcript er dam koto NSU te?",
+      "Unofficial transcript ar MOI certificate koto taka?",
+      "Character ba Testimonial certificate fee koto?",
+      "RDS chara transcript kivabe tulbo?"
+    ],
+    "keywords": [
+      "provisional certificate",
+      "official transcript",
+      "2,000",
+      "300 bdt",
+      "100 bdt",
+      "coe form-3",
+      "moi"
+    ],
+    "synonyms": [
+      "medium of instruction",
+      "migration certificate",
+      "testimonial",
+      "character certificate"
+    ],
+    "blockerWords": [
+      "caution money",
+      "convocation deadline",
+      "main certificate",
+      "form-9"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I collect my main degree certificate after Convocation?",
+      "How do I contact the Office of the Controller of Examinations?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "Certificate and transcript fees at the Office of the Controller of Examinations (via RDS or COE forms):",
+      "introBn": "Controller of Examinations er certificate ar transcript fee (RDS ba COE form diye):",
+      "itemsEn": [
+        "Provisional Degree Certificate (after final degree analysis approval by C of E): 2,000 BDT via RDS",
+        "Official Transcript: 300 BDT via RDS (or COE Form-3 + nominated bank if no RDS access)",
+        "Unofficial Transcript (enrolled students only): 100 BDT via RDS",
+        "Medium of Instruction, Migration, Character, Testimonial, Date of Result Publication, Studentship, and Leave of Absence certificates: 100 BDT each via RDS (or official COE forms)"
+      ],
+      "itemsBn": [
+        "Provisional Degree Certificate (C of E final degree analysis approval er por): 2,000 BDT (RDS diye)",
+        "Official Transcript: 300 BDT (RDS diye; RDS access na thakle COE Form-3 + nominated bank)",
+        "Unofficial Transcript (shudhu enrolled student): 100 BDT (RDS diye)",
+        "Medium of Instruction, Migration, Character, Testimonial, Date of Result Publication, Studentship, ar Leave of Absence certificate: 100 BDT prottek ta (RDS ba COE form)"
+      ],
+      "source": {
+        "label": "NSU Office of the Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "grad-main-cert-collection",
+    "type": "list",
+    "topic": "graduation",
+    "status": "pending_approval",
+    "shortSummary": "Main certificate collection at C of E (10 AM-4 PM, break 1-2 PM): SSC/HSC copies (attested or w/ originals), NSU ID copy, Provisional copy; third party uses COE Form-9.",
+    "variants": [
+      "What documents do I need to collect my main degree certificate?",
+      "Can someone else collect my NSU degree certificate?",
+      "When is the Controller office open for certificate collection?",
+      "What is COE Form-9 for?",
+      "How to pick up original certificate after Convocation",
+      "Main degree certificate tulte ki ki kagoz lage?",
+      "Amar hoye onno keu certificate tulte parbe?",
+      "COE Form-9 kiser jonno?",
+      "Convocation er por original certificate kotha theke tulbo?",
+      "Certificate collection er break time kokhon?"
+    ],
+    "keywords": [
+      "main degree certificate",
+      "form-9",
+      "coe form-9",
+      "third-party",
+      "attested"
+    ],
+    "synonyms": [
+      "original certificate",
+      "collect certificate",
+      "after convocation"
+    ],
+    "blockerWords": [
+      "2,000",
+      "300 bdt",
+      "transcript fee",
+      "caution money",
+      "31 march"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What are the Provisional Certificate and transcript fees?",
+      "How do I contact the Office of the Controller of Examinations?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "Documents to collect your main degree certificate after Convocation at C of E (10:00 AM - 4:00 PM; break 1:00 PM - 2:00 PM):",
+      "introBn": "Convocation er por C of E (10:00 AM - 4:00 PM; break 1:00 PM - 2:00 PM) theke main degree certificate tolar documents:",
+      "itemsEn": [
+        "Attested photocopies of SSC/O-Level and HSC/A-Level certificates/transcripts (or unattested photocopies plus originals)",
+        "Photocopy of NSU ID Card",
+        "Photocopy of Provisional Degree Certificate (if already collected)",
+        "Third-party collection: COE Form-9, representative's NID photocopy, and email/delivery slip copy"
+      ],
+      "itemsBn": [
+        "SSC/O-Level ar HSC/A-Level certificate/transcript er attested photocopy (ba original soho unattested photocopy)",
+        "NSU ID Card er photocopy",
+        "Provisional Degree Certificate er photocopy (jodi age newa thake)",
+        "Onno keu collect korle: COE Form-9, representative er NID photocopy, ebong email/delivery slip copy"
+      ],
+      "caveatEn": "Operating days of the week are not explicitly listed on the Controller webpage; confirm before visiting.",
+      "caveatBn": "Khola din gulo Controller webpage e lekha nei; jabar age confirm kore nin.",
+      "source": {
+        "label": "NSU Office of the Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  }
+]

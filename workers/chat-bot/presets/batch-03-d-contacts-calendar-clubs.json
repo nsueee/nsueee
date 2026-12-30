@@ -1,0 +1,1093 @@
+[
+  {
+    "id": "cal-trimester-vs-bisemester",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "pending_approval",
+    "shortSummary": "BS-EEE follows NSU's 4-month Trimester calendar (Spring, Summer, Fall), not the Bi-Semester calendar used by BPharm/MPharm and LLB/LLM.",
+    "variants": [
+      "Does BS-EEE follow the Trimester or Bi-Semester calendar at NSU?",
+      "Which academic calendar system does NSU BS-EEE use?",
+      "How long is one semester in NSU BS-EEE?",
+      "Is BS-EEE on the Bi-Semester calendar like Law or Pharmacy?",
+      "Which NSU programs use the Bi-Semester calendar?",
+      "How many terms per year does BS-EEE have at NSU?",
+      "BS-EEE ki Trimester naki Bi-Semester calendar follow kore?",
+      "NSU EEE te ek semester koy masher hoy?",
+      "LLB ba BPharm er calendar ki BS-EEE er sathe mile?",
+      "BS-EEE er jonno kon academic calendar dekhbo?"
+    ],
+    "keywords": [
+      "trimester",
+      "bi-semester",
+      "bisemester",
+      "4-month",
+      "bpharm",
+      "llb"
+    ],
+    "synonyms": [
+      "tri-semester",
+      "calendar system",
+      "three terms",
+      "mpharm",
+      "llm"
+    ],
+    "blockerWords": [
+      "convocation",
+      "phase 2",
+      "phase-2",
+      "phase 3",
+      "phase-3",
+      "final exam",
+      "grade submission",
+      "day code",
+      "class start"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 Academic Calendar?",
+      "What do ST, MW, and RA mean in NSU class schedules?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "BS-EEE follows NSU's central 4-month Trimester Academic Calendar (Spring, Summer, and Fall). It does NOT follow the separate Bi-Semester calendar used by BPharm/MPharm and LLB/LLM.",
+      "statementBn": "BS-EEE NSU er central 4-masher Trimester Academic Calendar (Spring, Summer, Fall) follow kore. BPharm/MPharm ebong LLB/LLM er alada Bi-Semester calendar BS-EEE er jonno projojjo na.",
+      "caveatEn": "Always check the Trimester calendar section (not Bi-Semester notices) when looking up BS-EEE dates.",
+      "caveatBn": "BS-EEE er tarikh dekhar somoy shobshomoy Trimester calendar section check korun, Bi-Semester notice na.",
+      "source": {
+        "label": "NSU Academic Calendar Portal",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "cal-28th-conv-summer26-dept",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "pending_approval",
+    "shortSummary": "28th Convocation dept SIMS deadline for candidates who completed in or before Summer 2026: 7 January 2027 (expires 8 Jan 2027).",
+    "variants": [
+      "What is the 7 January 2027 deadline for the 28th Convocation?",
+      "When must departments submit Summer 2026 degree applications via SIMS?",
+      "28th Convocation department SIMS deadline for Summer 2026 graduates",
+      "Deadline for checking degree applications for Summer 2026 or earlier graduates",
+      "Who handles SIMS submission for Summer 2026 convocation candidates?",
+      "Summer 2026 ba tar age degree shesh korle 28th Convocation er dept deadline kobe?",
+      "7 January 2027 SIMS deadline kader jonno?",
+      "Summer 2026 graduate der degree application department kokhon pathabe?",
+      "28th Convocation er Summer 2026 SIMS tarikh koto?",
+      "Summer 2026 degree check korar department deadline kobe?"
+    ],
+    "keywords": [
+      "28th convocation",
+      "summer 2026",
+      "7 january 2027",
+      "sims",
+      "department deadline"
+    ],
+    "synonyms": [
+      "7 jan 2027",
+      "convocation sims",
+      "summer 26 graduates",
+      "checked degree applications"
+    ],
+    "blockerWords": [
+      "fall 2026",
+      "31 march",
+      "7 april",
+      "digit 6",
+      "provisional",
+      "transcript",
+      "main certificate",
+      "caution money"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/nsu-announcements/28th-convocation-date-summer-2026.html",
+    "lastVerified": "2026-09-24",
+    "expiry": "2027-01-08",
+    "followUps": [
+      "When is the 28th Convocation degree application deadline for Fall 2026 graduates?",
+      "How do I contact the Office of the Controller of Examinations?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-01-07",
+        "endDate": "2027-01-07",
+        "label": "7 January 2027",
+        "confirmed": true,
+        "eventEn": "28th Convocation departmental SIMS deadline (Summer 2026 or earlier graduates)",
+        "eventBn": "28th Convocation departmental SIMS deadline (Summer 2026 ba tar ager graduate)"
+      },
+      "statementEn": "This is the departmental deadline to submit checked degree applications via SIMS to the Office of the Controller of Examinations for candidates who completed their degrees in or before Summer 2026.",
+      "statementBn": "Summer 2026 ba tar age jara degree shesh korechen, tader check kora degree application department theke SIMS diye Office of the Controller of Examinations e pathanor eta last tarikh.",
+      "caveatEn": "Note: This deadline is for departments via SIMS (not the Fall 2026 student RDS deadline of 31 March 2027).",
+      "caveatBn": "Ei tarikh department er SIMS submission er jonno (Fall 2026 er student RDS deadline 31 March 2027 alada).",
+      "source": {
+        "label": "NSU 28th Convocation Notice — Summer 2026 (24 September 2026)",
+        "url": "https://www.northsouth.edu/nsu-announcements/28th-convocation-date-summer-2026.html",
+        "lastVerified": "2026-09-24"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "contact-nsu-main-address-pabx",
+    "type": "contact",
+    "topic": "contacts",
+    "status": "pending_approval",
+    "shortSummary": "NSU main campus address: Plot # 15, Block # B, Bashundhara R/A, Dhaka-1229; PABX +880-2-55668200, Fax +880-2-55668202.",
+    "variants": [
+      "What is the official address of North South University?",
+      "What is NSU's main PABX phone number?",
+      "What is the fax number for North South University?",
+      "Where is NSU campus located in Dhaka?",
+      "NSU Bashundhara plot and block address",
+      "Main telephone number to call NSU",
+      "North South University er thikana ki?",
+      "NSU er main PABX number koto?",
+      "NSU er fax number koto?",
+      "NSU campus Dhaka te kon plot ar block e?"
+    ],
+    "keywords": [
+      "address",
+      "pabx",
+      "fax",
+      "plot 15",
+      "block b",
+      "bashundhara",
+      "55668200"
+    ],
+    "synonyms": [
+      "main phone",
+      "campus address",
+      "dhaka-1229",
+      "55668202",
+      "telephone"
+    ],
+    "blockerWords": [
+      "ece",
+      "registrar",
+      "controller",
+      "proctor",
+      "helpdesk",
+      "fao",
+      "financial aid",
+      "advising",
+      "ieee",
+      "acm",
+      "cpc"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/IT/pabx-directory-02122026.pdf",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I contact the ECE Department Office?",
+      "How do I contact the Office of the Registrar?"
+    ],
+    "payload": {
+      "type": "contact",
+      "officeEn": "North South University (Main Campus Address & PABX)",
+      "officeBn": "North South University (Main Campus Thikana o PABX)",
+      "locationEn": "Plot # 15, Block # B, Bashundhara R/A, Dhaka - 1229, Bangladesh.",
+      "locationBn": "Plot # 15, Block # B, Bashundhara R/A, Dhaka - 1229, Bangladesh.",
+      "hoursEn": "Varies by office (campus-wide hours are not stated in the PABX directory PDF; check the specific office before visiting).",
+      "hoursBn": "Office onujayi alada hoy (PABX directory PDF e puro campus er ekok somoy lekha nei; jabar age nirdishto office er somoy check korun).",
+      "extensions": "PABX: +880-2-55668200 | Fax: +880-2-55668202",
+      "source": {
+        "label": "NSU PABX Directory (2 December 2026)",
+        "url": "https://www.northsouth.edu/newassets/images/IT/pabx-directory-02122026.pdf",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "contact-ece-labs-email-unverified",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "pending_approval",
+    "shortSummary": "UNVERIFIED: ece.labs@northsouth.edu appeared in a Dec 2023 lab officer hiring notice; 2025 notices used SAC 943 — check if monitored.",
+    "variants": [
+      "Is ece.labs@northsouth.edu the official ECE lab email?",
+      "Can students email ece.labs@northsouth.edu for lab queries?",
+      "Where did ece.labs@northsouth.edu come from?",
+      "Is the ECE labs email still active?",
+      "Should I send lab questions to ece.labs@northsouth.edu?",
+      "ece.labs@northsouth.edu ki ekhono active ache?",
+      "ECE lab er jonno ece.labs@northsouth.edu e mail kora jabe?",
+      "Lab somossar jonno ece.labs email ta ki official?",
+      "ece.labs email kothay dekha geche?",
+      "Lab query kon email e pathano uchit?"
+    ],
+    "keywords": [
+      "ece.labs",
+      "ece.labs@northsouth.edu",
+      "lab email",
+      "labs email",
+      "monitored"
+    ],
+    "synonyms": [
+      "lab officer email",
+      "ece lab contact",
+      "lab inquiry email"
+    ],
+    "blockerWords": [
+      "943",
+      "942",
+      "advising",
+      "1526",
+      "registrar",
+      "controller",
+      "proctor",
+      "helpdesk",
+      "fao",
+      "ieee",
+      "acm",
+      "1052"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/part-time-ece-assistant-lab-officer-for-spring-2024/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "oldDocFlag": "Based on a 25 Dec 2023 part-time ECE Assistant Lab Officer recruitment notice; 2025 lab hiring notices directed inquiries to SAC 943 instead. Unverified whether actively monitored for student inquiries.",
+    "followUps": [
+      "How do I contact the ECE Department Office?",
+      "Where are the ECE Lab Instructor offices?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Unverified contact: ece.labs@northsouth.edu appeared in an official 25 December 2023 part-time ECE Assistant Lab Officer recruitment notice. Later 2025 lab hiring notices directed inquiries to SAC 943 instead.",
+      "statementBn": "Unverified contact: ece.labs@northsouth.edu email ti 25 December 2023 er ekta official part-time ECE Assistant Lab Officer recruitment notice e dekha geche. Porer 2025 lab hiring notice gulote SAC 943 e jogajog korte bola hoyeche.",
+      "caveatEn": "It is NOT verified whether ece.labs@northsouth.edu is actively monitored for student inquiries. Confirm before relying on it, or contact the ECE Department Office (ece@northsouth.edu) instead.",
+      "caveatBn": "Ei email ti student query er jonno ekhono monitor kora hoy kina ta nishchit na. Etar upor nirbhor korar age confirm kore nin, ba ECE Department Office (ece@northsouth.edu) e jogajog korun.",
+      "source": {
+        "label": "ECE Assistant Lab Officer Notice — Spring 2024 (25 December 2023)",
+        "url": "https://ece.northsouth.edu/part-time-ece-assistant-lab-officer-for-spring-2024/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "contact-cpc-na",
+    "type": "not_available",
+    "topic": "contacts",
+    "status": "pending_approval",
+    "shortSummary": "NSU Career & Placement Center (CPC) room number, office hours, and email are not published in verified official pages.",
+    "variants": [
+      "Where is the NSU Career and Placement Center (CPC)?",
+      "What is the email address for NSU CPC?",
+      "What are NSU CPC office hours and room number?",
+      "How do I contact the Career & Placement Center at NSU?",
+      "Does NSU have a published CPC phone extension or email?",
+      "NSU CPC office kothay abosthito?",
+      "Career and Placement Center er room number ar email ki?",
+      "NSU CPC kokhon khola thake?",
+      "CPC te internship ba career advising er jonno kivabe jogajog korbo?",
+      "CPC office er contact details ki ache?"
+    ],
+    "keywords": [
+      "cpc",
+      "career and placement",
+      "career & placement",
+      "placement center",
+      "job placement"
+    ],
+    "synonyms": [
+      "career center",
+      "career advising",
+      "placement office"
+    ],
+    "blockerWords": [
+      "940",
+      "942",
+      "ece advising",
+      "498r",
+      "320 hours",
+      "registrar",
+      "controller",
+      "ieee",
+      "acm"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/advising/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I contact the ECE Department Office?",
+      "How do I contact the Office of the Registrar?"
+    ],
+    "payload": {
+      "type": "not_available",
+      "whatEn": "Room number, office hours, and public email for the NSU Career & Placement Center (CPC), which handles professional career, job placement, and internship advising",
+      "whatBn": "NSU Career & Placement Center (CPC) er room number, office hour ebong public email (career, job placement ar internship advising er jonno)",
+      "officeEn": "the official NSU website, the ECE Department Office (ece@northsouth.edu), or the Office of the Registrar (registrarsoffice@northsouth.edu)",
+      "officeBn": "official NSU website, ECE Department Office (ece@northsouth.edu), ba Office of the Registrar (registrarsoffice@northsouth.edu)",
+      "source": {
+        "label": "ECE Undergraduate Advising Page",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/advising/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "TLS CERT_HAS_EXPIRED (ece.northsouth.edu cert expired Dec 14 23:59:59 2026 GMT; TLS check not bypassed)."
+    }
+  },
+  {
+    "id": "club-ieee-sb-contact",
+    "type": "contact",
+    "topic": "chapters",
+    "status": "pending_approval",
+    "shortSummary": "IEEE NSU Student Branch public emails: info@ieeensusb.org, contact@ieeensusb.org, sb-nsu@ieee.org (personal officer contacts excluded).",
+    "variants": [
+      "What is the official email for IEEE NSU Student Branch?",
+      "How do I contact IEEE NSU SB by email?",
+      "Is sb-nsu@ieee.org a public IEEE NSU email?",
+      "IEEE NSU Student Branch contact information",
+      "Public email addresses for INSB",
+      "IEEE NSU Student Branch er email ki?",
+      "IEEE NSU SB te jogajog korar official email kon ta?",
+      "INSB er contact email gulo ki ki?",
+      "sb-nsu@ieee.org ki IEEE NSU er email?",
+      "IEEE NSU Student Branch ke kivabe email korbo?"
+    ],
+    "keywords": [
+      "info@ieeensusb.org",
+      "contact@ieeensusb.org",
+      "sb-nsu@ieee.org",
+      "ieee contact",
+      "insb email"
+    ],
+    "synonyms": [
+      "ieee email",
+      "ieee sb contact",
+      "insb contact"
+    ],
+    "blockerWords": [
+      "wie",
+      "ias",
+      "pes",
+      "acm",
+      "join",
+      "recruitment",
+      "2027",
+      "events",
+      "event",
+      "advisor",
+      "us$1"
+    ],
+    "sourceUrl": "https://ieeensusb.org/contact",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What is the current IEEE NSU Student Branch recruitment status?",
+      "What societies are under IEEE NSU Student Branch?"
+    ],
+    "payload": {
+      "type": "contact",
+      "officeEn": "IEEE NSU Student Branch (Public Contact Emails)",
+      "officeBn": "IEEE NSU Student Branch (Public Contact Email)",
+      "locationEn": "Campus room/office location is not published on the official /contact page.",
+      "locationBn": "Official /contact page e campus room ba office er thikana deya nei.",
+      "hoursEn": "Office hours are not published on the official /contact page.",
+      "hoursBn": "Official /contact page e office hour deya nei.",
+      "hoursNoteEn": "Personal officer emails and mobile numbers listed on /contact are intentionally excluded here.",
+      "hoursNoteBn": "/contact page e thaka personal officer email o mobile number ekhane icchakrito bhabe bad deya hoyeche.",
+      "email": "info@ieeensusb.org, contact@ieeensusb.org, sb-nsu@ieee.org",
+      "source": {
+        "label": "IEEE NSU Student Branch Contact Page",
+        "url": "https://ieeensusb.org/contact",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "SPA shell only; api.ieeensusb.org returned HTTP 406 and browser timed out (ERR_CONNECTION_TIMED_OUT). Static JS bundle confirms info@ieeensusb.org and contact@ieeensusb.org, but sb-nsu@ieee.org is NOT in the static bundle (likely from get_contact_info/, HTTP 406). ieeensusb.org returns a 486B SPA shell; backend api.ieeensusb.org returned HTTP 406 Not Acceptable on direct GET."
+    }
+  },
+  {
+    "id": "club-ieee-join-status",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "pending_approval",
+    "shortSummary": "As of 30 Dec 2026, ieeensusb.org/join/ (updated 23 Mar 2026) says 'Recruitment Soon'; Spring 2027 dates and general fee not published.",
+    "variants": [
+      "Is IEEE NSU Student Branch recruiting right now?",
+      "When is Spring 2027 recruitment for IEEE NSU SB?",
+      "What does the IEEE NSU join page currently say?",
+      "How much is the general IEEE student membership fee on ieeensusb.org?",
+      "IEEE NSU recruitment status as of late December 2026",
+      "IEEE NSU Student Branch e ekhon ki recruitment cholche?",
+      "Spring 2027 e IEEE NSU er recruitment kobe shuru hobe?",
+      "IEEE NSU join page e ekhon ki lekha ache?",
+      "General IEEE student membership fee koto ta ieeensusb.org e ache?",
+      "IEEE NSU te join korar process kobe announce korbe?"
+    ],
+    "keywords": [
+      "ieee join",
+      "recruitment soon",
+      "spring 2027 recruitment",
+      "ieeensusb.org/join",
+      "ieee fee"
+    ],
+    "synonyms": [
+      "join insb",
+      "ieee recruitment",
+      "membership fee",
+      "portal.ieeensusb.org"
+    ],
+    "blockerWords": [
+      "pes",
+      "us$1",
+      "wie",
+      "ias",
+      "acm",
+      "events",
+      "advisor",
+      "sb-nsu@ieee.org",
+      "contact@ieeensusb.org"
+    ],
+    "sourceUrl": "https://ieeensusb.org/join/",
+    "lastVerified": "2026-12-30",
+    "expiry": "2027-02-28",
+    "oldDocFlag": "The ieeensusb.org/join/ page shows Last Updated: 23 March 2026; check directly for any newer recruitment announcement.",
+    "followUps": [
+      "What is the official email for IEEE NSU Student Branch?",
+      "How do I join IEEE NSU PES SBC?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "As of 30 December 2026, https://ieeensusb.org/join/ (Last Updated: 23 March 2026) displays: \"Recruitment Soon. Recruitment process will be announced soon!\" Spring 2027 recruitment dates and the general IEEE student membership fee are not published on ieeensusb.org.",
+      "statementBn": "30 December 2026 porjonto https://ieeensusb.org/join/ (Last Updated: 23 March 2026) page e dekhache: \"Recruitment Soon. Recruitment process will be announced soon!\" Spring 2027 recruitment er tarikh ebong general IEEE student membership fee ieeensusb.org e prokash kora hoyni.",
+      "caveatEn": "Previous recruitment cycles and October renewals used the IEEE NSU SB Portal (https://portal.ieeensusb.org/). Check official branch updates for Spring 2027 announcements.",
+      "caveatBn": "Ager recruitment cycle ar October renewal gulo IEEE NSU SB Portal (https://portal.ieeensusb.org/) diye hoyeche. Spring 2027 er ghoshonar jonno official branch update check korun.",
+      "source": {
+        "label": "IEEE NSU Student Branch Join Page (Last Updated 23 March 2026)",
+        "url": "https://ieeensusb.org/join/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-30",
+      "quote": "alt:\"Recruitment Soon\" | \"Recruitment process will be announced soon!\" | \"Last Updated: 23 March 2026\" | path:\"/join\",element:c.jsx(Sme,{})",
+      "note": "Verified from live React SPA bundle /assets/index-Cs1BCuTA.js (200 OK, 1,155,536B); route /join renders <Sme /> with no recruitSession prop, triggering the \"Recruitment Soon\" branch. portal.ieeensusb.org returned HTTP 200 (ok_html=true). Caveat: preset note mentioning \"October renewals\" was not found in the static JS bundle (api.ieeensusb.org returned HTTP 406)."
+    }
+  },
+  {
+    "id": "club-ieee-events-2027-na",
+    "type": "not_available",
+    "topic": "chapters",
+    "status": "pending_approval",
+    "shortSummary": "No 2027 events posted on ieeensusb.org/events/ as of 30 December 2026 (latest verified events are from Aug-Nov 2026).",
+    "variants": [
+      "What IEEE NSU Student Branch events are coming up in 2027?",
+      "Is there a 2027 event schedule for IEEE NSU?",
+      "Upcoming IEEE NSU events for Spring 2027",
+      "Are any 2027 workshops listed on ieeensusb.org/events?",
+      "When is the next IEEE NSU event in 2027?",
+      "2027 e IEEE NSU Student Branch er kono event ki ache?",
+      "Spring 2027 e IEEE NSU er event schedule kothay?",
+      "ieeensusb.org/events e ki 2027 er kono workshop deya ache?",
+      "IEEE NSU er poroborti 2027 event kobe?",
+      "2027 IEEE NSU calendar ba event list ki ber hoyeche?"
+    ],
+    "keywords": [
+      "ieee 2027",
+      "ieee events 2027",
+      "spring 2027 events",
+      "ieeensusb.org/events",
+      "next ieee event"
+    ],
+    "synonyms": [
+      "upcoming ieee",
+      "insb 2027",
+      "ieee workshop 2027"
+    ],
+    "blockerWords": [
+      "acm",
+      "pes",
+      "wie",
+      "ias",
+      "join",
+      "recruitment",
+      "advisor",
+      "email",
+      "ieee day 2026"
+    ],
+    "sourceUrl": "https://ieeensusb.org/events/",
+    "lastVerified": "2026-12-30",
+    "expiry": "2027-02-28",
+    "followUps": [
+      "What is the current IEEE NSU Student Branch recruitment status?",
+      "What is the official email for IEEE NSU Student Branch?"
+    ],
+    "payload": {
+      "type": "not_available",
+      "whatEn": "2027 event schedule for IEEE NSU Student Branch (no 2027 events are posted on ieeensusb.org/events/ as of 30 December 2026; latest verified events are from August-November 2026)",
+      "whatBn": "IEEE NSU Student Branch er 2027 event schedule (30 December 2026 porjonto ieeensusb.org/events/ e 2027 er kono event post kora hoyni; shorboshesh verified event August-November 2026 er)",
+      "officeEn": "IEEE NSU Student Branch",
+      "officeBn": "IEEE NSU Student Branch",
+      "contactEmail": "info@ieeensusb.org",
+      "source": {
+        "label": "IEEE NSU Student Branch Events Page (checked 30 December 2026)",
+        "url": "https://ieeensusb.org/events/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "SPA shell only; api.ieeensusb.org returned HTTP 406 and browser timed out (ERR_CONNECTION_TIMED_OUT). Events are loaded dynamically from get_all_events/ (HTTP 406 on direct GET); cannot confirm absence of 2027 events without browser render. ieeensusb.org returns a 486B SPA shell; backend api.ieeensusb.org returned HTTP 406 Not Acceptable on direct GET."
+    }
+  },
+  {
+    "id": "club-ieee-wie-contact",
+    "type": "contact",
+    "topic": "chapters",
+    "status": "pending_approval",
+    "shortSummary": "IEEE NSU SB WIE AG: public email ieeewie.nsu@gmail.com, Facebook https://www.facebook.com/ieeewiensu (join steps/fee not published).",
+    "variants": [
+      "How do I contact IEEE NSU WIE AG?",
+      "What is the official email for IEEE NSU Women in Engineering?",
+      "What is the Facebook page for IEEE NSU WIE?",
+      "Does the WIE AG page list joining steps and membership fee?",
+      "Contact info for IEEE NSU SB WIE Affinity Group",
+      "IEEE NSU WIE AG er official email ki?",
+      "IEEE NSU Women in Engineering er Facebook page kon ta?",
+      "WIE AG te jogajog korbo kivabe?",
+      "WIE er join step ar membership fee ki website e lekha ache?",
+      "ieeewie.nsu@gmail.com kar email?"
+    ],
+    "keywords": [
+      "wie",
+      "ieeewie",
+      "ieeewiensu",
+      "women in engineering",
+      "ieeewie.nsu@gmail.com"
+    ],
+    "synonyms": [
+      "wie ag",
+      "wie contact",
+      "wie email",
+      "wie facebook"
+    ],
+    "blockerWords": [
+      "pes",
+      "ias",
+      "acm",
+      "advisor",
+      "fariah",
+      "reshoon",
+      "2027",
+      "events",
+      "sb-nsu",
+      "us$1"
+    ],
+    "sourceUrl": "https://ieeensusb.org/ieee-nsu-wie-ag/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "Who is the faculty advisor of IEEE NSU WIE AG?",
+      "What societies are under IEEE NSU Student Branch?"
+    ],
+    "payload": {
+      "type": "contact",
+      "officeEn": "IEEE NSU SB WIE Affinity Group (Women in Engineering)",
+      "officeBn": "IEEE NSU SB WIE Affinity Group (Women in Engineering)",
+      "locationEn": "Official Facebook: https://www.facebook.com/ieeewiensu (campus room/office not published on this page).",
+      "locationBn": "Official Facebook: https://www.facebook.com/ieeewiensu (ei page e campus room ba office deya nei).",
+      "hoursEn": "Not published on the official WIE AG page.",
+      "hoursBn": "Official WIE AG page e somoy deya nei.",
+      "hoursNoteEn": "The page shows a Membership Tutorial link and contact form, but exact step-by-step joining requirements and the WIE membership fee are not publicly extractable.",
+      "hoursNoteBn": "Ei page e ekta Membership Tutorial link ar contact form ache, kintu exact join step ebong WIE membership fee public text e deya nei.",
+      "email": "ieeewie.nsu@gmail.com",
+      "source": {
+        "label": "IEEE NSU SB WIE AG Page",
+        "url": "https://ieeensusb.org/ieee-nsu-wie-ag/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "SPA shell only; api.ieeensusb.org returned HTTP 406 and browser timed out (ERR_CONNECTION_TIMED_OUT). Static JS bundle has no ieeewie.nsu@gmail.com or facebook.com/ieeewiensu (likely from get_sc_ag_details/5/, HTTP 406). Prose FB URL returned HTTP 400. ieeensusb.org returns a 486B SPA shell; backend api.ieeensusb.org returned HTTP 406 Not Acceptable on direct GET."
+    }
+  },
+  {
+    "id": "club-ieee-ias-contact",
+    "type": "contact",
+    "topic": "chapters",
+    "status": "pending_approval",
+    "shortSummary": "IEEE NSU IAS SBC: Facebook https://www.facebook.com/ieeensuiassbc; chapter-specific email, fee, and online join steps not printed.",
+    "variants": [
+      "How do I contact IEEE NSU IAS SBC?",
+      "What is the official Facebook page for IEEE NSU IAS?",
+      "Does IEEE NSU IAS SBC publish its membership fee or join steps?",
+      "Is there a chapter-specific public email for IEEE NSU IAS?",
+      "Industry Applications Society NSU contact info",
+      "IEEE NSU IAS SBC er official Facebook page kon ta?",
+      "IEEE NSU IAS er alada email ba membership fee ki website e ache?",
+      "IAS SBC te join korar online step ki deya ache?",
+      "Industry Applications Society NSU te jogajog korbo kivabe?",
+      "ieeensuiassbc kar Facebook page?"
+    ],
+    "keywords": [
+      "ias",
+      "ieeensuiassbc",
+      "industry applications",
+      "ias sbc",
+      "ias contact"
+    ],
+    "synonyms": [
+      "ias facebook",
+      "ias email",
+      "ias join",
+      "ias fee"
+    ],
+    "blockerWords": [
+      "pes",
+      "wie",
+      "acm",
+      "advisor",
+      "nadia",
+      "riasat",
+      "2027",
+      "events",
+      "sb-nsu",
+      "us$1"
+    ],
+    "sourceUrl": "https://ieeensusb.org/ieee-nsu-ias-sbc/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "Who is the faculty advisor of IEEE NSU IAS SBC?",
+      "What is the official email for IEEE NSU Student Branch?"
+    ],
+    "payload": {
+      "type": "contact",
+      "officeEn": "IEEE NSU IAS SBC (Industry Applications Society Student Branch Chapter)",
+      "officeBn": "IEEE NSU IAS SBC (Industry Applications Society Student Branch Chapter)",
+      "locationEn": "Official Facebook: https://www.facebook.com/ieeensuiassbc (campus room/office not published on this page).",
+      "locationBn": "Official Facebook: https://www.facebook.com/ieeensuiassbc (ei page e campus room ba office deya nei).",
+      "hoursEn": "Not published on the official IAS SBC page (mentions weekly meetings without fixed days or hours).",
+      "hoursBn": "Official IAS SBC page e somoy deya nei (fixed din ba somoy chara weekly meeting er kotha lekha ache).",
+      "hoursNoteEn": "A chapter-specific public email, exact IAS student membership fee, and online join steps are not printed on this page. General branch contacts are on https://ieeensusb.org/contact.",
+      "hoursNoteBn": "Ei page e alada chapter email, exact IAS student membership fee ebong online join step deya nei. Sadharon branch contact https://ieeensusb.org/contact e ache.",
+      "source": {
+        "label": "IEEE NSU IAS SBC Page",
+        "url": "https://ieeensusb.org/ieee-nsu-ias-sbc/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "SPA shell only; api.ieeensusb.org returned HTTP 406 and browser timed out (ERR_CONNECTION_TIMED_OUT). Static JS bundle has no facebook.com/ieeensuiassbc or \"weekly meeting\" (likely from get_sc_ag_details/4/, HTTP 406). Prose FB URL returned HTTP 400. ieeensusb.org returns a 486B SPA shell; backend api.ieeensusb.org returned HTTP 406 Not Acceptable on direct GET."
+    }
+  },
+  {
+    "id": "club-ieee-pes-advisor-conflict",
+    "type": "conflict",
+    "topic": "chapters",
+    "status": "pending_approval",
+    "shortSummary": "Conflicting PES SBC faculty advisor: ECE page lists Saif Ahmed (2024-Present); ieeensusb.org/panels/ lists Saif Ahmed & Mohammad Shafayet Hossain.",
+    "variants": [
+      "Who is the faculty advisor for IEEE NSU PES SBC?",
+      "Is Mohammad Shafayet Hossain also a PES advisor at NSU?",
+      "Who advises the Power and Energy Society chapter at NSU?",
+      "Does Saif Ahmed advise IEEE NSU PES alone or with someone else?",
+      "IEEE NSU PES faculty advisor name",
+      "IEEE NSU PES SBC er faculty advisor ke?",
+      "Saif Ahmed chara ar keu ki PES er advisor achen?",
+      "Mohammad Shafayet Hossain ki IEEE NSU PES er advisor?",
+      "Power and Energy Society chapter er advisor ke?",
+      "PES advisor niye ECE website ar panels page e alada nam keno?"
+    ],
+    "keywords": [
+      "pes advisor",
+      "faculty advisor",
+      "saif ahmed",
+      "shafayet hossain",
+      "pes sbc"
+    ],
+    "synonyms": [
+      "power and energy advisor",
+      "mohammad shafayet hossain",
+      "pes faculty"
+    ],
+    "blockerWords": [
+      "wie",
+      "ias",
+      "acm",
+      "us$1",
+      "join",
+      "email",
+      "2027",
+      "events",
+      "fariah",
+      "riasat"
+    ],
+    "sourceUrl": "https://ieeensusb.org/panels/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I join IEEE NSU PES SBC?",
+      "What societies are under IEEE NSU Student Branch?"
+    ],
+    "payload": {
+      "type": "conflict",
+      "topicEn": "the current Faculty Advisor(s) of IEEE NSU PES SBC",
+      "topicBn": "IEEE NSU PES SBC er bortoman Faculty Advisor der nam",
+      "versions": [
+        {
+          "sourceLabel": "ECE IEEE Student Branch webpage",
+          "sourceUrl": "https://ece.northsouth.edu/nsu-activities-and-services/ieee-student-branch/",
+          "valueEn": "Lists Saif Ahmed (2024-Present).",
+          "valueBn": "Shudhu Saif Ahmed (2024-Present) er nam lekha ache."
+        },
+        {
+          "sourceLabel": "IEEE NSU SB Panels page (2025-2026 panel)",
+          "sourceUrl": "https://ieeensusb.org/panels/",
+          "valueEn": "Lists both Saif Ahmed and Mohammad Shafayet Hossain.",
+          "valueBn": "Saif Ahmed ebong Mohammad Shafayet Hossain — duijoner nam lekha ache."
+        }
+      ],
+      "confirmWithEn": "ECE Department Office (ece@northsouth.edu) or IEEE NSU Student Branch (info@ieeensusb.org).",
+      "confirmWithBn": "ECE Department Office (ece@northsouth.edu) ba IEEE NSU Student Branch (info@ieeensusb.org)."
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "SPA shell only; api.ieeensusb.org returned HTTP 406 and browser timed out (ERR_CONNECTION_TIMED_OUT). ieeensusb.org returns a 486B SPA shell; backend api.ieeensusb.org returned HTTP 406 Not Acceptable on direct GET. Conflict versions: https://ece.northsouth.edu/nsu-activities-and-services/ieee-student-branch/ => error; https://ieeensusb.org/panels/ => ok_html (200)"
+    }
+  },
+  {
+    "id": "club-ieee-wie-advisor-conflict",
+    "type": "conflict",
+    "topic": "chapters",
+    "status": "pending_approval",
+    "shortSummary": "Conflicting WIE AG faculty advisor: ECE page says Fariah Mahjabeen (2024-Present), panels lists Reshoon Sayera & Dr. Fariah Mahzabeen, profile says ended Aug 2026.",
+    "variants": [
+      "Who is the faculty advisor for IEEE NSU WIE AG?",
+      "Is Dr. Fariah Mahzabeen still the WIE faculty advisor?",
+      "Is Reshoon Sayera the IEEE NSU WIE AG advisor?",
+      "Why do NSU pages disagree on the WIE AG advisor?",
+      "When did Dr. Fariah Mahzabeen's WIE advisor tenure end?",
+      "IEEE NSU WIE AG er faculty advisor ke?",
+      "Dr. Fariah Mahzabeen ki ekhono WIE er advisor achen?",
+      "Reshoon Sayera ki WIE AG er faculty advisor?",
+      "WIE advisor er tenure ki August 2026 e shesh hoyeche?",
+      "WIE AG advisor niye alada page e alada nam keno?"
+    ],
+    "keywords": [
+      "wie advisor",
+      "fariah",
+      "mahzabeen",
+      "mahjabeen",
+      "reshoon sayera",
+      "aug 2026"
+    ],
+    "synonyms": [
+      "wie faculty",
+      "women in engineering advisor",
+      "wie tenure"
+    ],
+    "blockerWords": [
+      "pes",
+      "ias",
+      "acm",
+      "ieeewie.nsu@gmail.com",
+      "join",
+      "2027",
+      "events",
+      "saif ahmed",
+      "riasat"
+    ],
+    "sourceUrl": "https://ieeensusb.org/panels/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I contact IEEE NSU WIE AG?",
+      "What societies are under IEEE NSU Student Branch?"
+    ],
+    "payload": {
+      "type": "conflict",
+      "topicEn": "the current Faculty Advisor(s) of IEEE NSU SB WIE AG",
+      "topicBn": "IEEE NSU SB WIE AG er bortoman Faculty Advisor der nam",
+      "versions": [
+        {
+          "sourceLabel": "ECE IEEE Student Branch webpage",
+          "sourceUrl": "https://ece.northsouth.edu/nsu-activities-and-services/ieee-student-branch/",
+          "valueEn": "Lists Fariah Mahjabeen (2024-Present).",
+          "valueBn": "Fariah Mahjabeen (2024-Present) lekha ache."
+        },
+        {
+          "sourceLabel": "IEEE NSU SB Panels page (2025-2026 panel)",
+          "sourceUrl": "https://ieeensusb.org/panels/",
+          "valueEn": "Lists Reshoon Sayera and Dr. Fariah Mahzabeen.",
+          "valueBn": "Reshoon Sayera ebong Dr. Fariah Mahzabeen lekha ache."
+        },
+        {
+          "sourceLabel": "Dr. Fariah Mahzabeen's 2026 ECE faculty profile",
+          "sourceUrl": "https://ece.northsouth.edu/people/dr-fariah-mahzabeen/",
+          "valueEn": "States her WIE Faculty Advisor tenure ended in August 2026 (2023 - Aug 2026).",
+          "valueBn": "Unar WIE Faculty Advisor tenure August 2026 e shesh hoyeche bole ullekh ache (2023 - Aug 2026)."
+        }
+      ],
+      "confirmWithEn": "ECE Department Office (ece@northsouth.edu) or IEEE NSU SB WIE AG (ieeewie.nsu@gmail.com).",
+      "confirmWithBn": "ECE Department Office (ece@northsouth.edu) ba IEEE NSU SB WIE AG (ieeewie.nsu@gmail.com)."
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "SPA shell only; api.ieeensusb.org returned HTTP 406 and browser timed out (ERR_CONNECTION_TIMED_OUT). ieeensusb.org returns a 486B SPA shell; backend api.ieeensusb.org returned HTTP 406 Not Acceptable on direct GET. Conflict versions: https://ece.northsouth.edu/nsu-activities-and-services/ieee-student-branch/ => error; https://ieeensusb.org/panels/ => ok_html (200); https://ece.northsouth.edu/people/dr-fariah-mahzabeen/ => error"
+    }
+  },
+  {
+    "id": "club-ieee-ias-advisor-conflict",
+    "type": "conflict",
+    "topic": "chapters",
+    "status": "pending_approval",
+    "shortSummary": "Conflicting IAS SBC faculty advisor: ECE page lists Dr. Nadia Anam (2023-2024); ieeensusb.org/ieee-nsu-ias-sbc/ & panels/ list Dr. Riasat Khan.",
+    "variants": [
+      "Who is the faculty advisor for IEEE NSU IAS SBC?",
+      "Is Dr. Riasat Khan or Dr. Nadia Anam the IAS SBC advisor?",
+      "Why does the ECE website list Dr. Nadia Anam for IAS?",
+      "Who currently advises IEEE NSU Industry Applications Society?",
+      "IEEE NSU IAS faculty advisor conflict",
+      "IEEE NSU IAS SBC er faculty advisor ke?",
+      "Dr. Riasat Khan naki Dr. Nadia Anam — ke IAS er advisor?",
+      "ECE website e IAS advisor er nam purono keno?",
+      "Industry Applications Society chapter er advisor ke?",
+      "IAS SBC advisor niye official page gulote alada nam keno?"
+    ],
+    "keywords": [
+      "ias advisor",
+      "nadia anam",
+      "riasat khan",
+      "ias sbc",
+      "2023-2024"
+    ],
+    "synonyms": [
+      "dr. riasat khan",
+      "dr. nadia anam",
+      "ias faculty"
+    ],
+    "blockerWords": [
+      "pes",
+      "wie",
+      "acm",
+      "ieeensuiassbc",
+      "join",
+      "2027",
+      "events",
+      "saif ahmed",
+      "fariah"
+    ],
+    "sourceUrl": "https://ieeensusb.org/ieee-nsu-ias-sbc/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I contact IEEE NSU IAS SBC?",
+      "What societies are under IEEE NSU Student Branch?"
+    ],
+    "payload": {
+      "type": "conflict",
+      "topicEn": "the current Faculty Advisor of IEEE NSU IAS SBC",
+      "topicBn": "IEEE NSU IAS SBC er bortoman Faculty Advisor er nam",
+      "versions": [
+        {
+          "sourceLabel": "ECE IEEE Student Branch webpage",
+          "sourceUrl": "https://ece.northsouth.edu/nsu-activities-and-services/ieee-student-branch/",
+          "valueEn": "Lists Dr. Nadia Anam (2023-2024) as its latest entry.",
+          "valueBn": "Shorboshesh entry hishebe Dr. Nadia Anam (2023-2024) er nam lekha ache."
+        },
+        {
+          "sourceLabel": "IEEE NSU IAS SBC webpage",
+          "sourceUrl": "https://ieeensusb.org/ieee-nsu-ias-sbc/",
+          "valueEn": "Lists Dr. Riasat Khan as Faculty Advisor.",
+          "valueBn": "Faculty Advisor hishebe Dr. Riasat Khan er nam lekha ache."
+        },
+        {
+          "sourceLabel": "IEEE NSU SB Panels page (2025-2026 panel)",
+          "sourceUrl": "https://ieeensusb.org/panels/",
+          "valueEn": "Lists Dr. Riasat Khan as Faculty Advisor.",
+          "valueBn": "Faculty Advisor hishebe Dr. Riasat Khan er nam lekha ache."
+        }
+      ],
+      "confirmWithEn": "ECE Department Office (ece@northsouth.edu) or IEEE NSU Student Branch (info@ieeensusb.org).",
+      "confirmWithBn": "ECE Department Office (ece@northsouth.edu) ba IEEE NSU Student Branch (info@ieeensusb.org)."
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "SPA shell only; api.ieeensusb.org returned HTTP 406 and browser timed out (ERR_CONNECTION_TIMED_OUT). ieeensusb.org returns a 486B SPA shell; backend api.ieeensusb.org returned HTTP 406 Not Acceptable on direct GET. Conflict versions: https://ece.northsouth.edu/nsu-activities-and-services/ieee-student-branch/ => error; https://ieeensusb.org/ieee-nsu-ias-sbc/ => ok_html (200); https://ieeensusb.org/panels/ => ok_html (200)"
+    }
+  },
+  {
+    "id": "club-acm-contact",
+    "type": "contact",
+    "topic": "chapters",
+    "status": "pending_approval",
+    "shortSummary": "NSU ACM SC contact: acm.sc@northsouth.edu (24-48 business hours response), HQ on SAC 10th Floor (room number unlisted).",
+    "variants": [
+      "What is the official email for NSU ACM Student Chapter?",
+      "Where is the NSU ACM Student Chapter headquarters on campus?",
+      "How long does NSU ACM take to reply to emails?",
+      "Which floor is NSU ACM SC located on?",
+      "How do I contact NSU ACM Student Chapter?",
+      "NSU ACM Student Chapter er email ki?",
+      "NSU ACM office campus er kon floor e?",
+      "ACM e mail korle koto somoy e reply dey?",
+      "SAC 10th floor e ki NSU ACM er HQ?",
+      "NSU ACM SC te jogajog korbo kivabe?"
+    ],
+    "keywords": [
+      "acm.sc@northsouth.edu",
+      "acm contact",
+      "acm email",
+      "sac 10th floor",
+      "24-48"
+    ],
+    "synonyms": [
+      "nsu acm hq",
+      "acm headquarters",
+      "secretariat",
+      "acm response time"
+    ],
+    "blockerWords": [
+      "ieee",
+      "pes",
+      "wie",
+      "ias",
+      "join",
+      "dash.nsuacmsc",
+      "2027",
+      "events",
+      "event",
+      "certificate",
+      "sig"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/contact/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I join the NSU ACM Student Chapter?",
+      "Are there any 2027 events posted for NSU ACM Student Chapter?"
+    ],
+    "payload": {
+      "type": "contact",
+      "officeEn": "NSU ACM Student Chapter (NSU ACM SC)",
+      "officeBn": "NSU ACM Student Chapter (NSU ACM SC)",
+      "locationEn": "South Academic Building (SAC), 10th Floor, North South University (specific room number not listed).",
+      "locationBn": "South Academic Building (SAC), 10th Floor, North South University (nirdishto room number deya nei).",
+      "hoursEn": "Daily walk-in hours are not published; secretariat typical email response time is 24-48 business hours.",
+      "hoursBn": "Daily walk-in hour deya nei; secretariat sadharonoto 24-48 business hour er moddhe email e reply dey.",
+      "hoursNoteEn": "The non-CSE eligibility FAQ answer text on /contact/ was not publicly extractable; check via acm.sc@northsouth.edu or https://dash.nsuacmsc.org.",
+      "hoursNoteBn": "/contact/ page er non-CSE eligibility FAQ er uttor public text e pawa jayni; acm.sc@northsouth.edu ba https://dash.nsuacmsc.org e jachai korun.",
+      "email": "acm.sc@northsouth.edu",
+      "source": {
+        "label": "NSU ACM Student Chapter Contact Page",
+        "url": "https://nsusc.acm.org/contact/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-30",
+      "quote": "South Academic Building (10th Floor),\nNorth South University,\nBashundhara R/A, Dhaka-1229 acm.sc@northsouth.edu | Response Time Our executive secretariat typically responds within 24–48 business hours. | Do I need to be a Computer Science & Engineering (CSE) major to join?",
+      "note": "Email, SAC 10th Floor (no room number), 24–48 business hours response time, and absence of walk-in hours and non-CSE FAQ answer text in static HTML all match live response verbatim."
+    }
+  },
+  {
+    "id": "club-acm-events-2027-na",
+    "type": "not_available",
+    "topic": "chapters",
+    "status": "pending_approval",
+    "shortSummary": "No 2027 events posted on nsusc.acm.org/activities/ as of 30 December 2026 (latest verified events are from Mar-Dec 2026).",
+    "variants": [
+      "What NSU ACM Student Chapter events are coming up in 2027?",
+      "Is there a 2027 event schedule for NSU ACM SC?",
+      "Are any 2027 events posted on nsusc.acm.org/activities?",
+      "Upcoming NSU ACM workshops for Spring 2027",
+      "When is the next NSU ACM event in 2027?",
+      "2027 e NSU ACM Student Chapter er kono event ki ache?",
+      "Spring 2027 e NSU ACM er event schedule kothay?",
+      "nsusc.acm.org/activities e ki 2027 er kono event deya ache?",
+      "NSU ACM er poroborti 2027 workshop kobe?",
+      "2027 ACM event list ki prokash hoyeche?"
+    ],
+    "keywords": [
+      "acm 2027",
+      "acm events 2027",
+      "nsusc.acm.org/activities",
+      "spring 2027 acm",
+      "next acm event"
+    ],
+    "synonyms": [
+      "upcoming acm",
+      "acm workshop 2027",
+      "acm activities 2027"
+    ],
+    "blockerWords": [
+      "ieee",
+      "pes",
+      "wie",
+      "ias",
+      "join",
+      "dash.nsuacmsc",
+      "contact",
+      "email",
+      "certificate",
+      "sac 10th"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/activities/",
+    "lastVerified": "2026-12-30",
+    "expiry": "2027-02-28",
+    "followUps": [
+      "How do I contact the NSU ACM Student Chapter?",
+      "How do I join the NSU ACM Student Chapter?"
+    ],
+    "payload": {
+      "type": "not_available",
+      "whatEn": "2027 event schedule for NSU ACM Student Chapter (no 2027 events are posted on nsusc.acm.org/activities/ as of 30 December 2026; latest verified events are from March-December 2026)",
+      "whatBn": "NSU ACM Student Chapter er 2027 event schedule (30 December 2026 porjonto nsusc.acm.org/activities/ e 2027 er kono event post kora hoyni; shorboshesh verified event March-December 2026 er)",
+      "officeEn": "NSU ACM Student Chapter",
+      "officeBn": "NSU ACM Student Chapter",
+      "contactEmail": "acm.sc@northsouth.edu",
+      "source": {
+        "label": "NSU ACM Student Chapter Activities Page (checked 30 December 2026)",
+        "url": "https://nsusc.acm.org/activities/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-30",
+      "quote": "01 / Activities 6 Events | Dec 7, 2026\nMobile Application Development with React Native | Mar 15, 2026\nWeb Development & Prompt Engineering Webinar",
+      "note": "Browser check also confirmed 0 of 6 events on /activities/events/ and /activities/calender/ are in 2027 (latest: Dec 7, 2026)."
+    }
+  }
+]

@@ -1,0 +1,512 @@
+[
+  {
+    "id": "fee-per-credit-261",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "8,000 BDT per credit for BS-EEE (effective Spring 2026, Student ID #261 and onwards only).",
+    "variants": [
+      "What is the per-credit tuition fee for BS-EEE at NSU?",
+      "How much is one credit at NSU for batch 261?",
+      "NSU tuition fee per credit Spring 2026",
+      "Current BS-EEE credit cost at NSU",
+      "Tuition rate for ID 261 and onwards",
+      "261 batch er per credit tuition fee koto?",
+      "NSU EEE te ek credit koto taka?",
+      "Spring 2026 theke per credit fee koto hoyeche?",
+      "Per credit tuition koto 261+ batch er jonno?",
+      "Ekta 3 credit course er tuition fee koto 261 batch e?"
+    ],
+    "keywords": [
+      "per credit",
+      "tuition fee",
+      "261",
+      "8000",
+      "8,000",
+      "credit cost"
+    ],
+    "synonyms": [
+      "beton",
+      "taka per credit",
+      "tuition rate",
+      "batch 261"
+    ],
+    "blockerWords": [
+      "pre-261",
+      "older batch",
+      "before 261",
+      "253",
+      "252",
+      "242",
+      "231",
+      "221",
+      "refund",
+      "waiver",
+      "late fee"
+    ],
+    "sourceUrl": "https://admissions.northsouth.edu/tuition",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What are the fixed semester fees?",
+      "Does the 8,000 BDT rate apply to pre-261 batches?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "BS-EEE tuition is 8,000 BDT per credit (effective Spring 2026, for Student ID #261 and onwards only).",
+      "statementBn": "BS-EEE tuition fee 8,000 BDT per credit (Spring 2026 theke shudhu Student ID #261 ebong tar porer batch er jonno effective).",
+      "caveatEn": "Up to batch 253 (253 is the last batch), tuition is 6,500 BDT per credit (verified by maintainer, 30 December 2026). Confirm your final bill on RDS.",
+      "caveatBn": "Batch 253 porjonto (253 holo shesh batch) tuition 6,500 BDT per credit (maintainer verify korechen, 30 December 2026). Final bill RDS e check korun.",
+      "source": {
+        "label": "NSU Admissions Tuition (effective Spring 2026 for ID #261+)",
+        "url": "https://admissions.northsouth.edu/tuition",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "fee-fixed-semester",
+    "type": "list",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Fixed non-tuition semester fees total 10,500 BDT/semester (computer lab 3k, activity 3k, library 2k, science lab 2.5k).",
+    "variants": [
+      "What are the fixed semester fees at NSU?",
+      "How much is the lab, library, and student activity fee per semester?",
+      "Extra fees per semester besides tuition at NSU",
+      "NSU semester fixed fees breakdown",
+      "How much is the computer lab fee and science lab fee?",
+      "Proti semester e tuition chara fixed fee koto taka?",
+      "Semester e extra ki ki fee dite hoy?",
+      "Computer lab ar science lab fee koto kore?",
+      "Library ar activity fee koto NSU te?",
+      "Tuition chara prottek semester e ar koto taka lage?"
+    ],
+    "keywords": [
+      "fixed fee",
+      "semester fee",
+      "computer lab fee",
+      "science lab fee",
+      "library fee",
+      "activity fee"
+    ],
+    "synonyms": [
+      "extra fee",
+      "10500",
+      "10,500",
+      "non-tuition fee"
+    ],
+    "blockerWords": [
+      "100% waiver",
+      "admission fee",
+      "caution money",
+      "late fee",
+      "refund",
+      "transcript"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "Does a 100% tuition waiver cover fixed semester fees?",
+      "What is the approximate 4-year total cost for BS-EEE?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "Fixed non-tuition semester fees total 10,500 BDT per semester (ID #261+):",
+      "introBn": "Proti semester er fixed non-tuition fee mot 10,500 BDT (ID #261+):",
+      "itemsEn": [
+        "Computer Lab Fee: 3,000 BDT",
+        "Student Activity Fee: 3,000 BDT",
+        "Library Fee: 2,000 BDT",
+        "Science Lab Fee: 2,500 BDT"
+      ],
+      "itemsBn": [
+        "Computer Lab Fee: 3,000 BDT",
+        "Student Activity Fee: 3,000 BDT",
+        "Library Fee: 2,000 BDT",
+        "Science Lab Fee: 2,500 BDT"
+      ],
+      "caveatEn": "Already included in the 1,166,000 BDT 4-year estimate (do not add on top).",
+      "caveatBn": "Approximate 1,166,000 BDT 4-year total er moddhe eta already dhora ache (alada jog korben na).",
+      "source": {
+        "label": "NSU Tuition & Fees (Spring 2026)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "fee-total-130-261",
+    "type": "calculation",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "Approximate 4-year BS-EEE cost (ID #261+): 1,166,000 BDT (1,040,000 tuition + 126,000 fixed fees already included; excludes 36k admission-time fees).",
+    "variants": [
+      "What is the total cost of BS-EEE at NSU?",
+      "Approximate 4-year tuition and fees for 130 credits at NSU",
+      "How much does a full NSU EEE degree cost for batch 261?",
+      "Total cost of 130 credits including fixed semester fees",
+      "How much money for 12 semesters of BS-EEE?",
+      "BS-EEE er 130 credit complete korte total koto taka lage?",
+      "4 bochor e NSU EEE te approximate koto khoroch pore?",
+      "Total degree cost koto 261 batch er jonno?",
+      "12 semester e tuition ar fixed fee mile mot koto?",
+      "Full EEE degree te total koto taka porbe?"
+    ],
+    "keywords": [
+      "total cost",
+      "4 year",
+      "4-year",
+      "130 credits",
+      "12 semesters",
+      "approximate cost"
+    ],
+    "synonyms": [
+      "1,166,000",
+      "1166000",
+      "full degree cost",
+      "mot khoroch",
+      "total koto"
+    ],
+    "blockerWords": [
+      "pre-261",
+      "waiver",
+      "scholarship",
+      "retake",
+      "admission fee only"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What are the one-time admission fees?",
+      "What financial aid waivers are available?"
+    ],
+    "payload": {
+      "type": "calculation",
+      "summaryEn": "Approximate 4-year BS-EEE cost (130 credits / 12 semesters, Student ID #261+ effective Spring 2026):",
+      "summaryBn": "4 bochor er BS-EEE er approximate total cost (130 credit / 12 semester, ID #261+ Spring 2026 theke):",
+      "linesEn": [
+        "Tuition (130 credits x 8,000 BDT): 1,040,000 BDT",
+        "Fixed semester fees (12 semesters x 10,500 BDT): 126,000 BDT"
+      ],
+      "linesBn": [
+        "Tuition (130 credit x 8,000 BDT): 1,040,000 BDT",
+        "Fixed semester fee (12 semester x 10,500 BDT): 126,000 BDT"
+      ],
+      "totalEn": "Approximate total: 1,166,000 BDT (fixed fees are already included — do not add 10,500 BDT/semester on top).",
+      "totalBn": "Approximate mot: 1,166,000 BDT (fixed fee already ei total er moddhe ache — alada jog korben na).",
+      "caveatEn": "Excludes 36,000 BDT admission-time fees (25k admission + 10k refundable caution + 1k RFID), retakes, and extra/non-credit courses. NSU may revise fees.",
+      "caveatBn": "Ete 36,000 BDT admission-time fee (25k admission + 10k refundable caution + 1k RFID), retake, ba extra/non-credit course dhora nei. NSU fee change korte pare.",
+      "source": {
+        "label": "NSU Tuition & Fees (Spring 2026)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "fee-pre261-unverified",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "Up to batch 253 (last batch at this rate), tuition is 6,500 BDT/credit; after batch 253 (ID #261+) it is 8,000 BDT/credit (verified by maintainer, 30 Dec 2026).",
+    "variants": [
+      "Does the 8,000 BDT tuition rate apply to older batches before 261?",
+      "What is the per-credit tuition fee for pre-261 students?",
+      "Tuition fee for batch 242 or 252 at NSU",
+      "Are old batches paying 8,000 BDT per credit?",
+      "Pre-261 batch tuition table",
+      "261 er ager batch der per credit fee koto?",
+      "Purono batch er ki 8,000 taka kore per credit?",
+      "251 ba 241 batch er tuition fee koto?",
+      "Pre-261 students er tuition rate kothay pabo?",
+      "Ager batch der tuition ki bereche?",
+      "What is the tuition fee per credit for batch 253?",
+      "Batch 253 er per credit tuition fee koto?"
+    ],
+    "keywords": [
+      "pre-261",
+      "pre 261",
+      "older batch",
+      "before 261",
+      "purono batch",
+      "ager batch",
+      "253",
+      "6500",
+      "6,500"
+    ],
+    "synonyms": [
+      "252",
+      "251",
+      "242",
+      "241",
+      "232",
+      "231",
+      "221",
+      "old batch"
+    ],
+    "blockerWords": [
+      "waiver",
+      "refund",
+      "late fee",
+      "fixed fee"
+    ],
+    "sourceUrl": "https://admissions.northsouth.edu/tuition",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What is the tuition fee for batch 261+?",
+      "What are the accepted tuition payment methods?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Up to batch 253, per-credit tuition is 6,500 BDT (batch 253 is the last batch paying 6,500 BDT per credit). After batch 253 (Student ID #261 and onwards), tuition is 8,000 BDT per credit.",
+      "statementBn": "Batch 253 porjonto per-credit tuition fee 6,500 BDT (253 holo 6,500 BDT er shesh batch). Batch 253 er por (Student ID #261+) tuition 8,000 BDT per credit.",
+      "caveatEn": "Updated by maintainer on 30 December 2026. Fixed semester fees for pre-261 batches are not separately listed here, so verify your final bill on RDS or with the Accounts Office.",
+      "caveatBn": "Maintainer 30 December 2026 e ei tottho update korechen. Pre-261 batch er fixed semester fee ekhane alada bhabe nei, tai final bill RDS ba Accounts Office e check korun.",
+      "source": {
+        "label": "NSU Admissions Tuition Page (batch cutoff updated by maintainer, 30 December 2026)",
+        "url": "https://admissions.northsouth.edu/tuition",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Maintainer supplied batch 253 cutoff (6,500 BDT up to 253; 8,000 BDT after 253) on 2026-12-30; entry remains pending_approval until explicitly approved as a preset. Previous check: HTTP 403 Cloudflare Managed Challenge."
+    }
+  },
+  {
+    "id": "fee-refund-drop",
+    "type": "list",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "HELD PENDING PROOF — Tuition refund on drop: 100% before classes start, 50% in weeks 2-3, 0% after week 3; admission/fixed fees non-refundable.",
+    "variants": [
+      "What is the tuition refund policy if I drop a course?",
+      "When do I get a 100% or 50% refund on course drop?",
+      "Is there any tuition refund after week 3?",
+      "Are fixed semester fees refundable if I drop?",
+      "Course drop refund percentage NSU",
+      "Course drop korle 100% ar 50% refund kobe pawa jay?",
+      "Drop korle koto taka ferot pawa jay?",
+      "3 week er por drop korle refund ache ki?",
+      "Tuition refund policy ki NSU te?",
+      "Semester fee ki refund hoy course drop korle?"
+    ],
+    "keywords": [
+      "refund",
+      "course drop",
+      "100%",
+      "50%",
+      "taka ferot"
+    ],
+    "synonyms": [
+      "drop refund",
+      "tuition refund",
+      "non-refundable",
+      "withdraw refund"
+    ],
+    "blockerWords": [
+      "caution money",
+      "retake",
+      "waiver",
+      "installment"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "When does a course drop show W on the transcript?",
+      "How do I contact the Office of the Registrar?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "NSU tuition refund policy on course drop:",
+      "introBn": "Course drop korle NSU er tuition refund policy:",
+      "itemsEn": [
+        "100% refund: through the last business day before the first day of classes (calendars also specify an exact online 100%-refund date shortly after classes start).",
+        "50% refund: through the 2nd and 3rd week of classes.",
+        "0% refund: after 3 weeks of classes.",
+        "Admission and other fixed semester fees are non-refundable (no refund for academic difficulty, suspension, dismissal, or expulsion)."
+      ],
+      "itemsBn": [
+        "100% refund: class shuru howar ager last business day porjonto (calendar e class shuru er por ekti exact online cutoff date o thake).",
+        "50% refund: class er 2nd o 3rd week porjonto.",
+        "0% refund: 3 week er por kono refund nei.",
+        "Admission o onnanno fixed semester fee non-refundable (academic difficulty, suspension, dismissal ba expulsion er jonno kono refund nei)."
+      ],
+      "caveatEn": "Exact Spring 2027 cutoff dates are not published yet; confirm on the official 2027 calendar once released.",
+      "caveatBn": "Exact Spring 2027 cutoff tarikh ekhono prokash hoyni; official 2027 calendar ber hole check korun.",
+      "source": {
+        "label": "NSU Tuition & Fees (Spring 2026)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "fee-payment-modes",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "pending_approval",
+    "shortSummary": "Accepted tuition payment modes: cash, account transfer, pay order, bank draft, debit/credit card (no personal cheques); full bank list linked separately.",
+    "variants": [
+      "How can I pay NSU tuition fees?",
+      "Which banks accept NSU tuition fee payments?",
+      "Does NSU accept personal cheques for tuition?",
+      "Can I pay NSU tuition by debit or credit card?",
+      "Authorized banks for NSU tuition",
+      "NSU tuition fee kivabe payment korte hoy?",
+      "Kon kon bank e NSU er fee joma deya jay?",
+      "Personal cheque ki NSU accept kore?",
+      "Card ba bank transfer diye tuition deya jay?",
+      "Authorized bank list kothay pabo?"
+    ],
+    "keywords": [
+      "payment",
+      "bank",
+      "cheque",
+      "pay order",
+      "debit card",
+      "credit card",
+      "ncc",
+      "brac"
+    ],
+    "synonyms": [
+      "authorized banks",
+      "tuition payment",
+      "city bank",
+      "account transfer"
+    ],
+    "blockerWords": [
+      "late fee",
+      "late payment",
+      "refund",
+      "waiver",
+      "installment"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "What are the fixed semester fees?",
+      "What is the tuition refund policy?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Accepted modes: cash, account transfer, pay order, bank draft, debit card, and credit card. Personal cheques are NOT accepted. For authorized banks (including NCC Bank, The City Bank Ltd. Gulshan Branch, and BRAC Bank), see https://www.northsouth.edu/bank-list-for-tuition-fees.html.",
+      "statementBn": "Payment mode: cash, account transfer, pay order, bank draft, debit card ebong credit card. Personal cheque accept kora hoy na. Authorized bank list (NCC Bank, The City Bank Ltd. Gulshan Branch, BRAC Bank shoho) dekhte check korun: https://www.northsouth.edu/bank-list-for-tuition-fees.html.",
+      "source": {
+        "label": "NSU Tuition & Fees (Spring 2026)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "held",
+      "checkedAt": "2026-12-30",
+      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  },
+  {
+    "id": "waiver-100-merit-renewal",
+    "type": "list",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "HELD PENDING PROOF — 100% merit waiver needs CGPA >= 3.25 (drops to 50% below 3.25; discontinued below 3.00); 24 cr/yr, 500 BDT/sem renewal, tuition only (excl. WoFF).",
+    "variants": [
+      "What CGPA do I need to keep a 100% merit tuition waiver?",
+      "What happens if my CGPA drops below 3.25 on a 100% waiver?",
+      "Does a 100% tuition waiver cover lab and library fees?",
+      "How much is the semester waiver renewal fee?",
+      "How many credits per year must waiver holders take?",
+      "100% waiver rakhte minimum koto CGPA lagbe?",
+      "Waiver renew korte ki 500 taka dite hoy?",
+      "100% waiver ki lab ba activity fee cover kore?",
+      "Yearly koy credit nite hoy waiver rakhar jonno?",
+      "CGPA 3.00 er niche gele waiver ki bondho hoye jay?"
+    ],
+    "keywords": [
+      "100% waiver",
+      "merit waiver",
+      "3.25",
+      "renewal",
+      "500",
+      "24 credits"
+    ],
+    "synonyms": [
+      "keep waiver",
+      "maintain waiver",
+      "waiver renewal fee",
+      "discontinued"
+    ],
+    "blockerWords": [
+      "woff",
+      "freedom fighter",
+      "sibling",
+      "alumni",
+      "ms-eee",
+      "apply",
+      "prime bank"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-30",
+    "expiry": null,
+    "followUps": [
+      "How do I apply for financial aid as a continuing student?",
+      "How do I contact the Financial Aid Office?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "Key renewal rules for NSU undergraduate tuition waivers (BS-EEE max 4 years / 12 semesters):",
+      "introBn": "NSU undergraduate tuition waiver renewal er main niyom (BS-EEE maximum 4 bochor / 12 semester):",
+      "itemsEn": [
+        "100% merit waiver: maintain CGPA >= 3.25 (below 3.25 reduces to 50%; below 3.00 discontinues automatically).",
+        "General 50% / 75% waivers: maintain CGPA >= 3.00 (discontinues below 3.00).",
+        "Annual load: at least 24 credits across 3 consecutive semesters (WoFF quota: 27 credits across 2 consecutive semesters).",
+        "Renewal fee: 500 BDT every semester.",
+        "Coverage: tuition only — excludes admission, lab, library, and activity fees (exception: WoFF quota), retaken courses, and extra courses beyond approved degree credits. Covers ENG 102, MAT 112, and MAT 116."
+      ],
+      "itemsBn": [
+        "100% merit waiver: CGPA >= 3.25 rakhte hobe (3.25 er niche 50% hoy; 3.00 er niche automatic bondho hoye jay).",
+        "General 50% / 75% waiver: CGPA >= 3.00 rakhte hobe (3.00 er niche bondho hoye jay).",
+        "Annual load: 3 consecutive semester e minimum 24 credit (WoFF quota: 2 consecutive semester e 27 credit).",
+        "Renewal fee: proti semester e 500 BDT.",
+        "Coverage: shudhu tuition — admission, lab, library, activity fee (exception: WoFF quota), retake, ar extra course cover kore na. ENG 102, MAT 112, o MAT 116 cover kore."
+      ],
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-30"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-30",
+      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+    }
+  }
+]

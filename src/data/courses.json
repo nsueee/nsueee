@@ -1178,14 +1178,14 @@
     "semester": 10,
     "category": "Intern/Co-op/Directed Research",
     "prerequisites": [],
-    "prerequisiteRule": "Completion of 80 credits (web Tab 5; not printed on PDF)",
+    "prerequisiteRule": "UNVERIFIED — Confirm with ECE Advising (ECE Internship Guideline: 110 cr; Central NSU 2026 policy: 100 cr; ECE web Tab 5: 80 cr)",
     "corequisites": [],
-    "creditsRequired": 80,
+    "creditsRequired": null,
     "trail": null,
     "curriculumVersion": "130-credit curriculum (UGC approved March 2015, effective Spring 2018)",
     "source": "Bachelor of Science in Electrical and Electronic Engineering (BSEEE) - Department of Electrical and Computer Engineering.html, Tab 5 (Courses) - Major Core Courses; BSEEE_130_semester_year.pdf, p. 3 (Recommended Sequence flowchart)",
     "choiceGroup": null,
-    "pdfWebDiscrepancy": "Shown in Semester 10 on PDF p. 3 flowchart with no prerequisite printed; omitted from PDF pp. 1–2 tables. Web Tab 5 lists 'Completion of 80 credits'.",
+    "pdfWebDiscrepancy": "UNVERIFIED credit threshold & credit value: ECE Internship (498R) Guideline requires 110 credits; Central NSU Academic Information and Policies (19 Jul 2026) says 100 credits; some course pages (ECE BS-EEE web Tab 5) list 80 credits (omitted from PDF pp. 1–2 tables and flowchart p. 3). Credit value is also listed as 1 credit on offered-courses sheets vs non-credit (0 cr) on BS-EEE curriculum page. Confirm with ECE Advising before registering.",
     "aliases": [
       "CSE 498",
       "ETE 498"

@@ -5,6 +5,12 @@ dist/
 .env
 .env.*
 !.env.example
+.dev.vars
 *.log
 .DS_Store
 Thumbs.db
+knowledge-raw/
+workers/chat-bot/knowledge/
+workers/chat-bot/tests/results-*.json
+workers/chat-bot/.dev.vars
+workers/chat-bot/.wrangler/
