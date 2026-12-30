@@ -1,0 +1,3176 @@
+[
+  {
+    "id": "fee-comp-computer-lab",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "NSU Computer Lab Fee: 3,000 BDT per semester (ID #261+).",
+    "variants": [
+      "How much is the NSU computer lab fee per semester?",
+      "Is the computer lab fee 3,000 BDT per semester at NSU?",
+      "Computer lab charge per term for BS-EEE (ID #261+)",
+      "NSU fixed computer lab fee amount",
+      "Does NSU charge 3,000 taka every semester for computer lab?",
+      "NSU te proti semester e computer lab fee koto taka?",
+      "Computer lab fee ki 3,000 BDT proti semester?",
+      "261 batch er computer lab fee koto?",
+      "Semester e computer lab charge koto?",
+      "Computer lab fee somporke bolo NSU er"
+    ],
+    "keywords": [
+      "computer",
+      "lab",
+      "fee",
+      "3000",
+      "semester"
+    ],
+    "synonyms": [
+      "comp lab charge",
+      "computer lab 3000"
+    ],
+    "blockerWords": [
+      "science lab",
+      "library fee",
+      "activity fee",
+      "fixed breakdown"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "For Student ID #261 and onwards (effective Spring 2026), the semester Computer Lab Fee is 3,000 BDT per semester.",
+      "statementBn": "Student ID #261 ebong tar porer batch der jonno (Spring 2026 theke effective) Computer Lab Fee holo 3,000 BDT proti semester.",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-comp-student-activity",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "NSU Student Activity Fee: 3,000 BDT per semester (ID #261+).",
+    "variants": [
+      "How much is the NSU student activity fee per semester?",
+      "Is the student activity fee 3,000 BDT every semester at NSU?",
+      "Student activity charge for BS-EEE (ID #261+)",
+      "NSU fixed student activity fee amount",
+      "How much taka per semester is NSU activity fee?",
+      "NSU te proti semester e student activity fee koto taka?",
+      "Student activity fee ki 3,000 BDT proti semester?",
+      "261 batch er activity fee koto?",
+      "Semester e student activity charge koto?",
+      "Student activity fee somporke bolo NSU er"
+    ],
+    "keywords": [
+      "student",
+      "activity",
+      "fee",
+      "3000",
+      "semester"
+    ],
+    "synonyms": [
+      "activity charge",
+      "activity fee 3000"
+    ],
+    "blockerWords": [
+      "computer lab",
+      "science lab",
+      "library fee"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "For Student ID #261 and onwards (effective Spring 2026), the semester Student Activity Fee is 3,000 BDT per semester.",
+      "statementBn": "Student ID #261 ebong tar porer batch der jonno (Spring 2026 theke effective) Student Activity Fee holo 3,000 BDT proti semester.",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-comp-library",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "NSU Library Fee: 2,000 BDT per semester (ID #261+).",
+    "variants": [
+      "How much is the NSU library fee per semester?",
+      "Is the library fee 2,000 BDT per semester at NSU?",
+      "Library charge per semester for BS-EEE (ID #261+)",
+      "NSU fixed library fee amount",
+      "Every semester library fee at North South University",
+      "NSU te proti semester e library fee koto taka?",
+      "Library fee ki 2,000 BDT proti semester?",
+      "261 batch er library fee koto?",
+      "Semester e library charge koto?",
+      "Library fee somporke bolo NSU er"
+    ],
+    "keywords": [
+      "library",
+      "fee",
+      "2000",
+      "semester"
+    ],
+    "synonyms": [
+      "library charge",
+      "library fee 2000"
+    ],
+    "blockerWords": [
+      "computer lab",
+      "science lab",
+      "activity fee",
+      "late fee"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "For Student ID #261 and onwards (effective Spring 2026), the semester Library Fee is 2,000 BDT per semester.",
+      "statementBn": "Student ID #261 ebong tar porer batch der jonno (Spring 2026 theke effective) Library Fee holo 2,000 BDT proti semester.",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-comp-science-lab",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "NSU Science Lab Fee: 2,500 BDT per semester (ID #261+).",
+    "variants": [
+      "How much is the NSU science lab fee per semester?",
+      "Is the science lab fee 2,500 BDT per semester at NSU?",
+      "Science lab charge for BS-EEE (ID #261+)",
+      "NSU fixed science lab fee amount",
+      "Every semester science lab fee at North South University",
+      "NSU te proti semester e science lab fee koto taka?",
+      "Science lab fee ki 2,500 BDT proti semester?",
+      "261 batch er science lab fee koto?",
+      "Semester e science lab charge koto?",
+      "Science lab fee somporke bolo NSU er"
+    ],
+    "keywords": [
+      "science",
+      "lab",
+      "fee",
+      "2500",
+      "semester"
+    ],
+    "synonyms": [
+      "science lab charge",
+      "science lab 2500"
+    ],
+    "blockerWords": [
+      "computer lab",
+      "library fee",
+      "activity fee"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "For Student ID #261 and onwards (effective Spring 2026), the semester Science Lab Fee is 2,500 BDT per semester.",
+      "statementBn": "Student ID #261 ebong tar porer batch der jonno (Spring 2026 theke effective) Science Lab Fee holo 2,500 BDT proti semester.",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-comp-fixed-12-sem-total",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Total fixed semester fees across 12 semesters (ID #261+): 126,000 BDT (12 x 10,500).",
+    "variants": [
+      "What is the total fixed semester fees for 12 semesters at NSU (ID #261+)?",
+      "How much are non-tuition fixed fees over 4 years of BS-EEE?",
+      "Why is 126,000 BDT added in the 4-year BS-EEE estimate?",
+      "12 x 10,500 BDT fixed semester fee total",
+      "Total fixed charges over 12 NSU semesters",
+      "12 semester e NSU er mot fixed fee koto taka (ID #261+)?",
+      "4 bochorer BS-EEE te non-tuition fixed fee mot koto?",
+      "126,000 BDT fixed fee total ta kivabe ashe?",
+      "12 ta semester er lab library activity fee mot koto?",
+      "Fixed fees 12 sem total bolo NSU er"
+    ],
+    "keywords": [
+      "126000",
+      "fixed",
+      "fees",
+      "12",
+      "semesters"
+    ],
+    "synonyms": [
+      "12 semester fixed total",
+      "total fixed fees 4 years"
+    ],
+    "blockerWords": [
+      "1040000",
+      "1166000",
+      "10500",
+      "per semester"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "At 10,500 BDT per semester across 12 semesters, total fixed non-tuition semester fees are approximately 126,000 BDT (already included inside the 1,166,000 BDT 4-year estimate for ID #261+).",
+      "statementBn": "Proti semester e 10,500 BDT kore 12 semester e mot fixed non-tuition fee pray 126,000 BDT (eta ID #261+ er 1,166,000 BDT estimate er bhetorei jog kora ache).",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-comp-tuition-130cr-only",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Tuition-only total for 130 credits (ID #261+): 1,040,000 BDT (130 x 8,000 BDT).",
+    "variants": [
+      "What is the tuition-only total for 130 credits for batch 261+?",
+      "How much is 130 credits x 8,000 BDT at NSU?",
+      "BS-EEE tuition fee without fixed semester fees for ID #261+",
+      "1,040,000 BDT tuition calculation NSU EEE",
+      "Tuition-only 4-year BS-EEE cost batch 261+",
+      "Batch 261+ er jonno fixed fee bade 130 credit er shudhu tuition koto?",
+      "130 x 8,000 BDT mot koto taka hoy?",
+      "1,040,000 BDT ki shudhu tuition naki fixed fee soho?",
+      "Shudhu tuition total koto BS-EEE 261+ er?",
+      "Tuition-only 130 credit cost bolo"
+    ],
+    "keywords": [
+      "1040000",
+      "130",
+      "credits",
+      "tuition",
+      "only"
+    ],
+    "synonyms": [
+      "tuition only total 261",
+      "130 x 8000"
+    ],
+    "blockerWords": [
+      "1166000",
+      "126000",
+      "batch 253",
+      "pre-261"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Excluding fixed semester fees and admission-time fees, 130 credits at 8,000 BDT/credit (Student ID #261+) equals 1,040,000 BDT in tuition only.",
+      "statementBn": "Fixed semester fee ebong admission fee bad dile, 8,000 BDT/credit (Student ID #261+) hishebe 130 credit er shudhu tuition holo 1,040,000 BDT.",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-comp-no-double-count-1166k",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "The 1,166,000 BDT 4-year estimate ALREADY includes 126,000 BDT fixed fees — do NOT add 10,500 BDT/sem on top.",
+    "variants": [
+      "Does the 1,166,000 BDT BS-EEE estimate already include fixed semester fees?",
+      "Should I add 10,500 BDT per semester on top of 1,166,000 BDT?",
+      "Are lab, library, and activity fees included inside 1,166,000 BDT?",
+      "Why not double-count fixed fees with 1,166,000 BDT?",
+      "Breakdown check: 1,166,000 BDT vs 10,500 BDT/semester",
+      "1,166,000 BDT estimate e ki proti semester er 10,500 BDT fixed fee jog kora ache?",
+      "1,166,000 BDT er sathe ki abar 10,500 BDT jog korte hobe?",
+      "Lab library activity fee ki 1,166,000 er bhetorei ache?",
+      "1,166,000 BDT te fixed fee include ache kina?",
+      "Double count na korar rule ta ki 1,166,000 BDT er?"
+    ],
+    "keywords": [
+      "1166000",
+      "already",
+      "included",
+      "double",
+      "count"
+    ],
+    "synonyms": [
+      "add 10500 to 1166000",
+      "1166000 include fixed"
+    ],
+    "blockerWords": [
+      "1040000",
+      "batch 253",
+      "admission fee"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "YES — 1,166,000 BDT (ID #261+) already includes 1,040,000 BDT tuition + 126,000 BDT fixed semester fees (12 x 10,500 BDT). Do NOT add 10,500 BDT/semester again. It excludes admission-time fees and extra/non-credit courses.",
+      "statementBn": "Hyan — 1,166,000 BDT (ID #261+) er bhetorei 1,040,000 BDT tuition + 126,000 BDT fixed semester fee (12 x 10,500 BDT) jog kora ache. Abar 10,500 BDT/semester jog korben na. Ete admission-time fee o extra course dhora nei.",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-comp-admission-nonrefundable",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "One-time NSU admission fee: 25,000 BDT (non-refundable).",
+    "variants": [
+      "How much is the non-refundable NSU admission fee alone?",
+      "Is the 25,000 BDT NSU admission fee refundable?",
+      "One-time admission charge (excluding deposit and RFID) at NSU",
+      "NSU admission fee 25,000 BDT rule",
+      "Can I get the 25,000 taka admission fee back?",
+      "NSU er shudhu admission fee koto ebong eta ki refundable?",
+      "25,000 BDT admission fee ki ferot pawa jay?",
+      "Deposit o RFID bade admission fee koto taka?",
+      "Non-refundable admission fee koto NSU te?",
+      "25,000 taka admission fee rule bolo"
+    ],
+    "keywords": [
+      "admission",
+      "fee",
+      "25000",
+      "nonrefundable"
+    ],
+    "synonyms": [
+      "25000 admission",
+      "admission fee refundable"
+    ],
+    "blockerWords": [
+      "rfid",
+      "700",
+      "36000",
+      "10000"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The one-time NSU admission fee is 25,000 BDT and is non-refundable.",
+      "statementBn": "One-time NSU admission fee holo 25,000 BDT ebong eta non-refundable (ferot deya hoy na).",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-comp-rfid-card",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "NSU Student RFID Card fee: 1,000 BDT one-time at admission.",
+    "variants": [
+      "How much is the NSU RFID student ID card fee?",
+      "Is the RFID card fee 1,000 BDT at admission?",
+      "Cost of the initial student RFID card at NSU",
+      "One-time RFID card charge North South University",
+      "1,000 BDT RFID fee NSU",
+      "NSU te RFID card fee koto taka?",
+      "Admission er somoy RFID card er jonno ki 1,000 BDT lage?",
+      "Student RFID card charge koto NSU te?",
+      "One-time RFID fee koto?",
+      "RFID card fee somporke bolo NSU er"
+    ],
+    "keywords": [
+      "rfid",
+      "card",
+      "fee",
+      "1000"
+    ],
+    "synonyms": [
+      "student id card fee",
+      "rfid 1000"
+    ],
+    "blockerWords": [
+      "25000",
+      "700",
+      "36000",
+      "proxy",
+      "renting"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The one-time student RFID card fee collected at admission is 1,000 BDT.",
+      "statementBn": "Admission er somoy one-time student RFID card fee holo 1,000 BDT.",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-comp-oa-level-verification",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "O-Level / A-Level certificate verification fee: 700 BDT per certificate (if applicable).",
+    "variants": [
+      "How much is the O-Level and A-Level certificate verification fee at NSU?",
+      "Do O/A-Level students pay 700 BDT per certificate at admission?",
+      "NSU certificate verification charge for O-Level / A-Level",
+      "700 taka per certificate fee NSU admission",
+      "Extra verification fee for English medium students at NSU",
+      "O-Level ba A-Level certificate verification fee koto NSU te?",
+      "Proti certificate er jonno ki 700 BDT dite hoy?",
+      "English medium student der certificate verification fee koto?",
+      "700 taka O/A level fee kiser jonno?",
+      "O-Level/A-Level verification charge bolo"
+    ],
+    "keywords": [
+      "o-level",
+      "a-level",
+      "certificate",
+      "verification",
+      "700"
+    ],
+    "synonyms": [
+      "700 per cert",
+      "olevel alevel fee"
+    ],
+    "blockerWords": [
+      "provisional",
+      "transcript",
+      "merit waiver",
+      "7 a"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "If applicable, O-Level / A-Level certificate verification at NSU costs 700 BDT per certificate (in addition to the 36,000 BDT admission-time total).",
+      "statementBn": "Projojjo khetre NSU te O-Level / A-Level certificate verification fee holo proti certificate e 700 BDT (36,000 BDT admission-time total er pashapashi).",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-spring-2026-effective-date",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "The 8,000 BDT/credit rate took effect in Spring 2026 for Student ID #261 and onwards.",
+    "variants": [
+      "When did NSU increase tuition to 8,000 BDT per credit?",
+      "Which semester did the 8,000 BDT per credit rate become effective?",
+      "Was Spring 2026 the first semester for 8,000 BDT/credit?",
+      "Effective semester for the Student ID #261+ tuition fee",
+      "Start date of NSU 8,000 BDT credit rate",
+      "NSU te 8,000 BDT per credit kon semester theke effective hoyeche?",
+      "Spring 2026 theke ki 8,000 taka tuition shuru hoyeche?",
+      "ID #261+ rate kobe theke chalu hoyeche?",
+      "Tuition 8,000 BDT effective date ki?",
+      "Kobe tuition fee 8,000 taka hoyeche NSU te?"
+    ],
+    "keywords": [
+      "spring",
+      "2026",
+      "effective",
+      "8000",
+      "261"
+    ],
+    "synonyms": [
+      "when did 8000 start",
+      "tuition increase date"
+    ],
+    "blockerWords": [
+      "253",
+      "242",
+      "2027",
+      "orientation"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The 8,000 BDT per credit undergraduate tuition rate became effective in the Spring 2026 semester for Student ID #261 and onwards (batch 253 was the last batch at 6,500 BDT/credit).",
+      "statementBn": "Undergrad 8,000 BDT per credit tuition rate Spring 2026 semester theke Student ID #261 ebong tar porer batch er jonno effective hoyeche (batch 253 chilo 6,500 BDT er shesh batch).",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-bank-ncc",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "NCC Bank (any branch) is an authorized bank for paying NSU tuition and fees.",
+    "variants": [
+      "Can I pay NSU tuition at NCC Bank?",
+      "Which branches of NCC Bank accept NSU fee payments?",
+      "Is National Credit & Commerce Bank authorized for NSU tuition?",
+      "NCC Bank NSU fee payment info",
+      "Does NCC Bank take NSU semester bills?",
+      "NCC Bank e ki NSU er tuition fee joma deya jay?",
+      "NCC Bank er je kono branch e NSU fee deya jabe?",
+      "National Credit & Commerce Bank ki NSU authorized bank?",
+      "NCC bank payment rule ki NSU te?",
+      "NCC branch e tuition pay kora jay ki?"
+    ],
+    "keywords": [
+      "ncc",
+      "bank",
+      "authorized",
+      "branch"
+    ],
+    "synonyms": [
+      "ncc bank nsu",
+      "pay at ncc"
+    ],
+    "blockerWords": [
+      "city bank",
+      "brac",
+      "prime bank",
+      "fao form"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes — National Credit & Commerce Bank (NCC Bank, any branch) is on NSU authorized banks list for tuition and fee payments. Check NSU bank list page for additional banks.",
+      "statementBn": "Hyan — National Credit & Commerce Bank (NCC Bank, je kono branch) NSU er authorized bank list e ache. Onno bank er list NSU bank page e check korun.",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-bank-city-gulshan",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "The City Bank Ltd. (Gulshan Branch, Dhaka) is an authorized bank for NSU payments.",
+    "variants": [
+      "Can I pay NSU tuition at The City Bank Ltd.?",
+      "Which City Bank branch is listed for NSU fee payment?",
+      "Is City Bank Gulshan Branch authorized for NSU fees?",
+      "The City Bank Ltd. NSU payment info",
+      "City Bank Gulshan branch tuition payment",
+      "City Bank e ki NSU er tuition fee deya jay?",
+      "The City Bank Ltd. er kon branch NSU authorized?",
+      "City Bank Gulshan Branch e ki NSU bill pay hoy?",
+      "City Bank NSU fee payment rule ki?",
+      "City Bank Gulshan somporke bolo"
+    ],
+    "keywords": [
+      "city",
+      "bank",
+      "gulshan",
+      "branch"
+    ],
+    "synonyms": [
+      "city bank nsu",
+      "pay at city bank"
+    ],
+    "blockerWords": [
+      "ncc",
+      "brac",
+      "prime bank"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes — The City Bank Ltd. (Gulshan Branch, Dhaka) is on NSU partial list of authorized banks. Check NSU bank list page for other branches/banks.",
+      "statementBn": "Hyan — The City Bank Ltd. (Gulshan Branch, Dhaka) NSU er authorized bank list e ache. Onno branch ba bank NSU bank list page e check korun.",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-bank-brac",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "BRAC Bank (any branch) is an authorized bank for paying NSU tuition and fees.",
+    "variants": [
+      "Can I pay NSU tuition at BRAC Bank?",
+      "Which branches of BRAC Bank accept NSU tuition payments?",
+      "Is BRAC Bank authorized for NSU fee payment?",
+      "BRAC Bank any branch NSU bill payment",
+      "Pay North South University tuition via BRAC Bank",
+      "BRAC Bank e ki NSU er tuition fee joma deya jay?",
+      "BRAC Bank er je kono branch e NSU fee deya jabe?",
+      "BRAC Bank ki NSU authorized bank list e ache?",
+      "BRAC Bank diye tuition pay kora jay ki?",
+      "BRAC Bank NSU payment info bolo"
+    ],
+    "keywords": [
+      "brac",
+      "bank",
+      "authorized",
+      "branch"
+    ],
+    "synonyms": [
+      "brac bank nsu",
+      "pay at brac"
+    ],
+    "blockerWords": [
+      "ncc",
+      "city bank",
+      "prime bank"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes — BRAC Bank (any branch) is listed as an authorized bank for NSU tuition and fee payments. Check NSU bank list page for additional authorized banks.",
+      "statementBn": "Hyan — BRAC Bank (je kono branch) NSU er authorized bank list e ache. Onno authorized bank er jonno NSU bank list page check korun.",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-no-personal-cheque",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Personal cheques are NOT accepted for NSU tuition or fee payments.",
+    "variants": [
+      "Does NSU accept personal cheques for tuition payment?",
+      "Can I pay my NSU semester bill with a personal cheque?",
+      "Are personal checks allowed at NSU Accounts?",
+      "Personal cheque policy for NSU fees",
+      "Why not use a personal cheque for NSU tuition?",
+      "Personal cheque diye ki NSU tuition fee deya jay?",
+      "NSU ki personal cheque accept kore?",
+      "Cheque diye semester fee pay kora jabe?",
+      "Personal check allowed kina NSU te?",
+      "Cheque payment niyom ki NSU te?"
+    ],
+    "keywords": [
+      "personal",
+      "cheque",
+      "check",
+      "accepted"
+    ],
+    "synonyms": [
+      "pay by cheque",
+      "cheque allowed"
+    ],
+    "blockerWords": [
+      "pay order",
+      "bank draft",
+      "debit",
+      "credit card"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "No. Personal cheques are NOT accepted for NSU tuition or fee payments. Use cash, account transfer, pay order, bank draft, debit card, or credit card.",
+      "statementBn": "Na. NSU tuition ba fee payment er jonno personal cheque accept kora hoy na. Cash, account transfer, pay order, bank draft, debit card ba credit card bebohar korun.",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-refund-disciplinary-excluded",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "No tuition refund is given for academic difficulty, suspension, dismissal, or expulsion.",
+    "variants": [
+      "Do I get a tuition refund if suspended, dismissed, or expelled from NSU?",
+      "Is tuition refunded due to academic difficulty at NSU?",
+      "Refund policy for disciplinary suspension or expulsion at NSU",
+      "Are tuition payments refundable after dismissal?",
+      "No-refund rule for suspension or academic dismissal",
+      "Suspension, dismissal ba expulsion hole ki tuition refund pawa jay?",
+      "Academic difficulty te tuition fee ferot dey ki NSU?",
+      "Expelled hole ki semester fee refund hobe?",
+      "Disciplinary action e refund rule ki NSU te?",
+      "Dismissal er por tuition ferot pabo ki?"
+    ],
+    "keywords": [
+      "refund",
+      "suspension",
+      "dismissal",
+      "expulsion",
+      "difficulty"
+    ],
+    "synonyms": [
+      "no refund suspended",
+      "expelled refund"
+    ],
+    "blockerWords": [
+      "week 2",
+      "week 3",
+      "100% refund",
+      "50% refund"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "No. Under NSU tuition refund policy, no refund adjustment is made for academic difficulty, suspension, dismissal, or expulsion. Admission and other assessed semester fees are also non-refundable.",
+      "statementBn": "Na. NSU tuition refund policy onujayi academic difficulty, suspension, dismissal ba expulsion er khetre kono refund deya hoy na. Admission ebong onno assessed semester fee o non-refundable.",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-revision-right-note",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "NSU explicitly reserves the right to revise tuition and fee amounts at any time.",
+    "variants": [
+      "Can NSU change or revise tuition fees in the future?",
+      "Are BS-EEE tuition rates permanently fixed or subject to revision?",
+      "Does NSU reserve the right to revise semester fees?",
+      "Will 1,166,000 BDT definitely stay unchanged for 4 years?",
+      "NSU fee revision policy note",
+      "NSU ki bhobishyote tuition ba semester fee change korte pare?",
+      "BS-EEE er tuition fee ki permanent naki revise hote pare?",
+      "4 bochor er fee estimate ki poriborton hote pare?",
+      "Fee revision right niye NSU er policy ki?",
+      "Tuition fee bere jawar sombhobona rule ki?"
+    ],
+    "keywords": [
+      "revise",
+      "revision",
+      "change",
+      "fees",
+      "future"
+    ],
+    "synonyms": [
+      "tuition increase future",
+      "right to revise fees"
+    ],
+    "blockerWords": [
+      "spring 2026",
+      "batch 253",
+      "10500"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU reserves the right to revise tuition and fee structures. Always confirm the latest payable bill inside RDS for each semester.",
+      "statementBn": "NSU je kono somoy tuition ebong fee structure revise korar odhikar rakhe. Prottek semester er latest payable bill shob somoy RDS e check korun.",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-woff-priority-order",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "WoFF quota is first-come, first-served, with priority for orphans and children of deceased, wounded, or critically ill freedom fighters.",
+    "variants": [
+      "Who gets priority under the NSU WoFF freedom fighter waiver quota?",
+      "Is WoFF waiver handled first-come, first-served at NSU?",
+      "Priority rules for orphans and wounded freedom fighters children at NSU",
+      "NSU Liberation War quota selection priority",
+      "How does NSU prioritize WoFF applicants?",
+      "WoFF (Muktijoddha quota) waiver e kader priority deya hoy?",
+      "WoFF quota ki first-come first-served bhabe dey NSU?",
+      "Shohid ba ahoto muktijoddhader shontanra ki priority pay?",
+      "Freedom fighter waiver selection order ki NSU te?",
+      "WoFF priority rule bolo NSU er"
+    ],
+    "keywords": [
+      "woff",
+      "priority",
+      "orphans",
+      "deceased",
+      "wounded",
+      "first-come"
+    ],
+    "synonyms": [
+      "muktijoddha priority",
+      "freedom fighter priority"
+    ],
+    "blockerWords": [
+      "27 credits",
+      "2.75",
+      "3.00",
+      "siblings"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Wards of Freedom Fighters (WoFF) waivers require Ministry of Liberation War Affairs verification and are handled first-come, first-served, with priority for orphans and children of deceased, wounded, or critically ill freedom fighters.",
+      "statementBn": "Wards of Freedom Fighters (WoFF) waiver er jonno Ministry of Liberation War Affairs verification lage. Eta first-come, first-served bhabe deya hoy — orphan ebong deceased, wounded ba critically ill muktijoddhader shontanra priority pan.",
+      "source": {
+        "label": "NSU Financial Aid Office / Admissions",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-woff-27cr-rule",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "WoFF quota credit load: at least 27 credits per year across 2 consecutive semesters.",
+    "variants": [
+      "How many credits per year must WoFF waiver recipients take at NSU?",
+      "Is the WoFF annual credit requirement 27 credits across 2 semesters?",
+      "Minimum credit load to keep Freedom Fighter quota at NSU",
+      "Difference between WoFF 27-credit rule and general 24-credit rule",
+      "WoFF 2 consecutive semesters credit load NSU",
+      "WoFF quota rakhte bochore koy credit nite hoy NSU te?",
+      "Muktijoddha waiver e ki 2 sem e 27 credit lagbe?",
+      "Freedom fighter quota er annual credit load koto?",
+      "WoFF 27 credit niyom ta ki?",
+      "General 24 cr er bodole WoFF e koto credit lagbe?"
+    ],
+    "keywords": [
+      "woff",
+      "27",
+      "credits",
+      "2",
+      "consecutive"
+    ],
+    "synonyms": [
+      "freedom fighter 27 credit",
+      "woff annual load"
+    ],
+    "blockerWords": [
+      "24 credits",
+      "18 credits",
+      "siblings",
+      "100% merit"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "WoFF quota recipients must register for at least 27 credits per year across 2 consecutive semesters (exact wording on NSU FAO and Admissions pages).",
+      "statementBn": "WoFF quota dharider bochore 2 ti consecutive semester e kompokhe 27 credit register korte hoy (NSU FAO o Admissions page er wording onujayi).",
+      "source": {
+        "label": "NSU Financial Aid Office / Admissions",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-woff-fee-exception",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Unlike merit waivers, WoFF quota recipients are the stated exception for non-tuition lab/library/activity fees.",
+    "variants": [
+      "Does the WoFF quota waiver cover lab, library, and activity fees at NSU?",
+      "Are WoFF recipients exempt from non-tuition fixed semester fees?",
+      "Is WoFF an exception to the tuition-only waiver rule?",
+      "Non-tuition fee coverage under WoFF quota NSU",
+      "Freedom fighter waiver fixed semester fee exception",
+      "WoFF quota te ki lab, library ar activity fee cover kore?",
+      "100% merit waiver e fixed fee lage, kintu WoFF e ki exception ache?",
+      "Muktijoddha quota te non-tuition fee ki free?",
+      "WoFF fee coverage exception ta ki NSU te?",
+      "Freedom fighter waiver fixed fee rule bolo"
+    ],
+    "keywords": [
+      "woff",
+      "lab",
+      "library",
+      "activity",
+      "exception"
+    ],
+    "synonyms": [
+      "woff cover fixed fees",
+      "muktijoddha fixed fee"
+    ],
+    "blockerWords": [
+      "100% merit waiver",
+      "27 credits",
+      "siblings"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes — NSU states 100% waivers cover tuition fees only (excluding admission, lab, library, and student activity fees), explicitly listing WoFF quota recipients as the exception. Confirm exact billing exemptions on RDS/FAO.",
+      "statementBn": "Hyan — NSU rule onujayi 100% waiver shudhu tuition cover kore (admission, lab, library, activity fee bad diye), kintu WoFF quota recipients ra er exception hishebe listed. Exact billing exemption RDS/FAO e confirm kore nin.",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-cat-merit-need",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Merit-Need based waiver: targets deserving students, including those from remote/underdeveloped areas of Bangladesh.",
+    "variants": [
+      "What is the NSU Merit-Need based tuition waiver?",
+      "Does NSU offer waivers for students from remote or underdeveloped areas?",
+      "Merit-Need financial aid category at North South University",
+      "Who qualifies for the Merit-Need based waiver at NSU?",
+      "NSU remote area student scholarship info",
+      "NSU er Merit-Need based waiver ta ki?",
+      "Remote ba underdeveloped elakar student der jonno waiver ache ki?",
+      "Merit ar need duita mile kon waiver category NSU te?",
+      "Gram ba remote area scholarship somporke bolo",
+      "Merit-Need aid category ki NSU er?"
+    ],
+    "keywords": [
+      "merit-need",
+      "merit",
+      "need",
+      "remote",
+      "underdeveloped"
+    ],
+    "synonyms": [
+      "remote area waiver",
+      "merit need nsu"
+    ],
+    "blockerWords": [
+      "siblings",
+      "woff",
+      "work study",
+      "alumni"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Under the Private University Act 2010, NSU offers a Merit-Need based waiver aimed at deserving students, including students from remote or underdeveloped areas of Bangladesh.",
+      "statementBn": "Private University Act 2010 onujayi NSU Merit-Need based waiver dey, ja Bangladesh er remote ba underdeveloped elakar joggo student der soho target kore.",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-cat-need-humanitarian",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Financial need-based aid: awarded on humanitarian grounds for students with financial hardship.",
+    "variants": [
+      "Does NSU offer financial need-based aid on humanitarian grounds?",
+      "Can students apply for need-based tuition waiver at NSU?",
+      "What is the humanitarian grounds financial aid category at NSU?",
+      "NSU need-based scholarship overview",
+      "Financial hardship tuition waiver NSU",
+      "NSU te humanitarian grounds e need-based financial aid ache ki?",
+      "Arthik oshubidha thakle ki need-based waiver pawa jay?",
+      "Humanitarian financial aid category ki NSU er?",
+      "Need-based aid somporke bolo NSU te",
+      "Financial hardship scholarship ache ki?"
+    ],
+    "keywords": [
+      "need-based",
+      "humanitarian",
+      "hardship",
+      "aid"
+    ],
+    "synonyms": [
+      "poor student waiver",
+      "humanitarian aid nsu"
+    ],
+    "blockerWords": [
+      "merit-need",
+      "siblings",
+      "woff",
+      "work study"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes — financial need-based aid (awarded on humanitarian grounds) is one of NSU 7 main financial aid categories under the Private University Act 2010.",
+      "statementBn": "Hyan — humanitarian grounds e deya financial need-based aid holo Private University Act 2010 er adhine NSU er 7 ti main financial aid category er ekti.",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-cat-work-study",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Work-Study / Student Employment is one of NSU 7 main financial aid categories.",
+    "variants": [
+      "Does NSU offer a work-study or student employment program?",
+      "Is student employment counted as a financial aid category at NSU?",
+      "What is NSU Work-Study aid?",
+      "Campus student job financial aid category at NSU",
+      "Work-study option at North South University",
+      "NSU te ki work-study ba student employment er sujog ache?",
+      "Work-study ki NSU er 7 ta financial aid category er ekta?",
+      "On-campus student job niye FAO te ki ache?",
+      "Student employment financial aid somporke bolo",
+      "Work-study program ki NSU te?"
+    ],
+    "keywords": [
+      "work-study",
+      "work",
+      "study",
+      "employment",
+      "student"
+    ],
+    "synonyms": [
+      "on campus job",
+      "student job nsu"
+    ],
+    "blockerWords": [
+      "ta misconduct",
+      "internship",
+      "498r",
+      "siblings"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes — Work-Study / Student Employment at NSU is listed among the 7 main financial aid categories administered by NSU.",
+      "statementBn": "Hyan — NSU te Work-Study / Student Employment ke 7 ti main financial aid category er moddhe rakha hoyeche.",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-cat-special-children-disabled",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Orientation packages note financial aid is also extended to Special Children / Physically Challenged students.",
+    "variants": [
+      "Does NSU provide financial aid for physically challenged students?",
+      "Is there a waiver for special children or disabled students at NSU?",
+      "Disability scholarship info North South University",
+      "Orientation package aid for handicapped students at NSU",
+      "Special-needs tuition aid NSU",
+      "NSU te physically challenged ba special children der jonno aid ache ki?",
+      "Disability scholarship ba waiver dey ki NSU?",
+      "Special-needs student financial aid somporke bolo",
+      "Handicapped student waiver category ache ki?",
+      "Sharirik protibondhi student aid NSU te ki ache?"
+    ],
+    "keywords": [
+      "special",
+      "children",
+      "physically",
+      "challenged",
+      "handicapped"
+    ],
+    "synonyms": [
+      "disability waiver",
+      "disabled student aid"
+    ],
+    "blockerWords": [
+      "indigenous",
+      "bdaf",
+      "prothom alo",
+      "siblings"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU orientation packages note that financial aid is also extended to Special Children / Physically Challenged / Handicapped Students. Confirm current application steps with FAO.",
+      "statementBn": "NSU orientation package e mention ache je Special Children / Physically Challenged / Handicapped student der o financial aid deya hoy. Current application step FAO te confirm korun.",
+      "source": {
+        "label": "NSU Orientation Package / FAO",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-cat-indigenous",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Orientation packages note financial aid is also extended to Students of Indigenous Community.",
+    "variants": [
+      "Does NSU offer financial aid for students from indigenous communities?",
+      "Is there a waiver for indigenous / tribal students at NSU?",
+      "Indigenous community scholarship info at NSU",
+      "Orientation package aid for ethnic minority students at NSU",
+      "NSU indigenous student tuition support",
+      "NSU te indigenous community er student der jonno financial aid ache ki?",
+      "Indigenous student der waiver ba scholarship dey ki NSU?",
+      "Adibashi ba khudro nrigoshthi student aid ache ki?",
+      "Indigenous community aid somporke bolo NSU er",
+      "Ethnic minority financial aid NSU te ki ache?"
+    ],
+    "keywords": [
+      "indigenous",
+      "community",
+      "tribal",
+      "aid"
+    ],
+    "synonyms": [
+      "minority waiver",
+      "adibashi scholarship"
+    ],
+    "blockerWords": [
+      "physically challenged",
+      "bdaf",
+      "prothom alo",
+      "woff"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU orientation packages note that financial aid is also extended to Students of Indigenous Community. Contact FAO for current documentation and deadlines.",
+      "statementBn": "NSU orientation package e mention ache je Indigenous Community er student der o financial aid deya hoy. Current kagojpotro o deadline er jonno FAO te jogajog korun.",
+      "source": {
+        "label": "NSU Orientation Package / FAO",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-special-bdaf-prothom-alo",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Named special scholarships referenced in orientation packages: BdAF Scholarship and Prothom Alo-NSU (MCJ) Merit Scholarship.",
+    "variants": [
+      "What is the Bangladesh Alumni Foundation (BdAF) Scholarship at NSU?",
+      "Does NSU have a Prothom Alo-NSU (MCJ) Merit Scholarship?",
+      "List named special scholarships referenced in NSU orientation packages",
+      "BdAF and Prothom Alo scholarships at North South University",
+      "Special donor-named scholarships at NSU",
+      "NSU te Bangladesh Alumni Foundation (BdAF) scholarship ache ki?",
+      "Prothom Alo-NSU (MCJ) Merit Scholarship somporke bolo",
+      "Orientation package e kon kon named scholarship er kotha ache?",
+      "Special donor scholarship gulo ki ki NSU te?",
+      "BdAF ar Prothom Alo scholarship ki?"
+    ],
+    "keywords": [
+      "bdaf",
+      "prothom",
+      "alo",
+      "mcj",
+      "named",
+      "scholarship"
+    ],
+    "synonyms": [
+      "bangladesh alumni foundation",
+      "prothom alo nsu"
+    ],
+    "blockerWords": [
+      "alumni 50%",
+      "top 10",
+      "woff",
+      "siblings"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU orientation packages reference named special scholarships including the Bangladesh Alumni Foundation (BdAF) Scholarship and the Prothom Alo-NSU (MCJ) Merit Scholarship. Confirm current availability with FAO.",
+      "statementBn": "NSU orientation package e Bangladesh Alumni Foundation (BdAF) Scholarship ebong Prothom Alo-NSU (MCJ) Merit Scholarship er kotha mention ache. Bortoman availability FAO te confirm korun.",
+      "source": {
+        "label": "NSU Orientation Package / FAO",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-100-drop-to-50-rule",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "If a 100% merit waiver recipient drops below CGPA 3.25, it drops to 50% (and discontinues below 3.00).",
+    "variants": [
+      "What happens if my CGPA drops below 3.25 with a 100% merit waiver?",
+      "Does a 100% merit waiver drop directly to 0% or 50% below 3.25?",
+      "At what CGPA does a 100% merit waiver get completely cancelled?",
+      "3.25 vs 3.00 CGPA threshold for 100% merit scholarship at NSU",
+      "Losing 100% tuition waiver step-down rule NSU",
+      "100% merit waiver thaka obosthay CGPA 3.25 er niche namle ki hoy?",
+      "3.25 er niche gele ki 100% waiver 50% hoye jay?",
+      "CGPA koto er niche gele 100% waiver puro bondho hoye jay?",
+      "100% merit waiver drop rule ta bolo NSU er",
+      "3.25 na thakle waiver ki puro jay naki ordhek thake?"
+    ],
+    "keywords": [
+      "100%",
+      "drops",
+      "50%",
+      "3.25",
+      "3.00"
+    ],
+    "synonyms": [
+      "lose 100 waiver",
+      "merit waiver drop"
+    ],
+    "blockerWords": [
+      "woff",
+      "siblings",
+      "renewal fee 500",
+      "lab fee"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "For 100% merit waiver recipients: CGPA >= 3.25 keeps 100%; falling below 3.25 reduces the waiver to 50%; dropping below 3.00 discontinues the waiver automatically.",
+      "statementBn": "100% merit waiver dharider jonno: CGPA >= 3.25 thakle 100% thake; 3.25 er niche namle 50% hoye jay; ebong 3.00 er niche namle waiver automatically bondho hoye jay.",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-enhancement-continuing",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Continuing waiver recipients may apply for waiver enhancement (increasing their percentage).",
+    "variants": [
+      "Can continuing NSU students apply to increase their existing tuition waiver?",
+      "Does NSU allow waiver enhancement for current recipients?",
+      "How to upgrade a 25% or 50% waiver to a higher tier at NSU",
+      "Waiver enhancement eligibility for continuing students",
+      "Can I request a higher financial aid percentage at NSU?",
+      "Bortoman tuition waiver er percentage barate ki apply kora jay?",
+      "Continuing student ra ki waiver enhancement er jonno apply korte pare?",
+      "50% waiver theke upgrade kore beshi percent newa jay ki?",
+      "NSU waiver enhancement rule ta ki?",
+      "Scholarship baranor sujog ache ki NSU te?"
+    ],
+    "keywords": [
+      "enhancement",
+      "increase",
+      "upgrade",
+      "waiver",
+      "continuing"
+    ],
+    "synonyms": [
+      "raise waiver percent",
+      "upgrade scholarship"
+    ],
+    "blockerWords": [
+      "new student",
+      "admission test",
+      "renewal fee"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes — continuing NSU waiver recipients may apply for waiver enhancement through the Financial Aid Office (subject to semester FAO application rules, >=9 credits, and >=2.75 CGPA).",
+      "statementBn": "Hyan — continuing NSU waiver recipient ra Financial Aid Office er maddhome waiver enhancement (percentage baranor) jonno apply korte paren (semester FAO notice, >=9 credit o >=2.75 CGPA shoho).",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-fao-form-price-bank",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Continuing student Financial Aid form costs 1,000 BDT at Prime Bank Ltd., Bashundhara Branch (2026 calls).",
+    "variants": [
+      "How much does the NSU Financial Aid application form cost?",
+      "Where do I buy the continuing student FAO form at NSU?",
+      "Is the financial aid form sold at Prime Bank Bashundhara Branch?",
+      "Price of NSU financial aid form in BDT",
+      "1,000 taka FAO application form location",
+      "NSU Financial Aid form er dam koto taka?",
+      "Continuing student FAO form kotha theke kinte hoy?",
+      "Prime Bank Bashundhara Branch e ki 1,000 BDT diye FAO form pawa jay?",
+      "FAO application form kinar bank konta?",
+      "Financial aid form price ar location bolo"
+    ],
+    "keywords": [
+      "fao",
+      "form",
+      "1000",
+      "prime",
+      "bank",
+      "bashundhara"
+    ],
+    "synonyms": [
+      "financial aid form price",
+      "where buy fao form"
+    ],
+    "blockerWords": [
+      "ncc bank",
+      "city bank",
+      "brac bank",
+      "tuition"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "oldDocFlag": "Spring/Summer 2026 FAO application notices",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In Spring 2026 and Summer 2026 FAO notices, the Financial Aid application form was purchased at Prime Bank Ltd., Bashundhara Branch, Dhaka for 1,000 BDT, then submitted to FAO (Admin Building, Level 3, 10:00 AM - 4:00 PM).",
+      "statementBn": "Spring 2026 o Summer 2026 FAO notice onujayi Financial Aid application form 1,000 BDT diye Prime Bank Ltd., Bashundhara Branch theke kine FAO te (Admin Building, Level 3, 10:00 AM - 4:00 PM) joma dite hoy.",
+      "source": {
+        "label": "Spring/Summer 2026 FAO Notices",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-fao-min-credits-cgpa",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Continuing student FAO eligibility to apply: must register first, >=9 completed credits (excl. non-credit), and CGPA >=2.75.",
+    "variants": [
+      "What minimum credits and CGPA are needed to apply for NSU financial aid?",
+      "Must I complete 9 credits before applying for financial aid at NSU?",
+      "Do non-credit courses count toward the 9-credit FAO eligibility rule?",
+      "Should I register for courses before applying to FAO?",
+      "Continuing student financial aid minimum CGPA 2.75",
+      "Financial aid apply korte minimum koy credit ar koto CGPA lagbe?",
+      "Non-credit course ki FAO er 9 credit er moddhe count hoy?",
+      "FAO te apply korar age ki course register korte hoy?",
+      "2.75 CGPA hole ki financial aid er jonno apply kora jay?",
+      "Continuing aid application er joggyota ki?"
+    ],
+    "keywords": [
+      "fao",
+      "apply",
+      "9",
+      "credits",
+      "2.75",
+      "cgpa",
+      "minimum"
+    ],
+    "synonyms": [
+      "aid apply eligibility",
+      "min cgpa financial aid"
+    ],
+    "blockerWords": [
+      "woff",
+      "renewal 3.00",
+      "100% merit 3.25"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "To apply as a continuing student, you must register first, have completed at least 9 credits (excluding non-credit courses), and hold a minimum undergraduate CGPA of 2.75.",
+      "statementBn": "Continuing student hishebe apply korte hole age course register korte hobe, kompokhe 9 credit complete thakte hobe (non-credit bad diye), ebong minimum undergraduate CGPA 2.75 lagbe.",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-fao-interview-timing",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "FAO interview scheduling varies by semester notice (separate ID-sorted list vs same-day interview).",
+    "variants": [
+      "When is the NSU Financial Aid interview held after submitting the form?",
+      "Does FAO hold interviews on the same day as submission?",
+      "How does NSU schedule FAO financial aid interviews?",
+      "Separate ID-sorted list vs same-day FAO interview",
+      "FAO interview timing rule NSU",
+      "Financial aid form joma deyar kobe por interview hoy NSU te?",
+      "FAO interview ki submission er din-e-i hoy naki alada list dey?",
+      "Financial aid interview er schedule kivabe dey?",
+      "FAO interview date niye niyom ki?",
+      "Submission er sathe sathei ki interview hoy FAO te?"
+    ],
+    "keywords": [
+      "fao",
+      "interview",
+      "same-day",
+      "list",
+      "schedule"
+    ],
+    "synonyms": [
+      "financial aid interview",
+      "fao interview date"
+    ],
+    "blockerWords": [
+      "form price",
+      "prime bank",
+      "2.75"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "oldDocFlag": "Spring/Summer 2026 FAO application notices",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Interview scheduling varies by semester notice: Spring 2026 published a separate ID-sorted interview list, while Summer 2026 held interviews on the same day as form submission. Always check the active semester FAO notice.",
+      "statementBn": "Interview er somoy semester notice onujayi change hoy: Spring 2026 e alada ID-sorted list deya hoyechilo, ar Summer 2026 e form jomar din-e-i interview hoyeche. Active semester FAO notice check korun.",
+      "source": {
+        "label": "Spring/Summer 2026 FAO Notices",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-grad-annual-18cr",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Graduate waiver annual credit load: at least 18 credits across 3 consecutive semesters.",
+    "variants": [
+      "How many credits per year must graduate waiver recipients take at NSU?",
+      "Is the NSU graduate waiver credit load 18 credits across 3 semesters?",
+      "Minimum annual credits to keep MS-EEE tuition waiver",
+      "Graduate financial aid consecutive semesters credit rule",
+      "18 credits across 3 semesters rule NSU grad",
+      "Graduate ba MS waiver rakhte bochore koy credit nite hoy NSU te?",
+      "3 ta consecutive semester e ki grad waiver e 18 credit lagbe?",
+      "MS-EEE alumni waiver maintain korte koy credit lage?",
+      "Grad scholarship annual credit load koto?",
+      "18 credit grad waiver rule ta ki?"
+    ],
+    "keywords": [
+      "graduate",
+      "waiver",
+      "18",
+      "credits",
+      "3",
+      "consecutive"
+    ],
+    "synonyms": [
+      "ms waiver credit load",
+      "grad scholarship credits"
+    ],
+    "blockerWords": [
+      "24 credits",
+      "27 credits",
+      "undergrad"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "General graduate waiver recipients must register for at least 18 credits per year across 3 consecutive semesters (undergraduate general waivers require 24 credits across 3 consecutive semesters).",
+      "statementBn": "General graduate waiver dharider bochore 3 ti consecutive semester e kompokhe 18 credit register korte hoy (undergrad e 24 credit).",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-stops-after-degree-credits",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "NSU tuition waivers discontinue once approved degree credit requirements are fulfilled.",
+    "variants": [
+      "Does an NSU tuition waiver stop after finishing 130 degree credits?",
+      "Can I keep using my waiver for extra courses after meeting graduation credits?",
+      "What happens to financial aid once degree requirements are fulfilled?",
+      "Do NSU scholarships cover extra elective courses beyond 130 credits?",
+      "Waiver end rule after completing degree credits",
+      "130 degree credit sesh hole ki tuition waiver bondho hoye jay?",
+      "Degree requirement sesh howar por extra course e waiver kaj kore ki?",
+      "Graduation credit complete er por scholarship thake ki?",
+      "Extra course er upor waiver pawa jay ki?",
+      "Degree sesh e waiver bondho howar niyom ki?"
+    ],
+    "keywords": [
+      "waiver",
+      "discontinue",
+      "fulfilled",
+      "degree",
+      "credits",
+      "extra"
+    ],
+    "synonyms": [
+      "waiver after 130 credits",
+      "scholarship stops graduation"
+    ],
+    "blockerWords": [
+      "time bar",
+      "12 semesters",
+      "renewal fee"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU waivers do NOT cover extra courses beyond approved degree credits and discontinue automatically once degree credit requirements are fulfilled.",
+      "statementBn": "Approved degree credit er baire extra course e NSU waiver kaj kore na ebong degree credit requirement sesh hole waiver automatically bondho hoye jay.",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-spring27-uat-enrollment-rule",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Spring 2027 UAT waiver awards (published 29 Nov 2026) take effect ONLY upon enrolling in Spring 2027.",
+    "variants": [
+      "Do Spring 2027 UAT admission waivers defer if I do not enroll?",
+      "When do Spring 2027 UAT tuition waiver awards take effect?",
+      "Must selected Spring 2027 UAT waiver candidates enroll in Spring 2027?",
+      "What documents must Spring 2027 UAT waiver winners bring to FAO?",
+      "29 November 2026 UAT waiver result rule",
+      "Spring 2027 UAT waiver ki Spring 2027 e enroll na korleo thakbe?",
+      "29 Nov 2026 e ber howa UAT waiver kobe effective hoy?",
+      "UAT waiver winner der FAO te ki ki kagoj niye jete hoy?",
+      "Spring 2027 admission waiver defer kora jay ki?",
+      "Selected UAT waiver candidate der rule ki?"
+    ],
+    "keywords": [
+      "spring",
+      "2027",
+      "uat",
+      "enroll",
+      "effective",
+      "29"
+    ],
+    "synonyms": [
+      "uat waiver defer",
+      "admission waiver expire"
+    ],
+    "blockerWords": [
+      "500",
+      "renewal",
+      "woff"
+    ],
+    "sourceUrl": "https://admissions.northsouth.edu/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Spring 2027 UAT waiver results (published 29 November 2026) take effect ONLY upon enrolling in Spring 2027. Selected candidates must bring original and photocopied transcripts/certificates, Admission Acceptance Letter, and Admission Deposit Slip to FAO for verification.",
+      "statementBn": "Spring 2027 UAT waiver result (29 November 2026 e prokashito) shudhu Spring 2027 e enroll korlei effective hoy. Selected candidate der original o photocopy transcript/certificate, Admission Acceptance Letter, ebong Admission Deposit Slip niye FAO te verification er jonno jete hoy.",
+      "source": {
+        "label": "NSU Admissions / FAO Notice (29 Nov 2026)",
+        "url": "https://admissions.northsouth.edu/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-disbursed-tiers-list",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "NSU disbursed tuition waiver percentage tiers: 100%, 75%, 50%, 35%, 30%, 25%, and 20%.",
+    "variants": [
+      "What exact percentage tiers of tuition waivers does NSU disburse?",
+      "Does NSU offer 35%, 30%, or 20% tuition waivers?",
+      "List all 7 tuition waiver percentages disbursed at NSU",
+      "NSU scholarship percentage tiers summary",
+      "Are 20% and 35% waivers awarded at NSU?",
+      "NSU kon kon percentage tier e tuition waiver dey?",
+      "NSU te ki 35%, 30% ba 20% waiver ache?",
+      "Shob waiver percentage er list dao NSU er",
+      "Disbursed scholarship tiers gulo ki ki?",
+      "Waiver percent list bolo NSU er"
+    ],
+    "keywords": [
+      "tiers",
+      "percentages",
+      "100%",
+      "75%",
+      "50%",
+      "35%",
+      "30%",
+      "25%",
+      "20%"
+    ],
+    "synonyms": [
+      "waiver tier list",
+      "scholarship percent tiers"
+    ],
+    "blockerWords": [
+      "partial cutoffs",
+      "rank cutoff",
+      "categories"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU disburses tuition waivers across these percentage tiers: 100%, 75%, 50%, 35%, 30%, 25%, and 20%. (Exact score/rank cutoffs for partial admission tiers are not publicly posted.)",
+      "statementBn": "NSU ei percentage tier gulote tuition waiver dey: 100%, 75%, 50%, 35%, 30%, 25%, ebong 20%. (Partial admission tier er exact cutoff public e nei.)",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-eng102-mat112-mat116-rule",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "NSU financial aid covers remedial/prerequisite courses ENG 102, MAT 112, and MAT 116.",
+    "variants": [
+      "Does NSU financial aid cover MAT 112?",
+      "Are remedial courses ENG 102, MAT 112, and MAT 116 covered by waivers?",
+      "Can I use my tuition waiver for MAT 112 and ENG 102?",
+      "Which prerequisite courses are eligible for NSU financial aid?",
+      "Financial aid coverage of non-credit prerequisite courses NSU",
+      "NSU financial aid ki MAT 112 ar ENG 102 cover kore?",
+      "Remedial ba prerequisite course e ki tuition waiver kaj kore?",
+      "MAT 112, MAT 116 ar ENG 102 te ki waiver pawa jay?",
+      "Kon kon prerequisite course financial aid cover kore?",
+      "Waiver coverage for MAT 112 bolo"
+    ],
+    "keywords": [
+      "eng",
+      "102",
+      "mat",
+      "112",
+      "116",
+      "financial",
+      "aid"
+    ],
+    "synonyms": [
+      "remedial aid",
+      "mat 112 waiver"
+    ],
+    "blockerWords": [
+      "100% merit cgpa",
+      "retake",
+      "extra courses"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes — NSU financial aid explicitly covers prerequisite courses ENG 102, MAT 112, and MAT 116.",
+      "statementBn": "Hyan — NSU financial aid explicitly ENG 102, MAT 112, ebong MAT 116 prerequisite course gulo cover kore.",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-siblings-both-get-25",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Siblings Facility grants 25% tuition waiver to EACH sibling studying together at NSU (application & eligibility required).",
+    "variants": [
+      "Does each sibling get 25% off under the NSU Siblings Facility, or just one?",
+      "If two siblings study together at NSU, do both get the 25% waiver?",
+      "Do siblings need a formal application for the 25% waiver at NSU?",
+      "How does the Siblings Facility work when 2+ siblings are enrolled?",
+      "Sibling 25% waiver per-student rule NSU",
+      "Dui bhai bon eksathe porle ki duijonei 25% kore waiver pay?",
+      "Sibling waiver ki shudhu ekjon pay naki prottek sibling pay?",
+      "NSU Siblings Facility er jonno ki alada application korte hoy?",
+      "Brother sister both studying 25% each rule ki?",
+      "Prottek sibling er jonno 25% rule bolo"
+    ],
+    "keywords": [
+      "siblings",
+      "each",
+      "both",
+      "25%",
+      "together"
+    ],
+    "synonyms": [
+      "two siblings both",
+      "sibling application"
+    ],
+    "blockerWords": [
+      "woff",
+      "alumni",
+      "100% merit"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Under the NSU Siblings Facility, EACH sibling studying together at NSU receives a 25% tuition waiver, subject to formal application and eligibility verification through FAO.",
+      "statementBn": "NSU Siblings Facility onujayi eksathe porashona kora PROTI sibling 25% kore tuition waiver pan (formal application ebong FAO eligibility check shapekkhe).",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-alumni-any-grad-program",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "NSU UG graduates with CGPA >= 3.80 get a 50% alumni tuition waiver in ANY NSU graduate program (not just MS-EEE).",
+    "variants": [
+      "Does the 50% NSU alumni waiver apply to any NSU graduate program?",
+      "Can a BS-EEE graduate with 3.80 CGPA use the 50% alumni waiver in MBA or other masters?",
+      "Eligibility for 50% NSU graduate alumni discount",
+      "Does 3.80 UG CGPA unlock 50% off any NSU masters?",
+      "Scope of the NSU 50% alumni graduate waiver",
+      "NSU UG CGPA 3.80 hole ki je kono NSU graduate program e 50% alumni waiver?",
+      "BS-EEE graduate ra ki MS-EEE charao onno masters e 50% alumni waiver pabe?",
+      "50% alumni waiver ki shudhu eki department er jonno naki shob?",
+      "Alumni 3.80 CGPA waiver scope ki NSU te?",
+      "Graduate alumni waiver rule bolo"
+    ],
+    "keywords": [
+      "alumni",
+      "any",
+      "graduate",
+      "program",
+      "3.80",
+      "50%"
+    ],
+    "synonyms": [
+      "bba to mba alumni waiver",
+      "ug 3.80 masters"
+    ],
+    "blockerWords": [
+      "siblings",
+      "woff",
+      "admission test"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes — NSU undergraduate graduates (including BS-EEE alumni) with CGPA >= 3.80 receive a 50% tuition waiver in ANY NSU graduate program (including MS-EEE).",
+      "statementBn": "Hyan — CGPA >= 3.80 thaka NSU undergrad graduate ra (BS-EEE alumni soho) NSU er JE KONO graduate program e (MS-EEE soho) 50% tuition waiver pan.",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "transfer-ext-admission-min-200",
+    "type": "fact",
+    "topic": "admission_transfer",
+    "status": "active",
+    "shortSummary": "External transfer admission requires >= 2.00 GPA; Admissions Office (not ECE) decides admission.",
+    "variants": [
+      "What minimum university GPA is required to apply for transfer admission to NSU?",
+      "Who makes transfer admission decisions at NSU — Admissions or ECE?",
+      "Does the ECE Department decide transfer admission to NSU?",
+      "Minimum GPA to be admitted as a transfer student at NSU",
+      "NSU transfer applicant admission authority",
+      "NSU te transfer student hishebe vorti hote minimum university GPA koto lagbe?",
+      "Transfer admission er siddhanto ki ECE ney naki Admissions Office?",
+      "2.00 GPA hole ki NSU transfer admission er jonno apply kora jay?",
+      "Transfer admission decision ke ney NSU te?",
+      "External admission GPA rule bolo NSU er"
+    ],
+    "keywords": [
+      "external",
+      "admission",
+      "2.00",
+      "gpa",
+      "admissions"
+    ],
+    "synonyms": [
+      "transfer admission gpa",
+      "who decides transfer"
+    ],
+    "blockerWords": [
+      "credit transfer limit",
+      "60 credits",
+      "50%",
+      "internal"
+    ],
+    "sourceUrl": "https://admissions.northsouth.edu/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Transfer applicants need at least a 2.00 GPA across university-level courses to be considered for NSU admission. Admission decisions are made by the NSU Office of Admissions — NOT the ECE Department.",
+      "statementBn": "NSU te transfer admission er jonno university-level course e kompokhe 2.00 GPA lagbe. Admission er siddhanto NSU Office of Admissions ney — ECE Department na.",
+      "source": {
+        "label": "NSU Office of Admissions / ECE",
+        "url": "https://admissions.northsouth.edu/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "transfer-ext-week3-deadline",
+    "type": "fact",
+    "topic": "admission_transfer",
+    "status": "active",
+    "shortSummary": "After admission & enrollment in ECE, transfer-evaluation applications are due by the last working day of Week 3.",
+    "variants": [
+      "When is the ECE deadline to submit a course evaluation form after transfer admission?",
+      "What is the Week 3 submission deadline at the ECE Program Office?",
+      "Last working day of Week 3 rule for newly admitted transfer students",
+      "Deadline to submit syllabi and transcripts to ECE after admission",
+      "Newly admitted ECE transfer paperwork deadline",
+      "Transfer admission pawar por ECE office e form joma deyar shesh din kobe?",
+      "Week 3 er last working day te ki kagoj ECE te joma dite hoy?",
+      "New transfer student der syllabus o transcript submit deadline ki?",
+      "ECE evaluation application deadline kobe?",
+      "Week 3 transfer paperwork deadline bolo"
+    ],
+    "keywords": [
+      "week",
+      "3",
+      "deadline",
+      "ece",
+      "office",
+      "equivalence"
+    ],
+    "synonyms": [
+      "transfer form deadline",
+      "last working day week 3"
+    ],
+    "blockerWords": [
+      "drop deadline",
+      "refund",
+      "50%"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Once admitted to NSU and enrolled in an ECE major, applications with transcripts and syllabi must be submitted to the ECE Program Office by the last working day of the 3rd week of the semester.",
+      "statementBn": "NSU te admit hoye ECE major e enroll korar por, semester er 3rd week er shesh working day er moddhe ECE Program Office e application form, transcript ar syllabus joma dite hoy.",
+      "source": {
+        "label": "ECE External Transfer Page",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "transfer-ext-required-docs",
+    "type": "fact",
+    "topic": "admission_transfer",
+    "status": "active",
+    "shortSummary": "3 required documents for ECE course equivalence: Form, Official Transcripts, and Complete Course Syllabi.",
+    "variants": [
+      "What documents are needed for ECE course equivalence review?",
+      "Do I need complete course syllabi from my previous university for ECE review?",
+      "3 required papers for the ECE equivalence committee",
+      "Checklist of documents to submit after transfer admission to ECE",
+      "Official transcripts and syllabi requirement ECE NSU",
+      "ECE course equivalence er jonno ki ki kagoj joma dite hoy?",
+      "Ager university er complete syllabus o official transcript ki lagbe?",
+      "Equivalence committee te ki ki document submit korte hoy?",
+      "Course evaluation paperwork checklist ki ECE te?",
+      "3 ta required document ki ki ECE equivalence er?"
+    ],
+    "keywords": [
+      "documents",
+      "transcripts",
+      "syllabi",
+      "form",
+      "equivalence"
+    ],
+    "synonyms": [
+      "syllabus transfer docs",
+      "transfer checklist"
+    ],
+    "blockerWords": [
+      "main certificate",
+      "uat waiver",
+      "degree analysis"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Submit 3 documents to the ECE Program Office: (1) Completed Application for Credit Transfer form, (2) Official transcripts from all previously attended institutions, and (3) Complete course syllabi for every course requested.",
+      "statementBn": "ECE Program Office e 3 ti document joma din: (1) Completed Application for Credit Transfer form, (2) Ager shob university er official transcript, ebong (3) Protiti requested course er complete syllabus.",
+      "source": {
+        "label": "ECE External Transfer Page",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "transfer-ext-committee-exam",
+    "type": "fact",
+    "topic": "admission_transfer",
+    "status": "active",
+    "shortSummary": "The ECE Equivalence Committee reviews requests once per semester and may require an oral/written exam (final decision).",
+    "variants": [
+      "How often does the ECE Equivalence Committee meet?",
+      "Can the ECE Equivalence Committee ask me to take an oral or written exam?",
+      "Are ECE Equivalence Committee decisions final?",
+      "Who evaluates transferred course syllabi in NSU ECE?",
+      "Oral and written equivalence exam rule NSU",
+      "ECE Equivalence Committee semester e koybar review kore?",
+      "Equivalence committee ki oral ba written exam nite pare?",
+      "ECE Equivalence Committee er siddhanto ki final?",
+      "Syllabus review ke kore NSU ECE te?",
+      "Equivalence exam rule ta ki NSU te?"
+    ],
+    "keywords": [
+      "equivalence",
+      "committee",
+      "oral",
+      "written",
+      "exam",
+      "once"
+    ],
+    "synonyms": [
+      "committee final decision",
+      "equivalence test"
+    ],
+    "blockerWords": [
+      "disciplinary committee",
+      "proctor",
+      "retake"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Applications are evaluated once per semester by the ECE Equivalence Committee, which may consult course instructors and require an oral and/or written equivalence exam. Committee decisions are final.",
+      "statementBn": "ECE Equivalence Committee semester e ekbar review kore, course instructor er sathe kotha bolte pare ebong oral ba written equivalence exam nite pare. Committee er siddhantoi final.",
+      "source": {
+        "label": "ECE External Transfer Page",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "transfer-ext-no-cgpa-impact",
+    "type": "fact",
+    "topic": "admission_transfer",
+    "status": "active",
+    "shortSummary": "Transferred credits and grades from previous universities are NOT included in NSU CGPA.",
+    "variants": [
+      "Do transferred grades count in my NSU CGPA calculation?",
+      "Are grades from my previous university included in NSU GPA?",
+      "CGPA impact of transferred courses at North South University",
+      "Do accepted external courses raise or lower NSU CGPA?",
+      "How NSU calculates CGPA for admitted transfer students",
+      "Ager university er grade ki NSU CGPA te count hoy?",
+      "Accepted transfer course er grade ki NSU GPA te jog hoy?",
+      "Transfer student der NSU CGPA kivabe count hoy?",
+      "External course er grade ki CGPA te affect kore?",
+      "Transferred credits CGPA rule ki NSU te?"
+    ],
+    "keywords": [
+      "transferred",
+      "cgpa",
+      "excluded",
+      "counted",
+      "grades"
+    ],
+    "synonyms": [
+      "old gpa in nsu cgpa",
+      "transfer grade cgpa"
+    ],
+    "blockerWords": [
+      "retake",
+      "i grade",
+      "w grade"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "No — transferred credits and grades from previous universities are NOT included in NSU CGPA calculation.",
+      "statementBn": "Na — ager university theke transfer kora credit ebong grade NSU CGPA calculation e count kora hoy na.",
+      "source": {
+        "label": "ECE External Transfer Page",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "transfer-int-within-ece-no-cgpa",
+    "type": "fact",
+    "topic": "admission_transfer",
+    "status": "active",
+    "shortSummary": "Switching majors within ECE (e.g., CSE/ETE -> BS-EEE): no minimum CGPA stated; may extend degree duration.",
+    "variants": [
+      "Is there a minimum CGPA to switch from CSE or ETE to BS-EEE within ECE?",
+      "Can switching from CSE to BS-EEE extend graduation time?",
+      "Requirements for major change inside the ECE Department",
+      "When can I submit the Change of Major within ECE form?",
+      "Does switching ETE to EEE require 3.00 CGPA?",
+      "CSE ba ETE theke BS-EEE te shift korte ki minimum CGPA lage?",
+      "ECE er bhetore major change korle ki degree sesh hote beshi somoy lagte pare?",
+      "Change of Major within ECE form ki je kono somoy joma deya jay?",
+      "ETE to EEE shift e ki 3.00 CGPA lagbe?",
+      "Within ECE major switch CGPA rule ki?"
+    ],
+    "keywords": [
+      "within",
+      "ece",
+      "no",
+      "minimum",
+      "cgpa",
+      "extend"
+    ],
+    "synonyms": [
+      "cse to eee cgpa",
+      "ete to eee duration"
+    ],
+    "blockerWords": [
+      "bba",
+      "non-ece",
+      "27 credits",
+      "3.00"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "No minimum CGPA is stated for switching within ECE (BS-CSE or BS-ETE to BS-EEE) using the \"Change of Major within ECE department\" form (submittable anytime), though additional major credits may extend degree duration. Verify current office rules with ECE Advising.",
+      "statementBn": "ECE er bhetore (BS-CSE ba BS-ETE theke BS-EEE) major change korar jonno kono minimum CGPA bola nei ebong form je kono somoy joma deya jay; tobe extra major credit er karone degree sesh hote beshi somoy lagte pare. Exact niyom ECE Advising e check korun.",
+      "source": {
+        "label": "ECE Internal Transfer Page",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "transfer-int-other-min-27cr",
+    "type": "fact",
+    "topic": "admission_transfer",
+    "status": "active",
+    "shortSummary": "Non-ECE NSU dept to BS-EEE requires completing at least 27 credits in the current NSU program.",
+    "variants": [
+      "How many credits must a non-ECE NSU student complete before switching to BS-EEE?",
+      "Is 27 completed credits required to switch from BBA or Economics to EEE?",
+      "Minimum credit rule for internal major change from another NSU department",
+      "Can a freshman with 12 credits switch from BBA to BS-EEE?",
+      "27-credit rule for non-ECE to ECE major change",
+      "BBA ba onno non-ECE dept theke BS-EEE te shift korte minimum koy credit lagbe?",
+      "Onno department theke EEE te aste ki 27 credit complete lagbe?",
+      "12 credit complete kore ki BBA theke EEE te jawa jay?",
+      "Non-ECE to EEE credit requirement koto?",
+      "27 credit internal major change rule bolo"
+    ],
+    "keywords": [
+      "non-ece",
+      "27",
+      "credits",
+      "minimum",
+      "current"
+    ],
+    "synonyms": [
+      "other dept 27 credits",
+      "bba to eee credits"
+    ],
+    "blockerWords": [
+      "within ece",
+      "cse to eee",
+      "woff"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Switching from a non-ECE NSU department into BS-EEE requires completing at least 27 credits in your current NSU program AND maintaining a CGPA of 3.00 at application time.",
+      "statementBn": "Non-ECE NSU department theke BS-EEE te shift korte hole current program e kompokhe 27 credit complete korte hobe ebong application er somoy CGPA 3.00 thakte hobe.",
+      "source": {
+        "label": "NSU Internal Transfer Rules",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "transfer-int-other-min-300",
+    "type": "fact",
+    "topic": "admission_transfer",
+    "status": "active",
+    "shortSummary": "Non-ECE NSU dept to BS-EEE requires a minimum CGPA of 3.00 at the time of application.",
+    "variants": [
+      "What minimum CGPA is required to switch from BBA or Economics to BS-EEE?",
+      "Is a 3.00 CGPA needed for a non-ECE to ECE major change?",
+      "Can I change major from another NSU department to EEE with 2.75 CGPA?",
+      "Minimum CGPA requirement for internal department switch at NSU",
+      "3.00 CGPA rule for non-ECE major change",
+      "BBA ba Economics theke BS-EEE te shift korte minimum CGPA koto lagbe?",
+      "Non-ECE department theke EEE te aste ki 3.00 CGPA lage?",
+      "2.75 CGPA niye ki onno dept theke EEE te switch kora jay?",
+      "Onno dept theke EEE te jete CGPA requirement ki?",
+      "3.00 CGPA major change rule bolo"
+    ],
+    "keywords": [
+      "non-ece",
+      "3.00",
+      "cgpa",
+      "minimum",
+      "major"
+    ],
+    "synonyms": [
+      "bba to eee cgpa",
+      "other dept 3.00"
+    ],
+    "blockerWords": [
+      "within ece",
+      "cse to eee",
+      "probation"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Switching from a non-ECE NSU department into BS-EEE requires a minimum CGPA of 3.00 at application time (plus at least 27 completed credits in your current program).",
+      "statementBn": "Non-ECE NSU department theke BS-EEE te shift korte hole application er somoy minimum CGPA 3.00 lagbe (ebong current program e kompokhe 27 completed credit).",
+      "source": {
+        "label": "NSU Internal Transfer Rules",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "transfer-int-arc-registrar-step",
+    "type": "fact",
+    "topic": "admission_transfer",
+    "status": "active",
+    "shortSummary": "Non-ECE to ECE major change needs Head written request, dept recommendation, ARC endorsement, and Registrar update.",
+    "variants": [
+      "Who must approve a major change from a non-ECE department to BS-EEE?",
+      "Does the Academic Review Committee (ARC) endorse department changes at NSU?",
+      "Approval chain for switching from another NSU department into EEE",
+      "Which offices sign off on non-ECE to ECE major change?",
+      "Role of Registrar after ARC approves major change",
+      "Non-ECE dept theke BS-EEE te major change e kader approval lage?",
+      "ARC (Academic Review Committee) ki major change endorse kore?",
+      "Department change er approval chain ta ki NSU te?",
+      "Head recommendation er por kon office record update kore?",
+      "Major change approvals somporke bolo"
+    ],
+    "keywords": [
+      "arc",
+      "endorsement",
+      "head",
+      "recommendation",
+      "registrar"
+    ],
+    "synonyms": [
+      "major change approvals",
+      "who approves major change"
+    ],
+    "blockerWords": [
+      "within ece",
+      "equivalence committee"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Non-ECE to BS-EEE major changes require: (1) a written request to the target department Head, (2) departmental recommendation, (3) Academic Review Committee (ARC) endorsement, and (4) record update by the Office of the Registrar.",
+      "statementBn": "Non-ECE theke BS-EEE te major change korte lage: (1) target department Head er kache likhito request, (2) departmental recommendation, (3) ARC endorsement, ebong (4) Office of the Registrar er record update.",
+      "source": {
+        "label": "NSU Internal Transfer Rules",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "pol-course-exclusion-form-name",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "After changing major, use the \"Application Form for Course Exclusion\" to exclude non-required courses.",
+    "variants": [
+      "Which form is used to exclude non-required courses after changing major at NSU?",
+      "Can I drop old major courses from my CGPA after switching departments?",
+      "Name of the NSU Course Exclusion application form",
+      "How to exclude courses that do not belong to BS-EEE after switching",
+      "Course exclusion form process NSU",
+      "Major change korar por ager non-required course exclude korte kon form lage?",
+      "Department change er por ager extra course bad dite ki form pawa jay?",
+      "Application Form for Course Exclusion kiser jonno?",
+      "Old major er course exclude korar form er naam ki?",
+      "Course exclusion form somporke bolo"
+    ],
+    "keywords": [
+      "course",
+      "exclusion",
+      "form",
+      "application",
+      "non-required"
+    ],
+    "synonyms": [
+      "exclude old courses form",
+      "exclusion form name"
+    ],
+    "blockerWords": [
+      "avoid probation",
+      "financial aid",
+      "probation"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "After changing department or program, students may submit the \"Application Form for Course Exclusion\" to exclude courses not required by the new program (strict limits apply).",
+      "statementBn": "Department ba program change korar por notun program e dorkari na emon course bad dite \"Application Form for Course Exclusion\" joma deya jay (tobe strict limitation ache).",
+      "source": {
+        "label": "NSU Academic Policies",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "pol-course-exclusion-prohibited-uses",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "Course Exclusion is NOT allowed to avoid probation, change departments, or qualify for financial aid.",
+    "variants": [
+      "Can I use course exclusion to avoid academic probation at NSU?",
+      "Am I allowed to exclude bad grades to qualify for financial aid?",
+      "Can students exclude courses to reach 3.00 CGPA for changing departments?",
+      "Three prohibited uses of Course Exclusion at NSU",
+      "When is Course Exclusion denied at North South University?",
+      "Probation theke bachte ki course exclusion kora jay NSU te?",
+      "Financial aid ba waiver er jonno ki course exclude kora jabe?",
+      "Department change er CGPA barate ki course exclusion allow kore?",
+      "Kon 3 ta karone Course Exclusion kora nishedh?",
+      "Course exclusion prohibition rule bolo"
+    ],
+    "keywords": [
+      "exclusion",
+      "prohibited",
+      "avoid",
+      "probation",
+      "aid"
+    ],
+    "synonyms": [
+      "exclude course probation",
+      "exclusion abuse"
+    ],
+    "blockerWords": [
+      "form name",
+      "application form"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Students are NOT allowed to exclude courses to improve CGPA for: (1) avoiding academic probation, (2) changing departments/majors, or (3) availing financial aid.",
+      "statementBn": "CGPA baranor jonno ei 3 ti karone course exclude kora nishedh: (1) probation theke bachte, (2) department change korte, ba (3) financial aid pete.",
+      "source": {
+        "label": "NSU Academic Policies",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-pre261-fixed-fees-unverified",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Fixed semester fees for pre-261 batches (up to batch 253) are not separately confirmed here — verify on RDS/Accounts.",
+    "variants": [
+      "Are fixed semester fees for batch 253 and earlier also 10,500 BDT?",
+      "What are the fixed lab, library, and activity fees for pre-261 batches?",
+      "Do batches up to 253 pay the same 10,500 BDT fixed fees?",
+      "Old batch fixed non-tuition fees at NSU",
+      "Confirming pre-261 semester charges besides 6,500 BDT/credit",
+      "Batch 253 ba tar ager batch der fixed semester fee ki 10,500 BDT?",
+      "Pre-261 batch er lab, library ar activity fee koto?",
+      "252 ba 242 batch er non-tuition fixed charge ki ekhane confirm ache?",
+      "Old batch fixed semester fee kothay check korbo?",
+      "Pre-261 fixed fee somporke bolo"
+    ],
+    "keywords": [
+      "pre-261",
+      "fixed",
+      "fees",
+      "253",
+      "pre261"
+    ],
+    "synonyms": [
+      "batch 252 fixed fee",
+      "batch 242 semester fee"
+    ],
+    "blockerWords": [
+      "261+",
+      "126000",
+      "6500 per credit"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "While maintainer-verified tuition up to batch 253 is 6,500 BDT/credit, fixed semester fees (lab, library, activity) for pre-261 batches are NOT separately confirmed in our notes. Verify your final payable bill on RDS or with the Accounts Office.",
+      "statementBn": "Batch 253 porjonto per-credit tuition 6,500 BDT confirm holeo, pre-261 batch er fixed semester fee (lab, library, activity) amader note e alada bhabe confirm nei. Apnar final bill RDS ba Accounts Office e check korun.",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-historical-late-fee-2025-26",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Historical 2025-2026 late payment fees: 2,000 BDT initially, then 2,000 BDT + 100 BDT/day (2027 NOT published).",
+    "variants": [
+      "What was the NSU late payment fee in 2025-2026 schedules?",
+      "Did NSU charge 2,000 BDT plus 100 BDT per day for late tuition?",
+      "Historical late registration fine at North South University",
+      "Previous semester late tuition fine structure",
+      "Example of past NSU late payment penalty",
+      "2025-2026 schedule e NSU er late payment fine koto chilo?",
+      "Age ki prothom e 2,000 BDT ar pore 2,000 + 100/day fine chilo?",
+      "Purono late tuition fine structure ta ki?",
+      "Past semester late fine koto chilo NSU te?",
+      "Historical late fee info bolo"
+    ],
+    "keywords": [
+      "late",
+      "fee",
+      "2000",
+      "100",
+      "day",
+      "2025",
+      "2026"
+    ],
+    "synonyms": [
+      "old late payment fine",
+      "daily late fine"
+    ],
+    "blockerWords": [
+      "2027 late payment",
+      "caution"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "oldDocFlag": "Summer 2026 Bi-Semester calendar (NOT 2027 Trimester — verify when 2027 calendars post)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Official 2027 late payment fees are not published yet. For historical context only, Fall 2025 Orientation Package and Summer 2026 Bi-Semester Calendar charged 2,000 BDT initially, followed by 2,000 BDT + 100 BDT/day.",
+      "statementBn": "Official 2027 late payment fee ekhono publish hoyni. Shudhu ager context hishebe: Fall 2025 Orientation Package o Summer 2026 Bi-Semester Calendar e shurute 2,000 BDT, tarpor 2,000 BDT + 100 BDT/day charge chilo.",
+      "source": {
+        "label": "Fall 2025 / Summer 2026 Schedules",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "fee-refund-cutoff-wording",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "100% tuition refund runs through the last business day before classes start (plus semester calendar exact online cutoff date).",
+    "variants": [
+      "What is the exact cutoff rule for a 100% tuition refund at NSU?",
+      "Do I get 100% refund on the last business day before classes start?",
+      "Does the semester calendar also list an online 100%-refund drop date?",
+      "Non-refundable admission and assessed semester fees note",
+      "When does 100% tuition refund end at NSU?",
+      "100% tuition refund pawar exact cutoff rule ta ki NSU te?",
+      "Class shurur ager last business day porjonto ki 100% refund?",
+      "Semester calendar e ki online 100% refund date alada thake?",
+      "100% refund cutoff somporke bolo NSU er",
+      "Kokhon porjonto puro tuition ferot pawa jay?"
+    ],
+    "keywords": [
+      "100%",
+      "refund",
+      "last",
+      "business",
+      "day",
+      "before"
+    ],
+    "synonyms": [
+      "exact 100 refund date",
+      "before classes start refund"
+    ],
+    "blockerWords": [
+      "50%",
+      "week 2",
+      "week 3",
+      "suspension"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "100% tuition refund applies through the last business day prior to the first day of classes (semester calendars also specify an exact online 100%-refund drop date shortly after classes start). Admission and other assessed semester fees are non-refundable.",
+      "statementBn": "Class shurur prothom diner ager last business day porjonto 100% tuition refund projojjo (semester calendar eo class shurur por ekta exact online 100% refund date deya thake). Admission o onno assessed semester fee non-refundable.",
+      "source": {
+        "label": "NSU Tuition & Fees / FAO (03-academic-extra.txt)",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-act-2010-basis",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "NSU tuition waivers and scholarships operate under the Private University Act 2010.",
+    "variants": [
+      "Under what law does NSU award tuition waivers and scholarships?",
+      "What is the Private University Act 2010 basis for NSU waivers?",
+      "Why does NSU maintain 7 financial aid categories?",
+      "Statutory basis of North South University scholarships",
+      "Private University Act 2010 tuition waiver rule",
+      "Kon ain onujayi NSU tuition waiver ar scholarship dey?",
+      "Private University Act 2010 er sathe NSU waiver er ki somporko?",
+      "NSU financial aid er legal basis ki?",
+      "Private University Act 2010 somporke bolo",
+      "Scholarship ain ki NSU er?"
+    ],
+    "keywords": [
+      "private",
+      "university",
+      "act",
+      "2010",
+      "legal"
+    ],
+    "synonyms": [
+      "law behind waiver",
+      "act 2010"
+    ],
+    "blockerWords": [
+      "categories list",
+      "woff priority",
+      "siblings"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Under the Private University Act 2010, NSU awards tuition waivers and scholarships across 7 main categories (WoFF, Admission Merit, NSU Merit, Need-Based, Merit-Need, Siblings Facility, and Work-Study).",
+      "statementBn": "Private University Act 2010 onujayi NSU 7 ti main category te tuition waiver ebong scholarship dey (WoFF, Admission Merit, NSU Merit, Need-Based, Merit-Need, Siblings Facility, ebong Work-Study).",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-comp-prog-criteria-legacy",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Legacy 2015 ECE programming scholarship listed >=3.25 CGPA and 25 credits/year (UNVERIFIED for 2026-2027).",
+    "variants": [
+      "What maintenance CGPA and credits were listed for competitive programming waivers?",
+      "Did the legacy ECE programming scholarship require 25 credits/year and 3.25 CGPA?",
+      "TopCoder, Codeforces, and CodeChef waiver criteria (legacy 2015 page)",
+      "Are IOI and ICPC-Regional top-10 scholarships verified for 2026-2027?",
+      "Competitive programming scholarship maintenance note NSU",
+      "Competitive programming scholarship rakhte koto CGPA ar koy credit lagto?",
+      "Codeforces ba CodeChef scholarship e ki 25 credit o 3.25 CGPA lagto?",
+      "IOI ar ICPC waiver criteria ki 2026-2027 e verified?",
+      "Programming contest scholarship er renewal note ki?",
+      "Competitive programming waiver details bolo"
+    ],
+    "keywords": [
+      "competitive",
+      "programming",
+      "25",
+      "credits",
+      "3.25",
+      "codeforces"
+    ],
+    "synonyms": [
+      "icpc maintenance",
+      "ioi cgpa rule"
+    ],
+    "blockerWords": [
+      "24 credits",
+      "27 credits",
+      "100% merit"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "oldDocFlag": "ECE page citing 2015 contest results — unverified for 2026-2027",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The ECE page (Copyright 2026, citing 2015 contest results) listed >=3.25 CGPA and 25 credits/year for IOI World Finalists, ACM-ICPC Regional top-10, or top-25% Bangladeshi contestants on TopCoder/Codeforces/CodeChef. Current 2026-2027 active criteria are UNVERIFIED — confirm with ECE/FAO.",
+      "statementBn": "ECE page (2015 contest result cite kora) e IOI World Finalist, ICPC Regional top-10, ba TopCoder/Codeforces/CodeChef top-25% er jonno >=3.25 CGPA o 25 credit/bochor lekha chilo. 2026-2027 active rule UNVERIFIED — ECE/FAO e confirm korun.",
+      "source": {
+        "label": "ECE Problem Solvers Scholarship Page (2015 refs)",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "waiver-non-credit-excluded-check",
+    "type": "fact",
+    "topic": "fees_waivers",
+    "status": "active",
+    "shortSummary": "Only regular approved degree credits count toward financial aid eligibility (not retakes or extra courses beyond degree).",
+    "variants": [
+      "Do non-credit courses count toward the 9 completed credits needed to apply for FAO?",
+      "Can I count non-credit remedial courses for continuing aid eligibility?",
+      "Which credits count for the continuing student FAO 9-credit minimum?",
+      "Non-credit exclusion in NSU FAO eligibility",
+      "Continuing student 9 credit rule details",
+      "FAO er 9 completed credit er moddhe ki non-credit course count hoy?",
+      "Continuing financial aid apply korte non-credit course bad dite hoy ki?",
+      "Kon credit gulo 9-credit FAO eligibility te jog hoy?",
+      "Non-credit course FAO 9 credit rule ta ki?",
+      "9 completed credit calculation rule bolo"
+    ],
+    "keywords": [
+      "9",
+      "credits",
+      "non-credit",
+      "excluded",
+      "completed"
+    ],
+    "synonyms": [
+      "do non credit count aid",
+      "fao 9 credit rule"
+    ],
+    "blockerWords": [
+      "mat 116",
+      "mat 112",
+      "eng 102"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the per-credit tuition fee for batch 261+?",
+      "How do continuing students apply for financial aid?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "When checking continuing-student eligibility to apply for financial aid (minimum 9 completed credits and >=2.75 CGPA), non-credit courses are EXCLUDED from the 9-credit count.",
+      "statementBn": "Continuing student financial aid apply er minimum 9 completed credit count korar somoy non-credit course gulo BAD (excluded) thake (minimum CGPA 2.75 lagbe).",
+      "source": {
+        "label": "NSU Financial Aid Office",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  }
+]

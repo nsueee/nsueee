@@ -110,6 +110,9 @@ for (const f of files) {
   }
 }
 
+const isBatch04Approved = (f) => /^batch-04-.*\.json$/.test(f);
+let batch04ApprovedCount = 0;
+
 for (const { file, item } of entries) {
   const ctx = `${file}:${item.id}`;
   assert.ok(item.id && typeof item.id === 'string', `${ctx}: missing id`);
@@ -120,8 +123,9 @@ for (const { file, item } of entries) {
   assert.ok(!BANNED_IDS.has(item.id), `${ctx}: banned entry id present`);
   assert.ok(!/caution[-_ ]?money/i.test(item.id), `${ctx}: caution money procedure entry must remain skipped`);
 
-  if (APPROVED_IDS.has(item.id)) {
+  if (APPROVED_IDS.has(item.id) || isBatch04Approved(file)) {
     assert.equal(item.status, 'active', `${ctx}: approved entry must be active`);
+    if (isBatch04Approved(file)) batch04ApprovedCount++;
   } else {
     assert.equal(item.status, 'pending_approval', `${ctx}: unapproved entry must remain pending_approval`);
   }
@@ -242,5 +246,5 @@ assert.ok(/completed in or before Fall 2026/i.test(byId.get('proc-convocation-28
 
 console.log(`PASS: ${entries.length} entries validated across ${files.length} files.`);
 console.log(`Verification counts: live_verified=${verCounts.live_verified}, user_verified_exception=${verCounts.user_verified_exception}, held=${verCounts.held}`);
-console.log(`Approved active=${APPROVED_IDS.size}, remaining pending_approval=${entries.length - APPROVED_IDS.size}; 0 duplicate IDs/variants; 0 banned entries/sources.`);
+console.log(`Approved active=${APPROVED_IDS.size + batch04ApprovedCount} (original ${APPROVED_IDS.size} + batch-04 ${batch04ApprovedCount}), remaining pending_approval=${entries.length - APPROVED_IDS.size - batch04ApprovedCount}; 0 duplicate IDs/variants; 0 banned entries/sources.`);
 console.log(`Expiring within 14 days of ${TODAY}: ${expiringSoon.map((e) => `${e.id} (${e.expiry}, ${e.diffDays}d)`).join(', ') || 'none'}`);

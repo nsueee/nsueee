@@ -412,31 +412,178 @@ function isAmbiguousTuitionCalculation(baseQuery: NormalizedQuery, effectiveQuer
   return false;
 }
 
-function idfCosine(
+interface PrecomputedDoc {
+  variantTokens: string[][];
+  variantNormSq: number[];
+  kwTokens: string[];
+  kwTotalIdf: number;
+  synTokens: string[];
+  synDenom: number;
+  bigrams: string[];
+  canonCodes: Set<string>;
+  canonGrades: Set<string>;
+  canonYears: Set<string>;
+  canonPhases: Set<string>;
+  canonSemesters: Set<string> | null;
+  allTokenSet: Set<string> | null;
+  normalizedVariantSet: Set<string>;
+}
+
+interface PrecomputedIndex {
+  idfMap: Map<string, number>;
+  docs: PrecomputedDoc[];
+  codeToDocIndices: Map<string, number[]>;
+  variantToDocIndices: Map<string, number[]>;
+}
+
+const PRECOMPUTED_CACHE = new WeakMap<PresetIndex, PrecomputedIndex>();
+
+function uniqueStrings(arr: string[]): string[] {
+  if (arr.length <= 1) return arr;
+  let hasDup = false;
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] === arr[i - 1]) {
+      hasDup = true;
+      break;
+    }
+  }
+  if (!hasDup) {
+    // Also guard unsorted hand-built arrays via Set only if length > 2 and unsorted
+    for (let i = 1; i < arr.length; i++) {
+      if (arr[i] < arr[i - 1]) return Array.from(new Set(arr));
+    }
+    return arr;
+  }
+  return Array.from(new Set(arr));
+}
+
+function getPrecomputed(index: PresetIndex): PrecomputedIndex {
+  const cached = PRECOMPUTED_CACHE.get(index);
+  if (cached) return cached;
+
+  const idfMap = new Map<string, number>();
+  for (const key in index.idf) {
+    const val = index.idf[key];
+    if (typeof val === 'number' && Number.isFinite(val) && val > 0) {
+      idfMap.set(key, val);
+    }
+  }
+  const idfOf = (tok: string): number => idfMap.get(tok) ?? 1.0;
+
+  const codeToDocIndices = new Map<string, number[]>();
+  const variantToDocIndices = new Map<string, number[]>();
+  const docs: PrecomputedDoc[] = new Array(index.docs.length);
+
+  for (let i = 0; i < index.docs.length; i++) {
+    const doc = index.docs[i];
+
+    const variantTokens: string[][] = new Array(doc.variantTokenSets.length);
+    const variantNormSq: number[] = new Array(doc.variantTokenSets.length);
+    for (let vi = 0; vi < doc.variantTokenSets.length; vi++) {
+      const vt = uniqueStrings(doc.variantTokenSets[vi]);
+      let normSq = 0;
+      for (let k = 0; k < vt.length; k++) {
+        const w = idfOf(vt[k]);
+        normSq += w * w;
+      }
+      variantTokens[vi] = vt;
+      variantNormSq[vi] = normSq;
+    }
+
+    const kwTokens = uniqueStrings(doc.keywordTokens);
+    let kwTotalIdf = 0;
+    for (let k = 0; k < kwTokens.length; k++) {
+      kwTotalIdf += idfOf(kwTokens[k]);
+    }
+
+    const synTokens = uniqueStrings(doc.synonymTokens);
+    const bigrams = uniqueStrings(doc.bigrams);
+
+    const canonCodes = new Set<string>();
+    for (let k = 0; k < doc.courseCodes.length; k++) {
+      const cc = canonicalCourseCode(doc.courseCodes[k]);
+      canonCodes.add(cc);
+      let list = codeToDocIndices.get(cc);
+      if (!list) {
+        list = [];
+        codeToDocIndices.set(cc, list);
+      }
+      list.push(i);
+    }
+
+    const normalizedVariantSet = new Set<string>();
+    for (let k = 0; k < doc.normalizedVariants.length; k++) {
+      const nv = doc.normalizedVariants[k];
+      normalizedVariantSet.add(nv);
+      let vList = variantToDocIndices.get(nv);
+      if (!vList) {
+        vList = [];
+        variantToDocIndices.set(nv, vList);
+      }
+      vList.push(i);
+    }
+
+    const canonGrades = new Set<string>(doc.grades.map(canonicalGrade));
+    const canonYears = new Set<string>(doc.years.map(canonicalYear));
+    const canonPhases = new Set<string>(doc.phases.map(canonicalPhase));
+    const canonSemesters =
+      doc.semesters && doc.semesters.length > 0
+        ? new Set<string>(doc.semesters.map((s) => s.toLowerCase()))
+        : null;
+    const allTokenSet = doc.type === 'calculation' ? new Set<string>(doc.allTokens) : null;
+
+    docs[i] = {
+      variantTokens,
+      variantNormSq,
+      kwTokens,
+      kwTotalIdf,
+      synTokens,
+      synDenom: Math.min(2, synTokens.length),
+      bigrams,
+      canonCodes,
+      canonGrades,
+      canonYears,
+      canonPhases,
+      canonSemesters,
+      allTokenSet,
+      normalizedVariantSet
+    };
+  }
+
+  const pre: PrecomputedIndex = { idfMap, docs, codeToDocIndices, variantToDocIndices };
+  PRECOMPUTED_CACHE.set(index, pre);
+  return pre;
+}
+
+function hasOverlapSet(a: string[], setB: Set<string>, canon: (s: string) => string): boolean {
+  if (a.length === 0 || setB.size === 0) return false;
+  for (let i = 0; i < a.length; i++) {
+    if (setB.has(canon(a[i]))) return true;
+  }
+  return false;
+}
+
+function idfCosineFast(
   queryTokens: Set<string>,
   queryNormSq: number,
   variantTokens: string[],
-  index: PresetIndex
+  variantNormSq: number,
+  idfMap: Map<string, number>
 ): number {
-  if (queryTokens.size === 0 || variantTokens.length === 0 || queryNormSq <= 0) return 0;
+  if (queryTokens.size === 0 || variantTokens.length === 0 || queryNormSq <= 0 || variantNormSq <= 0) {
+    return 0;
+  }
 
-  const seenVariant = new Set<string>();
   let dot = 0;
-  let variantNormSq = 0;
-
   for (let i = 0; i < variantTokens.length; i++) {
     const tok = variantTokens[i];
-    if (seenVariant.has(tok)) continue;
-    seenVariant.add(tok);
-    const w = getIdf(tok, index);
-    const wSq = w * w;
-    variantNormSq += wSq;
     if (queryTokens.has(tok)) {
-      dot += wSq;
+      const w = idfMap.get(tok) ?? 1.0;
+      dot += w * w;
     }
   }
 
-  if (dot <= 0 || variantNormSq <= 0) return 0;
+  if (dot <= 0) return 0;
   return dot / Math.sqrt(queryNormSq * variantNormSq);
 }
 
@@ -447,12 +594,13 @@ interface ScoredDoc {
 
 function scoreDoc(
   doc: IndexedPresetDoc,
+  preDoc: PrecomputedDoc,
+  pre: PrecomputedIndex,
   q: NormalizedQuery,
   queryTokenSet: Set<string>,
   queryNormSq: number,
   queryBigramSet: Set<string>,
-  hasNegation: boolean,
-  index: PresetIndex
+  hasNegation: boolean
 ): number | null {
   // 1. Blocker phrase disqualification (hard drop).
   for (let i = 0; i < doc.blockerPhrases.length; i++) {
@@ -461,10 +609,10 @@ function scoreDoc(
     }
   }
 
-  // 2. Hard entity disqualifications (strict course-code, batch, and phase equality).
+  // 2. Hard entity disqualifications (strict course-code, batch, phase, and semester equality).
   let hasCourseCodeOverlap = false;
-  if (q.courseCodes.length > 0 && doc.courseCodes.length > 0) {
-    hasCourseCodeOverlap = hasOverlap(q.courseCodes, doc.courseCodes, canonicalCourseCode);
+  if (q.courseCodes.length > 0 && preDoc.canonCodes.size > 0) {
+    hasCourseCodeOverlap = hasOverlapSet(q.courseCodes, preDoc.canonCodes, canonicalCourseCode);
     if (!hasCourseCodeOverlap) return null;
   }
 
@@ -472,17 +620,17 @@ function scoreDoc(
     if (!hasBatchOverlap(q.batchIds, doc.batchIds)) return null;
   }
 
-  if (q.phases.length > 0 && doc.phases.length > 0) {
-    if (!hasOverlap(q.phases, doc.phases, canonicalPhase)) return null;
+  if (q.phases.length > 0 && preDoc.canonPhases.size > 0) {
+    if (!hasOverlapSet(q.phases, preDoc.canonPhases, canonicalPhase)) return null;
   }
 
-  if (q.semesters.length > 0 && doc.semesters && doc.semesters.length > 0) {
-    if (!hasOverlap(q.semesters, doc.semesters, (s) => s.toLowerCase())) return null;
+  if (q.semesters.length > 0 && preDoc.canonSemesters !== null) {
+    if (!hasOverlapSet(q.semesters, preDoc.canonSemesters, (s) => s.toLowerCase())) return null;
   }
 
   // 3. Exact normalized variant match check.
   let exactVariantIdx = -1;
-  if (q.normalized.length > 0) {
+  if (q.normalized.length > 0 && preDoc.normalizedVariantSet.has(q.normalized)) {
     for (let i = 0; i < doc.normalizedVariants.length; i++) {
       if (doc.normalizedVariants[i] === q.normalized) {
         exactVariantIdx = i;
@@ -499,8 +647,14 @@ function scoreDoc(
   } else {
     // Best variant IDF-weighted cosine similarity (weight 0.55).
     let bestVariantSim = 0;
-    for (let i = 0; i < doc.variantTokenSets.length; i++) {
-      const sim = idfCosine(queryTokenSet, queryNormSq, doc.variantTokenSets[i], index);
+    for (let i = 0; i < preDoc.variantTokens.length; i++) {
+      const sim = idfCosineFast(
+        queryTokenSet,
+        queryNormSq,
+        preDoc.variantTokens[i],
+        preDoc.variantNormSq[i],
+        pre.idfMap
+      );
       if (sim > bestVariantSim) {
         bestVariantSim = sim;
         bestVariantIdx = i;
@@ -509,53 +663,48 @@ function scoreDoc(
 
     // Keyword IDF recall (weight 0.25).
     let keywordRecall = bestVariantSim;
-    if (doc.keywordTokens.length > 0) {
-      const seenKw = new Set<string>();
-      let kwTotal = 0;
+    if (preDoc.kwTokens.length > 0) {
       let kwHit = 0;
-      for (let i = 0; i < doc.keywordTokens.length; i++) {
-        const tok = doc.keywordTokens[i];
-        if (seenKw.has(tok)) continue;
-        seenKw.add(tok);
-        const w = getIdf(tok, index);
-        kwTotal += w;
-        if (queryTokenSet.has(tok)) kwHit += w;
+      for (let i = 0; i < preDoc.kwTokens.length; i++) {
+        const tok = preDoc.kwTokens[i];
+        if (queryTokenSet.has(tok)) {
+          kwHit += pre.idfMap.get(tok) ?? 1.0;
+        }
       }
-      keywordRecall = kwTotal > 0 ? kwHit / kwTotal : 0;
+      keywordRecall = preDoc.kwTotalIdf > 0 ? kwHit / preDoc.kwTotalIdf : 0;
     }
 
     // Synonym hit boost (weight 0.10) — only active when there is real lexical/code grounding.
     let synScore = 0;
     if (
-      doc.synonymTokens.length > 0 &&
+      preDoc.synTokens.length > 0 &&
       (bestVariantSim >= 0.20 || keywordRecall >= 0.25 || hasCourseCodeOverlap)
     ) {
-      const seenSyn = new Set<string>();
       let synHits = 0;
-      for (let i = 0; i < doc.synonymTokens.length; i++) {
-        const tok = doc.synonymTokens[i];
-        if (seenSyn.has(tok)) continue;
-        seenSyn.add(tok);
-        if (queryTokenSet.has(tok)) synHits++;
+      for (let i = 0; i < preDoc.synTokens.length; i++) {
+        if (queryTokenSet.has(preDoc.synTokens[i])) {
+          synHits++;
+          if (synHits >= preDoc.synDenom) break;
+        }
       }
       if (synHits > 0) {
-        synScore = Math.min(1, synHits / Math.min(2, seenSyn.size));
+        synScore = Math.min(1, synHits / preDoc.synDenom);
       }
     }
 
     // Bigram phrase match boost (weight 0.10).
     let bigramScore = 0;
-    if (queryBigramSet.size > 0 && doc.bigrams.length > 0) {
-      const seenDocBi = new Set<string>();
+    if (queryBigramSet.size > 0 && preDoc.bigrams.length > 0) {
+      const biDenom = Math.min(queryBigramSet.size, 3);
       let biHits = 0;
-      for (let i = 0; i < doc.bigrams.length; i++) {
-        const bi = doc.bigrams[i];
-        if (seenDocBi.has(bi)) continue;
-        seenDocBi.add(bi);
-        if (queryBigramSet.has(bi)) biHits++;
+      for (let i = 0; i < preDoc.bigrams.length; i++) {
+        if (queryBigramSet.has(preDoc.bigrams[i])) {
+          biHits++;
+          if (biHits >= biDenom) break;
+        }
       }
       if (biHits > 0) {
-        bigramScore = Math.min(1, biHits / Math.min(queryBigramSet.size, 3));
+        bigramScore = Math.min(1, biHits / biDenom);
       }
     }
 
@@ -570,37 +719,36 @@ function scoreDoc(
     }
 
     // Prevent course-specific docs from firing on queries that omitted any course code.
-    if (q.courseCodes.length === 0 && doc.courseCodes.length > 0) {
+    if (q.courseCodes.length === 0 && preDoc.canonCodes.size > 0) {
       score -= PENALTIES.missingCourseCode;
     }
   }
 
   // 4. Soft entity mismatch penalties (applied even on exact variant match!).
-  if (q.grades.length > 0 && doc.grades.length > 0) {
-    if (!hasOverlap(q.grades, doc.grades, canonicalGrade)) {
+  if (q.grades.length > 0 && preDoc.canonGrades.size > 0) {
+    if (!hasOverlapSet(q.grades, preDoc.canonGrades, canonicalGrade)) {
       score -= PENALTIES.gradeMismatch;
     }
   }
 
-  if (q.years.length > 0 && doc.years.length > 0) {
-    if (!hasOverlap(q.years, doc.years, canonicalYear)) {
+  if (q.years.length > 0 && preDoc.canonYears.size > 0) {
+    if (!hasOverlapSet(q.years, preDoc.canonYears, canonicalYear)) {
       score -= PENALTIES.yearMismatch;
     }
   }
 
   // Guard calculation presets against mismatched numbers (e.g., 15 credits hitting a 12-credit preset).
-  if (doc.type === 'calculation' && q.numbers.length > 0) {
+  if (doc.type === 'calculation' && q.numbers.length > 0 && preDoc.allTokenSet !== null) {
     const ignored = new Set<string>([
       ...q.batchIds.map((b) => b.replace(/\D+/g, '')),
       ...q.years.map(canonicalYear)
     ]);
-    const docTokenSet = new Set<string>(doc.allTokens);
     for (const num of q.numbers) {
       const cleanNum = num.trim();
       if (!cleanNum || ignored.has(cleanNum)) continue;
       const numBoundaryRe = new RegExp(`(?:^|[^0-9])${escapeRegExp(cleanNum)}(?:$|[^0-9])`);
       if (
-        !docTokenSet.has(cleanNum) &&
+        !preDoc.allTokenSet.has(cleanNum) &&
         !doc.normalizedVariants.some((v) => numBoundaryRe.test(v))
       ) {
         score -= PENALTIES.calcNumberMismatch;
@@ -624,7 +772,11 @@ function scoreDoc(
   return round4(Math.min(1.0, score));
 }
 
-function collectCandidateDocIndices(q: NormalizedQuery, index: PresetIndex): Set<number> {
+function collectCandidateDocIndices(
+  q: NormalizedQuery,
+  index: PresetIndex,
+  pre: PrecomputedIndex
+): Set<number> {
   const candidateIds = new Set<number>();
 
   for (let i = 0; i < q.tokens.length; i++) {
@@ -639,33 +791,29 @@ function collectCandidateDocIndices(q: NormalizedQuery, index: PresetIndex): Set
   }
 
   if (q.courseCodes.length > 0) {
-    const qCanonSet = new Set(q.courseCodes.map(canonicalCourseCode));
     for (let i = 0; i < q.courseCodes.length; i++) {
       const compactKey = q.courseCodes[i].toLowerCase().replace(/[^a-z0-9]+/g, '');
       const postings = index.inverted[compactKey];
-      if (!postings) continue;
-      for (let j = 0; j < postings.length; j++) {
-        candidateIds.add(postings[j]);
+      if (postings) {
+        for (let j = 0; j < postings.length; j++) {
+          candidateIds.add(postings[j]);
+        }
       }
-    }
-    // Guarantee course-code lookup even if index tokenization differs for spaced/compact codes.
-    for (let i = 0; i < index.docs.length; i++) {
-      const doc = index.docs[i];
-      for (let j = 0; j < doc.courseCodes.length; j++) {
-        if (qCanonSet.has(canonicalCourseCode(doc.courseCodes[j]))) {
-          candidateIds.add(i);
-          break;
+      const codeDocs = pre.codeToDocIndices.get(canonicalCourseCode(q.courseCodes[i]));
+      if (codeDocs) {
+        for (let j = 0; j < codeDocs.length; j++) {
+          candidateIds.add(codeDocs[j]);
         }
       }
     }
   }
 
-  // Fallback scan only if inverted index returned zero candidates (catches exact variant edge cases).
+  // Fallback exact-variant map lookup only if inverted index returned zero candidates.
   if (candidateIds.size === 0 && q.normalized.length > 0) {
-    for (let i = 0; i < index.docs.length; i++) {
-      const doc = index.docs[i];
-      if (doc.normalizedVariants.includes(q.normalized)) {
-        candidateIds.add(i);
+    const exactDocs = pre.variantToDocIndices.get(q.normalized);
+    if (exactDocs) {
+      for (let j = 0; j < exactDocs.length; j++) {
+        candidateIds.add(exactDocs[j]);
       }
     }
   }
@@ -693,15 +841,16 @@ function evaluateIndex(
   approvedOnly: boolean,
   todayDhaka: string
 ): { scored: ScoredDoc[]; bestBlockedScore: number } {
+  const pre = getPrecomputed(index);
   const queryTokenSet = new Set<string>(q.tokens);
   let queryNormSq = 0;
   for (const tok of queryTokenSet) {
-    const w = getIdf(tok, index);
+    const w = pre.idfMap.get(tok) ?? 1.0;
     queryNormSq += w * w;
   }
   const queryBigramSet = new Set<string>(q.bigrams);
 
-  const candidateIndices = collectCandidateDocIndices(q, index);
+  const candidateIndices = collectCandidateDocIndices(q, index, pre);
   const scored: ScoredDoc[] = [];
   let bestBlockedScore = 0;
 
@@ -709,7 +858,16 @@ function evaluateIndex(
     const doc = index.docs[docPos];
     if (!doc) continue;
 
-    const score = scoreDoc(doc, q, queryTokenSet, queryNormSq, queryBigramSet, hasNegation, index);
+    const score = scoreDoc(
+      doc,
+      pre.docs[docPos],
+      pre,
+      q,
+      queryTokenSet,
+      queryNormSq,
+      queryBigramSet,
+      hasNegation
+    );
     if (score === null) continue;
 
     const isExpired = Boolean(doc.expiry && doc.expiry < todayDhaka);
@@ -1084,7 +1242,25 @@ export function matchPreset(
     });
   }
 
-  // Decision 2: Close ambiguous pair above clarifyFloor -> ask one short clarifying question.
+  // Decision 2: Only held / pending unapproved entries cleared minScore (and beat every active candidate).
+  if (approvedOnly && bestBlockedScore >= minScore && bestBlockedScore > topScore) {
+    return finish({
+      action: 'use_gemini',
+      reason: 'held_only',
+      score: topScore,
+      secondScore,
+      margin,
+      matchedId: null,
+      rendered: null,
+      candidates: scored
+        .filter((s) => s.score >= clarifyFloor)
+        .slice(0, 2)
+        .map(toCandidate),
+      followUps: []
+    });
+  }
+
+  // Decision 3: Close ambiguous pair above clarifyFloor -> ask one short clarifying question.
   if (top && second && topScore >= clarifyFloor && secondScore >= clarifyFloor && margin < minMargin) {
     const clarifyPayload: ClarifyPayload = {
       type: 'clarify',
@@ -1102,24 +1278,6 @@ export function matchPreset(
       matchedId: null,
       rendered: renderTemplate(clarifyPayload, lang, todayDhaka),
       candidates: scored.slice(0, 2).map(toCandidate),
-      followUps: []
-    });
-  }
-
-  // Decision 3: Only held / pending unapproved entries cleared minScore.
-  if (approvedOnly && bestBlockedScore >= minScore) {
-    return finish({
-      action: 'use_gemini',
-      reason: 'held_only',
-      score: topScore,
-      secondScore,
-      margin,
-      matchedId: null,
-      rendered: null,
-      candidates: scored
-        .filter((s) => s.score >= clarifyFloor)
-        .slice(0, 2)
-        .map(toCandidate),
       followUps: []
     });
   }

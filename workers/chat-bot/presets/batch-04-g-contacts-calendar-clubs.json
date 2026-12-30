@@ -1,0 +1,4169 @@
+[
+  {
+    "id": "contact-nsu-fax",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "NSU main Fax number: +880-2-55668202 (main PABX: +880-2-55668200).",
+    "variants": [
+      "What is the official fax number of North South University?",
+      "NSU main fax number Dhaka",
+      "Can I find the fax number for NSU Bashundhara campus?",
+      "Official fax line +880-2-55668202 NSU",
+      "University fax contact North South University",
+      "North South University er official fax number ki?",
+      "Bashundhara NSU er fax number koto?",
+      "55668202 ki NSU er fax number?",
+      "Campus fax contact number dao",
+      "NSU fax info bolo"
+    ],
+    "keywords": [
+      "fax",
+      "55668202",
+      "number",
+      "nsu"
+    ],
+    "synonyms": [
+      "nsu fax number",
+      "university fax"
+    ],
+    "blockerWords": [
+      "pabx 55668200 address",
+      "email",
+      "extension"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/registrars-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "North South University official Fax number is +880-2-55668202 (main PABX switchboard: +880-2-55668200).",
+      "statementBn": "North South University er official Fax number holo +880-2-55668202 (main PABX: +880-2-55668200).",
+      "source": {
+        "label": "NSU PABX Directory (02 Dec 2026)",
+        "url": "https://www.northsouth.edu/registrars-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-nsu-info-desk",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "NSU Information Desk (Admin Building Ground Level): Hotline Pilot Ext. 5000 (Desk-1: 5004, Desk-2: 5002).",
+    "variants": [
+      "What is the extension for the NSU Information Desk?",
+      "Where is the NSU Information Desk located?",
+      "What are Info Desk-1 and Info Desk-2 extensions at NSU?",
+      "NSU Admin Building Ground Level inquiry desk phone",
+      "Hotline pilot Ext. 5000 at North South University",
+      "NSU Information Desk er extension koto?",
+      "NSU Info Desk kon building ar kon floor e?",
+      "Info Desk-1 (5004) ar Info Desk-2 (5002) number ki thik?",
+      "Admin Building Ground Level desk er number ki?",
+      "NSU info desk hotline bolo"
+    ],
+    "keywords": [
+      "information",
+      "desk",
+      "hotline",
+      "5000",
+      "5004",
+      "5002"
+    ],
+    "synonyms": [
+      "info desk ext",
+      "ground level admin"
+    ],
+    "blockerWords": [
+      "helpdesk 1400",
+      "proctor",
+      "registrar office email"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/registrars-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU Information Desk is on the Ground Level of the Admin Building. PABX (+880-2-55668200): Hotline Pilot Ext. 5000 (Info Desk-1: Ext. 5004, Info Desk-2: Ext. 5002).",
+      "statementBn": "NSU Information Desk Admin Building er Ground Level e obosthito. PABX (+880-2-55668200): Hotline Pilot Ext. 5000 (Info Desk-1: Ext. 5004, Info Desk-2: Ext. 5002).",
+      "source": {
+        "label": "NSU PABX Directory (02 Dec 2026)",
+        "url": "https://www.northsouth.edu/registrars-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-ece-secretary-sac943",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "ECE Department Secretary Office: SAC 943 (9th Floor), Ext. 1530, Sun-Thu 9:00 AM - 5:00 PM.",
+    "variants": [
+      "Which room is the ECE Department Secretary Office in?",
+      "What is the PABX extension for the ECE Department Secretary?",
+      "Where is SAC 943 at NSU?",
+      "ECE Secretary contact hours and phone extension",
+      "Extension 1530 in SAC 9th Floor",
+      "ECE Department Secretary er room number ar extension koto?",
+      "SAC 943 e kon ECE office ache?",
+      "Ext. 1530 kake call kore ECE te?",
+      "ECE secretary office hours kokhon?",
+      "SAC 943 ECE secretary info bolo"
+    ],
+    "keywords": [
+      "sac",
+      "943",
+      "secretary",
+      "1530",
+      "ece"
+    ],
+    "synonyms": [
+      "ece secretary room",
+      "dept secretary ext"
+    ],
+    "blockerWords": [
+      "sac 942",
+      "sac 936",
+      "sac 935",
+      "sac 502"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/about-us/contact-us/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "ECE Department Secretary Office is in SAC 943 (South Academic Building, 9th Floor). Hours: Sun-Thu 9:00 AM - 5:00 PM. PABX: +880-2-55668200, Ext. 1530. Email: ece@northsouth.edu.",
+      "statementBn": "ECE Department Secretary Office SAC 943 (9th Floor) e obosthito. Somoy: Sun-Thu 9:00 AM - 5:00 PM. PABX: +880-2-55668200, Ext. 1530. Email: ece@northsouth.edu.",
+      "source": {
+        "label": "ECE Department Contact Page",
+        "url": "https://ece.northsouth.edu/about-us/contact-us/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-ece-program-office-sac942",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "ECE Program Office / Assistant Director: SAC 942 (9th Floor), Ext. 1526, Sun-Thu 9:00 AM - 5:00 PM.",
+    "variants": [
+      "Which room is the ECE Program Office / Assistant Director?",
+      "What is the PABX extension for the ECE Program Office?",
+      "Where is SAC 942 and what is its extension?",
+      "ECE Assistant Director office hours and contact",
+      "Extension 1526 at NSU ECE",
+      "ECE Program Office ba Assistant Director er room o ext koto?",
+      "SAC 942 kon office er room?",
+      "Ext. 1526 kon ECE desk er?",
+      "Assistant Director ECE hours kokhon?",
+      "SAC 942 contact info bolo"
+    ],
+    "keywords": [
+      "sac",
+      "942",
+      "program",
+      "office",
+      "1526",
+      "director"
+    ],
+    "synonyms": [
+      "assistant director ece",
+      "ext 1526"
+    ],
+    "blockerWords": [
+      "sac 943",
+      "sac 936",
+      "sac 935",
+      "sac 940",
+      "advising room conflict"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/about-us/contact-us/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "ECE Program Office / Assistant Director is listed at SAC 942 (9th Floor). Hours: Sun-Thu 9:00 AM - 5:00 PM. PABX: +880-2-55668200, Ext. 1526. (Note: advising webpages also cite SAC 940/938 on the same floor.)",
+      "statementBn": "ECE Program Office / Assistant Director SAC 942 (9th Floor) e listed. Somoy: Sun-Thu 9:00 AM - 5:00 PM. PABX: +880-2-55668200, Ext. 1526. (Advising page gulote SAC 940/938 o lekha ache.)",
+      "source": {
+        "label": "ECE Staff Directory / Contact Page",
+        "url": "https://ece.northsouth.edu/about-us/contact-us/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-ece-faculty-assistant-sac936",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "ECE Faculty Assistant desk: SAC 936 (9th Floor), Ext. 1527 / 6183.",
+    "variants": [
+      "Which room are the ECE Faculty Assistants in?",
+      "What are the PABX extensions for ECE Faculty Assistants?",
+      "Where is SAC 936 in the South Academic Building?",
+      "Extensions 1527 and 6183 at NSU ECE",
+      "Find ECE faculty assistant admin desk",
+      "ECE Faculty Assistant er room number ar extension koto?",
+      "SAC 936 e kon office desk ache?",
+      "Ext. 1527 ar 6183 kon ECE desk er?",
+      "Faculty assistant desk kothay SAC 9th floor e?",
+      "SAC 936 info bolo NSU ECE er"
+    ],
+    "keywords": [
+      "sac",
+      "936",
+      "faculty",
+      "assistant",
+      "1527",
+      "6183"
+    ],
+    "synonyms": [
+      "ece faculty assistant",
+      "ext 1527"
+    ],
+    "blockerWords": [
+      "sac 943",
+      "sac 942",
+      "sac 935",
+      "sac 502"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/about-us/contact-us/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "ECE Faculty Assistants sit in SAC 936 (9th Floor). PABX: +880-2-55668200, Ext. 1527 / 6183.",
+      "statementBn": "ECE Faculty Assistants ra SAC 936 (9th Floor) e bosen. PABX: +880-2-55668200, Ext. 1527 / 6183.",
+      "source": {
+        "label": "ECE Department Contact / PABX Directory",
+        "url": "https://ece.northsouth.edu/about-us/contact-us/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-ece-support-staff-sac935",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "ECE Office Support Staff desk is located in SAC 935 (9th Floor).",
+    "variants": [
+      "Where is the ECE Office Support Staff desk located?",
+      "What is in SAC 935 at NSU?",
+      "Which SAC room houses ECE office support staff?",
+      "NSU ECE admin desk SAC 935",
+      "Room SAC 935 purpose",
+      "ECE Office Support Staff kon room e bosen?",
+      "SAC 935 e ki ache NSU te?",
+      "ECE office support desk room number ki?",
+      "SAC 9th floor e room 935 kisher?",
+      "SAC 935 info bolo"
+    ],
+    "keywords": [
+      "sac",
+      "935",
+      "support",
+      "staff",
+      "ece"
+    ],
+    "synonyms": [
+      "ece office support room"
+    ],
+    "blockerWords": [
+      "sac 943",
+      "sac 942",
+      "sac 936",
+      "sac 502"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/about-us/contact-us/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "SAC 935 (South Academic Building, 9th Floor) houses an ECE Office Support Staff admin desk.",
+      "statementBn": "SAC 935 (9th Floor) e ECE Office Support Staff er admin desk obosthito.",
+      "source": {
+        "label": "ECE Department Contact Page",
+        "url": "https://ece.northsouth.edu/about-us/contact-us/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-ece-record-assistant-sac502",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "ECE Record Assistant / Office Support desk is also housed in SAC 502 (alongside lab/capstone classes).",
+    "variants": [
+      "Which room houses the ECE Record Assistant desk?",
+      "Is there an ECE support staff desk inside SAC 502?",
+      "Where can I find the ECE Record Assistant?",
+      "Admin support desk in SAC 502 NSU ECE",
+      "ECE record assistant location",
+      "ECE Record Assistant kon room e bosen?",
+      "SAC 502 e ki ECE support desk ache?",
+      "Record Assistant desk er room number ki?",
+      "SAC 502 admin desk somporke bolo",
+      "ECE record desk kothay?"
+    ],
+    "keywords": [
+      "record",
+      "assistant",
+      "sac",
+      "502",
+      "support"
+    ],
+    "synonyms": [
+      "ece record desk",
+      "sac 502 office"
+    ],
+    "blockerWords": [
+      "sac 935",
+      "sac 936",
+      "sac 942",
+      "sac 943"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/about-us/contact-us/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The ECE Record Assistant / Support Staff desk is located in SAC 502 (which is also used for Senior Design 499A/B, CSE 445, and CSE 173).",
+      "statementBn": "ECE Record Assistant / Support Staff desk SAC 502 e obosthito (ekhane Senior Design 499A/B, CSE 445 o CSE 173 o hoy).",
+      "source": {
+        "label": "ECE Department Contact / Room Notes",
+        "url": "https://ece.northsouth.edu/about-us/contact-us/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-registrar-emails-both",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "Registrar Office public emails: registrarsoffice@northsouth.edu (general/profile) and registrar@northsouth.edu (office).",
+    "variants": [
+      "What is the difference between registrarsoffice@northsouth.edu and registrar@northsouth.edu?",
+      "Which email do I use for NSU Registrar profile updates?",
+      "List both official NSU Registrar email addresses",
+      "Email address to fix student profile with Registrar",
+      "Registrar Office emails at North South University",
+      "registrarsoffice@northsouth.edu ar registrar@northsouth.edu er parthokko ki?",
+      "Student profile update er jonno kon Registrar email use korbo?",
+      "NSU Registrar Office er 2 ta email address dao",
+      "Registrar email konta kon kaje lage?",
+      "Registrar official emails bolo"
+    ],
+    "keywords": [
+      "registrar",
+      "email",
+      "registrarsoffice",
+      "registrar@northsouth.edu"
+    ],
+    "synonyms": [
+      "two registrar emails",
+      "registrar email difference"
+    ],
+    "blockerWords": [
+      "hours",
+      "floor",
+      "proctor",
+      "fao"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/registrars-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Two official Registrar emails are published: registrarsoffice@northsouth.edu (general / student profile & inquiries) and registrar@northsouth.edu (Office of the Registrar).",
+      "statementBn": "Registrar er 2 ti official email published ache: registrarsoffice@northsouth.edu (general / student profile o proshno) ebong registrar@northsouth.edu (Office of the Registrar).",
+      "source": {
+        "label": "NSU Office of the Registrar",
+        "url": "https://www.northsouth.edu/registrars-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-registrar-direct-ext-room",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "Registrar Office Ext. 1161 (Registrar), General Ext. 1167/6474/6475; specific room number on Admin Level 3 is unlisted.",
+    "variants": [
+      "What is the direct extension for the NSU Registrar?",
+      "Is a specific room number listed for the Registrar Office on Admin Level 3?",
+      "Extension 1161 at North South University",
+      "Does the Registrar website print an exact room number?",
+      "Registrar Admin Level 3 room status",
+      "NSU Registrar er direct extension ki 1161?",
+      "Admin Building Level 3 e Registrar Office er exact room number ki deya ache?",
+      "Ext. 1161 kar number NSU te?",
+      "Registrar office room number unlisted kina?",
+      "Registrar direct ext o room info bolo"
+    ],
+    "keywords": [
+      "registrar",
+      "1161",
+      "room",
+      "number",
+      "level",
+      "3"
+    ],
+    "synonyms": [
+      "registrar direct ext",
+      "registrar room unlisted"
+    ],
+    "blockerWords": [
+      "controller",
+      "proctor",
+      "fao",
+      "info desk"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/registrars-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Office of the Registrar (Admin Building, Level 3): General Office Ext. 1167, 6474, 6475; Registrar direct Ext. 1161. A specific room number on Level 3 is not published on the official page.",
+      "statementBn": "Office of the Registrar (Admin Building, Level 3): General Ext. 1167, 6474, 6475; Registrar direct Ext. 1161. Exact room number official page e nei.",
+      "source": {
+        "label": "NSU PABX Directory (02 Dec 2026)",
+        "url": "https://www.northsouth.edu/registrars-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-controller-extensions-full",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "C of E extensions (+880-2-55668200): Front Desk 6830, Controller 2210, Asst. Dir 2211, Asst. Controller 2213, Officers 2215/6022/6031-6034/6915.",
+    "variants": [
+      "List all PABX extensions for the NSU Controller of Examinations",
+      "What are the extensions for Asst. Director and Asst. Controller at C of E?",
+      "Controller office officer phone extensions at NSU",
+      "PABX numbers for NSU exam office (C of E)",
+      "Full C of E extension list NSU",
+      "NSU Controller of Examinations (C of E) er shob PABX extension dao",
+      "Asst. Director (2211) ar Asst. Controller (2213) number ki C of E er?",
+      "C of E officer der extension list ki?",
+      "Exam office er shob phone ext bolo",
+      "Controller office full ext list NSU"
+    ],
+    "keywords": [
+      "controller",
+      "extensions",
+      "6830",
+      "2210",
+      "2211",
+      "2213",
+      "2215",
+      "6022",
+      "6031",
+      "6915"
+    ],
+    "synonyms": [
+      "coe pabx list",
+      "all controller ext"
+    ],
+    "blockerWords": [
+      "registrar",
+      "proctor",
+      "fao",
+      "sac 947"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Office of the Controller of Examinations PABX (+880-2-55668200): Front Desk Ext. 6830; Controller Ext. 2210; Asst. Director Ext. 2211; Asst. Controller Ext. 2213; Officers Ext. 2215, 6022, 6031, 6032, 6033, 6034, 6915.",
+      "statementBn": "Controller of Examinations PABX (+880-2-55668200): Front Desk Ext. 6830; Controller Ext. 2210; Asst. Director Ext. 2211; Asst. Controller Ext. 2213; Officers Ext. 2215, 6022, 6031, 6032, 6033, 6034, 6915.",
+      "source": {
+        "label": "NSU PABX Directory (02 Dec 2026)",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-controller-sac947-warning",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "SAC 947 is the Controller separate ECE faculty room — NOT the public C of E service counter.",
+    "variants": [
+      "Is SAC 947 the public Office of the Controller of Examinations counter?",
+      "Where should I go instead of SAC 947 for C of E certificates?",
+      "What is room SAC 947 at NSU?",
+      "Should students line up at SAC 947 for transcripts?",
+      "SAC 947 clarification for C of E office",
+      "SAC 947 ki Controller of Examinations er public service counter?",
+      "Transcript ba certificate nite ki SAC 947 e jete hoy?",
+      "SAC 947 kisher room NSU te?",
+      "Controller faculty room ar public counter ki alada?",
+      "SAC 947 warning somporke bolo"
+    ],
+    "keywords": [
+      "sac",
+      "947",
+      "controller",
+      "faculty",
+      "room",
+      "counter"
+    ],
+    "synonyms": [
+      "is c of e in sac 947",
+      "controller counter room"
+    ],
+    "blockerWords": [
+      "sac 943",
+      "sac 942",
+      "proctor",
+      "registrar"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Do NOT confuse SAC 947 with the public Controller of Examinations counter. SAC 947 is the Controller separate ECE faculty room — the public C of E service counter building, floor, and room are not published on controller-office/ or the 2 Dec 2026 PABX Directory.",
+      "statementBn": "SAC 947 ke public Controller of Examinations service counter mone korben na. SAC 947 holo Controller er alada ECE faculty room — public C of E counter er exact room/floor official page e published nei.",
+      "source": {
+        "label": "NSU Controller Office / PABX Directory",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-it-helpdesk-email",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "Official IT Helpdesk email: helpdesk@northsouth.edu (no separate Canvas-only email exists).",
+    "variants": [
+      "What is the official email address for the NSU IT Helpdesk?",
+      "Is there a separate Canvas-only support email at NSU?",
+      "Who do I email for Canvas or RDS login issues at NSU?",
+      "NSU IT support email helpdesk@northsouth.edu",
+      "Email for North South University tech support",
+      "NSU IT Helpdesk er official email address ki?",
+      "Canvas support er jonno ki alada email ache?",
+      "RDS ba Canvas login somossay kon email e likhbo?",
+      "helpdesk@northsouth.edu ki IT support email?",
+      "NSU IT email address dao"
+    ],
+    "keywords": [
+      "helpdesk",
+      "email",
+      "helpdesk@northsouth.edu",
+      "canvas"
+    ],
+    "synonyms": [
+      "canvas email",
+      "it support email"
+    ],
+    "blockerWords": [
+      "virtual help desk",
+      "01784",
+      "proctor",
+      "fao"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/canvas/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Use helpdesk@northsouth.edu for IT, RDS, and Canvas login issues. There is no dedicated Canvas-only email published on northsouth.edu/canvas/.",
+      "statementBn": "IT, RDS ar Canvas login somossay helpdesk@northsouth.edu e email korun. Dedicated alada Canvas-only email published nei.",
+      "source": {
+        "label": "NSU IT & Canvas Helpdesk",
+        "url": "https://www.northsouth.edu/canvas/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-it-24-7-hotline",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "Official 24/7 Campus IT Helpdesk Service Hotline: 01784 653 322.",
+    "variants": [
+      "What is the 24/7 NSU Campus IT Helpdesk Service Hotline number?",
+      "Is 01784 653 322 the official NSU IT hotline?",
+      "Can I call NSU IT Helpdesk after 10 PM or 24/7?",
+      "Official 24-hour IT phone hotline North South University",
+      "Emergency IT hotline number NSU",
+      "NSU er 24/7 Campus IT Helpdesk Service Hotline number ki?",
+      "01784 653 322 ki official IT hotline?",
+      "Rat 10 tar por IT support pete kon number e call dibo?",
+      "24/7 IT hotline number dao NSU er",
+      "Campus IT hotline somporke bolo"
+    ],
+    "keywords": [
+      "24/7",
+      "hotline",
+      "01784",
+      "653",
+      "322",
+      "it"
+    ],
+    "synonyms": [
+      "it phone hotline",
+      "campus it mobile"
+    ],
+    "blockerWords": [
+      "ext 1400",
+      "virtual",
+      "helpdesk email"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/canvas/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The official 24/7 Campus IT Helpdesk Service Hotline (published in the 2 December 2026 NSU PABX Directory) is 01784 653 322. (PABX Ext. 1400 operates 8:00 AM - 10:00 PM.)",
+      "statementBn": "Official 24/7 Campus IT Helpdesk Service Hotline (2 December 2026 PABX Directory onujayi) holo 01784 653 322. (PABX Ext. 1400 chole 8:00 AM - 10:00 PM.)",
+      "source": {
+        "label": "NSU PABX Directory (02 Dec 2026)",
+        "url": "https://www.northsouth.edu/canvas/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-canvas-google-login-url",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "Direct Canvas LMS login URL: https://northsouth.instructure.com/login/google (use official NSU Gmail).",
+    "variants": [
+      "What is the direct Google login link for NSU Canvas LMS?",
+      "Which email do I use to sign in to northsouth.instructure.com?",
+      "How do students sign in to NSU Canvas directly?",
+      "Direct Canvas login URL for North South University",
+      "Instructure Google sign-in link for NSU",
+      "NSU Canvas e Google diye login korar direct URL ki?",
+      "northsouth.instructure.com e kon email diye login korte hoy?",
+      "Official NSU Gmail diye Canvas login link dao",
+      "Direct Canvas login link ki?",
+      "Canvas Google login url bolo"
+    ],
+    "keywords": [
+      "canvas",
+      "google",
+      "login",
+      "instructure",
+      "gmail"
+    ],
+    "synonyms": [
+      "canvas direct link",
+      "login canvas nsu"
+    ],
+    "blockerWords": [
+      "submission guide",
+      "helpdesk email",
+      "rds"
+    ],
+    "sourceUrl": "https://northsouth.instructure.com/login/google",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Direct NSU Canvas LMS login URL: https://northsouth.instructure.com/login/google — sign in using your official NSU Gmail account.",
+      "statementBn": "NSU Canvas LMS er direct login URL: https://northsouth.instructure.com/login/google — apnar official NSU Gmail account diye sign in korun.",
+      "source": {
+        "label": "NSU Canvas LMS",
+        "url": "https://northsouth.instructure.com/login/google",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-it-virtual-canvas-desk",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "UNVERIFIED (refs Fall 2021): northsouth.edu/canvas/ lists a daily Virtual IT Help Desk from 2:00 PM - 3:00 PM.",
+    "variants": [
+      "Is the daily 2 PM to 3 PM Virtual IT Help Desk for Canvas still active?",
+      "Does NSU run an online Virtual IT Help Desk every day?",
+      "What hours does northsouth.edu/canvas/ list for the Virtual IT Help Desk?",
+      "Status of the Canvas Virtual Help Desk session",
+      "Why is the Virtual IT Help Desk marked unverified?",
+      "Daily 2:00 PM - 3:00 PM Virtual IT Help Desk ki ekhono chole?",
+      "Canvas page e listed virtual help desk ki updated?",
+      "Online IT Help Desk somoy kokhon lekha ache NSU website e?",
+      "Virtual Canvas helpdesk active kina?",
+      "2 PM - 3 PM virtual desk note bolo"
+    ],
+    "keywords": [
+      "virtual",
+      "it",
+      "help",
+      "desk",
+      "2:00",
+      "3:00",
+      "canvas"
+    ],
+    "synonyms": [
+      "online canvas helpdesk",
+      "2pm 3pm virtual desk"
+    ],
+    "blockerWords": [
+      "01784",
+      "ext 1400",
+      "helpdesk email"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/canvas/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "oldDocFlag": "northsouth.edu/canvas/ Knowledge Base references Fall 2021",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "northsouth.edu/canvas/ lists a daily Virtual IT Help Desk session from 2:00 PM to 3:00 PM, but its Knowledge Base section references Fall 2021. Confirm with helpdesk@northsouth.edu or Ext. 1400 whether this daily session is still active.",
+      "statementBn": "northsouth.edu/canvas/ e daily 2:00 PM - 3:00 PM Virtual IT Help Desk er kotha ache, kintu tar Knowledge Base section e Fall 2021 mention kora. Eta ekhono active kina helpdesk@northsouth.edu ba Ext. 1400 e confirm korun.",
+      "source": {
+        "label": "NSU Canvas Page (Fall 2021 ref)",
+        "url": "https://www.northsouth.edu/canvas/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-it-inperson-hours-na",
+    "type": "not_available",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "IT Helpdesk in-person counter hours at Library Level 5/6 are not published online.",
+    "variants": [
+      "What are the in-person walk-in counter hours for the NSU IT Helpdesk?",
+      "When is the physical IT counter on Library Level 5 & 6 open?",
+      "Does NSU publish walk-in IT office hours online?",
+      "Library Level 5 IT Helpdesk counter open times",
+      "Physical IT support desk timing NSU",
+      "Library Level 5 ar 6 er in-person IT counter kokhon khola thake?",
+      "IT Helpdesk e sorasori jete kon somoy khola pabo?",
+      "Walk-in IT office hours ki online e deya ache?",
+      "Physical IT desk er timing kothay pabo?",
+      "In-person IT counter hours ki?"
+    ],
+    "keywords": [
+      "in-person",
+      "counter",
+      "hours",
+      "it",
+      "library",
+      "level",
+      "5",
+      "6"
+    ],
+    "synonyms": [
+      "it desk walk in hours",
+      "library level 5 counter"
+    ],
+    "blockerWords": [
+      "01784",
+      "ext 1400",
+      "virtual",
+      "email"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/canvas/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "in-person walk-in counter hours for the IT Helpdesk on Library Level 5 & 6 (PABX Ext. 1400 runs 8:00 AM - 10:00 PM; mobile hotline runs 24/7)",
+      "whatBn": "Library Level 5 o 6 er IT Helpdesk in-person walk-in counter hours (PABX Ext. 1400 chole 8:00 AM - 10:00 PM; hotline chole 24/7)",
+      "officeEn": "NSU IT Helpdesk (Ext. 1400 or 01784 653 322)",
+      "officeBn": "NSU IT Helpdesk (Ext. 1400 ba 01784 653 322)",
+      "contactEmail": "helpdesk@northsouth.edu",
+      "source": {
+        "label": "NSU IT & Canvas Helpdesk",
+        "url": "https://www.northsouth.edu/canvas/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-proctor-opendoor-exts",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "Proctor Office open-door policy; Ext. 6768 (Front Desk), 1142 (Contact), 1140 (Proctor), 1141 (Asst. Proctors), 6767 (Sr. Officer).",
+    "variants": [
+      "Does the NSU Proctor Office have an open-door walk-in policy?",
+      "What are the extensions for Assistant Proctors and Senior Officer?",
+      "All PABX extensions for the NSU Proctor Office",
+      "Can I walk in for disciplinary complaints at the Proctor Office?",
+      "Extensions 1141 and 6767 at NSU Proctor Office",
+      "NSU Proctor Office e ki open-door policy ache walk-in er jonno?",
+      "Assistant Proctor (1141) o Senior Officer (6767) er extension koto?",
+      "Proctor office er shob phone ext list dao",
+      "Walk-in complaint niye Proctor office policy ki?",
+      "Proctor extensions o open-door policy bolo"
+    ],
+    "keywords": [
+      "proctor",
+      "open-door",
+      "1141",
+      "6767",
+      "1140",
+      "1142",
+      "6768"
+    ],
+    "synonyms": [
+      "assistant proctor ext",
+      "proctor walk in"
+    ],
+    "blockerWords": [
+      "complaint step",
+      "appeal",
+      "registrar",
+      "fao"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/proctoroffice/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "oldDocFlag": "Other-Service-Sectors.pdf (undated) + PABX Directory (02 Dec 2026)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Exact daily opening/closing hours are not posted online, but an undated official NSU document notes the Proctor Office maintains an \"open-door policy\" for walk-in complaints and inquiries. PABX (+880-2-55668200): Front Desk 6768, Contact 1142, Proctor 1140, Asst. Proctors 1141, Senior Officer 6767.",
+      "statementBn": "Exact daily open/close hours online e nei, kintu ekta official document e Proctor Office er \"open-door policy\" er kotha bola ache. PABX (+880-2-55668200): Front Desk 6768, Contact 1142, Proctor 1140, Asst. Proctors 1141, Senior Officer 6767.",
+      "source": {
+        "label": "NSU Proctor Office / PABX Directory",
+        "url": "https://www.northsouth.edu/proctoroffice/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-fao-extensions-room",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "FAO (Admin Level 3, room unlisted) extensions: 6018, 2182, 2183, 6785; email financial.aid@northsouth.edu.",
+    "variants": [
+      "What are all PABX phone extensions for the NSU Financial Aid Office (FAO)?",
+      "Is a specific room number published for FAO on Admin Building Level 3?",
+      "FAO contact extensions 6018, 2182, 2183, and 6785",
+      "How do I reach Financial Aid Office by phone at NSU?",
+      "Admin Level 3 FAO room and extension info",
+      "NSU Financial Aid Office (FAO) er shob PABX extension koto?",
+      "Admin Building Level 3 e FAO er room number ki listed ache?",
+      "6018, 2182, 2183, 6785 ki FAO er number?",
+      "FAO phone extension list dao",
+      "Financial Aid Office phone contact bolo"
+    ],
+    "keywords": [
+      "fao",
+      "6018",
+      "2182",
+      "2183",
+      "6785",
+      "extensions"
+    ],
+    "synonyms": [
+      "financial aid phone",
+      "fao ext numbers"
+    ],
+    "blockerWords": [
+      "form 1000",
+      "prime bank",
+      "proctor",
+      "registrar"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Financial Aid Office (Admin Building, Level 3 — specific room number unlisted). Hours: Sun-Thu 10:00 AM - 4:00 PM (per 2026 FAO notices). Email: financial.aid@northsouth.edu. PABX (+880-2-55668200): Ext. 6018, 2182, 2183, 6785.",
+      "statementBn": "Financial Aid Office (Admin Building, Level 3 — exact room number unlisted). Somoy: Sun-Thu 10:00 AM - 4:00 PM (2026 FAO notice onujayi). Email: financial.aid@northsouth.edu. PABX (+880-2-55668200): Ext. 6018, 2182, 2183, 6785.",
+      "source": {
+        "label": "NSU FAO / PABX Directory (02 Dec 2026)",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-ece-mandatory-advisor-rule",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "Every ECE student has an assigned Faculty Advisor (mandatory advising 1x/sem; every sem if on probation or 110+ credits).",
+    "variants": [
+      "Do I have to meet my assigned ECE Faculty Advisor every semester?",
+      "Is faculty advising mandatory once per semester at NSU ECE?",
+      "Who must attend mandatory advising every semester in ECE?",
+      "How do I meet my assigned ECE Faculty Advisor?",
+      "Assigned advisor rule for BS-EEE students",
+      "Assigned ECE Faculty Advisor er sathe ki proti semester e dekha kora mandatory?",
+      "Probation e ba 110+ credit e ki proti semester advising nite hoy?",
+      "Faculty advisor er sathe kokhon dekha korbo?",
+      "Mandatory advising rule ta ki ECE te?",
+      "Assigned advisor somporke bolo"
+    ],
+    "keywords": [
+      "faculty",
+      "advisor",
+      "mandatory",
+      "assigned",
+      "once",
+      "probation",
+      "110"
+    ],
+    "synonyms": [
+      "advisor meeting rule",
+      "how often advising"
+    ],
+    "blockerWords": [
+      "room conflict",
+      "sac 940",
+      "degree analysis template"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/advising/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Every ECE student has an assigned Faculty Advisor. Advising is mandatory at least once per semester before registration — and mandatory every semester if you are on probation or have 110+ completed credits. Meet advisors during published office hours or by appointment.",
+      "statementBn": "Proti ECE student er ekjon assigned Faculty Advisor thaken. Registration er age semester e kompokhe ekbar advising mandatory — ar probation ba 110+ credit hole proti semester e mandatory. Published office hour ba appointment niye dekha korun.",
+      "source": {
+        "label": "ECE Advising Page",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/advising/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "contact-public-only-privacy-rule",
+    "type": "fact",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "NSUEEE lists only public office emails, hotlines, and PABX extensions — never personal employee phones or emails.",
+    "variants": [
+      "Why does NSUEEE not give personal faculty or officer phone numbers?",
+      "Can I get a teacher personal mobile number or private email from TIPOLI?",
+      "What kind of contact info is allowed in the NSUEEE directory?",
+      "Public-contacts-only policy on NSUEEE",
+      "Why are officer personal emails excluded from chapter entries?",
+      "NSUEEE te ki teacher ba officer der personal mobile number deya hoy?",
+      "TIPOLI ki personal email ba phone number dite parbe?",
+      "Shudhu public office contact deyar niyom keno NSUEEE te?",
+      "Public-contacts-only policy ta ki?",
+      "Faculty personal number na deyar karon ki?"
+    ],
+    "keywords": [
+      "personal",
+      "employee",
+      "phone",
+      "email",
+      "excluded",
+      "public"
+    ],
+    "synonyms": [
+      "why no personal phone",
+      "faculty phone number"
+    ],
+    "blockerWords": [
+      "share student id",
+      "localstorage"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/about-us/contact-us/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSUEEE intentionally includes ONLY public office emails, institutional hotlines, and official PABX extensions. Personal employee/officer mobile numbers and private emails are excluded for privacy.",
+      "statementBn": "NSUEEE te privacy rakhar jonno shudhu public office email, institutional hotline ebong official PABX extension deya hoy. Personal mobile number ba private email bad rakha hoy.",
+      "source": {
+        "label": "NSUEEE Public-Contacts-Only Policy",
+        "url": "https://ece.northsouth.edu/about-us/contact-us/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "notice-fall26-exam-memo",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Fall 2026 Final Exam notice: Memo NSU/C of E/24 (AC/CS/ES) V-2/2039, dated 8 Dec 2026, approved by Prof. Nasar U. Ahmed (Pro-VC).",
+    "variants": [
+      "What is the memo number for the Fall 2026 Final Exam Schedule notice?",
+      "Who approved and circulated the Fall 2026 Final Exam notice?",
+      "When was the Fall 2026 final exam circular published?",
+      "NSU/C of E/24 (AC/CS/ES) V-2/2039 memo details",
+      "Official memo info for Fall 2026 UG finals",
+      "Fall 2026 Final Exam notice er memo number ki?",
+      "Fall 2026 exam circular ke approve ebong circulate korechen?",
+      "Memo NSU/C of E/24 (AC/CS/ES) V-2/2039 kobe published hoyeche?",
+      "Exam schedule notice er approval info ki?",
+      "Fall 2026 memo details bolo"
+    ],
+    "keywords": [
+      "memo",
+      "2039",
+      "pro-vc",
+      "nasar",
+      "nyma",
+      "fall",
+      "2026"
+    ],
+    "synonyms": [
+      "exam memo number",
+      "fall 26 circular"
+    ],
+    "blockerWords": [
+      "grade submission",
+      "st slot",
+      "mw slot",
+      "ra slot"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Fall 2026 UG Final Examination Schedule notice: Memo No. NSU/C of E/24 (AC/CS/ES) V-2/2039, dated 08 December 2026, approved by Prof. Nasar U. Ahmed (Pro-Vice Chancellor) and circulated by Nyma Pervin (Assistant Director, Office of the Controller of Examinations).",
+      "statementBn": "Fall 2026 UG Final Exam notice: Memo No. NSU/C of E/24 (AC/CS/ES) V-2/2039, tarikh 08 December 2026, approved by Prof. Nasar U. Ahmed (Pro-Vice Chancellor), circulated by Nyma Pervin (Assistant Director, C of E).",
+      "source": {
+        "label": "Fall 2026 Final Exam Notice (08 Dec 2026)",
+        "url": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "notice-fall26-finals-st-past",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Fall 2026 ST final exams ALREADY ENDED: last class 15 Dec; exams ran 22 Dec & 27 Dec 2026 by slot.",
+    "variants": [
+      "What were the Fall 2026 final exam dates for ST classes?",
+      "When did ST slot finals run in Fall 2026?",
+      "Which ST time slots had finals on 22 Dec vs 27 Dec 2026?",
+      "Last day of ST classes in Fall 2026",
+      "Past Fall 2026 ST exam schedule",
+      "Fall 2026 e ST class er final exam kobe chilo?",
+      "ST slot er 22 Dec ar 27 Dec 2026 er exam timing ki chilo?",
+      "Fall 2026 e ST class sesh hoyeche kobe?",
+      "22 ar 27 December ST exam schedule bolo",
+      "Past ST final dates Fall 2026"
+    ],
+    "keywords": [
+      "fall",
+      "2026",
+      "st",
+      "final",
+      "22",
+      "27",
+      "dec"
+    ],
+    "synonyms": [
+      "st slot fall 26 exam"
+    ],
+    "blockerWords": [
+      "ra",
+      "mw",
+      "2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Already ended (past dates): For Fall 2026 ST classes (last class 15 Dec 2026, Tue), final exams ran on 22 Dec 2026 (Tue) for 08:00-09:30 AM, 11:20 AM-12:50 PM, 02:40-04:10 PM, 06:00-07:30 PM slots — and on 27 Dec 2026 (Sun) for 09:40-11:10 AM, 01:00-02:30 PM, 04:20-05:50 PM slots.",
+      "statementBn": "Shesh hoye geche (past date): Fall 2026 ST class (shesh class 15 Dec 2026) er final exam chilo 22 Dec 2026 (Tue) — 08:00-09:30 AM, 11:20 AM-12:50 PM, 02:40-04:10 PM, 06:00-07:30 PM slot; ebong 27 Dec 2026 (Sun) — 09:40-11:10 AM, 01:00-02:30 PM, 04:20-05:50 PM slot.",
+      "source": {
+        "label": "Fall 2026 Final Exam Notice (08 Dec 2026)",
+        "url": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "notice-fall26-finals-ra-past",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Fall 2026 RA final exams ALREADY ENDED: last class 19 Dec; exams ran 24 Dec & 26 Dec 2026 by slot.",
+    "variants": [
+      "What were the Fall 2026 final exam dates for RA classes?",
+      "When did RA slot finals run in Fall 2026?",
+      "Which RA time slots had finals on 24 Dec vs 26 Dec 2026?",
+      "Last day of RA classes in Fall 2026",
+      "Past Fall 2026 RA exam schedule",
+      "Fall 2026 e RA class er final exam kobe chilo?",
+      "RA slot er 24 Dec ar 26 Dec 2026 er exam timing ki chilo?",
+      "Fall 2026 e RA class sesh hoyeche kobe?",
+      "24 ar 26 December RA exam schedule bolo",
+      "Past RA final dates Fall 2026"
+    ],
+    "keywords": [
+      "fall",
+      "2026",
+      "ra",
+      "final",
+      "24",
+      "26",
+      "dec"
+    ],
+    "synonyms": [
+      "ra slot fall 26 exam"
+    ],
+    "blockerWords": [
+      "st",
+      "mw",
+      "2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Already ended (past dates): For Fall 2026 RA classes (last class 19 Dec 2026, Sat), final exams ran on 24 Dec 2026 (Thu) for 08:00-09:30 AM, 11:20 AM-12:50 PM, 02:40-04:10 PM, 06:00-07:30 PM slots — and on 26 Dec 2026 (Sat) for 09:40-11:10 AM, 01:00-02:30 PM, 04:20-05:50 PM slots.",
+      "statementBn": "Shesh hoye geche (past date): Fall 2026 RA class (shesh class 19 Dec 2026) er final exam chilo 24 Dec 2026 (Thu) — 08:00-09:30 AM, 11:20 AM-12:50 PM, 02:40-04:10 PM, 06:00-07:30 PM slot; ebong 26 Dec 2026 (Sat) — 09:40-11:10 AM, 01:00-02:30 PM, 04:20-05:50 PM slot.",
+      "source": {
+        "label": "Fall 2026 Final Exam Notice (08 Dec 2026)",
+        "url": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "notice-fall26-finals-mw-past",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Fall 2026 MW final exams ALREADY ENDED: last class 20 Dec; exams ran 23 Dec & 28 Dec 2026 by slot.",
+    "variants": [
+      "What were the Fall 2026 final exam dates for MW classes?",
+      "When did MW slot finals run in Fall 2026?",
+      "Which MW time slots had finals on 23 Dec vs 28 Dec 2026?",
+      "Last day of MW classes in Fall 2026",
+      "Past Fall 2026 MW exam schedule",
+      "Fall 2026 e MW class er final exam kobe chilo?",
+      "MW slot er 23 Dec ar 28 Dec 2026 er exam timing ki chilo?",
+      "Fall 2026 e MW class sesh hoyeche kobe?",
+      "23 ar 28 December MW exam schedule bolo",
+      "Past MW final dates Fall 2026"
+    ],
+    "keywords": [
+      "fall",
+      "2026",
+      "mw",
+      "final",
+      "23",
+      "28",
+      "dec"
+    ],
+    "synonyms": [
+      "mw slot fall 26 exam"
+    ],
+    "blockerWords": [
+      "st",
+      "ra",
+      "2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Already ended (past dates): For Fall 2026 MW classes (last class 20 Dec 2026, Sun), final exams ran on 23 Dec 2026 (Wed) for 08:00-09:30 AM, 11:20 AM-12:50 PM, 02:40-04:10 PM, 06:00-07:30 PM slots — and on 28 Dec 2026 (Mon) for 09:40-11:10 AM, 01:00-02:30 PM, 04:20-05:50 PM slots.",
+      "statementBn": "Shesh hoye geche (past date): Fall 2026 MW class (shesh class 20 Dec 2026) er final exam chilo 23 Dec 2026 (Wed) — 08:00-09:30 AM, 11:20 AM-12:50 PM, 02:40-04:10 PM, 06:00-07:30 PM slot; ebong 28 Dec 2026 (Mon) — 09:40-11:10 AM, 01:00-02:30 PM, 04:20-05:50 PM slot.",
+      "source": {
+        "label": "Fall 2026 Final Exam Notice (08 Dec 2026)",
+        "url": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "notice-fall26-3plus-exam-conflict",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Exam conflict rule (Fall 2026 notice): >3 exams same day -> inform instructors, who report to Chair/Program Director.",
+    "variants": [
+      "What is the NSU rule if I have more than 3 final exams on the same day?",
+      "Who reschedules exams when you have 4 finals in one day?",
+      "How do instructors handle >3 same-day final exam conflicts?",
+      "Same-day exam clash rescheduling rule NSU",
+      "More than 3 finals in a single day policy",
+      "Ek dine 3 tar beshi final exam porle ki korte hoy NSU te?",
+      "4 ta final ekdine porle ke reschedule kore?",
+      "Same-day exam clash rule ta ki NSU te?",
+      "Instructor ke janaile ki exam reschedule hoy?",
+      "3+ exam conflict rule bolo"
+    ],
+    "keywords": [
+      "more",
+      "than",
+      "3",
+      "exams",
+      "same",
+      "day",
+      "conflict"
+    ],
+    "synonyms": [
+      "3 exam clash rule",
+      "reschedule final"
+    ],
+    "blockerWords": [
+      "st slot",
+      "mw slot",
+      "ra slot",
+      "2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Under the Fall 2026 Final Exam notice, instructors collect info from students who have more than 3 examinations on the same day and report to the respective Chairperson / Program Director for rescheduling.",
+      "statementBn": "Fall 2026 Final Exam notice onujayi, ek dine 3 tar beshi porikkha thakle student ra instructor der janaben ebong instructor ra Chairperson / Program Director er kache report korben rescheduling er jonno.",
+      "source": {
+        "label": "Fall 2026 Final Exam Notice (08 Dec 2026)",
+        "url": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "cal-2026-posted-calendar-dates",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "As of 30 Dec 2026, Registrar lists only 2026 calendars: Spring (01-Mar), Summer (31-Aug), Fall (16-Sep-2026).",
+    "variants": [
+      "Which academic calendars were listed on the Registrar page as of 30 December 2026?",
+      "When were the Spring, Summer, and Fall 2026 calendars last updated?",
+      "Last update dates of the three 2026 NSU trimester calendars",
+      "List of posted 2026 academic calendars on northsouth.edu",
+      "Why are only 2026 calendars on the Registrar page?",
+      "30 December 2026 porjonto Registrar page e kon kon calendar posted chilo?",
+      "Spring, Summer ar Fall 2026 calendar kobe last update hoyeche?",
+      "2026 er 3 ta calendar er update tarikh ki?",
+      "Registrar calendar page er current list ki?",
+      "2026 calendar dates summary bolo"
+    ],
+    "keywords": [
+      "2026",
+      "calendars",
+      "updated",
+      "mar",
+      "aug",
+      "sep"
+    ],
+    "synonyms": [
+      "last updated 2026 calendar",
+      "which calendars posted"
+    ],
+    "blockerWords": [
+      "2027 published",
+      "phase 2",
+      "phase 3"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "As of 30 December 2026, the Registrar Academic Calendar page lists only 2026 calendars: Spring 2026 (updated 01-Mar-2026), Summer 2026 (updated 31-Aug-2026), and Fall 2026 (updated 16-Sep-2026).",
+      "statementBn": "30 December 2026 porjonto Registrar Academic Calendar page e shudhu 2026 er calendar list kora ache: Spring 2026 (01-Mar-2026), Summer 2026 (31-Aug-2026), ebong Fall 2026 (16-Sep-2026).",
+      "source": {
+        "label": "NSU Academic Calendar Portal",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "cal-spring26-tentative-release-context",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Historical context: Tentative Academic Calendar for Spring 2026 was dated 30 December 2025.",
+    "variants": [
+      "When was the tentative Spring 2026 academic calendar released for context?",
+      "Around what date did NSU post last year Spring tentative calendar?",
+      "Historical release timing for Spring academic calendar at NSU",
+      "30 December 2025 Spring 2026 tentative calendar reference",
+      "When might NSU release Spring 2027 calendar based on Spring 2026?",
+      "Ager bochor Spring 2026 er tentative calendar kobe ber hoyechilo?",
+      "30 December 2025 e ki Spring 2026 tentative calendar eshechilo?",
+      "Spring calendar sadharonoto kober dike publish hoy?",
+      "Last year tentative calendar timing ki chilo?",
+      "Spring 2026 release date context bolo"
+    ],
+    "keywords": [
+      "spring",
+      "2026",
+      "tentative",
+      "december",
+      "2025",
+      "context"
+    ],
+    "synonyms": [
+      "when usually posted",
+      "spring calendar timing"
+    ],
+    "blockerWords": [
+      "spring 2027 start",
+      "orientation 17 jan"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "For context only (not a promise for 2027): NSU Tentative Academic Calendar for Spring 2026 was dated 30 December 2025. Check https://www.northsouth.edu/academic/academic-calendar/ and https://www.northsouth.edu/nsu-announcements/ for Spring 2027.",
+      "statementBn": "Shudhu ager context (2027 er nishchit tarikh na): Spring 2026 er Tentative Academic Calendar er tarikh chilo 30 December 2025. Spring 2027 er jonno https://www.northsouth.edu/academic/academic-calendar/ ebong https://www.northsouth.edu/nsu-announcements/ check korun.",
+      "source": {
+        "label": "NSU Academic Calendar Portal",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "cal-spring27-phase1-na",
+    "type": "not_available",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring 2027 Phase-1 advising dates are not posted in verified notes yet — check RDS.",
+    "variants": [
+      "When is Spring 2027 Phase-1 advising at NSU?",
+      "Are Spring 2027 Phase-1 dates published yet?",
+      "What date does P1 advising start for Spring 2027?",
+      "Spring 27 Phase-1 registration date NSU",
+      "Check Spring 2027 Phase-1 schedule",
+      "Spring 2027 Phase-1 advising kobe NSU te?",
+      "Sp27 P1 advising date ki ber hoyeche?",
+      "Spring 2027 Phase 1 er tarikh ki?",
+      "Phase-1 advising Spring 2027 kobe shuru?",
+      "P1 advising schedule Spring 27 bolo"
+    ],
+    "keywords": [
+      "spring",
+      "2027",
+      "phase",
+      "1",
+      "advising",
+      "date"
+    ],
+    "synonyms": [
+      "sp27 phase 1",
+      "p1 advising spring 27"
+    ],
+    "blockerWords": [
+      "phase 2",
+      "phase 3",
+      "5-7",
+      "20-26"
+    ],
+    "sourceUrl": "https://admissions.northsouth.edu/deadline",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "Spring 2027 Phase-1 advising dates",
+      "whatBn": "Spring 2027 Phase-1 advising er tarikh",
+      "officeEn": "RDS Student Portal or NSU Announcements",
+      "officeBn": "RDS Student Portal ba NSU Announcements",
+      "source": {
+        "label": "NSU Academic Calendar / Admissions Deadlines (30 Dec 2026)",
+        "url": "https://admissions.northsouth.edu/deadline",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "cal-spring27-last-day-classes-na",
+    "type": "not_available",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring 2027 last day of classes is not published yet (calendar pending).",
+    "variants": [
+      "When is the last day of classes for Spring 2027 at NSU?",
+      "When does the Spring 2027 semester end at NSU?",
+      "Spring 2027 classes ending date NSU",
+      "Is the Spring 2027 last class date out yet?",
+      "Sp27 semester end date",
+      "Spring 2027 er last day of classes kobe NSU te?",
+      "Spring 2027 class kobe sesh hobe?",
+      "Sp27 semester sesh er tarikh ber hoyeche ki?",
+      "Spring 2027 classes end date ki?",
+      "Spring 27 shesh class kobe?"
+    ],
+    "keywords": [
+      "spring",
+      "2027",
+      "last",
+      "day",
+      "classes"
+    ],
+    "synonyms": [
+      "sp27 classes end",
+      "when spring 2027 ends"
+    ],
+    "blockerWords": [
+      "summer 2027",
+      "fall 2027",
+      "class start"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "the Spring 2027 last day of classes",
+      "whatBn": "Spring 2027 er last day of classes",
+      "officeEn": "NSU Registrar Academic Calendar page",
+      "officeBn": "NSU Registrar Academic Calendar page",
+      "source": {
+        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "cal-spring27-holidays-na",
+    "type": "not_available",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring 2027 official holiday list is not published yet.",
+    "variants": [
+      "What are the official holidays in Spring 2027 at NSU?",
+      "Is the Spring 2027 holiday list published yet?",
+      "NSU campus holidays during Spring 2027",
+      "When are the Eid or Pohela Boishakh holidays in Spring 2027 at NSU?",
+      "Spring 27 chuti list NSU",
+      "Spring 2027 e NSU er official chuti (holiday) gulo kobe?",
+      "Sp27 holiday list ki ber hoyeche?",
+      "Spring 2027 te koydin campus bondho thakbe?",
+      "Spring 2027 official holiday tarikh ki?",
+      "Sp27 chuti schedule bolo"
+    ],
+    "keywords": [
+      "spring",
+      "2027",
+      "holidays",
+      "holiday",
+      "eid"
+    ],
+    "synonyms": [
+      "sp27 chuti",
+      "spring 27 off days"
+    ],
+    "blockerWords": [
+      "summer 2027",
+      "fall 2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "the Spring 2027 official holiday list",
+      "whatBn": "Spring 2027 er official holiday list",
+      "officeEn": "NSU Registrar Academic Calendar page",
+      "officeBn": "NSU Registrar Academic Calendar page",
+      "source": {
+        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "cal-spring27-midterms-na",
+    "type": "not_available",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring 2027 midterm exam dates are not published yet.",
+    "variants": [
+      "When are Spring 2027 midterm exams at NSU?",
+      "Are Spring 2027 midterm dates posted yet?",
+      "Sp27 midterm schedule North South University",
+      "Expected dates of Spring 2027 midterms",
+      "Spring 27 mid exam window",
+      "Spring 2027 er midterm exam kobe NSU te?",
+      "Sp27 mid date ki publish hoyeche?",
+      "Spring 2027 midterm schedule kobe ber hobe?",
+      "Sp27 midterm tarikh ki?",
+      "Spring 27 mid kobe?"
+    ],
+    "keywords": [
+      "spring",
+      "2027",
+      "midterm",
+      "midterms",
+      "exam"
+    ],
+    "synonyms": [
+      "sp27 mid date",
+      "spring 27 mid"
+    ],
+    "blockerWords": [
+      "final",
+      "summer 2027",
+      "fall 2027",
+      "fall 2026"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "Spring 2027 midterm exam dates",
+      "whatBn": "Spring 2027 er midterm exam er tarikh",
+      "officeEn": "NSU Registrar Academic Calendar page",
+      "officeBn": "NSU Registrar Academic Calendar page",
+      "source": {
+        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "cal-spring27-finals-na",
+    "type": "not_available",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring 2027 final exam dates are not published yet.",
+    "variants": [
+      "When are Spring 2027 final exams at NSU?",
+      "Is the Spring 2027 final exam schedule published yet?",
+      "Sp27 final exam dates North South University",
+      "Spring 2027 finals date window",
+      "When do Spring 27 finals run?",
+      "Spring 2027 er final exam kobe NSU te?",
+      "Sp27 final schedule ki ber hoyeche?",
+      "Spring 2027 final er tarikh ki?",
+      "Sp27 final exam kobe hobe?",
+      "Spring 27 finals date bolo"
+    ],
+    "keywords": [
+      "spring",
+      "2027",
+      "final",
+      "finals",
+      "exam"
+    ],
+    "synonyms": [
+      "sp27 final date",
+      "spring 27 final"
+    ],
+    "blockerWords": [
+      "midterm",
+      "fall 2026",
+      "summer 2027",
+      "fall 2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "Spring 2027 final exam dates",
+      "whatBn": "Spring 2027 er final exam er tarikh",
+      "officeEn": "NSU Registrar or Controller of Examinations notices",
+      "officeBn": "NSU Registrar ba Controller of Examinations notice",
+      "source": {
+        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "cal-spring27-drop-deadlines-na",
+    "type": "not_available",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Exact Spring 2027 add/drop/withdraw calendar cutoff dates are not published yet.",
+    "variants": [
+      "What is the exact Spring 2027 course drop deadline date at NSU?",
+      "When are Spring 2027 add, drop, and withdraw cutoff dates?",
+      "Exact calendar date to drop with W in Spring 2027",
+      "Is the Spring 2027 drop deadline published?",
+      "Sp27 add/drop date schedule",
+      "Spring 2027 e exact drop o withdraw er tarikh kobe?",
+      "Sp27 te W chara drop korar shesh tarikh kobe?",
+      "Spring 2027 add/drop deadline ki publish hoyeche?",
+      "Sp27 withdraw cutoff date ki?",
+      "Spring 2027 exact drop date bolo"
+    ],
+    "keywords": [
+      "spring",
+      "2027",
+      "add",
+      "drop",
+      "withdraw",
+      "deadline"
+    ],
+    "synonyms": [
+      "sp27 drop date",
+      "spring 27 w deadline"
+    ],
+    "blockerWords": [
+      "week 3",
+      "week 6",
+      "refund",
+      "summer 2027",
+      "fall 2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "exact Spring 2027 add, drop, and withdraw calendar dates",
+      "whatBn": "Spring 2027 er exact add, drop ar withdraw er calendar tarikh",
+      "officeEn": "NSU Registrar Academic Calendar page",
+      "officeBn": "NSU Registrar Academic Calendar page",
+      "source": {
+        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "cal-spring27-payment-deadline-na",
+    "type": "not_available",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring 2027 tuition payment deadlines are not published yet.",
+    "variants": [
+      "When is the Spring 2027 tuition payment deadline at NSU?",
+      "Last date to pay tuition for Spring 2027 without a late fee",
+      "Are Spring 2027 billing due dates posted yet?",
+      "Sp27 tuition due date NSU",
+      "Spring 2027 fee payment deadline",
+      "Spring 2027 er tuition payment deadline kobe?",
+      "Sp27 fee joma deyar shesh tarikh kobe?",
+      "Late fee chara Spring 2027 tuition kobe porjonto deya jabe?",
+      "Spring 2027 billing due date ki?",
+      "Sp27 tuition deadline bolo"
+    ],
+    "keywords": [
+      "spring",
+      "2027",
+      "tuition",
+      "payment",
+      "deadline"
+    ],
+    "synonyms": [
+      "sp27 payment date",
+      "spring 27 fee due"
+    ],
+    "blockerWords": [
+      "late payment fine",
+      "summer 2027",
+      "fall 2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "Spring 2027 tuition payment deadlines",
+      "whatBn": "Spring 2027 er tuition payment deadline",
+      "officeEn": "RDS Student Portal or NSU Registrar Academic Calendar",
+      "officeBn": "RDS Student Portal ba NSU Registrar Academic Calendar",
+      "source": {
+        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "cal-spring27-grade-submission-na",
+    "type": "not_available",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring 2027 grade submission deadline is not published yet.",
+    "variants": [
+      "When is the Spring 2027 final grade submission deadline?",
+      "When will Spring 2027 grades be submitted at NSU?",
+      "Sp27 result publication deadline NSU",
+      "Is the Spring 2027 grade submission date posted?",
+      "Spring 27 grades due date",
+      "Spring 2027 er grade submission deadline kobe?",
+      "Sp27 result kobe submit hobe NSU te?",
+      "Spring 2027 grade deadline ki publish hoyeche?",
+      "Sp27 grades due date ki?",
+      "Spring 27 result date bolo"
+    ],
+    "keywords": [
+      "spring",
+      "2027",
+      "grade",
+      "submission",
+      "deadline"
+    ],
+    "synonyms": [
+      "sp27 grades due",
+      "spring 27 result date"
+    ],
+    "blockerWords": [
+      "fall 2026",
+      "31 december",
+      "summer 2027",
+      "fall 2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "the Spring 2027 grade submission deadline",
+      "whatBn": "Spring 2027 er grade submission deadline",
+      "officeEn": "NSU Controller of Examinations notices",
+      "officeBn": "NSU Controller of Examinations notice",
+      "source": {
+        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "cal-summer27-dates-na",
+    "type": "not_available",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Summer 2027 class dates, holidays, exams, and deadlines are not published yet.",
+    "variants": [
+      "When do Summer 2027 classes, holidays, and exams take place at NSU?",
+      "Has NSU released the Summer 2027 calendar dates?",
+      "Summer 2027 class start, drop, and payment deadlines",
+      "Are Summer 2027 exam dates posted on northsouth.edu?",
+      "Su27 academic schedule status",
+      "Summer 2027 er class, chuti, exam ar deadline kobe NSU te?",
+      "Su27 calendar dates ki ber hoyeche?",
+      "Summer 2027 class kobe shuru ar exam kobe?",
+      "Summer 2027 payment ar drop deadline ki?",
+      "Summer 27 full schedule status bolo"
+    ],
+    "keywords": [
+      "summer",
+      "2027",
+      "dates",
+      "holidays",
+      "exams",
+      "deadlines"
+    ],
+    "synonyms": [
+      "su27 calendar",
+      "summer 27 schedule"
+    ],
+    "blockerWords": [
+      "spring 2027",
+      "fall 2027",
+      "summer 2026"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "Summer 2027 class dates, holidays, exams, add/drop/withdraw deadlines, and payment deadlines",
+      "whatBn": "Summer 2027 er class date, chuti, exam, add/drop/withdraw ar payment deadline",
+      "officeEn": "NSU Registrar Academic Calendar page",
+      "officeBn": "NSU Registrar Academic Calendar page",
+      "source": {
+        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "cal-fall27-dates-na",
+    "type": "not_available",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Fall 2027 class dates, holidays, exams, and deadlines are not published yet.",
+    "variants": [
+      "When do Fall 2027 classes, holidays, and exams take place at NSU?",
+      "Has NSU released the Fall 2027 calendar dates?",
+      "Fall 2027 class start, drop, and payment deadlines",
+      "Are Fall 2027 exam dates posted on northsouth.edu?",
+      "Fa27 academic schedule status",
+      "Fall 2027 er class, chuti, exam ar deadline kobe NSU te?",
+      "Fa27 calendar dates ki ber hoyeche?",
+      "Fall 2027 class kobe shuru ar exam kobe?",
+      "Fall 2027 payment ar drop deadline ki?",
+      "Fall 27 full schedule status bolo"
+    ],
+    "keywords": [
+      "fall",
+      "2027",
+      "dates",
+      "holidays",
+      "exams",
+      "deadlines"
+    ],
+    "synonyms": [
+      "fa27 calendar",
+      "fall 27 schedule"
+    ],
+    "blockerWords": [
+      "spring 2027",
+      "summer 2027",
+      "fall 2026"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "Fall 2027 class dates, holidays, exams, add/drop/withdraw deadlines, and payment deadlines",
+      "whatBn": "Fall 2027 er class date, chuti, exam, add/drop/withdraw ar payment deadline",
+      "officeEn": "NSU Registrar Academic Calendar page",
+      "officeBn": "NSU Registrar Academic Calendar page",
+      "source": {
+        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "cal-trimester-calendar-rule-summary",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring/Summer/Fall 2026 Bi-Semester calendar applies only to BPharm/MPharm/LL.B./LL.M. — never apply Bi-Semester deadlines to BS-EEE.",
+    "variants": [
+      "Which NSU programs use the Bi-Semester calendar instead of Trimester?",
+      "Do BPharm, MPharm, LLB, and LLM share BS-EEE calendar dates?",
+      "Why should BS-EEE students ignore Bi-Semester calendar deadlines?",
+      "Difference in programs on Bi-Semester vs Trimester calendar",
+      "Do Pharmacy and Law deadlines apply to EEE?",
+      "Kon kon NSU program Bi-Semester calendar follow kore?",
+      "BPharm, MPharm, LLB, LLM er calendar ki BS-EEE te lage?",
+      "Bi-Semester calendar er deadline ki EEE student ra follow korbe?",
+      "Pharmacy ar Law er deadline ki amader jonno?",
+      "Bi-Semester program list NSU"
+    ],
+    "keywords": [
+      "bisemester",
+      "bpharm",
+      "mpharm",
+      "llb",
+      "llm",
+      "warning"
+    ],
+    "synonyms": [
+      "wrong calendar eee",
+      "law pharmacy calendar"
+    ],
+    "blockerWords": [
+      "trimester vs bi semester",
+      "installment drop"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The Bi-Semester calendar applies to BPharm, MPharm, LL.B., and LL.M. programs — NOT BS-EEE. Always ignore Bi-Semester deadlines and follow the 4-month Trimester calendar for BS-EEE.",
+      "statementBn": "Bi-Semester calendar BPharm, MPharm, LL.B. ebong LL.M. program er jonno — BS-EEE er jonno NA. BS-EEE student ra shob somoy 4-month Trimester calendar follow korben.",
+      "source": {
+        "label": "NSU Academic Calendar Portal",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "cal-fall26-last-day-classes-summary",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Fall 2026 last day of classes (already passed): ST 15 Dec, RA 19 Dec, MW 20 Dec 2026.",
+    "variants": [
+      "When were the last days of classes for ST, RA, and MW in Fall 2026?",
+      "Summary of Fall 2026 ending class dates by day code",
+      "Did Fall 2026 ST, RA, and MW classes end in December 2026?",
+      "Last class date for ST 15 Dec, RA 19 Dec, MW 20 Dec",
+      "Fall 26 last teaching days NSU",
+      "Fall 2026 e ST, RA ar MW er shesh class kobe chilo?",
+      "ST 15 Dec, RA 19 Dec ar MW 20 Dec ki Fall 26 last class?",
+      "Fall 2026 er class kobe sesh hoyechilo day code onujayi?",
+      "Last class dates Fall 26 summary bolo",
+      "Fall 2026 classes end dates"
+    ],
+    "keywords": [
+      "last",
+      "day",
+      "classes",
+      "fall",
+      "2026",
+      "15",
+      "19",
+      "20"
+    ],
+    "synonyms": [
+      "fall 26 class ended"
+    ],
+    "blockerWords": [
+      "spring 2027",
+      "final exam slot"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Already ended (past dates): Fall 2026 last day of classes was ST = 15 Dec 2026 (Tuesday), RA = 19 Dec 2026 (Saturday), and MW = 20 Dec 2026 (Sunday).",
+      "statementBn": "Shesh hoye geche (past date): Fall 2026 e last day of classes chilo ST = 15 Dec 2026 (Tuesday), RA = 19 Dec 2026 (Saturday), ebong MW = 20 Dec 2026 (Sunday).",
+      "source": {
+        "label": "Fall 2026 Final Exam Notice (08 Dec 2026)",
+        "url": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-subunits-list",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "IEEE NSU SB includes 3 chapters (PES, IAS, RAS) and 1 affinity group (WIE).",
+    "variants": [
+      "Which chapters and affinity groups operate under IEEE NSU Student Branch?",
+      "List the 3 society chapters and 1 affinity group of INSB",
+      "Does IEEE NSU SB include PES, IAS, RAS, and WIE?",
+      "Subunits under IEEE NSU Student Branch",
+      "All chapters inside INSB at NSU",
+      "IEEE NSU Student Branch (INSB) er adhine kon kon chapter ar AG ache?",
+      "INSB er 3 ta chapter ar 1 ta affinity group ki ki?",
+      "Kon 4 ta subunit IEEE NSU SB er adhine kaj kore?",
+      "IEEE NSU subunit list dao",
+      "INSB chapters list bolo"
+    ],
+    "keywords": [
+      "ieee",
+      "subunits",
+      "pes",
+      "ias",
+      "ras",
+      "wie"
+    ],
+    "synonyms": [
+      "chapters under insb",
+      "ieee societies nsu"
+    ],
+    "blockerWords": [
+      "acm",
+      "sig",
+      "advisor",
+      "join"
+    ],
+    "sourceUrl": "https://ieeensusb.org/ieee-nsu-student-branch",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "IEEE NSU Student Branch (est. 2007) encompasses 3 Society Student Branch Chapters — IEEE NSU PES SBC, IEEE NSU IAS SBC, and IEEE NSU RAS SBC — plus 1 Affinity Group: IEEE NSU SB WIE AG.",
+      "statementBn": "IEEE NSU Student Branch (2007) er adhine 3 ti Society Chapter — PES SBC, IAS SBC, ebong RAS SBC — ebong 1 ti Affinity Group: WIE AG ache.",
+      "source": {
+        "label": "IEEE NSU Student Branch",
+        "url": "https://ieeensusb.org/ieee-nsu-student-branch",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-recruitment-booths-portal",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "INSB recruitment is run by MDT via semesterly on-campus booths and online portal https://portal.ieeensusb.org/.",
+    "variants": [
+      "How does IEEE NSU Student Branch normally recruit new members?",
+      "What is https://portal.ieeensusb.org/ used for?",
+      "Where did INSB set up past recruitment booths on campus?",
+      "Who runs recruitment for IEEE NSU SB?",
+      "MDT booth and portal registration for INSB",
+      "IEEE NSU SB sadharonoto kivabe new member recruit kore?",
+      "portal.ieeensusb.org kisher jonno use hoy?",
+      "INSB er recruitment booth age campus er kothay bosechilo?",
+      "Ke IEEE NSU SB recruitment run kore?",
+      "INSB MDT recruitment info bolo"
+    ],
+    "keywords": [
+      "ieee",
+      "mdt",
+      "booth",
+      "portal",
+      "recruitment"
+    ],
+    "synonyms": [
+      "how insb recruits",
+      "portal ieeensusb"
+    ],
+    "blockerWords": [
+      "acm",
+      "recruiting right now",
+      "renewal"
+    ],
+    "sourceUrl": "https://ieeensusb.org/join/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Recruitment is run by the Membership Development Team (MDT) via semesterly on-campus booths (past sites: Recreation Hall, SAC Gate, e.g., Summer 2026: 23-25 June, 9:00 AM - 5:00 PM) and online registration at https://portal.ieeensusb.org/.",
+      "statementBn": "Membership Development Team (MDT) semesterly on-campus booth (age Recreation Hall, SAC Gate e boseche; jemon Summer 2026: 23-25 June, 9:00 AM - 5:00 PM) ebong online portal https://portal.ieeensusb.org/ diye recruitment chalay.",
+      "source": {
+        "label": "IEEE NSU SB Join Page",
+        "url": "https://ieeensusb.org/join/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-annual-renewal-oct",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "IEEE NSU SB annual membership renewal runs in October via portal.ieeensusb.org (2026 campaign: 17-31 Oct 2026).",
+    "variants": [
+      "When does IEEE NSU Student Branch run annual membership renewal?",
+      "Which month is the IEEE NSU renewal campaign?",
+      "How do existing IEEE NSU members renew their membership?",
+      "October renewal campaign dates for INSB (2026 reference)",
+      "IEEE NSU annual membership renewal portal",
+      "IEEE NSU Student Branch er annual membership renewal kon mashe hoy?",
+      "INSB membership renew korbo kivabe?",
+      "2026 er INSB renewal campaign kobe chilo (17-31 Oct)?",
+      "October renewal campaign somporke bolo",
+      "IEEE NSU renew month ki?"
+    ],
+    "keywords": [
+      "ieee",
+      "renewal",
+      "october",
+      "campaign",
+      "portal"
+    ],
+    "synonyms": [
+      "renew ieee nsu",
+      "oct 17 31"
+    ],
+    "blockerWords": [
+      "waiver renewal",
+      "500 bdt",
+      "acm"
+    ],
+    "sourceUrl": "https://portal.ieeensusb.org/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "IEEE NSU SB annual membership renewal runs in October via https://portal.ieeensusb.org/ (2026 reference: Membership Renewal Campaign ran 17-31 October 2026).",
+      "statementBn": "IEEE NSU SB annual membership renewal October mashe https://portal.ieeensusb.org/ er maddhome chole (2026 reference: 17-31 October 2026).",
+      "source": {
+        "label": "IEEE NSU SB Portal",
+        "url": "https://portal.ieeensusb.org/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-general-fee-na",
+    "type": "not_available",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "General IEEE student membership fee is NOT published on ieeensusb.org.",
+    "variants": [
+      "How much is the general IEEE NSU student membership fee?",
+      "Does ieeensusb.org publish the student membership price?",
+      "Fee to become an IEEE member at NSU",
+      "Cost of joining INSB for undergraduates",
+      "Is the IEEE student fee posted online?",
+      "IEEE NSU Student Branch join korte general membership fee koto?",
+      "ieeensusb.org e ki membership fee lekha ache?",
+      "NSU te IEEE member hote koto taka lage?",
+      "INSB general fee koto?",
+      "IEEE student fee info ache ki?"
+    ],
+    "keywords": [
+      "ieee",
+      "general",
+      "membership",
+      "fee",
+      "cost"
+    ],
+    "synonyms": [
+      "how much join ieee nsu",
+      "insb fee"
+    ],
+    "blockerWords": [
+      "pes 1 dollar",
+      "acm fee",
+      "tuition"
+    ],
+    "sourceUrl": "https://ieeensusb.org/join/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "the general IEEE student membership fee (not published on ieeensusb.org; note only the add-on PES fee is listed as US$1/year once you are already an IEEE member)",
+      "whatBn": "general IEEE student membership fee (ieeensusb.org e published nei; shudhu age IEEE member hole PES add-on US$1/year lekha ache)",
+      "officeEn": "IEEE NSU Student Branch Membership Development Team",
+      "officeBn": "IEEE NSU Student Branch Membership Development Team",
+      "contactEmail": "info@ieeensusb.org",
+      "source": {
+        "label": "IEEE NSU SB Join Page",
+        "url": "https://ieeensusb.org/join/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-spring27-recruit-na",
+    "type": "not_available",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "Spring 2027 recruitment dates for IEEE NSU SB are not published yet.",
+    "variants": [
+      "When is IEEE NSU Student Branch recruiting for Spring 2027?",
+      "Exact Spring 2027 recruitment dates for INSB",
+      "Has INSB announced Spring 2027 booth dates?",
+      "IEEE NSU recruitment schedule for Spring 2027",
+      "Will IEEE NSU recruit in January 2027?",
+      "Spring 2027 e IEEE NSU SB er recruitment kobe hobe?",
+      "INSB er Spring 2027 booth date ki ber hoyeche?",
+      "IEEE NSU Spring 27 recruitment tarikh ki?",
+      "2027 e IEEE recruitment kobe?",
+      "INSB Sp27 recruitment date bolo"
+    ],
+    "keywords": [
+      "ieee",
+      "spring",
+      "2027",
+      "recruitment",
+      "dates"
+    ],
+    "synonyms": [
+      "insb sp27 recruit",
+      "when ieee recruit 2027"
+    ],
+    "blockerWords": [
+      "acm",
+      "pes",
+      "wie",
+      "ias"
+    ],
+    "sourceUrl": "https://ieeensusb.org/join/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "Spring 2027 recruitment dates for IEEE NSU Student Branch (join page displays \"Recruitment Soon\")",
+      "whatBn": "IEEE NSU Student Branch er Spring 2027 recruitment date (join page e \"Recruitment Soon\" dekhacche)",
+      "officeEn": "IEEE NSU Student Branch",
+      "officeBn": "IEEE NSU Student Branch",
+      "contactEmail": "info@ieeensusb.org",
+      "source": {
+        "label": "IEEE NSU SB Join Page",
+        "url": "https://ieeensusb.org/join/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "event-ieee-day-2026-techtalk",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "Archived event: IEEE Day 2026 Tech Talk (10 Oct 2026, 6:00-8:00 PM BST, OAT601, NSU).",
+    "variants": [
+      "What was the IEEE Day 2026 Tech Talk event on NSUEEE?",
+      "When and where was IEEE Day 2026 Tech Talk held?",
+      "Details of the archived IEEE SB Tech Talk in OAT601",
+      "What were the judging criteria for IEEE Day 2026 Tech Talk?",
+      "Summary of IEEE Day 2026 event at NSU",
+      "IEEE Day 2026 Tech Talk event ta kobe ar kothay hoyechilo?",
+      "OAT601 er IEEE Day 2026 Tech Talk er details dao",
+      "Archived IEEE SB event er judging criteria ki chilo?",
+      "IEEE Day 2026 Tech Talk summary bolo",
+      "10 Oct 2026 IEEE event ki chilo?"
+    ],
+    "keywords": [
+      "ieee",
+      "day",
+      "2026",
+      "tech",
+      "talk",
+      "oat601"
+    ],
+    "synonyms": [
+      "archived ieee day",
+      "10 oct 2026"
+    ],
+    "blockerWords": [
+      "acm",
+      "react native",
+      "ai careers",
+      "2027"
+    ],
+    "sourceUrl": "https://nsueee.com/events",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Archived event (past): IEEE Day 2026: Tech Talk — hosted by IEEE NSU Student Branch on 10 October 2026 (6:00 PM - 8:00 PM BST) at OAT601, North South University (Chapter Members). Officers presented 10 IEEE-related technical topics judged on clarity, depth of content, and audience engagement.",
+      "statementBn": "Archived event (past): IEEE Day 2026: Tech Talk — IEEE NSU Student Branch ayojon korechilo 10 October 2026 (6:00 PM - 8:00 PM BST) e, OAT601, North South University te (Chapter Members). 10 ti IEEE technical topic e officers ra present korechen.",
+      "source": {
+        "label": "NSUEEE Archived Events",
+        "url": "https://nsueee.com/events",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-sb-2026-past-highlights",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "Latest verified 2026 IEEE NSU SB events: GBM (8 Nov), Renewal (17-31 Oct), IEEE Day & Ulkasemi visit (3-16 Oct), SDV 5.0 (1-11 Aug).",
+    "variants": [
+      "What were the latest 2026 events hosted by IEEE NSU Student Branch?",
+      "Did INSB visit Ulkasemi Pvt. Ltd. in 2026?",
+      "When did Skill Development Venture 5.0 (SDV 5.0) run?",
+      "Date and venue of INSB 2026 General Body Meeting",
+      "Past 2026 highlights of IEEE NSU SB",
+      "2026 e IEEE NSU SB ki ki event korechilo?",
+      "Ulkasemi Pvt. Ltd. technical visit ar SDV 5.0 kobe hoyechilo?",
+      "INSB General Body Meeting 2026 kobe o kothay chilo?",
+      "IEEE NSU SB er 2026 past event list dao",
+      "SDV 5.0 o GBM 2026 somporke bolo"
+    ],
+    "keywords": [
+      "ieee",
+      "2026",
+      "ulkasemi",
+      "sdv",
+      "gbm",
+      "past"
+    ],
+    "synonyms": [
+      "skill development venture 5.0",
+      "general body meeting 2026"
+    ],
+    "blockerWords": [
+      "2027 events",
+      "acm",
+      "pes ppis"
+    ],
+    "sourceUrl": "https://ieeensusb.org/events/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Latest verified 2026 IEEE NSU SB events: General Body Meeting (8 Nov 2026, AUDI 801), Membership Renewal Campaign (17-31 Oct 2026), IEEE Day 2026 & Technical Visit to Ulkasemi Pvt. Ltd. (3-16 Oct 2026), and Skill Development Venture 5.0 (1-11 Aug 2026).",
+      "statementBn": "2026 er verified IEEE NSU SB event gulo: General Body Meeting (8 Nov 2026, AUDI 801), Membership Renewal Campaign (17-31 Oct 2026), IEEE Day 2026 o Ulkasemi Pvt. Ltd. visit (3-16 Oct 2026), ebong Skill Development Venture 5.0 (1-11 Aug 2026).",
+      "source": {
+        "label": "IEEE NSU SB Events Page",
+        "url": "https://ieeensusb.org/events/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-pes-perks",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "IEEE PES member perks: free Power & Energy magazine, digital Electrification magazine, 1,000+ Resource Center reports/tutorials, webinars.",
+    "variants": [
+      "What benefits or perks do IEEE PES members get?",
+      "Does PES membership include Power & Energy and Electrification magazines?",
+      "Are 1,000+ PES Resource Center tutorials included for members?",
+      "Why add IEEE PES after joining IEEE?",
+      "List of perks for IEEE NSU PES SBC members",
+      "IEEE PES e join korle ki ki perk ba benefit pawa jay?",
+      "PES membership e ki Power & Energy magazine ar Electrification free dey?",
+      "1,000+ PES Resource Center tutorial/report ki free?",
+      "PES er benefit gulo ki ki?",
+      "Why join IEEE PES NSU?"
+    ],
+    "keywords": [
+      "pes",
+      "perks",
+      "benefits",
+      "magazine",
+      "electrification",
+      "resource"
+    ],
+    "synonyms": [
+      "why join pes",
+      "pes benefits"
+    ],
+    "blockerWords": [
+      "1 dollar join",
+      "advisor",
+      "wie",
+      "ias"
+    ],
+    "sourceUrl": "https://ieeensusb.org/ieee-nsu-pes-sbc/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "IEEE PES member perks include: free Power & Energy magazine, digital Electrification magazine, 1,000+ PES Resource Center technical reports/tutorials, and webinars (US$1/year add-on for IEEE members, with free local NSU PES SBC membership).",
+      "statementBn": "IEEE PES member perk gulo: free Power & Energy magazine, digital Electrification magazine, 1,000+ PES Resource Center report/tutorial, ebong webinar (IEEE member der jonno US$1/bochor).",
+      "source": {
+        "label": "IEEE NSU PES SBC Page",
+        "url": "https://ieeensusb.org/ieee-nsu-pes-sbc/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-pes-ppis-2026",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "IEEE NSU PES 2026 flagship portal: pes-ppis.ieeensusb.org (PPIS 31 Oct 2026; PPIC Round 2 23 Oct 2026, AUDI 801).",
+    "variants": [
+      "What was PPIS 2026 hosted by IEEE NSU PES SBC?",
+      "What is the link for the Power Policy & Innovation Summit portal?",
+      "When and where was PPIC Round 2 held in 2026?",
+      "IEEE NSU PES Power Policy & Innovation Challenge details",
+      "Past 2026 PES flagship event portal",
+      "IEEE NSU PES er PPIS 2026 event ta ki chilo?",
+      "Power Policy & Innovation Summit (pes-ppis.ieeensusb.org) somporke bolo",
+      "PPIC Round 2 kobe ar kothay hoyechilo (AUDI 801)?",
+      "PES 2026 summit link dao",
+      "PPIS ar PPIC 2026 info bolo"
+    ],
+    "keywords": [
+      "pes",
+      "ppis",
+      "ppic",
+      "2026",
+      "portal",
+      "audi"
+    ],
+    "synonyms": [
+      "power policy summit",
+      "innovation challenge pes"
+    ],
+    "blockerWords": [
+      "acm innovation challenge",
+      "wie",
+      "ias",
+      "2027"
+    ],
+    "sourceUrl": "https://pes-ppis.ieeensusb.org/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "IEEE NSU PES SBC 2026 event portal: https://pes-ppis.ieeensusb.org/ — Power Policy & Innovation Summit (PPIS) ran 31 Oct 2026, and PPIC Round 2 ran 23 Oct 2026 at AUDI 801.",
+      "statementBn": "IEEE NSU PES SBC 2026 event portal: https://pes-ppis.ieeensusb.org/ — PPIS hoyechilo 31 Oct 2026 e ebong PPIC Round 2 hoyechilo 23 Oct 2026 e (AUDI 801).",
+      "source": {
+        "label": "IEEE NSU PES PPIS 2026 Portal",
+        "url": "https://pes-ppis.ieeensusb.org/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-pes-2026-workshops",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "Other verified PES events: \"Powering Your PES Journey\" webinar (15 Aug 2026), HOMER Pro Bootcamp (Aug 2026), IEEE PES Day (20 Apr 2025).",
+    "variants": [
+      "What workshops and webinars did IEEE NSU PES host in 2025-2026?",
+      "Did PES run a HOMER Pro Bootcamp during SDV 5.0?",
+      "When was the Powering Your PES Journey webinar?",
+      "Date of IEEE PES Day 2025 at NSU",
+      "Past PES workshops list",
+      "IEEE NSU PES 2025-2026 e ki ki workshop o webinar koreche?",
+      "SDV 5.0 te ki HOMER Pro Bootcamp hoyechilo?",
+      "Powering Your PES Journey webinar kobe chilo?",
+      "IEEE PES Day 2025 kobe hoyechilo?",
+      "Past PES bootcamp list bolo"
+    ],
+    "keywords": [
+      "pes",
+      "homer",
+      "pro",
+      "bootcamp",
+      "webinar",
+      "journey"
+    ],
+    "synonyms": [
+      "homer pro nsu",
+      "pes day 2025"
+    ],
+    "blockerWords": [
+      "ppis",
+      "wie",
+      "ias",
+      "acm"
+    ],
+    "sourceUrl": "https://ieeensusb.org/ieee-nsu-pes-sbc/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Verified past IEEE NSU PES events include: \"Powering Your PES Journey\" webinar (15 Aug 2026), HOMER Pro Bootcamp during SDV 5.0 (Aug 2026), and IEEE PES Day (20 Apr 2025).",
+      "statementBn": "Verified past IEEE NSU PES event: \"Powering Your PES Journey\" webinar (15 Aug 2026), SDV 5.0 e HOMER Pro Bootcamp (Aug 2026), ebong IEEE PES Day (20 Apr 2025).",
+      "source": {
+        "label": "IEEE NSU PES SBC Page",
+        "url": "https://ieeensusb.org/ieee-nsu-pes-sbc/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-pes-email-2027-na",
+    "type": "not_available",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "PES SBC chapter-specific email, 2027 recruitment dates, and 2027 events are NOT published yet.",
+    "variants": [
+      "Does IEEE NSU PES SBC have a chapter-specific email address?",
+      "Are there any 2027 events or recruitment dates posted for PES SBC?",
+      "When is PES recruiting in Spring 2027?",
+      "How to check PES-only email and 2027 calendar",
+      "IEEE PES 2027 schedule status",
+      "IEEE NSU PES er alada kono chapter email ache ki?",
+      "PES SBC er 2027 kono event ba recruitment date posted ache ki?",
+      "Spring 2027 e PES recruitment kobe?",
+      "PES email ar 2027 event status ki?",
+      "PES 2027 schedule ache ki?"
+    ],
+    "keywords": [
+      "pes",
+      "2027",
+      "email",
+      "recruitment",
+      "events"
+    ],
+    "synonyms": [
+      "pes own email",
+      "pes 2027 events"
+    ],
+    "blockerWords": [
+      "wie",
+      "ias",
+      "acm",
+      "1 dollar"
+    ],
+    "sourceUrl": "https://ieeensusb.org/ieee-nsu-pes-sbc/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "a PES-specific email address, 2027 recruitment dates, or 2027 PES events (use branch emails info@ieeensusb.org / contact@ieeensusb.org)",
+      "whatBn": "PES-specific email, 2027 recruitment date ba 2027 PES event (branch email info@ieeensusb.org / contact@ieeensusb.org use korun)",
+      "officeEn": "IEEE NSU PES SBC via Facebook or branch email",
+      "officeBn": "IEEE NSU PES SBC Facebook ba branch email",
+      "contactEmail": "info@ieeensusb.org",
+      "source": {
+        "label": "IEEE NSU PES SBC Page",
+        "url": "https://ieeensusb.org/ieee-nsu-pes-sbc/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-wie-empower-2026",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "IEEE NSU WIE AG 2026 program: WIE Empower Mentorship Program Cohort 1 | 2026 (wie-empower.ieeensusb.org).",
+    "variants": [
+      "What is the WIE Empower Mentorship Program at NSU?",
+      "What is the link for https://wie-empower.ieeensusb.org/?",
+      "Latest verified 2026 program by IEEE NSU WIE AG",
+      "WIE Empower Cohort 1 2026 overview",
+      "Mentorship program under IEEE NSU Women in Engineering",
+      "WIE Empower Mentorship Program Cohort 1 (2026) ki?",
+      "wie-empower.ieeensusb.org link ta kisher?",
+      "IEEE NSU WIE AG er 2026 er program ki chilo?",
+      "WIE Empower mentorship somporke bolo",
+      "Women in Engineering mentorship NSU"
+    ],
+    "keywords": [
+      "wie",
+      "empower",
+      "mentorship",
+      "cohort",
+      "2026"
+    ],
+    "synonyms": [
+      "wie empower portal",
+      "women engineering mentorship"
+    ],
+    "blockerWords": [
+      "pes",
+      "ias",
+      "acm",
+      "advisor"
+    ],
+    "sourceUrl": "https://wie-empower.ieeensusb.org/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The latest verified 2026 IEEE NSU WIE AG program is the WIE Empower Mentorship Program (Cohort 1 | 2026), hosted at https://wie-empower.ieeensusb.org/.",
+      "statementBn": "IEEE NSU WIE AG er latest verified 2026 program holo WIE Empower Mentorship Program (Cohort 1 | 2026): https://wie-empower.ieeensusb.org/.",
+      "source": {
+        "label": "WIE Empower Mentorship Portal",
+        "url": "https://wie-empower.ieeensusb.org/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-wie-join-fee-2027-na",
+    "type": "not_available",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "Exact WIE AG joining steps, membership fee, 2027 recruitment, and 2027 events are NOT published yet.",
+    "variants": [
+      "How much is the IEEE NSU WIE AG membership fee?",
+      "What are the exact step-by-step joining requirements for WIE AG?",
+      "Are any 2027 WIE AG events or recruitment dates published?",
+      "WIE membership tutorial fee and join steps status",
+      "How do I join IEEE WIE at NSU?",
+      "IEEE NSU WIE AG er join step ar membership fee koto?",
+      "WIE AG er 2027 er kono event ba recruitment date ache ki?",
+      "WIE join korar niyom ar fee published ache ki?",
+      "NSU WIE te join korbo kivabe?",
+      "WIE fee o 2027 schedule bolo"
+    ],
+    "keywords": [
+      "wie",
+      "join",
+      "steps",
+      "fee",
+      "2027"
+    ],
+    "synonyms": [
+      "how join wie",
+      "wie fee nsu"
+    ],
+    "blockerWords": [
+      "pes",
+      "ias",
+      "acm",
+      "empower"
+    ],
+    "sourceUrl": "https://ieeensusb.org/ieee-nsu-wie-ag/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "exact WIE AG joining steps, membership fee, 2027 recruitment dates, or 2027 events (the official page shows a \"Membership Tutorial\" link whose contents were not publicly extractable)",
+      "whatBn": "WIE AG er exact joining step, membership fee, 2027 recruitment date ba 2027 event",
+      "officeEn": "IEEE NSU WIE AG",
+      "officeBn": "IEEE NSU WIE AG",
+      "contactEmail": "ieeewie.nsu@gmail.com",
+      "source": {
+        "label": "IEEE NSU WIE AG Page",
+        "url": "https://ieeensusb.org/ieee-nsu-wie-ag/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-ias-events-2026",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "IEEE NSU IAS SBC past events: IAS Mega Week / Membership Perk (Aug 2025), IAS Mega Week 2.0, Canva Masterclass (SDV 5.0, Aug 2026).",
+    "variants": [
+      "What events has IEEE NSU IAS SBC hosted?",
+      "Did IAS run a Canva Masterclass during SDV 5.0?",
+      "What are IAS Mega Week and IAS Membership Perk webinars?",
+      "Past activities of IEEE NSU Industry Applications Society SBC",
+      "Verified IAS SBC events at NSU",
+      "IEEE NSU IAS SBC ki ki event koreche?",
+      "SDV 5.0 te ki IAS Canva Masterclass korechilo?",
+      "IAS Mega Week o Mega Week 2.0 ki?",
+      "IAS SBC er past event list dao",
+      "Industry Applications Society events NSU"
+    ],
+    "keywords": [
+      "ias",
+      "mega",
+      "week",
+      "canva",
+      "masterclass",
+      "perk"
+    ],
+    "synonyms": [
+      "ias 2026 events",
+      "ias activities"
+    ],
+    "blockerWords": [
+      "pes",
+      "wie",
+      "acm",
+      "advisor"
+    ],
+    "sourceUrl": "https://ieeensusb.org/ieee-nsu-ias-sbc/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Verified IEEE NSU IAS SBC events include: IAS Mega Week / IAS Membership Perk (Aug 2025), IAS Mega Week 2.0 (listed on ieeensusb.org/events/), and Canva Masterclass during SDV 5.0 (Aug 2026).",
+      "statementBn": "Verified IEEE NSU IAS SBC event gulo: IAS Mega Week / IAS Membership Perk (Aug 2025), IAS Mega Week 2.0, ebong SDV 5.0 er Canva Masterclass (Aug 2026).",
+      "source": {
+        "label": "IEEE NSU IAS SBC Page",
+        "url": "https://ieeensusb.org/ieee-nsu-ias-sbc/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-ias-fee-2027-na",
+    "type": "not_available",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "IAS SBC chapter-specific email, membership fee, online join steps, and 2027 events are NOT published yet.",
+    "variants": [
+      "How much is the IEEE NSU IAS SBC membership fee?",
+      "Does IAS SBC have a chapter-specific email or online join steps?",
+      "Are any 2027 IAS SBC events or recruitment dates published?",
+      "How do I join IEEE NSU IAS SBC?",
+      "IAS student chapter fee and 2027 status",
+      "IEEE NSU IAS SBC er membership fee ar join step ki?",
+      "IAS er alada email ba 2027 event published ache ki?",
+      "NSU IAS e join korar online link ache ki?",
+      "IAS SBC fee koto taka?",
+      "IAS 2027 schedule o email bolo"
+    ],
+    "keywords": [
+      "ias",
+      "fee",
+      "join",
+      "steps",
+      "2027",
+      "email"
+    ],
+    "synonyms": [
+      "ias membership fee",
+      "how join ias"
+    ],
+    "blockerWords": [
+      "pes",
+      "wie",
+      "acm",
+      "mega week"
+    ],
+    "sourceUrl": "https://ieeensusb.org/ieee-nsu-ias-sbc/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "an IAS chapter-specific email, exact student fee, online join steps, 2027 recruitment dates, or 2027 events",
+      "whatBn": "IAS chapter-specific email, exact fee, online join step, 2027 recruitment date ba 2027 event",
+      "officeEn": "IEEE NSU IAS SBC via branch email or Facebook",
+      "officeBn": "IEEE NSU IAS SBC branch email ba Facebook",
+      "contactEmail": "info@ieeensusb.org",
+      "source": {
+        "label": "IEEE NSU IAS SBC Page",
+        "url": "https://ieeensusb.org/ieee-nsu-ias-sbc/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-ras-info-na",
+    "type": "not_available",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "IEEE NSU RAS SBC is named under INSB, but dedicated RAS contact, join, fee, and event details are not in verified local notes.",
+    "variants": [
+      "Does IEEE NSU Student Branch have a RAS (Robotics & Automation) chapter?",
+      "Where is the contact info or join link for IEEE NSU RAS SBC?",
+      "How do I join IEEE NSU RAS chapter?",
+      "Are RAS SBC fees or 2027 events listed on NSUEEE?",
+      "IEEE RAS NSU details",
+      "IEEE NSU te ki RAS SBC chapter ache?",
+      "IEEE NSU RAS er email, join step ba fee koto?",
+      "RAS chapter er 2027 kono event ache ki?",
+      "NSU RAS chapter contact kothay pabo?",
+      "IEEE RAS SBC somporke bolo"
+    ],
+    "keywords": [
+      "ras",
+      "robotics",
+      "automation",
+      "sbc",
+      "ieee"
+    ],
+    "synonyms": [
+      "ieee ras nsu",
+      "ras chapter contact"
+    ],
+    "blockerWords": [
+      "pes",
+      "wie",
+      "ias",
+      "intelligent robotics lab"
+    ],
+    "sourceUrl": "https://ieeensusb.org/ieee-nsu-student-branch",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "dedicated IEEE NSU RAS SBC page details, email, fee, join steps, or 2027 events (it is confirmed only as one of the 3 society chapters under INSB)",
+      "whatBn": "IEEE NSU RAS SBC er alada page detail, email, fee, join step ba 2027 event (eta shudhu INSB er 3 ti society chapter er ekta hishebe confirm ache)",
+      "officeEn": "IEEE NSU Student Branch",
+      "officeBn": "IEEE NSU Student Branch",
+      "contactEmail": "info@ieeensusb.org",
+      "source": {
+        "label": "IEEE NSU Student Branch Overview",
+        "url": "https://ieeensusb.org/ieee-nsu-student-branch",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-acm-operational-teams",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "NSU ACM SC 4 operational teams (applicants choose ONE primary): Team Corporate, Promotion, Provision, Publication.",
+    "variants": [
+      "What are the 4 operational teams in NSU ACM Student Chapter?",
+      "How many primary operational teams can I choose when joining NSU ACM?",
+      "List Team Corporate, Promotion, Provision, and Publication in ACM",
+      "Operational teams structure at NSU ACM SC",
+      "Which team do applicants pick on dash.nsuacmsc.org?",
+      "NSU ACM SC er 4 ta operational team ki ki?",
+      "ACM join korte koyta primary team choose kora jay?",
+      "Team Corporate, Promotion, Provision ar Publication ki ACM er team?",
+      "ACM operational team list dao",
+      "Primary team rule ki ACM er?"
+    ],
+    "keywords": [
+      "acm",
+      "operational",
+      "teams",
+      "corporate",
+      "promotion",
+      "provision",
+      "publication"
+    ],
+    "synonyms": [
+      "acm 4 teams",
+      "primary team acm"
+    ],
+    "blockerWords": [
+      "sig",
+      "sigs",
+      "ieee"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/join/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "When applying to NSU ACM Student Chapter via dash.nsuacmsc.org, applicants select EXACTLY ONE primary operational team: (1) Team Corporate, (2) Team Promotion, (3) Team Provision, or (4) Team Publication.",
+      "statementBn": "NSU ACM SC te apply korar somoy dash.nsuacmsc.org e thik EKTI primary operational team select korte hoy: (1) Team Corporate, (2) Team Promotion, (3) Team Provision, ba (4) Team Publication.",
+      "source": {
+        "label": "NSU ACM SC Join Page",
+        "url": "https://nsusc.acm.org/join/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-acm-sigs-list",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "NSU ACM SC optional SIGs (can join any number in parallel): R&D, Web, Admin, Media & Doc (M&D), Design & Decor (D&D), Cultural.",
+    "variants": [
+      "What are the Special Interest Groups (SIGs) in NSU ACM Student Chapter?",
+      "Can I join multiple SIGs in parallel at NSU ACM SC?",
+      "List R&D, Web, Admin, M&D, D&D, and Cultural groups in ACM",
+      "Are SIGs optional when joining NSU ACM?",
+      "NSU ACM SC SIG list",
+      "NSU ACM SC er Special Interest Group (SIG) gulo ki ki?",
+      "ACM e ki ekshathe onek gulo SIG e join kora jay?",
+      "R&D, Web, Admin, M&D, D&D ar Cultural ki ACM er SIG?",
+      "SIG gulo ki optional ACM e?",
+      "ACM SIG list dao"
+    ],
+    "keywords": [
+      "acm",
+      "sig",
+      "sigs",
+      "web",
+      "cultural",
+      "media",
+      "design"
+    ],
+    "synonyms": [
+      "special interest groups acm",
+      "acm optional groups"
+    ],
+    "blockerWords": [
+      "operational teams",
+      "corporate",
+      "provision"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/join/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU ACM SC offers 6 optional Special Interest Groups (SIGs) that members may join in parallel alongside their primary team: Research & Development (R&D), Web Group, Admin Group, Media & Documentation (M&D), Design & Decor (D&D), and Cultural Group.",
+      "statementBn": "NSU ACM SC te 6 ti optional Special Interest Group (SIG) ache ja primary team er pashapashi jekono sonkhok join kora jay: R&D, Web Group, Admin Group, M&D, D&D, ebong Cultural Group.",
+      "source": {
+        "label": "NSU ACM SC Join Page",
+        "url": "https://nsusc.acm.org/join/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-acm-team-vs-sig-rule",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "ACM team vs SIG rule: exactly ONE primary operational team required, plus ANY number of optional SIGs.",
+    "variants": [
+      "What is the difference between an operational team and a SIG in NSU ACM?",
+      "Can I pick 2 operational teams or 2 SIGs when applying to ACM?",
+      "Team vs SIG rule at NSU ACM Student Chapter",
+      "How many teams vs SIGs can an ACM applicant select?",
+      "Parallel membership rule for ACM teams and SIGs",
+      "NSU ACM e operational team ar SIG er moddhe parthokko ki?",
+      "ACM e ki 2 ta operational team naki 2 ta SIG newa jay?",
+      "Primary team vs optional SIG rule ta ki?",
+      "Koyta team ar koyta SIG select kora jay ACM e?",
+      "ACM team ar SIG niyom bolo"
+    ],
+    "keywords": [
+      "acm",
+      "primary",
+      "team",
+      "vs",
+      "sig",
+      "parallel"
+    ],
+    "synonyms": [
+      "difference team sig acm"
+    ],
+    "blockerWords": [
+      "ieee",
+      "pes"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/join/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In NSU ACM SC, operational teams and SIGs differ as follows: choose EXACTLY ONE primary operational team (Corporate, Promotion, Provision, or Publication), and optionally join ANY number of SIGs in parallel.",
+      "statementBn": "NSU ACM SC te thik EKTI primary operational team (Corporate, Promotion, Provision ba Publication) select korte hoy, ar er pashapashi icchamoto jekono sonkhok optional SIG e join kora jay.",
+      "source": {
+        "label": "NSU ACM SC Join Page",
+        "url": "https://nsusc.acm.org/join/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-acm-recruitment-cycles",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "NSU ACM SC recruits in semester cycles (prior ECE archive drives in March, August, September; Spring 2027 dates NOT posted).",
+    "variants": [
+      "How often does NSU ACM Student Chapter open recruitment?",
+      "In which months did NSU ACM SC run past recruitment drives?",
+      "What does \"Open in Semester Cycles\" mean for NSU ACM?",
+      "Are Spring 2027 ACM recruitment dates announced yet?",
+      "NSU ACM SC recruitment history",
+      "NSU ACM SC koto bar por por recruitment chhere?",
+      "Ager bochor kon kon mashe ACM recruitment chilo (Mar/Aug/Sep)?",
+      "Open in Semester Cycles mane ki ACM er khetre?",
+      "Spring 2027 ACM recruitment date ki ber hoyeche?",
+      "ACM recruitment cycle somporke bolo"
+    ],
+    "keywords": [
+      "acm",
+      "recruitment",
+      "cycles",
+      "march",
+      "august",
+      "september"
+    ],
+    "synonyms": [
+      "when acm recruit",
+      "acm drive history"
+    ],
+    "blockerWords": [
+      "ieee",
+      "join 4 steps"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/join/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU ACM SC states recruitment is \"Open in Semester Cycles\" (ECE archives log prior drives in March, August, and September). Specific Spring 2027 recruitment dates are NOT published yet — verify on dash.nsuacmsc.org or acm.sc@northsouth.edu.",
+      "statementBn": "NSU ACM SC bole recruitment \"Open in Semester Cycles\" (ager drive gulo March, August o September e chilo). Spring 2027 er exact date ekhono published nei — dash.nsuacmsc.org ba acm.sc@northsouth.edu e check korun.",
+      "source": {
+        "label": "NSU ACM SC Join Page / ECE Archive",
+        "url": "https://nsusc.acm.org/join/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-acm-non-cse-eligibility-na",
+    "type": "not_available",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "NSU ACM SC FAQ answer on whether non-CSE majors (e.g., BS-EEE) can join was not publicly extracted — verify via email.",
+    "variants": [
+      "Do I need to be a CSE major to join NSU ACM Student Chapter?",
+      "Can BS-EEE students join NSU ACM SC?",
+      "Is NSU ACM open to non-CSE majors?",
+      "Non-CSE eligibility FAQ on nsusc.acm.org",
+      "Are EEE students allowed in NSU ACM?",
+      "NSU ACM SC te join korte ki CSE major hote hoy?",
+      "BS-EEE student ra ki NSU ACM e join korte parbe?",
+      "Non-CSE student der jonno ACM open kina?",
+      "ACM FAQ te eligibility ki lekha ache?",
+      "EEE theke ACM join kora jay ki?"
+    ],
+    "keywords": [
+      "acm",
+      "non-cse",
+      "eee",
+      "major",
+      "eligible",
+      "join"
+    ],
+    "synonyms": [
+      "can eee join acm",
+      "only cse acm"
+    ],
+    "blockerWords": [
+      "ieee",
+      "innovation challenge"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/contact/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "the official answer text to \"Do I need to be a CSE major to join?\" on nsusc.acm.org/contact/ (not publicly extracted; note ACM operates under ECE and hosts Innovation Challenge for all final-year ECE students)",
+      "whatBn": "\"Do I need to be a CSE major to join?\" FAQ er official uttor (note: ACM ECE er adhine chole ebong shob final-year ECE student der jonno Innovation Challenge ayojon kore)",
+      "officeEn": "NSU ACM Student Chapter Secretariat",
+      "officeBn": "NSU ACM Student Chapter Secretariat",
+      "contactEmail": "acm.sc@northsouth.edu",
+      "source": {
+        "label": "NSU ACM SC Contact Page",
+        "url": "https://nsusc.acm.org/contact/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-acm-fee-na",
+    "type": "not_available",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "NSU ACM SC membership fee is NOT posted publicly — confirmed inside dash.nsuacmsc.org.",
+    "variants": [
+      "How much is the NSU ACM Student Chapter membership fee?",
+      "Does nsusc.acm.org/join/ list the ACM fee?",
+      "Where can I see the exact membership fee for NSU ACM?",
+      "Does the public ACM join page collect payments?",
+      "Price to join NSU ACM SC",
+      "NSU ACM SC er membership fee koto taka?",
+      "nsusc.acm.org/join/ page e ki fee lekha ache?",
+      "ACM membership fee kothay dekha jabe?",
+      "Public ACM page ki payment collect kore?",
+      "ACM join fee info bolo"
+    ],
+    "keywords": [
+      "acm",
+      "membership",
+      "fee",
+      "cost",
+      "dash"
+    ],
+    "synonyms": [
+      "how much acm",
+      "acm fee bdt"
+    ],
+    "blockerWords": [
+      "ieee fee",
+      "pes 1 dollar"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/join/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "the exact NSU ACM SC membership fee (the public /join/ page does not collect payments; fees, dates, and openings are confirmed only inside https://dash.nsuacmsc.org)",
+      "whatBn": "exact NSU ACM SC membership fee (public /join/ page payment ney na; fee ar date shudhu https://dash.nsuacmsc.org er bhetore confirm hoy)",
+      "officeEn": "NSU ACM Student Chapter Secretariat",
+      "officeBn": "NSU ACM Student Chapter Secretariat",
+      "contactEmail": "acm.sc@northsouth.edu",
+      "source": {
+        "label": "NSU ACM SC Join Page",
+        "url": "https://nsusc.acm.org/join/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-acm-certificates-page",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "NSU ACM SC certificate verification page: https://nsusc.acm.org/certificates/.",
+    "variants": [
+      "Where can I verify an NSU ACM Student Chapter certificate?",
+      "Official certificate verification link for NSU ACM SC",
+      "Is there a page to check NSU ACM event certificates?",
+      "Link to nsusc.acm.org/certificates/",
+      "Check authenticity of an ACM SC certificate",
+      "NSU ACM SC er certificate verify korar link ki?",
+      "nsusc.acm.org/certificates/ page ta kisher jonno?",
+      "ACM event certificate online e verify korbo kivabe?",
+      "ACM certificate authenticity check link dao",
+      "ACM certificate verification page bolo"
+    ],
+    "keywords": [
+      "acm",
+      "certificate",
+      "verification",
+      "verify",
+      "link"
+    ],
+    "synonyms": [
+      "verify acm cert",
+      "nsusc certificates"
+    ],
+    "blockerWords": [
+      "provisional",
+      "main certificate",
+      "c of e"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/certificates/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Verify NSU ACM Student Chapter certificates at https://nsusc.acm.org/certificates/.",
+      "statementBn": "NSU ACM Student Chapter er certificate verify korun https://nsusc.acm.org/certificates/ e.",
+      "source": {
+        "label": "NSU ACM SC Certificates Page",
+        "url": "https://nsusc.acm.org/certificates/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-acm-calendar-page",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "NSU ACM SC activities calendar page: https://nsusc.acm.org/activities/calender/ (note official spelling \"calender\").",
+    "variants": [
+      "Where is the NSU ACM Student Chapter activities calendar page?",
+      "Official link to the NSU ACM SC calendar",
+      "Why does the ACM calendar URL spell \"calender\"?",
+      "Where can I check NSU ACM upcoming schedule?",
+      "nsusc.acm.org/activities/calender/ link",
+      "NSU ACM SC er activities calendar page er link ki?",
+      "ACM calendar URL e \"calender\" spelling thik kina?",
+      "ACM er event calendar kothay dekhbo?",
+      "nsusc.acm.org/activities/calender/ page somporke bolo",
+      "ACM calendar link dao"
+    ],
+    "keywords": [
+      "acm",
+      "calendar",
+      "activities",
+      "calender",
+      "link"
+    ],
+    "synonyms": [
+      "acm event calendar",
+      "nsusc calendar"
+    ],
+    "blockerWords": [
+      "academic calendar",
+      "2027 events",
+      "ieee"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/activities/calender/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Official NSU ACM SC activities calendar page: https://nsusc.acm.org/activities/calender/ (note: the official site uses the spelling \"calender\").",
+      "statementBn": "Official NSU ACM SC activities calendar page: https://nsusc.acm.org/activities/calender/ (official site e spelling ta \"calender\").",
+      "source": {
+        "label": "NSU ACM SC Calendar Page",
+        "url": "https://nsusc.acm.org/activities/calender/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "event-acm-ai-careers-2026",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "Archived event: \"AI, Careers, Business & Innovation\" virtual panel (11 Dec 2026, 18:00-19:00 BST, Zoom, Free, Open to All).",
+    "variants": [
+      "What was the ACM \"AI, Careers, Business & Innovation\" panel in December 2026?",
+      "Who co-hosted the AI, Careers, Business & Innovation webinar with NSU ACM?",
+      "When and where was the December 11, 2026 ACM panel held?",
+      "Who were the speakers in the NSU ACM AI Careers panel?",
+      "Archived Thealon Studios and NSU ACM panel details",
+      "NSU ACM er \"AI, Careers, Business & Innovation\" panel ta kobe chilo?",
+      "11 Dec 2026 Zoom panel ta ke co-host korechilo?",
+      "AI Careers panel e speaker kara chilen?",
+      "ACM Zoom panel (free, open to all) er details dao",
+      "December 2026 AI Careers ACM event bolo"
+    ],
+    "keywords": [
+      "acm",
+      "ai",
+      "careers",
+      "business",
+      "innovation",
+      "thealon",
+      "zoom"
+    ],
+    "synonyms": [
+      "11 dec 2026 acm",
+      "thealon studios"
+    ],
+    "blockerWords": [
+      "react native",
+      "ieee day",
+      "2027"
+    ],
+    "sourceUrl": "https://nsueee.com/events",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Archived event (past): \"AI, Careers, Business & Innovation — A Discussion with Global Experts\", co-hosted by Thealon Studios and NSU ACM SC on 11 December 2026 (18:00-19:00 BST / UTC+06:00, Live on Zoom, Free, Open to All). Speakers included Helen Sun (PhD Researcher, Univ. of Warwick), Abu Naser Md. Nafew (Manager, Innovation, BdREN), and Misbah Hussain.",
+      "statementBn": "Archived event (past): \"AI, Careers, Business & Innovation\", Thealon Studios o NSU ACM SC ayojon korechilo 11 December 2026 (18:00-19:00 BST / UTC+06:00, Zoom, Free, Open to All). Speaker: Helen Sun (Univ. of Warwick), Abu Naser Md. Nafew (BdREN), o Misbah Hussain.",
+      "source": {
+        "label": "NSUEEE Archived Events",
+        "url": "https://nsueee.com/events",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "event-acm-react-native-2026",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "Verified past ACM event: Mobile Application Development with React Native (7 Dec 2026, ACM members only).",
+    "variants": [
+      "When was the NSU ACM React Native workshop held?",
+      "Was Mobile Application Development with React Native open to all or ACM members only?",
+      "Details of the 7 December 2026 NSU ACM mobile workshop",
+      "Archived NSU ACM React Native event",
+      "Mobile app dev workshop NSU ACM 2026",
+      "NSU ACM er React Native workshop kobe hoyechilo?",
+      "Mobile Application Development with React Native ki shudhu ACM member der jonno chilo?",
+      "7 Dec 2026 ACM mobile workshop er details dao",
+      "React Native event NSU ACM somporke bolo",
+      "Past React Native workshop date ki?"
+    ],
+    "keywords": [
+      "acm",
+      "react",
+      "native",
+      "mobile",
+      "application",
+      "7",
+      "dec"
+    ],
+    "synonyms": [
+      "react native acm",
+      "mobile dev workshop"
+    ],
+    "blockerWords": [
+      "ai careers",
+      "ieee day",
+      "2027"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/activities/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Archived event (past): Mobile Application Development with React Native — hosted by NSU ACM Student Chapter on 7 December 2026 (ACM members only).",
+      "statementBn": "Archived event (past): Mobile Application Development with React Native — NSU ACM SC ayojon korechilo 7 December 2026 (shudhu ACM member der jonno).",
+      "source": {
+        "label": "NSU ACM SC Activities / NSUEEE",
+        "url": "https://nsusc.acm.org/activities/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-acm-2026-past-events-summary",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "Other verified 2026 ACM events: Cornell Tech AI & Society (30 Sep-2 Oct), Innovation Challenge S20 (19-20 Aug), Web Dev & Prompt Eng (15 Mar), Comp Thinking (1 Mar).",
+    "variants": [
+      "What other events did NSU ACM SC hold in 2026 besides December?",
+      "When was Innovation Challenge Season 20 held at NSU Plaza?",
+      "Did NSU ACM host a Cornell Tech AI & Society Masterclass in 2026?",
+      "Dates of Web Dev & Prompt Engineering and Computational Thinking events",
+      "2026 past events summary for NSU ACM Student Chapter",
+      "2026 e NSU ACM SC ar ki ki event korechilo?",
+      "Innovation Challenge Season 20 (NSU Plaza) kobe hoyechilo?",
+      "Cornell Tech AI & Society Masterclass kobe chilo?",
+      "Web Dev & Prompt Engineering webinar date ki chilo?",
+      "ACM 2026 past events summary bolo"
+    ],
+    "keywords": [
+      "acm",
+      "cornell",
+      "innovation",
+      "challenge",
+      "season",
+      "20",
+      "prompt"
+    ],
+    "synonyms": [
+      "acm 2026 events list",
+      "innovation challenge s20"
+    ],
+    "blockerWords": [
+      "react native",
+      "ai careers",
+      "pes ppic",
+      "2027"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/activities/events/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Verified 2026 NSU ACM SC events (besides Dec 2026): Cornell Tech AI & Society Masterclass (30 Sep - 2 Oct 2026), Innovation Challenge Season 20 — final-year ECE capstone showcase (19-20 Aug 2026, NSU Plaza Area), Web Development & Prompt Engineering Webinar (15 Mar 2026), and Computational Thinking & Problem Solving Seminar (1 Mar 2026).",
+      "statementBn": "Verified 2026 NSU ACM SC event (Dec 2026 chara): Cornell Tech AI & Society Masterclass (30 Sep - 2 Oct 2026), Innovation Challenge Season 20 (19-20 Aug 2026, NSU Plaza Area), Web Dev & Prompt Engineering Webinar (15 Mar 2026), ebong Computational Thinking Seminar (1 Mar 2026).",
+      "source": {
+        "label": "NSU ACM SC Activities Page",
+        "url": "https://nsusc.acm.org/activities/events/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-acm-other-socials-na",
+    "type": "not_available",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "Exact LinkedIn, Instagram, YouTube, and GitHub URLs for NSU ACM SC are NOT in verified local notes (Facebook only).",
+    "variants": [
+      "What are the Instagram, LinkedIn, YouTube, or GitHub URLs for NSU ACM SC?",
+      "Does NSUEEE have NSU ACM SC Instagram or GitHub links?",
+      "All verified social links of NSU ACM Student Chapter",
+      "Where is the official NSU ACM LinkedIn page?",
+      "NSU ACM social media URLs besides Facebook",
+      "NSU ACM SC er Instagram, LinkedIn, YouTube ba GitHub link ache ki?",
+      "Facebook chara ACM er ar kon social media URL verified ache?",
+      "NSU ACM Instagram/GitHub link dao",
+      "ACM LinkedIn page URL ki?",
+      "Other social links of NSU ACM bolo"
+    ],
+    "keywords": [
+      "acm",
+      "linkedin",
+      "instagram",
+      "youtube",
+      "github",
+      "social"
+    ],
+    "synonyms": [
+      "acm insta",
+      "acm github link"
+    ],
+    "blockerWords": [
+      "facebook page",
+      "email",
+      "dash"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/contact/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Has NSU published the official 2027 academic calendar?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "verified LinkedIn, Instagram, YouTube, or GitHub URLs for NSU ACM SC (only Facebook https://www.facebook.com/nsuacmsc and website https://nsusc.acm.org/ are confirmed locally)",
+      "whatBn": "NSU ACM SC er verified LinkedIn, Instagram, YouTube ba GitHub URL (shudhu Facebook ar website confirm ache)",
+      "officeEn": "NSU ACM Student Chapter Secretariat",
+      "officeBn": "NSU ACM Student Chapter Secretariat",
+      "contactEmail": "acm.sc@northsouth.edu",
+      "source": {
+        "label": "NSU ACM SC Contact / site-config.json",
+        "url": "https://nsusc.acm.org/contact/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-acm-hq-room-note",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "NSU ACM SC HQ is on SAC 10th Floor (exact room number unlisted); secretariat replies in 24-48 business hours.",
+    "variants": [
+      "Does NSU ACM SC publish an exact room number on SAC 10th Floor?",
+      "Where is the headquarters of NSU ACM Student Chapter?",
+      "How fast does the NSU ACM secretariat reply to emails?",
+      "Exact room number for ACM HQ at NSU",
+      "SAC 10th Floor ACM office details",
+      "NSU ACM SC HQ er exact room number ki SAC 10th floor e deya ache?",
+      "ACM headquarters kon building ar kon floor e?",
+      "acm.sc@northsouth.edu e email korle kotokkhon e reply pawa jay?",
+      "ACM office room number ki?",
+      "ACM HQ floor o reply time bolo"
+    ],
+    "keywords": [
+      "acm",
+      "hq",
+      "sac",
+      "10th",
+      "floor",
+      "room",
+      "unlisted"
+    ],
+    "synonyms": [
+      "acm room number",
+      "acm 24 48 hours"
+    ],
+    "blockerWords": [
+      "lab instructor 1052",
+      "ieee",
+      "join"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/contact/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU ACM Student Chapter HQ is located on the South Academic Building (SAC), 10th Floor — the exact room number is NOT published on the contact page. Secretariat typical response time is 24-48 business hours via acm.sc@northsouth.edu.",
+      "statementBn": "NSU ACM SC HQ South Academic Building (SAC) er 10th Floor e — exact room number contact page e nei. Secretariat sadharonoto 24-48 business hours er moddhe acm.sc@northsouth.edu e reply dey.",
+      "source": {
+        "label": "NSU ACM SC Contact Page",
+        "url": "https://nsusc.acm.org/contact/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-acm-portal-dash-warning",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "Public nsusc.acm.org/join/ redirects applications to dash.nsuacmsc.org (check live availability — DNS lookup failed on 30 Dec 2026).",
+    "variants": [
+      "Why is dash.nsuacmsc.org not opening when I try to join NSU ACM?",
+      "Is the NSU ACM recruitment portal dash.nsuacmsc.org currently reachable?",
+      "Does nsusc.acm.org/join/ collect applications directly or send you to dash?",
+      "DNS error on dash.nsuacmsc.org portal",
+      "What to do if dash.nsuacmsc.org fails to load",
+      "dash.nsuacmsc.org portal open hocche na keno?",
+      "ACM recruitment portal ki 30 Dec 2026 e down chilo?",
+      "dash.nsuacmsc.org na khulle kothay jogajog korbo?",
+      "ACM dash portal error somporke bolo",
+      "dash portal status NSU ACM"
+    ],
+    "keywords": [
+      "dash.nsuacmsc.org",
+      "dash",
+      "down",
+      "dns",
+      "portal",
+      "acm"
+    ],
+    "synonyms": [
+      "acm portal not working",
+      "dash portal status"
+    ],
+    "blockerWords": [
+      "ieee portal",
+      "4 steps"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/join/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU ACM SC directs recruitment applications to https://dash.nsuacmsc.org (the public /join/ page does not accept payments/applications directly). Note: on 30 December 2026, dash.nsuacmsc.org failed DNS lookup (ENOTFOUND); if it does not load, email acm.sc@northsouth.edu or check https://www.facebook.com/nsuacmsc.",
+      "statementBn": "NSU ACM SC application er jonno https://dash.nsuacmsc.org use kore. Note: 30 December 2026 e dash.nsuacmsc.org e DNS error (ENOTFOUND) pawa geche; na khulle acm.sc@northsouth.edu ba https://www.facebook.com/nsuacmsc e check korun.",
+      "source": {
+        "label": "NSU ACM SC Join Page (30 Dec 2026 check)",
+        "url": "https://nsusc.acm.org/join/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-sb-ece-page",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "Official NSU ECE department archive page for IEEE NSU SB: https://ece.northsouth.edu/nsu-activities-and-services/ieee-student-branch/.",
+    "variants": [
+      "Where is the IEEE NSU Student Branch page on the ECE Department website?",
+      "Official ece.northsouth.edu link for IEEE Student Branch",
+      "Link to IEEE NSU SB on ece.northsouth.edu",
+      "Department webpage listing IEEE NSU Student Branch",
+      "NSU ECE activities page for IEEE",
+      "ECE website e IEEE NSU Student Branch er official page link ki?",
+      "ece.northsouth.edu te IEEE er page ta kothay?",
+      "IEEE Student Branch ECE archive URL dao",
+      "ECE IEEE page link bolo",
+      "Department page for IEEE NSU"
+    ],
+    "keywords": [
+      "ieee",
+      "ece",
+      "department",
+      "page",
+      "link"
+    ],
+    "synonyms": [
+      "ece ieee link",
+      "nsu activities ieee"
+    ],
+    "blockerWords": [
+      "acm ece page",
+      "join",
+      "advisor"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/nsu-activities-and-services/ieee-student-branch/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Official ECE Department page for IEEE NSU Student Branch: https://ece.northsouth.edu/nsu-activities-and-services/ieee-student-branch/ (main chapter site: https://ieeensusb.org/).",
+      "statementBn": "IEEE NSU Student Branch er official ECE Department page: https://ece.northsouth.edu/nsu-activities-and-services/ieee-student-branch/ (main website: https://ieeensusb.org/).",
+      "source": {
+        "label": "ECE Department — IEEE Student Branch",
+        "url": "https://ece.northsouth.edu/nsu-activities-and-services/ieee-student-branch/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-acm-ece-page",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "Official NSU ECE department page for NSU ACM Student Chapter: https://ece.northsouth.edu/nsu-activities-and-services/acm-student-chapter/.",
+    "variants": [
+      "Where is the NSU ACM Student Chapter page on the ECE Department website?",
+      "Official ece.northsouth.edu link for ACM Student Chapter",
+      "Link to NSU ACM SC on ece.northsouth.edu",
+      "Department webpage listing NSU ACM SC",
+      "NSU ECE activities page for ACM",
+      "ECE website e NSU ACM Student Chapter er official page link ki?",
+      "ece.northsouth.edu te ACM er page ta kothay?",
+      "ACM Student Chapter ECE archive URL dao",
+      "ECE ACM page link bolo",
+      "Department page for NSU ACM"
+    ],
+    "keywords": [
+      "acm",
+      "ece",
+      "department",
+      "page",
+      "link"
+    ],
+    "synonyms": [
+      "ece acm link",
+      "nsu activities acm"
+    ],
+    "blockerWords": [
+      "ieee ece page",
+      "join",
+      "dash"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/nsu-activities-and-services/acm-student-chapter/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Official ECE Department page for NSU ACM Student Chapter: https://ece.northsouth.edu/nsu-activities-and-services/acm-student-chapter/ (main chapter site: https://nsusc.acm.org/).",
+      "statementBn": "NSU ACM Student Chapter er official ECE Department page: https://ece.northsouth.edu/nsu-activities-and-services/acm-student-chapter/ (main website: https://nsusc.acm.org/).",
+      "source": {
+        "label": "ECE Department — ACM Student Chapter",
+        "url": "https://ece.northsouth.edu/nsu-activities-and-services/acm-student-chapter/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "club-ieee-sb-main-website",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "Official IEEE NSU SB website (https://ieeensusb.org/), About page, Join page, Portal, and Events page links.",
+    "variants": [
+      "What are all the official website links for IEEE NSU Student Branch?",
+      "Give me the official website, join, portal, and events URLs for INSB",
+      "All official ieeensusb.org links in one list",
+      "Official IEEE NSU SB portal and events URLs",
+      "Complete list of INSB official pages",
+      "IEEE NSU Student Branch er shob official website link dao",
+      "ieeensusb.org er join, portal ar events link ki?",
+      "INSB er shob official page er URL list dao",
+      "IEEE NSU official links summary bolo",
+      "All INSB website URLs"
+    ],
+    "keywords": [
+      "ieee",
+      "website",
+      "urls",
+      "links",
+      "ieeensusb"
+    ],
+    "synonyms": [
+      "all ieee nsu links",
+      "ieeensusb pages"
+    ],
+    "blockerWords": [
+      "acm",
+      "facebook",
+      "ece department"
+    ],
+    "sourceUrl": "https://ieeensusb.org/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU announcements link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Official IEEE NSU Student Branch pages: Website https://ieeensusb.org/ | About https://ieeensusb.org/ieee-nsu-student-branch | Join https://ieeensusb.org/join/ | Member Portal https://portal.ieeensusb.org/ | Events https://ieeensusb.org/events/ | Panels https://ieeensusb.org/panels/",
+      "statementBn": "IEEE NSU Student Branch er official page gulo: Website https://ieeensusb.org/ | About https://ieeensusb.org/ieee-nsu-student-branch | Join https://ieeensusb.org/join/ | Member Portal https://portal.ieeensusb.org/ | Events https://ieeensusb.org/events/ | Panels https://ieeensusb.org/panels/",
+      "source": {
+        "label": "IEEE NSU Student Branch",
+        "url": "https://ieeensusb.org/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  }
+]

@@ -1,0 +1,3834 @@
+[
+  {
+    "id": "lab-profile-electrical-circuits",
+    "type": "list",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Electrical Circuit Laboratory (Circuits & Power): Introductory DC & AC circuit labs covering network theorems, rectifiers, tuning, and resonance.",
+    "variants": [
+      "What equipment and software are in the Electrical Circuit Laboratory?",
+      "What topics are covered in the NSU ECE Electrical Circuit Lab?",
+      "Tell me about the Electrical Circuit Laboratory on NSUEEE",
+      "Which experiments or sub-labs run in the Electrical Circuit Lab?",
+      "Electrical Circuit Laboratory highlights and equipment list",
+      "NSU ECE er Electrical Circuit Lab e ki ki equipment ar software ache?",
+      "Electrical Circuit Laboratory te ki ki kaj ba experiment hoy?",
+      "Electrical Circuit Lab somporke details bolo NSUEEE theke",
+      "ECE Electrical Circuit Lab er tools ar focus area ki?",
+      "Electrical Circuit Lab er list ar equipment dekhaw"
+    ],
+    "keywords": [
+      "electrical",
+      "circuit",
+      "lab",
+      "equipment",
+      "dc",
+      "ac"
+    ],
+    "synonyms": [
+      "circuits lab",
+      "circuit lab equipment"
+    ],
+    "blockerWords": [
+      "electrical machines",
+      "electronics lab",
+      "power electronics",
+      "sac 508",
+      "eee 141l"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "list",
+      "introEn": "Electrical Circuit Laboratory (Circuits & Power) — Introductory DC & AC circuit labs covering network theorems, rectifiers, tuning, and resonance.",
+      "introBn": "Electrical Circuit Laboratory (Circuits & Power) — Introductory DC & AC circuit labs covering network theorems, rectifiers, tuning, and resonance.",
+      "itemsEn": [
+        "Sub-labs & focus: DC Circuit Lab: circuit and network theorems using trainer boards and component kits.; AC Circuit Lab: rectifiers, voltage stabilization, tuning circuits, wave generators, and resonance.",
+        "Equipment: DC power supply; Digital multimeter; LCR meter; Trainer board; Oscilloscopes; Signal & function generators; Resistors & circuit components"
+      ],
+      "itemsBn": [
+        "Sub-labs & focus: DC Circuit Lab: circuit and network theorems using trainer boards and component kits.; AC Circuit Lab: rectifiers, voltage stabilization, tuning circuits, wave generators, and resonance.",
+        "Equipment: DC power supply; Digital multimeter; LCR meter; Trainer board; Oscilloscopes; Signal & function generators; Resistors & circuit components"
+      ],
+      "caveatEn": "The official ECE labs page retains some legacy hardware/software specs (e.g., Windows 7, Oracle 11g, 4 GB RAM). Confirm current lab setups with your Lab Instructor.",
+      "caveatBn": "Official ECE labs page e kichu purono hardware/software spec (jemon Windows 7, Oracle 11g, 4 GB RAM) royeche. Current setup apnar Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-profile-electronics",
+    "type": "list",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Electronics Laboratory (Circuits & Power): Hands-on analog, communication, and digital electronics labs from op-amps to digital systems.",
+    "variants": [
+      "What equipment and software are in the Electronics Laboratory?",
+      "What topics are covered in the NSU ECE Electronics Lab?",
+      "Tell me about the Electronics Laboratory on NSUEEE",
+      "Which experiments or sub-labs run in the Electronics Lab?",
+      "Electronics Laboratory highlights and equipment list",
+      "NSU ECE er Electronics Lab e ki ki equipment ar software ache?",
+      "Electronics Laboratory te ki ki kaj ba experiment hoy?",
+      "Electronics Lab somporke details bolo NSUEEE theke",
+      "ECE Electronics Lab er tools ar focus area ki?",
+      "Electronics Lab er list ar equipment dekhaw"
+    ],
+    "keywords": [
+      "electronics",
+      "lab",
+      "op-amps",
+      "bjt",
+      "mosfet",
+      "equipment"
+    ],
+    "synonyms": [
+      "analog electronics lab",
+      "electronics lab equipment"
+    ],
+    "blockerWords": [
+      "power electronics",
+      "electrical circuits",
+      "electrical machines",
+      "eee 111l"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "list",
+      "introEn": "Electronics Laboratory (Circuits & Power) — Hands-on analog, communication, and digital electronics labs from op-amps to digital systems.",
+      "introBn": "Electronics Laboratory (Circuits & Power) — Hands-on analog, communication, and digital electronics labs from op-amps to digital systems.",
+      "itemsEn": [
+        "Sub-labs & focus: Electronics-I: op-amps, diodes, BJT, FET, and MOSFET applications.; Communication Electronics: amplifiers, integrated circuits, oscillators, and voltage regulators.; Digital Electronics: core hands-on digital systems design supporting theory coursework.",
+        "Equipment: Oscilloscopes; Function / signal generators; Digital multimeters; Independent variable power supply with current limiting; Experimental boxes"
+      ],
+      "itemsBn": [
+        "Sub-labs & focus: Electronics-I: op-amps, diodes, BJT, FET, and MOSFET applications.; Communication Electronics: amplifiers, integrated circuits, oscillators, and voltage regulators.; Digital Electronics: core hands-on digital systems design supporting theory coursework.",
+        "Equipment: Oscilloscopes; Function / signal generators; Digital multimeters; Independent variable power supply with current limiting; Experimental boxes"
+      ],
+      "caveatEn": "The official ECE labs page retains some legacy hardware/software specs (e.g., Windows 7, Oracle 11g, 4 GB RAM). Confirm current lab setups with your Lab Instructor.",
+      "caveatBn": "Official ECE labs page e kichu purono hardware/software spec (jemon Windows 7, Oracle 11g, 4 GB RAM) royeche. Current setup apnar Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-profile-electrical-machines",
+    "type": "list",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Electrical Machines Laboratory (Circuits & Power): Lab-Volt mobile workstations for DC/AC machines, synchronization, induction motors, and transformers.",
+    "variants": [
+      "What equipment and software are in the Electrical Machines Laboratory?",
+      "What topics are covered in the NSU ECE Electrical Machines Lab?",
+      "Tell me about the Electrical Machines Laboratory on NSUEEE",
+      "Which experiments or sub-labs run in the Electrical Machines Lab?",
+      "Electrical Machines Laboratory highlights and equipment list",
+      "NSU ECE er Electrical Machines Lab e ki ki equipment ar software ache?",
+      "Electrical Machines Laboratory te ki ki kaj ba experiment hoy?",
+      "Electrical Machines Lab somporke details bolo NSUEEE theke",
+      "ECE Electrical Machines Lab er tools ar focus area ki?",
+      "Electrical Machines Lab er list ar equipment dekhaw"
+    ],
+    "keywords": [
+      "electrical",
+      "machines",
+      "lab",
+      "transformer",
+      "motor",
+      "equipment"
+    ],
+    "synonyms": [
+      "machines lab",
+      "induction motor lab"
+    ],
+    "blockerWords": [
+      "power electronics",
+      "transmission",
+      "eee 363l",
+      "sac 501"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "list",
+      "introEn": "Electrical Machines Laboratory (Circuits & Power) — Lab-Volt mobile workstations for DC/AC machines, synchronization, induction motors, and transformers.",
+      "introBn": "Electrical Machines Laboratory (Circuits & Power) — Lab-Volt mobile workstations for DC/AC machines, synchronization, induction motors, and transformers.",
+      "itemsEn": [
+        "Experiments & focus: DC generator OCC/saturation curve and DC series/shunt motor torque-speed characteristics.; 3-phase synchronous generator synchronization and synchronous motor starting.; 3-phase squirrel-cage & wound-rotor induction motors (no-load and full-load).; Single-phase split-phase, capacitor-start & capacitor-run motors.; Single-phase transformer polarity test and voltage regulation under varying loads.",
+        "Equipment: Lab-Volt mobile workstations; 415/240 V AC/DC fixed & variable power supply; Resistive, inductive & capacitive loads; Synchronizing module; AC/DC voltmeters & ammeters; Single & 3-phase wattmeters / varmeters; Rheostat & electrodynamometer; Digital tachometer & timing belt"
+      ],
+      "itemsBn": [
+        "Experiments & focus: DC generator OCC/saturation curve and DC series/shunt motor torque-speed characteristics.; 3-phase synchronous generator synchronization and synchronous motor starting.; 3-phase squirrel-cage & wound-rotor induction motors (no-load and full-load).; Single-phase split-phase, capacitor-start & capacitor-run motors.; Single-phase transformer polarity test and voltage regulation under varying loads.",
+        "Equipment: Lab-Volt mobile workstations; 415/240 V AC/DC fixed & variable power supply; Resistive, inductive & capacitive loads; Synchronizing module; AC/DC voltmeters & ammeters; Single & 3-phase wattmeters / varmeters; Rheostat & electrodynamometer; Digital tachometer & timing belt"
+      ],
+      "caveatEn": "The official ECE labs page retains some legacy hardware/software specs (e.g., Windows 7, Oracle 11g, 4 GB RAM). Confirm current lab setups with your Lab Instructor.",
+      "caveatBn": "Official ECE labs page e kichu purono hardware/software spec (jemon Windows 7, Oracle 11g, 4 GB RAM) royeche. Current setup apnar Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-profile-power-electronics",
+    "type": "list",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Power Electronics Laboratory (Circuits & Power): Lab-Volt teaching and research rigs for DC-DC choppers, inverters, phase control, and rectifiers.",
+    "variants": [
+      "What equipment and software are in the Power Electronics Laboratory?",
+      "What topics are covered in the NSU ECE Power Electronics Lab?",
+      "Tell me about the Power Electronics Laboratory on NSUEEE",
+      "Which experiments or sub-labs run in the Power Electronics Lab?",
+      "Power Electronics Laboratory highlights and equipment list",
+      "NSU ECE er Power Electronics Lab e ki ki equipment ar software ache?",
+      "Power Electronics Laboratory te ki ki kaj ba experiment hoy?",
+      "Power Electronics Lab somporke details bolo NSUEEE theke",
+      "ECE Power Electronics Lab er tools ar focus area ki?",
+      "Power Electronics Lab er list ar equipment dekhaw"
+    ],
+    "keywords": [
+      "power",
+      "electronics",
+      "lab",
+      "chopper",
+      "inverter",
+      "igbt"
+    ],
+    "synonyms": [
+      "power electronics equipment",
+      "thyristor lab"
+    ],
+    "blockerWords": [
+      "electrical machines",
+      "transmission",
+      "eee 312l",
+      "sac 501"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "list",
+      "introEn": "Power Electronics Laboratory (Circuits & Power) — Lab-Volt teaching and research rigs for DC-DC choppers, inverters, phase control, and rectifiers.",
+      "introBn": "Power Electronics Laboratory (Circuits & Power) — Lab-Volt teaching and research rigs for DC-DC choppers, inverters, phase control, and rectifiers.",
+      "itemsEn": [
+        "Converters & focus: DC-DC converters (buck & boost choppers) using IGBT chopper/inverter unit.; AC-AC full & half-wave phase control regulators.; DC-AC single & 3-phase inverters (PWM and 180° modulation).; AC-DC controlled (thyristor) and uncontrolled (power diode) rectifiers.",
+        "Equipment: Lab-Volt power electronics modules; Chopper/Inverter & Thyristor Firing Control units; Switching Control Signal Generator; 415/240 V AC/DC fixed & variable supply; Phase meter, wattmeters, voltmeters & ammeters; Smoothing inductors, capacitors & tandem rheostats; Function generator, oscilloscope & current/voltage isolators"
+      ],
+      "itemsBn": [
+        "Converters & focus: DC-DC converters (buck & boost choppers) using IGBT chopper/inverter unit.; AC-AC full & half-wave phase control regulators.; DC-AC single & 3-phase inverters (PWM and 180° modulation).; AC-DC controlled (thyristor) and uncontrolled (power diode) rectifiers.",
+        "Equipment: Lab-Volt power electronics modules; Chopper/Inverter & Thyristor Firing Control units; Switching Control Signal Generator; 415/240 V AC/DC fixed & variable supply; Phase meter, wattmeters, voltmeters & ammeters; Smoothing inductors, capacitors & tandem rheostats; Function generator, oscilloscope & current/voltage isolators"
+      ],
+      "caveatEn": "The official ECE labs page retains some legacy hardware/software specs (e.g., Windows 7, Oracle 11g, 4 GB RAM). Confirm current lab setups with your Lab Instructor.",
+      "caveatBn": "Official ECE labs page e kichu purono hardware/software spec (jemon Windows 7, Oracle 11g, 4 GB RAM) royeche. Current setup apnar Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-profile-transmission-distribution",
+    "type": "list",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Electrical Transmission & Distribution Lab (Circuits & Power): Practical Lab-Volt transmission line models demonstrating power flow, voltage regulation, and faults.",
+    "variants": [
+      "What equipment and software are in the Electrical Transmission & Distribution Lab?",
+      "What topics are covered in the NSU ECE Electrical Transmission & Distribution Lab?",
+      "Tell me about the Electrical Transmission & Distribution Lab on NSUEEE",
+      "Which experiments or sub-labs run in the Electrical Transmission & Distribution Lab?",
+      "Electrical Transmission & Distribution Lab highlights and equipment list",
+      "NSU ECE er Electrical Transmission & Distribution Lab e ki ki equipment ar software ache?",
+      "Electrical Transmission & Distribution Lab te ki ki kaj ba experiment hoy?",
+      "Electrical Transmission & Distribution Lab somporke details bolo NSUEEE theke",
+      "ECE Electrical Transmission & Distribution Lab er tools ar focus area ki?",
+      "Electrical Transmission & Distribution Lab er list ar equipment dekhaw"
+    ],
+    "keywords": [
+      "transmission",
+      "distribution",
+      "lab",
+      "power flow",
+      "lab-volt"
+    ],
+    "synonyms": [
+      "power systems lab",
+      "transmission line lab"
+    ],
+    "blockerWords": [
+      "power electronics",
+      "electrical machines",
+      "eee 362l",
+      "sac 501"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "list",
+      "introEn": "Electrical Transmission & Distribution Lab (Circuits & Power) — Practical Lab-Volt transmission line models demonstrating power flow, voltage regulation, and faults.",
+      "introBn": "Electrical Transmission & Distribution Lab (Circuits & Power) — Practical Lab-Volt transmission line models demonstrating power flow, voltage regulation, and faults.",
+      "itemsEn": [
+        "Core concepts: Effects of source, load, and transmission line changes on system performance.; Real and reactive power flow and raising/lowering receiving-end voltage.; Forcing power flow across lines, generator synchronization, and disturbance behavior.; Scaled low-power equipment replicating steady-state and transient industry conditions.",
+        "Equipment: Electric alternators & motors; Transmission line models; Transformers; Capacitors, reactors & resistors; Measurement meters"
+      ],
+      "itemsBn": [
+        "Core concepts: Effects of source, load, and transmission line changes on system performance.; Real and reactive power flow and raising/lowering receiving-end voltage.; Forcing power flow across lines, generator synchronization, and disturbance behavior.; Scaled low-power equipment replicating steady-state and transient industry conditions.",
+        "Equipment: Electric alternators & motors; Transmission line models; Transformers; Capacitors, reactors & resistors; Measurement meters"
+      ],
+      "caveatEn": "The official ECE labs page retains some legacy hardware/software specs (e.g., Windows 7, Oracle 11g, 4 GB RAM). Confirm current lab setups with your Lab Instructor.",
+      "caveatBn": "Official ECE labs page e kichu purono hardware/software spec (jemon Windows 7, Oracle 11g, 4 GB RAM) royeche. Current setup apnar Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-profile-control-systems",
+    "type": "list",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Control Systems Laboratory (Circuits & Power): Open/closed-loop simulation and PLC hardware control for motors, traffic lights, and wind turbines.",
+    "variants": [
+      "What equipment and software are in the Control Systems Laboratory?",
+      "What topics are covered in the NSU ECE Control Systems Lab?",
+      "Tell me about the Control Systems Laboratory on NSUEEE",
+      "Which experiments or sub-labs run in the Control Systems Lab?",
+      "Control Systems Laboratory highlights and equipment list",
+      "NSU ECE er Control Systems Lab e ki ki equipment ar software ache?",
+      "Control Systems Laboratory te ki ki kaj ba experiment hoy?",
+      "Control Systems Lab somporke details bolo NSUEEE theke",
+      "ECE Control Systems Lab er tools ar focus area ki?",
+      "Control Systems Lab er list ar equipment dekhaw"
+    ],
+    "keywords": [
+      "control",
+      "systems",
+      "lab",
+      "plc",
+      "servo",
+      "simulink"
+    ],
+    "synonyms": [
+      "control lab equipment",
+      "control systems lab"
+    ],
+    "blockerWords": [
+      "signals",
+      "eee 342l",
+      "lib 607"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "list",
+      "introEn": "Control Systems Laboratory (Circuits & Power) — Open/closed-loop simulation and PLC hardware control for motors, traffic lights, and wind turbines.",
+      "introBn": "Control Systems Laboratory (Circuits & Power) — Open/closed-loop simulation and PLC hardware control for motors, traffic lights, and wind turbines.",
+      "itemsEn": [
+        "Focus: Designing and simulating open- and closed-loop control systems.; Practical control on DC motors, traffic light systems, wind turbines, and digital servo motors.",
+        "Equipment & software: MATLAB & Simulink; Programmable Logic Controller (PLC); LV Servo Motor; RS Logic 500S"
+      ],
+      "itemsBn": [
+        "Focus: Designing and simulating open- and closed-loop control systems.; Practical control on DC motors, traffic light systems, wind turbines, and digital servo motors.",
+        "Equipment & software: MATLAB & Simulink; Programmable Logic Controller (PLC); LV Servo Motor; RS Logic 500S"
+      ],
+      "caveatEn": "The official ECE labs page retains some legacy hardware/software specs (e.g., Windows 7, Oracle 11g, 4 GB RAM). Confirm current lab setups with your Lab Instructor.",
+      "caveatBn": "Official ECE labs page e kichu purono hardware/software spec (jemon Windows 7, Oracle 11g, 4 GB RAM) royeche. Current setup apnar Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-profile-signals-comms",
+    "type": "list",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Signals, Systems & Communication Lab (Signals & Comms): Simulation and DSP lab covering LTI systems, modulation techniques, channel noise, and filtering.",
+    "variants": [
+      "What equipment and software are in the Signals, Systems & Communication Lab?",
+      "What topics are covered in the NSU ECE Signals, Systems & Communication Lab?",
+      "Tell me about the Signals, Systems & Communication Lab on NSUEEE",
+      "Which experiments or sub-labs run in the Signals, Systems & Communication Lab?",
+      "Signals, Systems & Communication Lab highlights and equipment list",
+      "NSU ECE er Signals, Systems & Communication Lab e ki ki equipment ar software ache?",
+      "Signals, Systems & Communication Lab te ki ki kaj ba experiment hoy?",
+      "Signals, Systems & Communication Lab somporke details bolo NSUEEE theke",
+      "ECE Signals, Systems & Communication Lab er tools ar focus area ki?",
+      "Signals, Systems & Communication Lab er list ar equipment dekhaw"
+    ],
+    "keywords": [
+      "signals",
+      "systems",
+      "communication",
+      "lab",
+      "dsp",
+      "octave"
+    ],
+    "synonyms": [
+      "comms lab",
+      "signals lab software"
+    ],
+    "blockerWords": [
+      "fiber optic",
+      "control systems",
+      "eee 221",
+      "eee 321l"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "list",
+      "introEn": "Signals, Systems & Communication Lab (Signals & Comms) — Simulation and DSP lab covering LTI systems, modulation techniques, channel noise, and filtering.",
+      "introBn": "Signals, Systems & Communication Lab (Signals & Comms) — Simulation and DSP lab covering LTI systems, modulation techniques, channel noise, and filtering.",
+      "itemsEn": [
+        "Sub-labs & focus: Signals & Systems: LTI systems, periodic/aperiodic signals, FFT/DFT spectrum and phase analysis.; Communication Systems: AM, FM, PM, QAM, PCM, PAM, OOK, PSK, fading, noise, and BER calculations.; Digital Signal Processing: convolution, auto/cross-correlation, aliasing, FIR/IIR, linear prediction, adaptive filtering.",
+        "Software & toolkits: MATLAB & Simulink; GNU Octave; GNU Radio; Control System Toolbox; Communication Toolbox; DSP Toolbox"
+      ],
+      "itemsBn": [
+        "Sub-labs & focus: Signals & Systems: LTI systems, periodic/aperiodic signals, FFT/DFT spectrum and phase analysis.; Communication Systems: AM, FM, PM, QAM, PCM, PAM, OOK, PSK, fading, noise, and BER calculations.; Digital Signal Processing: convolution, auto/cross-correlation, aliasing, FIR/IIR, linear prediction, adaptive filtering.",
+        "Software & toolkits: MATLAB & Simulink; GNU Octave; GNU Radio; Control System Toolbox; Communication Toolbox; DSP Toolbox"
+      ],
+      "caveatEn": "The official ECE labs page retains some legacy hardware/software specs (e.g., Windows 7, Oracle 11g, 4 GB RAM). Confirm current lab setups with your Lab Instructor.",
+      "caveatBn": "Official ECE labs page e kichu purono hardware/software spec (jemon Windows 7, Oracle 11g, 4 GB RAM) royeche. Current setup apnar Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-profile-fiber-optic",
+    "type": "list",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Fiber Optic Communication System Lab (Signals & Comms): Mandatory fiber optics lab covering attenuation, WDM links, EDFA amplification, OTDR, and BER.",
+    "variants": [
+      "What equipment and software are in the Fiber Optic Communication System Lab?",
+      "What topics are covered in the NSU ECE Fiber Optic Communication System Lab?",
+      "Tell me about the Fiber Optic Communication System Lab on NSUEEE",
+      "Which experiments or sub-labs run in the Fiber Optic Communication System Lab?",
+      "Fiber Optic Communication System Lab highlights and equipment list",
+      "NSU ECE er Fiber Optic Communication System Lab e ki ki equipment ar software ache?",
+      "Fiber Optic Communication System Lab te ki ki kaj ba experiment hoy?",
+      "Fiber Optic Communication System Lab somporke details bolo NSUEEE theke",
+      "ECE Fiber Optic Communication System Lab er tools ar focus area ki?",
+      "Fiber Optic Communication System Lab er list ar equipment dekhaw"
+    ],
+    "keywords": [
+      "fiber",
+      "optic",
+      "lab",
+      "optisystem",
+      "wdm",
+      "otdr"
+    ],
+    "synonyms": [
+      "optics lab",
+      "optical communication lab"
+    ],
+    "blockerWords": [
+      "nsu optics lab",
+      "eee 426"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "list",
+      "introEn": "Fiber Optic Communication System Lab (Signals & Comms) — Mandatory fiber optics lab covering attenuation, WDM links, EDFA amplification, OTDR, and BER.",
+      "introBn": "Fiber Optic Communication System Lab (Signals & Comms) — Mandatory fiber optics lab covering attenuation, WDM links, EDFA amplification, OTDR, and BER.",
+      "itemsEn": [
+        "Topics & experiments: Fiber characteristics: attenuation, dispersion, and optical spectrum analysis.; Component characterization: WDM mux/demux, FBG, circulator, and Erbium Doped Fiber Amplifier (EDFA).; Systems & testing: TDM digital signals, WDM links, add/drop channels, OTDR, BER & eye pattern.",
+        "Software: OptiSystem"
+      ],
+      "itemsBn": [
+        "Topics & experiments: Fiber characteristics: attenuation, dispersion, and optical spectrum analysis.; Component characterization: WDM mux/demux, FBG, circulator, and Erbium Doped Fiber Amplifier (EDFA).; Systems & testing: TDM digital signals, WDM links, add/drop channels, OTDR, BER & eye pattern.",
+        "Software: OptiSystem"
+      ],
+      "caveatEn": "The official ECE labs page retains some legacy hardware/software specs (e.g., Windows 7, Oracle 11g, 4 GB RAM). Confirm current lab setups with your Lab Instructor.",
+      "caveatBn": "Official ECE labs page e kichu purono hardware/software spec (jemon Windows 7, Oracle 11g, 4 GB RAM) royeche. Current setup apnar Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-profile-vlsi-verilog",
+    "type": "list",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "VLSI & Verilog HDL Laboratory (Digital & VLSI): Chip layout design in Microwind and FPGA synthesis/simulation using ModelSim, Xilinx, and Altera DE1.",
+    "variants": [
+      "What equipment and software are in the VLSI & Verilog HDL Laboratory?",
+      "What topics are covered in the NSU ECE VLSI & Verilog HDL Lab?",
+      "Tell me about the VLSI & Verilog HDL Laboratory on NSUEEE",
+      "Which experiments or sub-labs run in the VLSI & Verilog HDL Lab?",
+      "VLSI & Verilog HDL Laboratory highlights and equipment list",
+      "NSU ECE er VLSI & Verilog HDL Lab e ki ki equipment ar software ache?",
+      "VLSI & Verilog HDL Laboratory te ki ki kaj ba experiment hoy?",
+      "VLSI & Verilog HDL Lab somporke details bolo NSUEEE theke",
+      "ECE VLSI & Verilog HDL Lab er tools ar focus area ki?",
+      "VLSI & Verilog HDL Lab er list ar equipment dekhaw"
+    ],
+    "keywords": [
+      "vlsi",
+      "verilog",
+      "hdl",
+      "lab",
+      "fpga",
+      "microwind",
+      "modelsim"
+    ],
+    "synonyms": [
+      "fpga lab",
+      "chip layout lab"
+    ],
+    "blockerWords": [
+      "eee 411",
+      "eee 413",
+      "eee 414"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "list",
+      "introEn": "VLSI & Verilog HDL Laboratory (Digital & VLSI) — Chip layout design in Microwind and FPGA synthesis/simulation using ModelSim, Xilinx, and Altera DE1.",
+      "introBn": "VLSI & Verilog HDL Laboratory (Digital & VLSI) — Chip layout design in Microwind and FPGA synthesis/simulation using ModelSim, Xilinx, and Altera DE1.",
+      "itemsEn": [
+        "Sub-labs & focus: VLSI Lab: gate layouts for AND, OR, NAND, NOR, XOR, XNOR, and complex digital gates.; Verilog HDL Lab: gate-level, data-flow & behavioral modeling (traffic control, vending machine projects).",
+        "Hardware & software: Microwind 3.1; ModelSim 6.5b; Xilinx synthesizer; Quartus II Simulator; Altera Cyclone II DE1 board"
+      ],
+      "itemsBn": [
+        "Sub-labs & focus: VLSI Lab: gate layouts for AND, OR, NAND, NOR, XOR, XNOR, and complex digital gates.; Verilog HDL Lab: gate-level, data-flow & behavioral modeling (traffic control, vending machine projects).",
+        "Hardware & software: Microwind 3.1; ModelSim 6.5b; Xilinx synthesizer; Quartus II Simulator; Altera Cyclone II DE1 board"
+      ],
+      "caveatEn": "The official ECE labs page retains some legacy hardware/software specs (e.g., Windows 7, Oracle 11g, 4 GB RAM). Confirm current lab setups with your Lab Instructor.",
+      "caveatBn": "Official ECE labs page e kichu purono hardware/software spec (jemon Windows 7, Oracle 11g, 4 GB RAM) royeche. Current setup apnar Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-profile-is-ml",
+    "type": "list",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Information Systems & Machine Learning Lab (Computing & AI): ECE research lab (est. 2005) focused on ML, computer vision, NLP, data mining, and cloud systems.",
+    "variants": [
+      "What equipment and software are in the Information Systems & Machine Learning Lab?",
+      "What topics are covered in the NSU ECE Information Systems & Machine Learning Lab?",
+      "Tell me about the Information Systems & Machine Learning Lab on NSUEEE",
+      "Which experiments or sub-labs run in the Information Systems & Machine Learning Lab?",
+      "Information Systems & Machine Learning Lab highlights and equipment list",
+      "NSU ECE er Information Systems & Machine Learning Lab e ki ki equipment ar software ache?",
+      "Information Systems & Machine Learning Lab te ki ki kaj ba experiment hoy?",
+      "Information Systems & Machine Learning Lab somporke details bolo NSUEEE theke",
+      "ECE Information Systems & Machine Learning Lab er tools ar focus area ki?",
+      "Information Systems & Machine Learning Lab er list ar equipment dekhaw"
+    ],
+    "keywords": [
+      "information",
+      "systems",
+      "machine",
+      "learning",
+      "lab",
+      "shazzad",
+      "rashedur"
+    ],
+    "synonyms": [
+      "is ml lab",
+      "ml research lab"
+    ],
+    "blockerWords": [
+      "machine intelligence lab",
+      "database lab",
+      "house 225"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "list",
+      "introEn": "Information Systems & Machine Learning Lab (Computing & AI) — ECE research lab (est. 2005) focused on ML, computer vision, NLP, data mining, and cloud systems.",
+      "introBn": "Information Systems & Machine Learning Lab (Computing & AI) — ECE research lab (est. 2005) focused on ML, computer vision, NLP, data mining, and cloud systems.",
+      "itemsEn": [
+        "Supervisors: Dr. Shazzad Hosain & Dr. Rashedur Rahman (Department of ECE, established 2005).",
+        "Research areas: Computer vision, image processing, object tracking/detection & video segmentation; Core machine learning, fuzzy theory & systems, natural language processing (NLP); Large-scale data mining, bioinformatics & convex optimization; Robust decision-making under uncertainty; Spatio-temporal sensor data engineering & cloud workload/load balancing"
+      ],
+      "itemsBn": [
+        "Supervisors: Dr. Shazzad Hosain & Dr. Rashedur Rahman (Department of ECE, established 2005).",
+        "Research areas: Computer vision, image processing, object tracking/detection & video segmentation; Core machine learning, fuzzy theory & systems, natural language processing (NLP); Large-scale data mining, bioinformatics & convex optimization; Robust decision-making under uncertainty; Spatio-temporal sensor data engineering & cloud workload/load balancing"
+      ],
+      "caveatEn": "The official ECE labs page retains some legacy hardware/software specs (e.g., Windows 7, Oracle 11g, 4 GB RAM). Confirm current lab setups with your Lab Instructor.",
+      "caveatBn": "Official ECE labs page e kichu purono hardware/software spec (jemon Windows 7, Oracle 11g, 4 GB RAM) royeche. Current setup apnar Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-profile-database",
+    "type": "list",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Database & Information System Lab (Computing & AI): Lab sessions and research in relational databases, ER modeling, data mining, and information retrieval.",
+    "variants": [
+      "What equipment and software are in the Database & Information System Lab?",
+      "What topics are covered in the NSU ECE Database & Information System Lab?",
+      "Tell me about the Database & Information System Lab on NSUEEE",
+      "Which experiments or sub-labs run in the Database & Information System Lab?",
+      "Database & Information System Lab highlights and equipment list",
+      "NSU ECE er Database & Information System Lab e ki ki equipment ar software ache?",
+      "Database & Information System Lab te ki ki kaj ba experiment hoy?",
+      "Database & Information System Lab somporke details bolo NSUEEE theke",
+      "ECE Database & Information System Lab er tools ar focus area ki?",
+      "Database & Information System Lab er list ar equipment dekhaw"
+    ],
+    "keywords": [
+      "database",
+      "information",
+      "system",
+      "lab",
+      "oracle",
+      "mysql"
+    ],
+    "synonyms": [
+      "db lab",
+      "sql lab ece"
+    ],
+    "blockerWords": [
+      "web programming",
+      "is-ml",
+      "lib 604"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "list",
+      "introEn": "Database & Information System Lab (Computing & AI) — Lab sessions and research in relational databases, ER modeling, data mining, and information retrieval.",
+      "introBn": "Database & Information System Lab (Computing & AI) — Lab sessions and research in relational databases, ER modeling, data mining, and information retrieval.",
+      "itemsEn": [
+        "Focus: Database design, SQL query writing, ORDBMS features, data mining, and information retrieval projects.",
+        "Software: Oracle 11g Database; MySQL & MySQL Workbench; ERWin & DB Diagram; NetBeans & Aptana IDEs; Adobe Photoshop & Illustrator"
+      ],
+      "itemsBn": [
+        "Focus: Database design, SQL query writing, ORDBMS features, data mining, and information retrieval projects.",
+        "Software: Oracle 11g Database; MySQL & MySQL Workbench; ERWin & DB Diagram; NetBeans & Aptana IDEs; Adobe Photoshop & Illustrator"
+      ],
+      "caveatEn": "The official ECE labs page retains some legacy hardware/software specs (e.g., Windows 7, Oracle 11g, 4 GB RAM). Confirm current lab setups with your Lab Instructor.",
+      "caveatBn": "Official ECE labs page e kichu purono hardware/software spec (jemon Windows 7, Oracle 11g, 4 GB RAM) royeche. Current setup apnar Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-profile-web-programming",
+    "type": "list",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Internet & Web Programming Lab (Computing & AI): Web and mobile app development with HTML5/CSS/JS, local servers, SQL databases, and Git.",
+    "variants": [
+      "What equipment and software are in the Internet & Web Programming Lab?",
+      "What topics are covered in the NSU ECE Internet & Web Programming Lab?",
+      "Tell me about the Internet & Web Programming Lab on NSUEEE",
+      "Which experiments or sub-labs run in the Internet & Web Programming Lab?",
+      "Internet & Web Programming Lab highlights and equipment list",
+      "NSU ECE er Internet & Web Programming Lab e ki ki equipment ar software ache?",
+      "Internet & Web Programming Lab te ki ki kaj ba experiment hoy?",
+      "Internet & Web Programming Lab somporke details bolo NSUEEE theke",
+      "ECE Internet & Web Programming Lab er tools ar focus area ki?",
+      "Internet & Web Programming Lab er list ar equipment dekhaw"
+    ],
+    "keywords": [
+      "internet",
+      "web",
+      "programming",
+      "lab",
+      "html5",
+      "xampp",
+      "git"
+    ],
+    "synonyms": [
+      "web lab",
+      "web dev lab ece"
+    ],
+    "blockerWords": [
+      "database lab",
+      "software engineering lab"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "list",
+      "introEn": "Internet & Web Programming Lab (Computing & AI) — Web and mobile app development with HTML5/CSS/JS, local servers, SQL databases, and Git.",
+      "introBn": "Internet & Web Programming Lab (Computing & AI) — Web and mobile app development with HTML5/CSS/JS, local servers, SQL databases, and Git.",
+      "itemsEn": [
+        "Focus: Modern web and mobile app development using HTML5, CSS, JavaScript/jQuery, localhost servers, and Git.",
+        "Software & tools: Adobe Dreamweaver, Brackets & NetBeans; WAMP, XAMPP & IIS7; ERWin & MySQL Workbench; Oracle & SQL Server 2010; Git (GitHub / Bitbucket) & FileZilla"
+      ],
+      "itemsBn": [
+        "Focus: Modern web and mobile app development using HTML5, CSS, JavaScript/jQuery, localhost servers, and Git.",
+        "Software & tools: Adobe Dreamweaver, Brackets & NetBeans; WAMP, XAMPP & IIS7; ERWin & MySQL Workbench; Oracle & SQL Server 2010; Git (GitHub / Bitbucket) & FileZilla"
+      ],
+      "caveatEn": "The official ECE labs page retains some legacy hardware/software specs (e.g., Windows 7, Oracle 11g, 4 GB RAM). Confirm current lab setups with your Lab Instructor.",
+      "caveatBn": "Official ECE labs page e kichu purono hardware/software spec (jemon Windows 7, Oracle 11g, 4 GB RAM) royeche. Current setup apnar Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-profile-computer-labs",
+    "type": "list",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Computer Labs (8 Labs) (Computing & AI): Eight general-purpose ECE computer labs supporting C programming courses and software research.",
+    "variants": [
+      "What equipment and software are in the Computer Labs (8 Labs)?",
+      "What topics are covered in the NSU ECE Computer Labs (8 Labs)?",
+      "Tell me about the Computer Labs (8 Labs) on NSUEEE",
+      "Which experiments or sub-labs run in the Computer Labs (8 Labs)?",
+      "Computer Labs (8 Labs) highlights and equipment list",
+      "NSU ECE er Computer Labs (8 Labs) e ki ki equipment ar software ache?",
+      "Computer Labs (8 Labs) te ki ki kaj ba experiment hoy?",
+      "Computer Labs (8 Labs) somporke details bolo NSUEEE theke",
+      "ECE Computer Labs (8 Labs) er tools ar focus area ki?",
+      "Computer Labs (8 Labs) er list ar equipment dekhaw"
+    ],
+    "keywords": [
+      "computer",
+      "labs",
+      "8",
+      "codeblocks",
+      "c programming"
+    ],
+    "synonyms": [
+      "8 computer labs",
+      "general computer labs"
+    ],
+    "blockerWords": [
+      "software engineering lab",
+      "cse 115l",
+      "lib 602"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "list",
+      "introEn": "Computer Labs (8 Labs) (Computing & AI) — Eight general-purpose ECE computer labs supporting C programming courses and software research.",
+      "introBn": "Computer Labs (8 Labs) (Computing & AI) — Eight general-purpose ECE computer labs supporting C programming courses and software research.",
+      "itemsEn": [
+        "Courses & focus: Eight computer laboratories supporting software coursework and research.; Supports Programming Language I & II in C with code editing, compiling, and breakpoint debugging.",
+        "Environment: Code::Blocks IDE; Windows 7"
+      ],
+      "itemsBn": [
+        "Courses & focus: Eight computer laboratories supporting software coursework and research.; Supports Programming Language I & II in C with code editing, compiling, and breakpoint debugging.",
+        "Environment: Code::Blocks IDE; Windows 7"
+      ],
+      "caveatEn": "The official ECE labs page retains some legacy hardware/software specs (e.g., Windows 7, Oracle 11g, 4 GB RAM). Confirm current lab setups with your Lab Instructor.",
+      "caveatBn": "Official ECE labs page e kichu purono hardware/software spec (jemon Windows 7, Oracle 11g, 4 GB RAM) royeche. Current setup apnar Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-profile-software-eng",
+    "type": "list",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Software Engineering Lab (Computing & AI): 35-seat lab for team software design, extreme programming, testing, and presentations.",
+    "variants": [
+      "What equipment and software are in the Software Engineering Lab?",
+      "What topics are covered in the NSU ECE Software Engineering Lab?",
+      "Tell me about the Software Engineering Lab on NSUEEE",
+      "Which experiments or sub-labs run in the Software Engineering Lab?",
+      "Software Engineering Lab highlights and equipment list",
+      "NSU ECE er Software Engineering Lab e ki ki equipment ar software ache?",
+      "Software Engineering Lab te ki ki kaj ba experiment hoy?",
+      "Software Engineering Lab somporke details bolo NSUEEE theke",
+      "ECE Software Engineering Lab er tools ar focus area ki?",
+      "Software Engineering Lab er list ar equipment dekhaw"
+    ],
+    "keywords": [
+      "software",
+      "engineering",
+      "lab",
+      "35",
+      "dell",
+      "altium",
+      "qt"
+    ],
+    "synonyms": [
+      "se lab ece",
+      "35 seat lab"
+    ],
+    "blockerWords": [
+      "8 computer labs",
+      "web programming lab",
+      "database lab"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "list",
+      "introEn": "Software Engineering Lab (Computing & AI) — 35-seat lab for team software design, extreme programming, testing, and presentations.",
+      "introBn": "Software Engineering Lab (Computing & AI) — 35-seat lab for team software design, extreme programming, testing, and presentations.",
+      "itemsEn": [
+        "Lab phases: System design and specification; Component development using extreme programming; System integration and system testing",
+        "Equipment: 35 Dell Optiplex PCs (Core i5, 4 GB RAM); Windows 7 & Linux (Ubuntu); Canon multimedia projector",
+        "Software: Code::Blocks, Qt Creator, NetBeans & Eclipse; Microsoft Visual Studio 2013 & Office 2013 (Visio & Project); Rational Rose, AutoCAD & Altium 9.0; MATLAB/Simulink 2013b & ModelSim SE; TI Code Composer Studio v5; SQL Server, Oracle, MySQL & SQLite; XAMPP & WAMP"
+      ],
+      "itemsBn": [
+        "Lab phases: System design and specification; Component development using extreme programming; System integration and system testing",
+        "Equipment: 35 Dell Optiplex PCs (Core i5, 4 GB RAM); Windows 7 & Linux (Ubuntu); Canon multimedia projector",
+        "Software: Code::Blocks, Qt Creator, NetBeans & Eclipse; Microsoft Visual Studio 2013 & Office 2013 (Visio & Project); Rational Rose, AutoCAD & Altium 9.0; MATLAB/Simulink 2013b & ModelSim SE; TI Code Composer Studio v5; SQL Server, Oracle, MySQL & SQLite; XAMPP & WAMP"
+      ],
+      "caveatEn": "The official ECE labs page retains some legacy hardware/software specs (e.g., Windows 7, Oracle 11g, 4 GB RAM). Confirm current lab setups with your Lab Instructor.",
+      "caveatBn": "Official ECE labs page e kichu purono hardware/software spec (jemon Windows 7, Oracle 11g, 4 GB RAM) royeche. Current setup apnar Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-research-nsuhci-dial",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "NSUHCI-DIAL: NSUHCI-DIAL is an ECE Human-Computer Interaction (HCI) research laboratory listed on the official NSU ECE rese",
+    "variants": [
+      "What is the NSUHCI-DIAL at NSU ECE?",
+      "What does the NSUHCI-DIAL research at North South University?",
+      "Tell me about NSUHCI-DIAL in NSU ECE",
+      "Research focus and details of NSUHCI-DIAL",
+      "Is NSUHCI-DIAL part of NSU ECE research labs?",
+      "NSU ECE er NSUHCI-DIAL ki niye kaj kore?",
+      "NSUHCI-DIAL somporke details bolo",
+      "NSUHCI-DIAL kon research lab NSU te?",
+      "ECE te NSUHCI-DIAL ache ki?",
+      "NSUHCI-DIAL er location ba focus area ki?"
+    ],
+    "keywords": [
+      "nsuhci",
+      "dial",
+      "hci",
+      "research",
+      "lab"
+    ],
+    "synonyms": [
+      "human computer interaction lab"
+    ],
+    "blockerWords": [
+      "tnr",
+      "optics",
+      "mahzabeen",
+      "robotics lab",
+      "machine intelligence"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/research-labs/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE research labs",
+      "What teaching labs exist in ECE?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSUHCI-DIAL is an ECE Human-Computer Interaction (HCI) research laboratory listed on the official NSU ECE research labs page.",
+      "statementBn": "NSUHCI-DIAL holo official NSU ECE research labs page e listed ekta Human-Computer Interaction (HCI) research laboratory.",
+      "source": {
+        "label": "ECE Research Labs Directory",
+        "url": "https://ece.northsouth.edu/research-labs/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-research-tnr",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "TnR Lab: TnR Lab is an ECE Biomedical Engineering research lab established in 2017, listed on the official NSU ECE rese",
+    "variants": [
+      "What is the TnR Lab at NSU ECE?",
+      "What does the TnR Lab research at North South University?",
+      "Tell me about TnR Lab in NSU ECE",
+      "Research focus and details of TnR Lab",
+      "Is TnR Lab part of NSU ECE research labs?",
+      "NSU ECE er TnR Lab ki niye kaj kore?",
+      "TnR Lab somporke details bolo",
+      "TnR Lab kon research lab NSU te?",
+      "ECE te TnR Lab ache ki?",
+      "TnR Lab er location ba focus area ki?"
+    ],
+    "keywords": [
+      "tnr",
+      "biomedical",
+      "research",
+      "lab",
+      "2017"
+    ],
+    "synonyms": [
+      "biomedical engineering lab nsu"
+    ],
+    "blockerWords": [
+      "nsuhci",
+      "optics",
+      "mahzabeen",
+      "robotics lab",
+      "machine intelligence"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/research-labs/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE research labs",
+      "What teaching labs exist in ECE?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "TnR Lab is an ECE Biomedical Engineering research lab established in 2017, listed on the official NSU ECE research labs page.",
+      "statementBn": "TnR Lab holo 2017 sale sthapito ECE Biomedical Engineering research lab, ja official NSU ECE research labs page e ache.",
+      "source": {
+        "label": "ECE Research Labs Directory",
+        "url": "https://ece.northsouth.edu/research-labs/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-research-optics",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "NSU Optics Lab: NSU Optics Lab (est. 2017) is an ECE research lab focusing on Electromagnetics, Optics, and Applied Machine Le",
+    "variants": [
+      "What is the NSU Optics Lab at NSU ECE?",
+      "What does the NSU Optics Lab research at North South University?",
+      "Tell me about NSU Optics Lab in NSU ECE",
+      "Research focus and details of NSU Optics Lab",
+      "Is NSU Optics Lab part of NSU ECE research labs?",
+      "NSU ECE er NSU Optics Lab ki niye kaj kore?",
+      "NSU Optics Lab somporke details bolo",
+      "NSU Optics Lab kon research lab NSU te?",
+      "ECE te NSU Optics Lab ache ki?",
+      "NSU Optics Lab er location ba focus area ki?"
+    ],
+    "keywords": [
+      "optics",
+      "electromagnetics",
+      "research",
+      "lab",
+      "2017"
+    ],
+    "synonyms": [
+      "applied ml optics lab"
+    ],
+    "blockerWords": [
+      "fiber optic communication",
+      "tnr",
+      "mahzabeen",
+      "nsuhci"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/research-labs/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE research labs",
+      "What teaching labs exist in ECE?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU Optics Lab (est. 2017) is an ECE research lab focusing on Electromagnetics, Optics, and Applied Machine Learning for EEE & CSE.",
+      "statementBn": "NSU Optics Lab (est. 2017) holo ekta ECE research lab ja Electromagnetics, Optics ebong EEE o CSE er jonno Applied ML niye kaj kore.",
+      "source": {
+        "label": "ECE Research Labs Directory",
+        "url": "https://ece.northsouth.edu/research-labs/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-research-mahzabeen",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Mahzabeen Lab: Mahzabeen Lab is an ECE research lab focusing on Biosensors, Wearables, IoT, AI/ML, and HCI.",
+    "variants": [
+      "What is the Mahzabeen Lab at NSU ECE?",
+      "What does the Mahzabeen Lab research at North South University?",
+      "Tell me about Mahzabeen Lab in NSU ECE",
+      "Research focus and details of Mahzabeen Lab",
+      "Is Mahzabeen Lab part of NSU ECE research labs?",
+      "NSU ECE er Mahzabeen Lab ki niye kaj kore?",
+      "Mahzabeen Lab somporke details bolo",
+      "Mahzabeen Lab kon research lab NSU te?",
+      "ECE te Mahzabeen Lab ache ki?",
+      "Mahzabeen Lab er location ba focus area ki?"
+    ],
+    "keywords": [
+      "mahzabeen",
+      "biosensors",
+      "wearables",
+      "iot",
+      "research"
+    ],
+    "synonyms": [
+      "mahzabeen research lab"
+    ],
+    "blockerWords": [
+      "tnr",
+      "optics",
+      "nsuhci",
+      "fariah mahzabeen advisor"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/research-labs/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE research labs",
+      "What teaching labs exist in ECE?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Mahzabeen Lab is an ECE research lab focusing on Biosensors, Wearables, IoT, AI/ML, and HCI.",
+      "statementBn": "Mahzabeen Lab holo ekta ECE research lab ja Biosensors, Wearables, IoT, AI/ML ebong HCI niye kaj kore.",
+      "source": {
+        "label": "ECE Research Labs Directory",
+        "url": "https://ece.northsouth.edu/research-labs/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-research-intelligent-robotics",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "NSU Intelligent Robotics Lab: NSU Intelligent Robotics Lab is listed at House #225 with PABX Extension 6791 (+880-2-55668200, Ext. 6791).",
+    "variants": [
+      "What is the NSU Intelligent Robotics Lab at NSU ECE?",
+      "What does the NSU Intelligent Robotics Lab research at North South University?",
+      "Tell me about NSU Intelligent Robotics Lab in NSU ECE",
+      "Research focus and details of NSU Intelligent Robotics Lab",
+      "Is NSU Intelligent Robotics Lab part of NSU ECE research labs?",
+      "NSU ECE er NSU Intelligent Robotics Lab ki niye kaj kore?",
+      "NSU Intelligent Robotics Lab somporke details bolo",
+      "NSU Intelligent Robotics Lab kon research lab NSU te?",
+      "ECE te NSU Intelligent Robotics Lab ache ki?",
+      "NSU Intelligent Robotics Lab er location ba focus area ki?"
+    ],
+    "keywords": [
+      "intelligent",
+      "robotics",
+      "house",
+      "225",
+      "6791"
+    ],
+    "synonyms": [
+      "robotics lab ext 6791"
+    ],
+    "blockerWords": [
+      "machine intelligence",
+      "tnr",
+      "optics",
+      "eee 432"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/research-labs/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE research labs",
+      "What teaching labs exist in ECE?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU Intelligent Robotics Lab is listed at House #225 with PABX Extension 6791 (+880-2-55668200, Ext. 6791).",
+      "statementBn": "NSU Intelligent Robotics Lab House #225 e obosthito, PABX Extension 6791 (+880-2-55668200, Ext. 6791).",
+      "source": {
+        "label": "ECE Research Labs Directory",
+        "url": "https://ece.northsouth.edu/research-labs/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-research-machine-intelligence",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Machine Intelligence Lab: Machine Intelligence Lab is listed at House #225 with PABX Extension 6792 (+880-2-55668200, Ext. 6792).",
+    "variants": [
+      "What is the Machine Intelligence Lab at NSU ECE?",
+      "What does the Machine Intelligence Lab research at North South University?",
+      "Tell me about Machine Intelligence Lab in NSU ECE",
+      "Research focus and details of Machine Intelligence Lab",
+      "Is Machine Intelligence Lab part of NSU ECE research labs?",
+      "NSU ECE er Machine Intelligence Lab ki niye kaj kore?",
+      "Machine Intelligence Lab somporke details bolo",
+      "Machine Intelligence Lab kon research lab NSU te?",
+      "ECE te Machine Intelligence Lab ache ki?",
+      "Machine Intelligence Lab er location ba focus area ki?"
+    ],
+    "keywords": [
+      "machine",
+      "intelligence",
+      "house",
+      "225",
+      "6792"
+    ],
+    "synonyms": [
+      "mi lab ext 6792"
+    ],
+    "blockerWords": [
+      "intelligent robotics",
+      "is-ml",
+      "shazzad",
+      "rashedur"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/research-labs/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE research labs",
+      "What teaching labs exist in ECE?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Machine Intelligence Lab is listed at House #225 with PABX Extension 6792 (+880-2-55668200, Ext. 6792).",
+      "statementBn": "Machine Intelligence Lab House #225 e obosthito, PABX Extension 6792 (+880-2-55668200, Ext. 6792).",
+      "source": {
+        "label": "ECE Research Labs Directory",
+        "url": "https://ece.northsouth.edu/research-labs/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-room-sac-501",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "SAC 501: In Fall 2025 offered-courses sheets, SAC 501 was used for EEE 312L (Power Electronics Lab), EEE 362L (Power Systems Lab), and EEE 363L (Electrical Machines Lab).",
+    "variants": [
+      "Which courses used SAC 501 in 2025?",
+      "What lab room is SAC 501 at NSU?",
+      "Which ECE labs are held in SAC 501?",
+      "SAC 501 lab room NSU EEE details",
+      "Room SAC 501 course assignments at NSU",
+      "SAC 501 e kon kon course ba lab hoyeche?",
+      "NSU te SAC 501 kisher lab room?",
+      "SAC 501 room e kon lab class thake?",
+      "2025 sheet onujayi SAC 501 e ki class chilo?",
+      "SAC 501 lab room somporke bolo"
+    ],
+    "keywords": [
+      "sac 501",
+      "sac501",
+      "room"
+    ],
+    "synonyms": [
+      "room sac 501",
+      "sac 501 courses"
+    ],
+    "blockerWords": [
+      "sac 502",
+      "sac 503",
+      "sac 504",
+      "sac 506",
+      "sac 507",
+      "sac 508",
+      "sac 509",
+      "sac 510",
+      "sac 801",
+      "lib 602",
+      "lib 603",
+      "lib 604",
+      "lib 605",
+      "lib 606",
+      "lib 607",
+      "lib 608"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "Which rooms are used by DMP for PHY 107L?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In Fall 2025 offered-courses sheets, SAC 501 was used for EEE 312L (Power Electronics Lab), EEE 362L (Power Systems Lab), and EEE 363L (Electrical Machines Lab).",
+      "statementBn": "Fall 2025 offered-courses sheet onujayi SAC 501 use kora hoyeche EEE 312L, EEE 362L ebong EEE 363L lab er jonno.",
+      "caveatEn": "Room assignments vary by section and semester — always check your assigned room on RDS.",
+      "caveatBn": "Room assignment section o semester bhede change hoy — nijer assigned room RDS e check korun.",
+      "source": {
+        "label": "Official 2024-2025 NSU Offered Courses Lists & ECE Notices",
+        "url": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-room-sac-502",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "SAC 502: SAC 502 was used for EEE 499A / EEE 499B (Senior Design I & II), CSE 445, and CSE 173, and also houses the ECE Record Assistant / Office Support desk.",
+    "variants": [
+      "Which courses used SAC 502 in 2025?",
+      "What lab room is SAC 502 at NSU?",
+      "Which ECE labs are held in SAC 502?",
+      "SAC 502 lab room NSU EEE details",
+      "Room SAC 502 course assignments at NSU",
+      "SAC 502 e kon kon course ba lab hoyeche?",
+      "NSU te SAC 502 kisher lab room?",
+      "SAC 502 room e kon lab class thake?",
+      "2025 sheet onujayi SAC 502 e ki class chilo?",
+      "SAC 502 lab room somporke bolo"
+    ],
+    "keywords": [
+      "sac 502",
+      "sac502",
+      "room"
+    ],
+    "synonyms": [
+      "room sac 502",
+      "sac 502 courses"
+    ],
+    "blockerWords": [
+      "sac 501",
+      "sac 503",
+      "sac 504",
+      "sac 506",
+      "sac 507",
+      "sac 508",
+      "sac 509",
+      "sac 510",
+      "sac 801",
+      "lib 602",
+      "lib 603",
+      "lib 604",
+      "lib 605",
+      "lib 606",
+      "lib 607",
+      "lib 608"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "Which rooms are used by DMP for PHY 107L?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "SAC 502 was used for EEE 499A / EEE 499B (Senior Design I & II), CSE 445, and CSE 173, and also houses the ECE Record Assistant / Office Support desk.",
+      "statementBn": "SAC 502 use kora hoyeche EEE 499A / EEE 499B, CSE 445 ar CSE 173 er jonno; ekhane ECE Record Assistant / Office Support desk o ache.",
+      "caveatEn": "Room assignments vary by section and semester — always check your assigned room on RDS.",
+      "caveatBn": "Room assignment section o semester bhede change hoy — nijer assigned room RDS e check korun.",
+      "source": {
+        "label": "Official 2024-2025 NSU Offered Courses Lists & ECE Notices",
+        "url": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-room-sac-503",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "SAC 503: SAC 503 was used for CSE/EEE/ETE 499A (Summer 2024) and CSE 225 (legacy 2019 notice).",
+    "variants": [
+      "Which courses used SAC 503 in 2025?",
+      "What lab room is SAC 503 at NSU?",
+      "Which ECE labs are held in SAC 503?",
+      "SAC 503 lab room NSU EEE details",
+      "Room SAC 503 course assignments at NSU",
+      "SAC 503 e kon kon course ba lab hoyeche?",
+      "NSU te SAC 503 kisher lab room?",
+      "SAC 503 room e kon lab class thake?",
+      "2025 sheet onujayi SAC 503 e ki class chilo?",
+      "SAC 503 lab room somporke bolo"
+    ],
+    "keywords": [
+      "sac 503",
+      "sac503",
+      "room"
+    ],
+    "synonyms": [
+      "room sac 503",
+      "sac 503 courses"
+    ],
+    "blockerWords": [
+      "sac 501",
+      "sac 502",
+      "sac 504",
+      "sac 506",
+      "sac 507",
+      "sac 508",
+      "sac 509",
+      "sac 510",
+      "sac 801",
+      "lib 602",
+      "lib 603",
+      "lib 604",
+      "lib 605",
+      "lib 606",
+      "lib 607",
+      "lib 608"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "Which rooms are used by DMP for PHY 107L?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "SAC 503 was used for CSE/EEE/ETE 499A (Summer 2024) and CSE 225 (legacy 2019 notice).",
+      "statementBn": "SAC 503 use kora hoyeche CSE/EEE/ETE 499A (Summer 2024) ebong CSE 225 (purono 2019 notice) er jonno.",
+      "caveatEn": "Room assignments vary by section and semester — always check your assigned room on RDS.",
+      "caveatBn": "Room assignment section o semester bhede change hoy — nijer assigned room RDS e check korun.",
+      "source": {
+        "label": "Official 2024-2025 NSU Offered Courses Lists & ECE Notices",
+        "url": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-room-sac-504",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "SAC 504: In 2025 offered-courses sheets, SAC 504 was used for EEE 111L (Analog Electronics I Lab) and EEE 311L (Analog Electronics II Lab). Historically (2019 notices), it was also used for EEE 141L and EEE 211L.",
+    "variants": [
+      "Which courses used SAC 504 in 2025?",
+      "What lab room is SAC 504 at NSU?",
+      "Which ECE labs are held in SAC 504?",
+      "SAC 504 lab room NSU EEE details",
+      "Room SAC 504 course assignments at NSU",
+      "SAC 504 e kon kon course ba lab hoyeche?",
+      "NSU te SAC 504 kisher lab room?",
+      "SAC 504 room e kon lab class thake?",
+      "2025 sheet onujayi SAC 504 e ki class chilo?",
+      "SAC 504 lab room somporke bolo"
+    ],
+    "keywords": [
+      "sac 504",
+      "sac504",
+      "room"
+    ],
+    "synonyms": [
+      "room sac 504",
+      "sac 504 courses"
+    ],
+    "blockerWords": [
+      "sac 501",
+      "sac 502",
+      "sac 503",
+      "sac 506",
+      "sac 507",
+      "sac 508",
+      "sac 509",
+      "sac 510",
+      "sac 801",
+      "lib 602",
+      "lib 603",
+      "lib 604",
+      "lib 605",
+      "lib 606",
+      "lib 607",
+      "lib 608"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "Which rooms are used by DMP for PHY 107L?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In 2025 offered-courses sheets, SAC 504 was used for EEE 111L (Analog Electronics I Lab) and EEE 311L (Analog Electronics II Lab). Historically (2019 notices), it was also used for EEE 141L and EEE 211L.",
+      "statementBn": "2025 offered-courses sheet onujayi SAC 504 use hoyeche EEE 111L ar EEE 311L er jonno (2019 notice e EEE 141L o EEE 211L er jonno o chilo).",
+      "caveatEn": "Room assignments vary by section and semester — always check your assigned room on RDS.",
+      "caveatBn": "Room assignment section o semester bhede change hoy — nijer assigned room RDS e check korun.",
+      "source": {
+        "label": "Official 2024-2025 NSU Offered Courses Lists & ECE Notices",
+        "url": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-room-sac-506",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "SAC 506: In Fall 2025 offered-courses sheets, SAC 506 was used for EEE 241L (Electrical Circuits II Lab).",
+    "variants": [
+      "Which courses used SAC 506 in 2025?",
+      "What lab room is SAC 506 at NSU?",
+      "Which ECE labs are held in SAC 506?",
+      "SAC 506 lab room NSU EEE details",
+      "Room SAC 506 course assignments at NSU",
+      "SAC 506 e kon kon course ba lab hoyeche?",
+      "NSU te SAC 506 kisher lab room?",
+      "SAC 506 room e kon lab class thake?",
+      "2025 sheet onujayi SAC 506 e ki class chilo?",
+      "SAC 506 lab room somporke bolo"
+    ],
+    "keywords": [
+      "sac 506",
+      "sac506",
+      "room"
+    ],
+    "synonyms": [
+      "room sac 506",
+      "sac 506 courses"
+    ],
+    "blockerWords": [
+      "sac 501",
+      "sac 502",
+      "sac 503",
+      "sac 504",
+      "sac 507",
+      "sac 508",
+      "sac 509",
+      "sac 510",
+      "sac 801",
+      "lib 602",
+      "lib 603",
+      "lib 604",
+      "lib 605",
+      "lib 606",
+      "lib 607",
+      "lib 608"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "Which rooms are used by DMP for PHY 107L?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In Fall 2025 offered-courses sheets, SAC 506 was used for EEE 241L (Electrical Circuits II Lab).",
+      "statementBn": "Fall 2025 offered-courses sheet onujayi SAC 506 use kora hoyeche EEE 241L (Electrical Circuits II Lab) er jonno.",
+      "caveatEn": "Room assignments vary by section and semester — always check your assigned room on RDS.",
+      "caveatBn": "Room assignment section o semester bhede change hoy — nijer assigned room RDS e check korun.",
+      "source": {
+        "label": "Official 2024-2025 NSU Offered Courses Lists & ECE Notices",
+        "url": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-room-sac-507",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "SAC 507: In Spring 2025 offered-courses sheets, SAC 507 was used for CSE 231L (Digital Logic Design Lab).",
+    "variants": [
+      "Which courses used SAC 507 in 2025?",
+      "What lab room is SAC 507 at NSU?",
+      "Which ECE labs are held in SAC 507?",
+      "SAC 507 lab room NSU EEE details",
+      "Room SAC 507 course assignments at NSU",
+      "SAC 507 e kon kon course ba lab hoyeche?",
+      "NSU te SAC 507 kisher lab room?",
+      "SAC 507 room e kon lab class thake?",
+      "2025 sheet onujayi SAC 507 e ki class chilo?",
+      "SAC 507 lab room somporke bolo"
+    ],
+    "keywords": [
+      "sac 507",
+      "sac507",
+      "room"
+    ],
+    "synonyms": [
+      "room sac 507",
+      "sac 507 courses"
+    ],
+    "blockerWords": [
+      "sac 501",
+      "sac 502",
+      "sac 503",
+      "sac 504",
+      "sac 506",
+      "sac 508",
+      "sac 509",
+      "sac 510",
+      "sac 801",
+      "lib 602",
+      "lib 603",
+      "lib 604",
+      "lib 605",
+      "lib 606",
+      "lib 607",
+      "lib 608"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "Which rooms are used by DMP for PHY 107L?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In Spring 2025 offered-courses sheets, SAC 507 was used for CSE 231L (Digital Logic Design Lab).",
+      "statementBn": "Spring 2025 offered-courses sheet onujayi SAC 507 use kora hoyeche CSE 231L (Digital Logic Design Lab) er jonno.",
+      "caveatEn": "Room assignments vary by section and semester — always check your assigned room on RDS.",
+      "caveatBn": "Room assignment section o semester bhede change hoy — nijer assigned room RDS e check korun.",
+      "source": {
+        "label": "Official 2024-2025 NSU Offered Courses Lists & ECE Notices",
+        "url": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-room-sac-508",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "SAC 508: In Summer 2025 offered-courses sheets, SAC 508 was used for EEE 111L (Analog Electronics I Lab) and EEE 141L (Electrical Circuits I Lab).",
+    "variants": [
+      "Which courses used SAC 508 in 2025?",
+      "What lab room is SAC 508 at NSU?",
+      "Which ECE labs are held in SAC 508?",
+      "SAC 508 lab room NSU EEE details",
+      "Room SAC 508 course assignments at NSU",
+      "SAC 508 e kon kon course ba lab hoyeche?",
+      "NSU te SAC 508 kisher lab room?",
+      "SAC 508 room e kon lab class thake?",
+      "2025 sheet onujayi SAC 508 e ki class chilo?",
+      "SAC 508 lab room somporke bolo"
+    ],
+    "keywords": [
+      "sac 508",
+      "sac508",
+      "room"
+    ],
+    "synonyms": [
+      "room sac 508",
+      "sac 508 courses"
+    ],
+    "blockerWords": [
+      "sac 501",
+      "sac 502",
+      "sac 503",
+      "sac 504",
+      "sac 506",
+      "sac 507",
+      "sac 509",
+      "sac 510",
+      "sac 801",
+      "lib 602",
+      "lib 603",
+      "lib 604",
+      "lib 605",
+      "lib 606",
+      "lib 607",
+      "lib 608"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "Which rooms are used by DMP for PHY 107L?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In Summer 2025 offered-courses sheets, SAC 508 was used for EEE 111L (Analog Electronics I Lab) and EEE 141L (Electrical Circuits I Lab).",
+      "statementBn": "Summer 2025 offered-courses sheet onujayi SAC 508 use kora hoyeche EEE 111L ar EEE 141L lab er jonno.",
+      "caveatEn": "Room assignments vary by section and semester — always check your assigned room on RDS.",
+      "caveatBn": "Room assignment section o semester bhede change hoy — nijer assigned room RDS e check korun.",
+      "source": {
+        "label": "Official 2024-2025 NSU Offered Courses Lists & ECE Notices",
+        "url": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-room-sac-801",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "SAC 801: In Summer 2025 offered-courses sheets, SAC 801 was used for EEE 211L (Digital Electronics / Digital Logic Design Lab).",
+    "variants": [
+      "Which courses used SAC 801 in 2025?",
+      "What lab room is SAC 801 at NSU?",
+      "Which ECE labs are held in SAC 801?",
+      "SAC 801 lab room NSU EEE details",
+      "Room SAC 801 course assignments at NSU",
+      "SAC 801 e kon kon course ba lab hoyeche?",
+      "NSU te SAC 801 kisher lab room?",
+      "SAC 801 room e kon lab class thake?",
+      "2025 sheet onujayi SAC 801 e ki class chilo?",
+      "SAC 801 lab room somporke bolo"
+    ],
+    "keywords": [
+      "sac 801",
+      "sac801",
+      "room"
+    ],
+    "synonyms": [
+      "room sac 801",
+      "sac 801 courses"
+    ],
+    "blockerWords": [
+      "sac 501",
+      "sac 502",
+      "sac 503",
+      "sac 504",
+      "sac 506",
+      "sac 507",
+      "sac 508",
+      "sac 509",
+      "sac 510",
+      "lib 602",
+      "lib 603",
+      "lib 604",
+      "lib 605",
+      "lib 606",
+      "lib 607",
+      "lib 608"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "Which rooms are used by DMP for PHY 107L?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In Summer 2025 offered-courses sheets, SAC 801 was used for EEE 211L (Digital Electronics / Digital Logic Design Lab).",
+      "statementBn": "Summer 2025 offered-courses sheet onujayi SAC 801 use kora hoyeche EEE 211L (Digital Logic Design Lab) er jonno.",
+      "caveatEn": "Room assignments vary by section and semester — always check your assigned room on RDS.",
+      "caveatBn": "Room assignment section o semester bhede change hoy — nijer assigned room RDS e check korun.",
+      "source": {
+        "label": "Official 2024-2025 NSU Offered Courses Lists & ECE Notices",
+        "url": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-room-lib-602-603",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "LIB 602 and LIB 603: In Summer 2025 offered-courses sheets, LIB 602 and LIB 603 were used for CSE 115L (Programming Language I Lab).",
+    "variants": [
+      "Which courses used LIB 602 and LIB 603 in 2025?",
+      "What lab room is LIB 602 and LIB 603 at NSU?",
+      "Which ECE labs are held in LIB 602 and LIB 603?",
+      "LIB 602 and LIB 603 lab room NSU EEE details",
+      "Room LIB 602 and LIB 603 course assignments at NSU",
+      "LIB 602 and LIB 603 e kon kon course ba lab hoyeche?",
+      "NSU te LIB 602 and LIB 603 kisher lab room?",
+      "LIB 602 and LIB 603 room e kon lab class thake?",
+      "2025 sheet onujayi LIB 602 and LIB 603 e ki class chilo?",
+      "LIB 602 and LIB 603 lab room somporke bolo"
+    ],
+    "keywords": [
+      "lib 602",
+      "lib 603",
+      "lib602",
+      "lib603",
+      "room"
+    ],
+    "synonyms": [
+      "room lib 602 and lib 603",
+      "lib 602 and lib 603 courses"
+    ],
+    "blockerWords": [
+      "sac 501",
+      "sac 502",
+      "sac 503",
+      "sac 504",
+      "sac 506",
+      "sac 507",
+      "sac 508",
+      "sac 509",
+      "sac 510",
+      "sac 801",
+      "lib 604",
+      "lib 605",
+      "lib 606",
+      "lib 607",
+      "lib 608"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "Which rooms are used by DMP for PHY 107L?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In Summer 2025 offered-courses sheets, LIB 602 and LIB 603 were used for CSE 115L (Programming Language I Lab).",
+      "statementBn": "Summer 2025 offered-courses sheet onujayi LIB 602 ebong LIB 603 use kora hoyeche CSE 115L (Programming Language I Lab) er jonno.",
+      "caveatEn": "Room assignments vary by section and semester — always check your assigned room on RDS.",
+      "caveatBn": "Room assignment section o semester bhede change hoy — nijer assigned room RDS e check korun.",
+      "source": {
+        "label": "Official 2024-2025 NSU Offered Courses Lists & ECE Notices",
+        "url": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-room-lib-604-605",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "LIB 604 and LIB 605: In Summer 2024 notices, LIB 604 and LIB 605 were used for CSE 311L / ETE 335L (Database Lab) and CSE/EEE/ETE 499A (Senior Design I). Historically also CSE 331L / EEE 332L.",
+    "variants": [
+      "Which courses used LIB 604 and LIB 605 in 2025?",
+      "What lab room is LIB 604 and LIB 605 at NSU?",
+      "Which ECE labs are held in LIB 604 and LIB 605?",
+      "LIB 604 and LIB 605 lab room NSU EEE details",
+      "Room LIB 604 and LIB 605 course assignments at NSU",
+      "LIB 604 and LIB 605 e kon kon course ba lab hoyeche?",
+      "NSU te LIB 604 and LIB 605 kisher lab room?",
+      "LIB 604 and LIB 605 room e kon lab class thake?",
+      "2025 sheet onujayi LIB 604 and LIB 605 e ki class chilo?",
+      "LIB 604 and LIB 605 lab room somporke bolo"
+    ],
+    "keywords": [
+      "lib 604",
+      "lib 605",
+      "lib604",
+      "lib605",
+      "room"
+    ],
+    "synonyms": [
+      "room lib 604 and lib 605",
+      "lib 604 and lib 605 courses"
+    ],
+    "blockerWords": [
+      "sac 501",
+      "sac 502",
+      "sac 503",
+      "sac 504",
+      "sac 506",
+      "sac 507",
+      "sac 508",
+      "sac 509",
+      "sac 510",
+      "sac 801",
+      "lib 602",
+      "lib 603",
+      "lib 606",
+      "lib 607",
+      "lib 608"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "Which rooms are used by DMP for PHY 107L?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In Summer 2024 notices, LIB 604 and LIB 605 were used for CSE 311L / ETE 335L (Database Lab) and CSE/EEE/ETE 499A (Senior Design I). Historically also CSE 331L / EEE 332L.",
+      "statementBn": "Summer 2024 notice onujayi LIB 604 ebong LIB 605 use hoyeche CSE 311L / ETE 335L (Database Lab) ar 499A er jonno.",
+      "caveatEn": "Room assignments vary by section and semester — always check your assigned room on RDS.",
+      "caveatBn": "Room assignment section o semester bhede change hoy — nijer assigned room RDS e check korun.",
+      "source": {
+        "label": "Official 2024-2025 NSU Offered Courses Lists & ECE Notices",
+        "url": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-room-lib-606",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "LIB 606: In Summer and Fall 2025 sheets, LIB 606 was used for EEE 154 (Engineering Drawing), plus CEE 110 (Fall 2025) and EEE 424L / ETE 424L (Fall 2021).",
+    "variants": [
+      "Which courses used LIB 606 in 2025?",
+      "What lab room is LIB 606 at NSU?",
+      "Which ECE labs are held in LIB 606?",
+      "LIB 606 lab room NSU EEE details",
+      "Room LIB 606 course assignments at NSU",
+      "LIB 606 e kon kon course ba lab hoyeche?",
+      "NSU te LIB 606 kisher lab room?",
+      "LIB 606 room e kon lab class thake?",
+      "2025 sheet onujayi LIB 606 e ki class chilo?",
+      "LIB 606 lab room somporke bolo"
+    ],
+    "keywords": [
+      "lib 606",
+      "lib606",
+      "room"
+    ],
+    "synonyms": [
+      "room lib 606",
+      "lib 606 courses"
+    ],
+    "blockerWords": [
+      "sac 501",
+      "sac 502",
+      "sac 503",
+      "sac 504",
+      "sac 506",
+      "sac 507",
+      "sac 508",
+      "sac 509",
+      "sac 510",
+      "sac 801",
+      "lib 602",
+      "lib 603",
+      "lib 604",
+      "lib 605",
+      "lib 607",
+      "lib 608"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "Which rooms are used by DMP for PHY 107L?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In Summer and Fall 2025 sheets, LIB 606 was used for EEE 154 (Engineering Drawing), plus CEE 110 (Fall 2025) and EEE 424L / ETE 424L (Fall 2021).",
+      "statementBn": "Summer o Fall 2025 sheet onujayi LIB 606 use hoyeche EEE 154 (Engineering Drawing), CEE 110 (Fall 2025), ar EEE 424L (Fall 2021) er jonno.",
+      "caveatEn": "Room assignments vary by section and semester — always check your assigned room on RDS.",
+      "caveatBn": "Room assignment section o semester bhede change hoy — nijer assigned room RDS e check korun.",
+      "source": {
+        "label": "Official 2024-2025 NSU Offered Courses Lists & ECE Notices",
+        "url": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-room-lib-607",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "LIB 607: In 2025 sheets, LIB 607 was used for EEE 342L (Control Engineering Lab, Summer 2025) and CSE 225L (Spring 2025); also EEE 424L / ETE 424L in Fall 2021.",
+    "variants": [
+      "Which courses used LIB 607 in 2025?",
+      "What lab room is LIB 607 at NSU?",
+      "Which ECE labs are held in LIB 607?",
+      "LIB 607 lab room NSU EEE details",
+      "Room LIB 607 course assignments at NSU",
+      "LIB 607 e kon kon course ba lab hoyeche?",
+      "NSU te LIB 607 kisher lab room?",
+      "LIB 607 room e kon lab class thake?",
+      "2025 sheet onujayi LIB 607 e ki class chilo?",
+      "LIB 607 lab room somporke bolo"
+    ],
+    "keywords": [
+      "lib 607",
+      "lib607",
+      "room"
+    ],
+    "synonyms": [
+      "room lib 607",
+      "lib 607 courses"
+    ],
+    "blockerWords": [
+      "sac 501",
+      "sac 502",
+      "sac 503",
+      "sac 504",
+      "sac 506",
+      "sac 507",
+      "sac 508",
+      "sac 509",
+      "sac 510",
+      "sac 801",
+      "lib 602",
+      "lib 603",
+      "lib 604",
+      "lib 605",
+      "lib 606",
+      "lib 608"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "Which rooms are used by DMP for PHY 107L?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In 2025 sheets, LIB 607 was used for EEE 342L (Control Engineering Lab, Summer 2025) and CSE 225L (Spring 2025); also EEE 424L / ETE 424L in Fall 2021.",
+      "statementBn": "2025 sheet onujayi LIB 607 use hoyeche EEE 342L (Control Engineering Lab, Summer 2025) ar CSE 225L (Spring 2025) er jonno.",
+      "caveatEn": "Room assignments vary by section and semester — always check your assigned room on RDS.",
+      "caveatBn": "Room assignment section o semester bhede change hoy — nijer assigned room RDS e check korun.",
+      "source": {
+        "label": "Official 2024-2025 NSU Offered Courses Lists & ECE Notices",
+        "url": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-room-lib-608",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "LIB 608: In 2025 sheets, LIB 608 was used for EEE 154 (Engineering Drawing), EEE 299 (Junior Design), EEE 499A (Senior Design I), and EEE 499B (Senior Design II).",
+    "variants": [
+      "Which courses used LIB 608 in 2025?",
+      "What lab room is LIB 608 at NSU?",
+      "Which ECE labs are held in LIB 608?",
+      "LIB 608 lab room NSU EEE details",
+      "Room LIB 608 course assignments at NSU",
+      "LIB 608 e kon kon course ba lab hoyeche?",
+      "NSU te LIB 608 kisher lab room?",
+      "LIB 608 room e kon lab class thake?",
+      "2025 sheet onujayi LIB 608 e ki class chilo?",
+      "LIB 608 lab room somporke bolo"
+    ],
+    "keywords": [
+      "lib 608",
+      "lib608",
+      "room"
+    ],
+    "synonyms": [
+      "room lib 608",
+      "lib 608 courses"
+    ],
+    "blockerWords": [
+      "sac 501",
+      "sac 502",
+      "sac 503",
+      "sac 504",
+      "sac 506",
+      "sac 507",
+      "sac 508",
+      "sac 509",
+      "sac 510",
+      "sac 801",
+      "lib 602",
+      "lib 603",
+      "lib 604",
+      "lib 605",
+      "lib 606",
+      "lib 607"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly time slots for EEE hardware labs?",
+      "Which rooms are used by DMP for PHY 107L?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In 2025 sheets, LIB 608 was used for EEE 154 (Engineering Drawing), EEE 299 (Junior Design), EEE 499A (Senior Design I), and EEE 499B (Senior Design II).",
+      "statementBn": "2025 sheet onujayi LIB 608 use hoyeche EEE 154, EEE 299, EEE 499A ebong EEE 499B er jonno.",
+      "caveatEn": "Room assignments vary by section and semester — always check your assigned room on RDS.",
+      "caveatBn": "Room assignment section o semester bhede change hoy — nijer assigned room RDS e check korun.",
+      "source": {
+        "label": "Official 2024-2025 NSU Offered Courses Lists & ECE Notices",
+        "url": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-tool-matlab-simulink",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Where to find MATLAB and Simulink: MATLAB & Simulink are listed in: Control Systems Lab (control simulation), Signals/Systems & Communicatio",
+    "variants": [
+      "Which NSU ECE lab has MATLAB and Simulink?",
+      "Where can I use MATLAB and Simulink in NSU ECE labs?",
+      "Which lab lists MATLAB and Simulink in labs.json?",
+      "ECE lab software and equipment: MATLAB and Simulink",
+      "Is MATLAB and Simulink available in NSU ECE labs?",
+      "NSU ECE er kon lab e MATLAB and Simulink ache?",
+      "MATLAB and Simulink kon lab e use kora hoy NSU te?",
+      "Kon lab e MATLAB and Simulink pawa jabe?",
+      "ECE labs e MATLAB and Simulink thake ki?",
+      "MATLAB and Simulink kon lab e listed ache?"
+    ],
+    "keywords": [
+      "matlab",
+      "simulink",
+      "lab"
+    ],
+    "synonyms": [
+      "which lab has matlab",
+      "matlab toolbox"
+    ],
+    "blockerWords": [
+      "optisystem",
+      "microwind",
+      "oracle"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "MATLAB & Simulink are listed in: Control Systems Lab (control simulation), Signals/Systems & Communication Lab (with Control, Communication, and DSP Toolboxes), and Software Engineering Lab (lists MATLAB/Simulink 2013b).",
+      "statementBn": "MATLAB o Simulink listed ache: Control Systems Lab, Signals/Systems & Communication Lab (Control, Communication, DSP Toolbox soho), ebong Software Engineering Lab (2013b listed).",
+      "caveatEn": "Software versions shown reflect the official ECE Laboratories directory (some legacy entries). Verify active versions with your Lab Instructor.",
+      "caveatBn": "Software version gulo official ECE Laboratories directory onujayi (kichu purono entry). Current version Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-tool-lab-volt",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Where to find Lab-Volt workstations: Lab-Volt mobile workstations and rigs are listed in: Electrical Machines Lab, Power Electronics Lab, and",
+    "variants": [
+      "Which NSU ECE lab has Lab-Volt workstations?",
+      "Where can I use Lab-Volt workstations in NSU ECE labs?",
+      "Which lab lists Lab-Volt workstations in labs.json?",
+      "ECE lab software and equipment: Lab-Volt workstations",
+      "Is Lab-Volt workstations available in NSU ECE labs?",
+      "NSU ECE er kon lab e Lab-Volt workstations ache?",
+      "Lab-Volt workstations kon lab e use kora hoy NSU te?",
+      "Kon lab e Lab-Volt workstations pawa jabe?",
+      "ECE labs e Lab-Volt workstations thake ki?",
+      "Lab-Volt workstations kon lab e listed ache?"
+    ],
+    "keywords": [
+      "lab-volt",
+      "labvolt",
+      "workstation",
+      "lab"
+    ],
+    "synonyms": [
+      "lab volt rigs",
+      "power lab volt"
+    ],
+    "blockerWords": [
+      "matlab",
+      "optisystem",
+      "oracle"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Lab-Volt mobile workstations and rigs are listed in: Electrical Machines Lab, Power Electronics Lab, and Electrical Transmission & Distribution Lab.",
+      "statementBn": "Lab-Volt mobile workstation ar module listed ache: Electrical Machines Lab, Power Electronics Lab, ebong Electrical Transmission & Distribution Lab e.",
+      "caveatEn": "Software versions shown reflect the official ECE Laboratories directory (some legacy entries). Verify active versions with your Lab Instructor.",
+      "caveatBn": "Software version gulo official ECE Laboratories directory onujayi (kichu purono entry). Current version Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-tool-oscilloscopes",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Where to find oscilloscopes and function generators: Oscilloscopes and function/signal generators are listed in: Electrical Circuit Lab, Electronics Lab, and",
+    "variants": [
+      "Which NSU ECE lab has oscilloscopes and function generators?",
+      "Where can I use oscilloscopes and function generators in NSU ECE labs?",
+      "Which lab lists oscilloscopes and function generators in labs.json?",
+      "ECE lab software and equipment: oscilloscopes and function generators",
+      "Is oscilloscopes and function generators available in NSU ECE labs?",
+      "NSU ECE er kon lab e oscilloscopes and function generators ache?",
+      "oscilloscopes and function generators kon lab e use kora hoy NSU te?",
+      "Kon lab e oscilloscopes and function generators pawa jabe?",
+      "ECE labs e oscilloscopes and function generators thake ki?",
+      "oscilloscopes and function generators kon lab e listed ache?"
+    ],
+    "keywords": [
+      "oscilloscopes",
+      "oscilloscope",
+      "function",
+      "generator",
+      "lab"
+    ],
+    "synonyms": [
+      "signal generator",
+      "dso lab"
+    ],
+    "blockerWords": [
+      "optisystem",
+      "oracle",
+      "mysql"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Oscilloscopes and function/signal generators are listed in: Electrical Circuit Lab, Electronics Lab, and Power Electronics Lab.",
+      "statementBn": "Oscilloscope ar function/signal generator listed ache: Electrical Circuit Lab, Electronics Lab, ebong Power Electronics Lab e.",
+      "caveatEn": "Software versions shown reflect the official ECE Laboratories directory (some legacy entries). Verify active versions with your Lab Instructor.",
+      "caveatBn": "Software version gulo official ECE Laboratories directory onujayi (kichu purono entry). Current version Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-tool-lcr-multimeter",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Where to find LCR meters and digital multimeters: LCR meters are listed in the Electrical Circuit Lab; digital multimeters and DC power supplies are listed",
+    "variants": [
+      "Which NSU ECE lab has LCR meters and digital multimeters?",
+      "Where can I use LCR meters and digital multimeters in NSU ECE labs?",
+      "Which lab lists LCR meters and digital multimeters in labs.json?",
+      "ECE lab software and equipment: LCR meters and digital multimeters",
+      "Is LCR meters and digital multimeters available in NSU ECE labs?",
+      "NSU ECE er kon lab e LCR meters and digital multimeters ache?",
+      "LCR meters and digital multimeters kon lab e use kora hoy NSU te?",
+      "Kon lab e LCR meters and digital multimeters pawa jabe?",
+      "ECE labs e LCR meters and digital multimeters thake ki?",
+      "LCR meters and digital multimeters kon lab e listed ache?"
+    ],
+    "keywords": [
+      "lcr",
+      "meter",
+      "multimeter",
+      "dmm",
+      "lab"
+    ],
+    "synonyms": [
+      "digital multimeter",
+      "lcr meter lab"
+    ],
+    "blockerWords": [
+      "optisystem",
+      "oracle",
+      "fpga"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "LCR meters are listed in the Electrical Circuit Lab; digital multimeters and DC power supplies are listed in both the Electrical Circuit Lab and Electronics Lab.",
+      "statementBn": "LCR meter listed ache Electrical Circuit Lab e; digital multimeter ar DC power supply Electrical Circuit Lab ebong Electronics Lab duitatei ache.",
+      "caveatEn": "Software versions shown reflect the official ECE Laboratories directory (some legacy entries). Verify active versions with your Lab Instructor.",
+      "caveatBn": "Software version gulo official ECE Laboratories directory onujayi (kichu purono entry). Current version Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-tool-plc-rslogic",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Where to find PLC and RS Logic 500S: The Programmable Logic Controller (PLC), LV Servo Motor, and RS Logic 500S software are listed in the Con",
+    "variants": [
+      "Which NSU ECE lab has PLC and RS Logic 500S?",
+      "Where can I use PLC and RS Logic 500S in NSU ECE labs?",
+      "Which lab lists PLC and RS Logic 500S in labs.json?",
+      "ECE lab software and equipment: PLC and RS Logic 500S",
+      "Is PLC and RS Logic 500S available in NSU ECE labs?",
+      "NSU ECE er kon lab e PLC and RS Logic 500S ache?",
+      "PLC and RS Logic 500S kon lab e use kora hoy NSU te?",
+      "Kon lab e PLC and RS Logic 500S pawa jabe?",
+      "ECE labs e PLC and RS Logic 500S thake ki?",
+      "PLC and RS Logic 500S kon lab e listed ache?"
+    ],
+    "keywords": [
+      "plc",
+      "servo",
+      "rs",
+      "logic",
+      "500s",
+      "lab"
+    ],
+    "synonyms": [
+      "programmable logic controller",
+      "wind turbine lab"
+    ],
+    "blockerWords": [
+      "optisystem",
+      "oracle",
+      "vlsi"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The Programmable Logic Controller (PLC), LV Servo Motor, and RS Logic 500S software are listed in the Control Systems Lab.",
+      "statementBn": "Programmable Logic Controller (PLC), LV Servo Motor, ebong RS Logic 500S software Control Systems Lab e listed ache.",
+      "caveatEn": "Software versions shown reflect the official ECE Laboratories directory (some legacy entries). Verify active versions with your Lab Instructor.",
+      "caveatBn": "Software version gulo official ECE Laboratories directory onujayi (kichu purono entry). Current version Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-tool-gnu-radio-octave",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Where to find GNU Radio and GNU Octave: GNU Octave and GNU Radio are listed in the Signals, Systems & Communication Lab alongside MATLAB/Simulink",
+    "variants": [
+      "Which NSU ECE lab has GNU Radio and GNU Octave?",
+      "Where can I use GNU Radio and GNU Octave in NSU ECE labs?",
+      "Which lab lists GNU Radio and GNU Octave in labs.json?",
+      "ECE lab software and equipment: GNU Radio and GNU Octave",
+      "Is GNU Radio and GNU Octave available in NSU ECE labs?",
+      "NSU ECE er kon lab e GNU Radio and GNU Octave ache?",
+      "GNU Radio and GNU Octave kon lab e use kora hoy NSU te?",
+      "Kon lab e GNU Radio and GNU Octave pawa jabe?",
+      "ECE labs e GNU Radio and GNU Octave thake ki?",
+      "GNU Radio and GNU Octave kon lab e listed ache?"
+    ],
+    "keywords": [
+      "gnu",
+      "radio",
+      "octave",
+      "lab"
+    ],
+    "synonyms": [
+      "octave lab",
+      "gnuradio nsu"
+    ],
+    "blockerWords": [
+      "optisystem",
+      "plc",
+      "oracle"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "GNU Octave and GNU Radio are listed in the Signals, Systems & Communication Lab alongside MATLAB/Simulink toolboxes.",
+      "statementBn": "GNU Octave ebong GNU Radio Signals, Systems & Communication Lab e listed ache.",
+      "caveatEn": "Software versions shown reflect the official ECE Laboratories directory (some legacy entries). Verify active versions with your Lab Instructor.",
+      "caveatBn": "Software version gulo official ECE Laboratories directory onujayi (kichu purono entry). Current version Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-tool-optisystem",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Where to find OptiSystem: OptiSystem is listed in the Fiber Optic Communication System Lab for attenuation, dispersion, WDM, EDFA,",
+    "variants": [
+      "Which NSU ECE lab has OptiSystem?",
+      "Where can I use OptiSystem in NSU ECE labs?",
+      "Which lab lists OptiSystem in labs.json?",
+      "ECE lab software and equipment: OptiSystem",
+      "Is OptiSystem available in NSU ECE labs?",
+      "NSU ECE er kon lab e OptiSystem ache?",
+      "OptiSystem kon lab e use kora hoy NSU te?",
+      "Kon lab e OptiSystem pawa jabe?",
+      "ECE labs e OptiSystem thake ki?",
+      "OptiSystem kon lab e listed ache?"
+    ],
+    "keywords": [
+      "optisystem",
+      "wdm",
+      "edfa",
+      "otdr",
+      "lab"
+    ],
+    "synonyms": [
+      "fiber optic software",
+      "optical simulation"
+    ],
+    "blockerWords": [
+      "matlab",
+      "oracle",
+      "microwind"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "OptiSystem is listed in the Fiber Optic Communication System Lab for attenuation, dispersion, WDM, EDFA, OTDR, BER, and eye-pattern experiments.",
+      "statementBn": "OptiSystem listed ache Fiber Optic Communication System Lab e (attenuation, dispersion, WDM, EDFA, OTDR, BER, eye pattern).",
+      "caveatEn": "Software versions shown reflect the official ECE Laboratories directory (some legacy entries). Verify active versions with your Lab Instructor.",
+      "caveatBn": "Software version gulo official ECE Laboratories directory onujayi (kichu purono entry). Current version Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-tool-microwind",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Where to find Microwind 3.1: Microwind 3.1 (chip/gate layout design) is listed in the VLSI & Verilog HDL Laboratory.",
+    "variants": [
+      "Which NSU ECE lab has Microwind 3.1?",
+      "Where can I use Microwind 3.1 in NSU ECE labs?",
+      "Which lab lists Microwind 3.1 in labs.json?",
+      "ECE lab software and equipment: Microwind 3.1",
+      "Is Microwind 3.1 available in NSU ECE labs?",
+      "NSU ECE er kon lab e Microwind 3.1 ache?",
+      "Microwind 3.1 kon lab e use kora hoy NSU te?",
+      "Kon lab e Microwind 3.1 pawa jabe?",
+      "ECE labs e Microwind 3.1 thake ki?",
+      "Microwind 3.1 kon lab e listed ache?"
+    ],
+    "keywords": [
+      "microwind",
+      "cmos",
+      "layout",
+      "vlsi",
+      "lab"
+    ],
+    "synonyms": [
+      "vlsi layout software",
+      "microwind 3.1"
+    ],
+    "blockerWords": [
+      "optisystem",
+      "oracle",
+      "matlab"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Microwind 3.1 (chip/gate layout design) is listed in the VLSI & Verilog HDL Laboratory.",
+      "statementBn": "Microwind 3.1 (gate/chip layout design) VLSI & Verilog HDL Laboratory te listed ache.",
+      "caveatEn": "Software versions shown reflect the official ECE Laboratories directory (some legacy entries). Verify active versions with your Lab Instructor.",
+      "caveatBn": "Software version gulo official ECE Laboratories directory onujayi (kichu purono entry). Current version Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-tool-fpga-modelsim-xilinx",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Where to find ModelSim, Xilinx, Quartus II, and Altera DE1 FPGA: ModelSim 6.5b, Xilinx synthesizer, Quartus II Simulator, and Altera Cyclone II DE1 FPGA boards are listed",
+    "variants": [
+      "Which NSU ECE lab has ModelSim, Xilinx, Quartus II, and Altera DE1 FPGA?",
+      "Where can I use ModelSim, Xilinx, Quartus II, and Altera DE1 FPGA in NSU ECE labs?",
+      "Which lab lists ModelSim, Xilinx, Quartus II, and Altera DE1 FPGA in labs.json?",
+      "ECE lab software and equipment: ModelSim, Xilinx, Quartus II, and Altera DE1 FPGA",
+      "Is ModelSim, Xilinx, Quartus II, and Altera DE1 FPGA available in NSU ECE labs?",
+      "NSU ECE er kon lab e ModelSim, Xilinx, Quartus II, and Altera DE1 FPGA ache?",
+      "ModelSim, Xilinx, Quartus II, and Altera DE1 FPGA kon lab e use kora hoy NSU te?",
+      "Kon lab e ModelSim, Xilinx, Quartus II, and Altera DE1 FPGA pawa jabe?",
+      "ECE labs e ModelSim, Xilinx, Quartus II, and Altera DE1 FPGA thake ki?",
+      "ModelSim, Xilinx, Quartus II, and Altera DE1 FPGA kon lab e listed ache?"
+    ],
+    "keywords": [
+      "modelsim",
+      "xilinx",
+      "quartus",
+      "altera",
+      "de1",
+      "fpga"
+    ],
+    "synonyms": [
+      "cyclone ii",
+      "verilog software"
+    ],
+    "blockerWords": [
+      "optisystem",
+      "oracle",
+      "codeblocks"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "ModelSim 6.5b, Xilinx synthesizer, Quartus II Simulator, and Altera Cyclone II DE1 FPGA boards are listed in the VLSI & Verilog HDL Laboratory (ModelSim SE is also listed in the Software Engineering Lab).",
+      "statementBn": "ModelSim 6.5b, Xilinx synthesizer, Quartus II Simulator, ar Altera Cyclone II DE1 FPGA board VLSI & Verilog HDL Laboratory te listed ache (Software Engineering Lab eo ModelSim SE listed ache).",
+      "caveatEn": "Software versions shown reflect the official ECE Laboratories directory (some legacy entries). Verify active versions with your Lab Instructor.",
+      "caveatBn": "Software version gulo official ECE Laboratories directory onujayi (kichu purono entry). Current version Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-tool-oracle-erwin",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Where to find Oracle 11g and ERWin: Oracle 11g Database and ERWin are listed in the Database & Information System Lab (ERWin and Oracle are a",
+    "variants": [
+      "Which NSU ECE lab has Oracle 11g and ERWin?",
+      "Where can I use Oracle 11g and ERWin in NSU ECE labs?",
+      "Which lab lists Oracle 11g and ERWin in labs.json?",
+      "ECE lab software and equipment: Oracle 11g and ERWin",
+      "Is Oracle 11g and ERWin available in NSU ECE labs?",
+      "NSU ECE er kon lab e Oracle 11g and ERWin ache?",
+      "Oracle 11g and ERWin kon lab e use kora hoy NSU te?",
+      "Kon lab e Oracle 11g and ERWin pawa jabe?",
+      "ECE labs e Oracle 11g and ERWin thake ki?",
+      "Oracle 11g and ERWin kon lab e listed ache?"
+    ],
+    "keywords": [
+      "oracle",
+      "11g",
+      "erwin",
+      "lab"
+    ],
+    "synonyms": [
+      "oracle database lab",
+      "er modeling lab"
+    ],
+    "blockerWords": [
+      "optisystem",
+      "microwind",
+      "matlab"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Oracle 11g Database and ERWin are listed in the Database & Information System Lab (ERWin and Oracle are also listed in the Internet & Web Programming Lab; Oracle in Software Engineering Lab).",
+      "statementBn": "Oracle 11g Database ar ERWin listed ache Database & Information System Lab e (Web Programming Lab eo ERWin o Oracle ache; Software Engineering Lab e Oracle).",
+      "caveatEn": "Software versions shown reflect the official ECE Laboratories directory (some legacy entries). Verify active versions with your Lab Instructor.",
+      "caveatBn": "Software version gulo official ECE Laboratories directory onujayi (kichu purono entry). Current version Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-tool-mysql-workbench",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Where to find MySQL and MySQL Workbench: MySQL and MySQL Workbench are listed in the Database & Information System Lab and the Internet & Web Prog",
+    "variants": [
+      "Which NSU ECE lab has MySQL and MySQL Workbench?",
+      "Where can I use MySQL and MySQL Workbench in NSU ECE labs?",
+      "Which lab lists MySQL and MySQL Workbench in labs.json?",
+      "ECE lab software and equipment: MySQL and MySQL Workbench",
+      "Is MySQL and MySQL Workbench available in NSU ECE labs?",
+      "NSU ECE er kon lab e MySQL and MySQL Workbench ache?",
+      "MySQL and MySQL Workbench kon lab e use kora hoy NSU te?",
+      "Kon lab e MySQL and MySQL Workbench pawa jabe?",
+      "ECE labs e MySQL and MySQL Workbench thake ki?",
+      "MySQL and MySQL Workbench kon lab e listed ache?"
+    ],
+    "keywords": [
+      "mysql",
+      "workbench",
+      "sql",
+      "lab"
+    ],
+    "synonyms": [
+      "sql server lab",
+      "sqlite lab"
+    ],
+    "blockerWords": [
+      "optisystem",
+      "microwind",
+      "plc"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "MySQL and MySQL Workbench are listed in the Database & Information System Lab and the Internet & Web Programming Lab (MySQL/SQL Server/SQLite are also listed in Software Engineering Lab).",
+      "statementBn": "MySQL o MySQL Workbench Database Lab ar Web Programming Lab e listed ache (Software Engineering Lab eo MySQL, SQL Server, SQLite ache).",
+      "caveatEn": "Software versions shown reflect the official ECE Laboratories directory (some legacy entries). Verify active versions with your Lab Instructor.",
+      "caveatBn": "Software version gulo official ECE Laboratories directory onujayi (kichu purono entry). Current version Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-tool-codeblocks",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Where to find Code::Blocks IDE: Code::Blocks IDE (for C programming, compiling, and breakpoint debugging) is listed in the 8 general Comp",
+    "variants": [
+      "Which NSU ECE lab has Code::Blocks IDE?",
+      "Where can I use Code::Blocks IDE in NSU ECE labs?",
+      "Which lab lists Code::Blocks IDE in labs.json?",
+      "ECE lab software and equipment: Code::Blocks IDE",
+      "Is Code::Blocks IDE available in NSU ECE labs?",
+      "NSU ECE er kon lab e Code::Blocks IDE ache?",
+      "Code::Blocks IDE kon lab e use kora hoy NSU te?",
+      "Kon lab e Code::Blocks IDE pawa jabe?",
+      "ECE labs e Code::Blocks IDE thake ki?",
+      "Code::Blocks IDE kon lab e listed ache?"
+    ],
+    "keywords": [
+      "codeblocks",
+      "code",
+      "blocks",
+      "c",
+      "ide",
+      "lab"
+    ],
+    "synonyms": [
+      "c programming lab software"
+    ],
+    "blockerWords": [
+      "optisystem",
+      "oracle",
+      "microwind"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Code::Blocks IDE (for C programming, compiling, and breakpoint debugging) is listed in the 8 general Computer Labs and in the Software Engineering Lab.",
+      "statementBn": "Code::Blocks IDE (C programming er jonno) 8 ti general Computer Lab ebong Software Engineering Lab e listed ache.",
+      "caveatEn": "Software versions shown reflect the official ECE Laboratories directory (some legacy entries). Verify active versions with your Lab Instructor.",
+      "caveatBn": "Software version gulo official ECE Laboratories directory onujayi (kichu purono entry). Current version Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-tool-xampp-wamp-git",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Where to find XAMPP, WAMP, and Git: XAMPP, WAMP, IIS7, Git (GitHub/Bitbucket), FileZilla, Brackets, Dreamweaver, and NetBeans are listed in t",
+    "variants": [
+      "Which NSU ECE lab has XAMPP, WAMP, and Git?",
+      "Where can I use XAMPP, WAMP, and Git in NSU ECE labs?",
+      "Which lab lists XAMPP, WAMP, and Git in labs.json?",
+      "ECE lab software and equipment: XAMPP, WAMP, and Git",
+      "Is XAMPP, WAMP, and Git available in NSU ECE labs?",
+      "NSU ECE er kon lab e XAMPP, WAMP, and Git ache?",
+      "XAMPP, WAMP, and Git kon lab e use kora hoy NSU te?",
+      "Kon lab e XAMPP, WAMP, and Git pawa jabe?",
+      "ECE labs e XAMPP, WAMP, and Git thake ki?",
+      "XAMPP, WAMP, and Git kon lab e listed ache?"
+    ],
+    "keywords": [
+      "xampp",
+      "wamp",
+      "git",
+      "html5",
+      "filezilla",
+      "lab"
+    ],
+    "synonyms": [
+      "web server lab",
+      "github lab"
+    ],
+    "blockerWords": [
+      "optisystem",
+      "microwind",
+      "plc"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "XAMPP, WAMP, IIS7, Git (GitHub/Bitbucket), FileZilla, Brackets, Dreamweaver, and NetBeans are listed in the Internet & Web Programming Lab (XAMPP & WAMP also appear in Software Engineering Lab).",
+      "statementBn": "XAMPP, WAMP, IIS7, Git, FileZilla, Brackets, Dreamweaver, NetBeans listed ache Internet & Web Programming Lab e (Software Engineering Lab eo XAMPP/WAMP ache).",
+      "caveatEn": "Software versions shown reflect the official ECE Laboratories directory (some legacy entries). Verify active versions with your Lab Instructor.",
+      "caveatBn": "Software version gulo official ECE Laboratories directory onujayi (kichu purono entry). Current version Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-tool-altium-qt-ccs",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Where to find Altium 9.0, Qt Creator, Visual Studio, and TI CCS: The Software Engineering Lab lists Altium 9.0, AutoCAD, Rational Rose, Qt Creator, Visual Studio 2013, Of",
+    "variants": [
+      "Which NSU ECE lab has Altium 9.0, Qt Creator, Visual Studio, and TI CCS?",
+      "Where can I use Altium 9.0, Qt Creator, Visual Studio, and TI CCS in NSU ECE labs?",
+      "Which lab lists Altium 9.0, Qt Creator, Visual Studio, and TI CCS in labs.json?",
+      "ECE lab software and equipment: Altium 9.0, Qt Creator, Visual Studio, and TI CCS",
+      "Is Altium 9.0, Qt Creator, Visual Studio, and TI CCS available in NSU ECE labs?",
+      "NSU ECE er kon lab e Altium 9.0, Qt Creator, Visual Studio, and TI CCS ache?",
+      "Altium 9.0, Qt Creator, Visual Studio, and TI CCS kon lab e use kora hoy NSU te?",
+      "Kon lab e Altium 9.0, Qt Creator, Visual Studio, and TI CCS pawa jabe?",
+      "ECE labs e Altium 9.0, Qt Creator, Visual Studio, and TI CCS thake ki?",
+      "Altium 9.0, Qt Creator, Visual Studio, and TI CCS kon lab e listed ache?"
+    ],
+    "keywords": [
+      "altium",
+      "qt",
+      "visual",
+      "studio",
+      "composer",
+      "autocad",
+      "rational"
+    ],
+    "synonyms": [
+      "ti code composer",
+      "rational rose"
+    ],
+    "blockerWords": [
+      "optisystem",
+      "microwind",
+      "oracle"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The Software Engineering Lab lists Altium 9.0, AutoCAD, Rational Rose, Qt Creator, Visual Studio 2013, Office 2013 (Visio & Project), TI Code Composer Studio v5, Eclipse, and NetBeans.",
+      "statementBn": "Software Engineering Lab e listed ache: Altium 9.0, AutoCAD, Rational Rose, Qt Creator, Visual Studio 2013, Office 2013 (Visio & Project), TI Code Composer Studio v5, Eclipse, ebong NetBeans.",
+      "caveatEn": "Software versions shown reflect the official ECE Laboratories directory (some legacy entries). Verify active versions with your Lab Instructor.",
+      "caveatBn": "Software version gulo official ECE Laboratories directory onujayi (kichu purono entry). Current version Lab Instructor er kache check korun.",
+      "source": {
+        "label": "NSUEEE Infos — ECE Labs (labs.json)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-slot-morning-block",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "EEE hardware lab Morning block (2025 sheets): 8:00 AM - 11:10 AM (3h 10m).",
+    "variants": [
+      "What time is the morning hardware lab slot at NSU ECE?",
+      "When does the 8 AM EEE hardware lab block end?",
+      "Morning 3-hour-10-minute EEE lab timing",
+      "NSU EEE morning lab session start and end time",
+      "Is 8:00 AM to 11:10 AM a scheduled EEE lab block?",
+      "Sokal er EEE hardware lab slot kokhon theke kokhon?",
+      "Morning EEE lab 8:00 AM e shuru hoye kokhon sesh hoy?",
+      "EEE morning lab timing ki 2025 sheet onujayi?",
+      "Hardware lab morning block koto ghonta?",
+      "Morning hardware lab somoy bolo NSU er"
+    ],
+    "keywords": [
+      "morning",
+      "hardware",
+      "lab",
+      "slot",
+      "8:00",
+      "11:10"
+    ],
+    "synonyms": [
+      "morning lab block",
+      "8am lab slot"
+    ],
+    "blockerWords": [
+      "midday",
+      "afternoon",
+      "11:20",
+      "2:40"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list.pdf",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the midday EEE hardware lab slot?",
+      "What is the afternoon EEE hardware lab slot?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In 2025 NSU offered-courses schedules, the Morning 3-hour-10-minute EEE hardware lab block runs 8:00 AM - 11:10 AM.",
+      "statementBn": "2025 NSU offered-courses schedule onujayi Morning 3-hour-10-minute EEE hardware lab block chole 8:00 AM - 11:10 AM.",
+      "source": {
+        "label": "NSU Offered Courses Sheet (2025)",
+        "url": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list.pdf",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-slot-midday-block",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "EEE hardware lab Midday block (2025 sheets): 11:20 AM - 2:30 PM (3h 10m).",
+    "variants": [
+      "What time is the midday hardware lab slot at NSU ECE?",
+      "When does the 11:20 AM EEE hardware lab block end?",
+      "Midday 3-hour-10-minute EEE lab timing",
+      "NSU EEE midday lab session start and end time",
+      "Is 11:20 AM to 2:30 PM a scheduled EEE lab block?",
+      "Dupur er (midday) EEE hardware lab slot kokhon theke kokhon?",
+      "Midday EEE lab 11:20 AM e shuru hoye kokhon sesh hoy?",
+      "EEE midday lab timing ki 2025 sheet onujayi?",
+      "Hardware lab midday block somoy bolo",
+      "11:20 lab block kokhon sesh hoy?"
+    ],
+    "keywords": [
+      "midday",
+      "hardware",
+      "lab",
+      "slot",
+      "11:20",
+      "2:30"
+    ],
+    "synonyms": [
+      "noon lab block",
+      "midday lab timing"
+    ],
+    "blockerWords": [
+      "morning",
+      "afternoon",
+      "8:00",
+      "2:40"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list.pdf",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the morning EEE hardware lab slot?",
+      "What is the afternoon EEE hardware lab slot?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In 2025 NSU offered-courses schedules, the Midday 3-hour-10-minute EEE hardware lab block runs 11:20 AM - 2:30 PM.",
+      "statementBn": "2025 NSU offered-courses schedule onujayi Midday 3-hour-10-minute EEE hardware lab block chole 11:20 AM - 2:30 PM.",
+      "source": {
+        "label": "NSU Offered Courses Sheet (2025)",
+        "url": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list.pdf",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-slot-afternoon-block",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "EEE hardware lab Afternoon block (2025 sheets): 2:40 PM - 5:50 PM (3h 10m).",
+    "variants": [
+      "What time is the afternoon hardware lab slot at NSU ECE?",
+      "When does the 2:40 PM EEE hardware lab block end?",
+      "Afternoon 3-hour-10-minute EEE lab timing",
+      "NSU EEE afternoon lab session start and end time",
+      "Is 2:40 PM to 5:50 PM a scheduled EEE lab block?",
+      "Bikel er (afternoon) EEE hardware lab slot kokhon theke kokhon?",
+      "Afternoon EEE lab 2:40 PM e shuru hoye kokhon sesh hoy?",
+      "EEE afternoon lab timing ki 2025 sheet onujayi?",
+      "Hardware lab afternoon block somoy bolo",
+      "2:40 PM lab block kokhon sesh hoy?"
+    ],
+    "keywords": [
+      "afternoon",
+      "hardware",
+      "lab",
+      "slot",
+      "2:40",
+      "5:50"
+    ],
+    "synonyms": [
+      "evening lab block",
+      "afternoon lab timing"
+    ],
+    "blockerWords": [
+      "morning",
+      "midday",
+      "8:00",
+      "11:20"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list.pdf",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the morning EEE hardware lab slot?",
+      "What is the midday EEE hardware lab slot?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In 2025 NSU offered-courses schedules, the Afternoon 3-hour-10-minute EEE hardware lab block runs 2:40 PM - 5:50 PM.",
+      "statementBn": "2025 NSU offered-courses schedule onujayi Afternoon 3-hour-10-minute EEE hardware lab block chole 2:40 PM - 5:50 PM.",
+      "source": {
+        "label": "NSU Offered Courses Sheet (2025)",
+        "url": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list.pdf",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-days-six-days-week",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Scheduled EEE hardware labs run across S, M, T, W, R, and A (Sun, Mon, Tue, Wed, Thu, Sat).",
+    "variants": [
+      "Which days of the week do EEE hardware labs run at NSU?",
+      "Are there EEE labs on Saturday (A) at NSU?",
+      "What do S, M, T, W, R, A mean for lab schedules?",
+      "Does NSU schedule hardware labs 6 days a week?",
+      "Which days are excluded from EEE lab schedules?",
+      "Soptaho er kon kon din EEE hardware lab hoy NSU te?",
+      "Shonibar (A) te ki EEE lab thake NSU te?",
+      "Lab schedule e S M T W R A mane ki?",
+      "Friday te ki EEE hardware lab chole?",
+      "Hardware lab week e koydin scheduled thake?"
+    ],
+    "keywords": [
+      "days",
+      "hardware",
+      "labs",
+      "saturday",
+      "s",
+      "m",
+      "t",
+      "w",
+      "r",
+      "a"
+    ],
+    "synonyms": [
+      "lab days week",
+      "saturday lab"
+    ],
+    "blockerWords": [
+      "st mw ra meaning",
+      "morning",
+      "midday",
+      "afternoon"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list.pdf",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 3 hardware lab time blocks?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In 2025 offered-courses sheets, scheduled EEE hardware labs run across S (Sun), M (Mon), T (Tue), W (Wed), R (Thu), and A (Sat).",
+      "statementBn": "2025 offered-courses sheet onujayi scheduled EEE hardware lab chole S (Sun), M (Mon), T (Tue), W (Wed), R (Thu), ebong A (Sat) bar e.",
+      "source": {
+        "label": "NSU Offered Courses Sheet (2025)",
+        "url": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list.pdf",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-ece-facilities-overview-date",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Official ece-teaching-lab-facilities/ overview page was last updated 29 January 2025 (overview only).",
+    "variants": [
+      "When was the NSU ECE teaching lab facilities page last updated?",
+      "Does the ECE teaching lab facilities page give room numbers and hours?",
+      "What does the January 2025 ECE teaching lab overview page include?",
+      "Is ece-teaching-lab-facilities just an overview without lab rules?",
+      "Last update date of ECE teaching lab facilities webpage",
+      "ECE teaching lab facilities page kobe last update hoyeche?",
+      "January 2025 er lab facilities page e ki room ar hours ache?",
+      "ECE lab facilities overview page ki shudhu summary dey?",
+      "Teaching lab facilities page er update date ki?",
+      "Lab facilities overview webpage somporke bolo"
+    ],
+    "keywords": [
+      "facilities",
+      "overview",
+      "2025",
+      "january",
+      "updated"
+    ],
+    "synonyms": [
+      "teaching lab facilities date",
+      "jan 29 2025 lab"
+    ],
+    "blockerWords": [
+      "windows 7",
+      "safety manual",
+      "open access"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/research-labs/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "ECE teaching lab facilities page (updated 29 January 2025)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The official ECE teaching lab facilities page (ece-teaching-lab-facilities/, updated 29 January 2025) provides only an overview of lab facilities and does not publish room numbers, open hours, safety rules, or report policies.",
+      "statementBn": "Official ECE teaching lab facilities page (29 January 2025 e updated) shudhu ekta overview dey; ete room number, open hours, safety rule ba report policy nei.",
+      "source": {
+        "label": "ECE Teaching Lab Facilities Overview (29 Jan 2025)",
+        "url": "https://ece.northsouth.edu/research-labs/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-design-90min-times",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "EEE 154, 299, 499A, 499B single 90-min slots (2025 sheets): 8:00-9:30, 9:40-11:10, 11:20-12:50, 1:00-2:30, 2:40-4:10.",
+    "variants": [
+      "What are the 90-minute time slots for EEE 154, 299, 499A, and 499B?",
+      "When are single 90-minute design and drawing labs scheduled?",
+      "Weekly slot times for junior and senior design projects in 2025",
+      "Schedule times for EEE 154 and EEE 299 labs",
+      "Single 90-minute slot options for EEE 499A/B",
+      "EEE 154, 299, 499A ar 499B er 90-minute slot timing gulo ki?",
+      "Design ar drawing lab gulor weekly time slot ki?",
+      "EEE 499A/B er 90-min class kokhon kokhon hoy?",
+      "Single 90-minute lab slot list dao 2025 sheet onujayi",
+      "EEE 154 er weekly time block koto?"
+    ],
+    "keywords": [
+      "90",
+      "minute",
+      "design",
+      "slots",
+      "154",
+      "299",
+      "499a",
+      "499b"
+    ],
+    "synonyms": [
+      "design lab times",
+      "drawing lab slots"
+    ],
+    "blockerWords": [
+      "hardware lab",
+      "3h10m",
+      "cse 115l"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list.pdf",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Which LIB rooms were used for EEE 154 and design courses in 2025?"
+    ],
+    "oldDocFlag": "Official 2024-2025 NSU Offered Courses Lists (room assignments vary by semester — verify on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In 2025 offered-courses sheets, EEE 154, EEE 299, EEE 499A, and EEE 499B run in single 90-minute weekly slots: 08:00-09:30 AM, 09:40-11:10 AM, 11:20 AM-12:50 PM, 01:00-02:30 PM, or 02:40-04:10 PM.",
+      "statementBn": "2025 offered-courses sheet onujayi EEE 154, EEE 299, EEE 499A, ebong EEE 499B soptaho e 1 ti 90-minute slot e chole: 08:00-09:30 AM, 09:40-11:10 AM, 11:20 AM-12:50 PM, 01:00-02:30 PM, ba 02:40-04:10 PM.",
+      "source": {
+        "label": "NSU Offered Courses Sheet (2025)",
+        "url": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list.pdf",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-master-room-directory-na",
+    "type": "not_available",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "NSU/ECE does not publish a static room-to-lab-name directory online; check RDS for current room.",
+    "variants": [
+      "Is there an official static room-to-lab-name directory for NSU ECE?",
+      "Does ECE publish a complete map of which lab name is in each SAC room?",
+      "Where is the master ECE lab room directory PDF?",
+      "Official permanent room list for all ECE labs",
+      "Why do ECE lab room numbers change every semester?",
+      "NSU ECE er permanent room-to-lab directory ache ki online e?",
+      "Kon SAC room e kon lab er naam ta official list ache ki?",
+      "Master lab room directory PDF kothay pabo?",
+      "Lab room list online e static bhabe publish kora hoy ki?",
+      "ECE lab room directory link dao"
+    ],
+    "keywords": [
+      "master",
+      "room",
+      "directory",
+      "static",
+      "lab name"
+    ],
+    "synonyms": [
+      "permanent lab room list",
+      "room to lab map"
+    ],
+    "blockerWords": [
+      "sac 501",
+      "sac 504",
+      "sac 506",
+      "sac 508",
+      "lib 602"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Which courses used SAC 501 in 2025?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "a static master room-to-lab-name directory (room assignments come only from semesterly offered-courses sheets and vary by section)",
+      "whatBn": "kono static master room-to-lab-name directory (room assignment shudhu semester onujayi offered-courses sheet e change hoy)",
+      "officeEn": "RDS or the ECE Department Office (SAC 9th Floor)",
+      "officeBn": "RDS ba ECE Department Office (SAC 9th Floor)",
+      "contactEmail": "ece@northsouth.edu",
+      "source": {
+        "label": "Official ECE Pages & 2024-2025 Offered Courses Lists",
+        "url": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-sample-weightage-20pct",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Illustrative only (2023 ECE orientation): sample grading scheme listed Lab Performance at ~20%.",
+    "variants": [
+      "How much weightage does Lab Performance usually carry in ECE courses?",
+      "What percentage of a course grade is the lab component?",
+      "Is lab performance 20% of the total grade in ECE?",
+      "Typical lab grading weightage in NSU ECE courses",
+      "Sample ECE course outline lab marks percentage",
+      "NSU ECE course e lab performance er weightage koto percent?",
+      "Course grade e lab marks ki sadharonoto 20% hoy?",
+      "Lab marks distribution koto thake ECE course e?",
+      "Sample orientation slide e lab weightage koto chilo?",
+      "Lab er percentage koto thake total grade e?"
+    ],
+    "keywords": [
+      "lab",
+      "weightage",
+      "20%",
+      "performance",
+      "marks"
+    ],
+    "synonyms": [
+      "lab grade percentage",
+      "lab marks weight"
+    ],
+    "blockerWords": [
+      "498r",
+      "plagiarism",
+      "similarity"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/courses/eee-141l/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the weekly lab report submission rules?"
+    ],
+    "oldDocFlag": "UG_Orientation_ECE_Spring_2023.pdf (illustrative sample only, not universal policy)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "An older ECE orientation presentation (22 Jan 2023) showed Lab Performance at approximately 20% in an illustrative sample grading scheme. Actual lab weightage is decided per section in each course outline.",
+      "statementBn": "Ekta purono ECE orientation slide (22 Jan 2023) e sample scheme hishebe Lab Performance pray 20% dekhano chilo. Asol weightage prottek course outline onujayi teacher thik koren.",
+      "source": {
+        "label": "ECE Orientation Presentation (22 Jan 2023 — illustrative only)",
+        "url": "https://ece.northsouth.edu/courses/eee-141l/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-capstone-similarity-rubric",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Faculty-specific capstone rubric (not universal): <16% plagiarism similarity for 499A, <15% for 499B.",
+    "variants": [
+      "What is the plagiarism similarity limit for 499A and 499B reports?",
+      "Is there a Turnitin or similarity percentage threshold for capstone?",
+      "16% vs 15% similarity limit for CSE/EEE 499A and 499B",
+      "Capstone plagiarism percentage rule at NSU ECE",
+      "Maximum allowed similarity score in 499B report",
+      "499A ar 499B capstone report e plagiarism similarity limit koto?",
+      "Capstone report e ki 16% ar 15% er niche similarity rakhte hoy?",
+      "Turnitin similarity threshold koto EEE 499 er jonno?",
+      "499A/B report plagiarism percentage niyom ki?",
+      "Senior design similarity limit somporke bolo"
+    ],
+    "keywords": [
+      "similarity",
+      "plagiarism",
+      "499a",
+      "499b",
+      "16%",
+      "15%"
+    ],
+    "synonyms": [
+      "turnitin limit 499",
+      "capstone similarity"
+    ],
+    "blockerWords": [
+      "cheating penalty",
+      "lab performance",
+      "498r"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/courses/eee-499/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Where can I download the 499 Capstone Final Report Template?"
+    ],
+    "oldDocFlag": "Undated individual faculty capstone evaluation PDFs (verify with your own supervisor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Undated individual ECE faculty capstone rubrics specify <16% plagiarism similarity for 499A and <15% for 499B. This is verified only as a faculty-specific capstone rubric — NOT a universal lab policy.",
+      "statementBn": "Ekjon ECE faculty er undated capstone rubric e 499A er jonno <16% ebong 499B er jonno <15% plagiarism similarity bola ache. Eta shudhu oi faculty-specific rubric — shob lab er universal rule na.",
+      "source": {
+        "label": "Individual ECE Faculty Capstone Evaluation Sheets (undated)",
+        "url": "https://ece.northsouth.edu/courses/eee-499/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-manual-download-note",
+    "type": "not_available",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Public ECE lab course pages show a \"Lab Manual Download\" label with no extractable PDF text — get it from your Lab Instructor.",
+    "variants": [
+      "Where can I download the official EEE 141L lab manual PDF?",
+      "Are NSU ECE lab manuals publicly available online?",
+      "Can NSUEEE give me the downloadable lab manual PDF?",
+      "Why is the Lab Manual Download link missing text on ECE pages?",
+      "Where to get experiment sheets for ECE labs",
+      "EEE 141L ba onno lab er lab manual PDF kothay pabo?",
+      "Lab manual ki ECE website theke download kora jay?",
+      "NSU lab manual PDF online e ache ki?",
+      "Experiment sheet ba lab manual kar kache pabo?",
+      "Lab manual download somporke bolo"
+    ],
+    "keywords": [
+      "lab",
+      "manual",
+      "download",
+      "pdf"
+    ],
+    "synonyms": [
+      "experiment manual",
+      "eee 141l manual"
+    ],
+    "blockerWords": [
+      "499 report template",
+      "498r template",
+      "cover page"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/courses/eee-141l/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "How do I log in to NSU Canvas LMS?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "not_available",
+      "whatEn": "publicly extractable lab manual PDFs (course pages show a \"Lab Manual Download\" label without extractable text)",
+      "whatBn": "publicly extractable lab manual PDF (course page e shudhu label dekhano ache)",
+      "officeEn": "your section Lab Instructor (via Canvas or class distribution)",
+      "officeBn": "apnar section er Lab Instructor (Canvas ba class e)",
+      "source": {
+        "label": "ECE Course Page (courses/eee-141l/)",
+        "url": "https://ece.northsouth.edu/courses/eee-141l/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-canvas-submission-portal",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Official Canvas LMS login instructions and assignment submission guides are posted on northsouth.edu/canvas/.",
+    "variants": [
+      "Where can I find Canvas assignment submission guides for NSU labs?",
+      "How do students submit lab assignments on NSU Canvas?",
+      "Official NSU Canvas guide for student submissions",
+      "Where is the NSU Canvas help and submission page?",
+      "Lab report upload guide on NSU Canvas LMS",
+      "NSU Canvas e assignment ba lab report submit korar guide kothay?",
+      "Canvas submission guide link dao NSU er",
+      "Lab report Canvas e upload korar official guide ache ki?",
+      "NSU Canvas student submission instructions kothay pabo?",
+      "Canvas LMS submission guide somporke bolo"
+    ],
+    "keywords": [
+      "canvas",
+      "submission",
+      "guide",
+      "assignment",
+      "upload"
+    ],
+    "synonyms": [
+      "submit lab report canvas",
+      "canvas guide"
+    ],
+    "blockerWords": [
+      "helpdesk ext",
+      "login google",
+      "virtual help desk"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/canvas/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the Canvas Google login link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Official Canvas LMS login instructions and student assignment submission guides are hosted at https://www.northsouth.edu/canvas/. Actual lab report deadlines and formatting are set per section by the Lab Instructor.",
+      "statementBn": "Official Canvas LMS login instructions ebong student assignment submission guide pawa jabe https://www.northsouth.edu/canvas/ e. Exact lab report deadline ar format apnar Lab Instructor thik koren.",
+      "source": {
+        "label": "NSU Canvas LMS Portal",
+        "url": "https://www.northsouth.edu/canvas/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-room-lib-606-607-legacy-424l",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Historical Fall 2021 room note: EEE 424L / ETE 424L used LIB 606 and LIB 607.",
+    "variants": [
+      "Which room was used for EEE 424L / ETE 424L historically?",
+      "Where was Mobile and Wireless Communication Lab (424L) held in Fall 2021?",
+      "Historical lab room for EEE 424L at NSU",
+      "Was EEE 424L in LIB 606 or LIB 607?",
+      "Fall 2021 room assignment for ETE 424L",
+      "EEE 424L ba ETE 424L age kon room e hoto?",
+      "Fall 2021 e EEE 424L kon LIB room e chilo?",
+      "Mobile and Wireless lab 424L er room ki?",
+      "LIB 606 ar 607 e ki age EEE 424L hoto?",
+      "424L room assignment somporke bolo"
+    ],
+    "keywords": [
+      "424l",
+      "ete 424l",
+      "lib 606",
+      "lib 607",
+      "2021"
+    ],
+    "synonyms": [
+      "eee424l room",
+      "wireless lab room"
+    ],
+    "blockerWords": [
+      "eee 424 prereq",
+      "eee 154",
+      "eee 342l"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the details for EEE 424?"
+    ],
+    "oldDocFlag": "Fall 2021 ECE room record (verify current offering/room on RDS)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In Fall 2021 records, EEE 424L / ETE 424L used rooms LIB 606 and LIB 607. Current semester offering and room assignments should be confirmed on RDS.",
+      "statementBn": "Fall 2021 er record onujayi EEE 424L / ETE 424L use korechilo LIB 606 ebong LIB 607. Bortoman offering ar room RDS e check korun.",
+      "source": {
+        "label": "Official ECE Notice Archive (Fall 2021)",
+        "url": "https://ece.northsouth.edu/author/lutfe-elahi/page/6/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-directory-legacy-caveat",
+    "type": "fact",
+    "topic": "labs",
+    "status": "active",
+    "shortSummary": "Official ECE Laboratories page (Copyright 2026) retains legacy PC/OS specs (Win 7, 4 GB RAM, Oracle 11g) and omits hours/safety.",
+    "variants": [
+      "Are the specs on the official ECE Laboratories webpage up to date?",
+      "Why does ece.northsouth.edu/resources/laboratories/ list Windows 7 and 4 GB RAM?",
+      "Does the ECE labs directory webpage list operating hours and safety rules?",
+      "How reliable are the old specs on the ECE lab facilities page?",
+      "ECE teaching labs page outdated software caveat",
+      "Official ECE Labs page er PC spec (Windows 7, 4GB RAM) ki ekhono updated?",
+      "ECE lab directory page e keno purono software spec dekhay?",
+      "Official lab page e ki operating hours ar safety rule deya ache?",
+      "ECE laboratories webpage er limitation ki?",
+      "Purono Windows 7 lab spec niye note ki?"
+    ],
+    "keywords": [
+      "windows",
+      "7",
+      "legacy",
+      "specs",
+      "laboratories",
+      "page"
+    ],
+    "synonyms": [
+      "outdated lab specs",
+      "4 gb ram lab"
+    ],
+    "blockerWords": [
+      "open access hours",
+      "safety manual"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/research-labs/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "List all ECE teaching laboratories"
+    ],
+    "oldDocFlag": "Official ECE Laboratories page (lists legacy hardware/software specs; verify current setup with lab instructor)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The official ECE Laboratories page (Copyright 2026) lists named teaching labs and course focus areas, but retains legacy specs (e.g., Windows 7, 4 GB RAM, Oracle 11g) and omits room numbers, operating hours, safety rules, and submission rules.",
+      "statementBn": "Official ECE Laboratories page (Copyright 2026) e teaching lab gulor naam o focus deya ache, kintu purono spec (jemon Windows 7, 4 GB RAM, Oracle 11g) royeche ebong room number, open hours, safety ba submission rule nei.",
+      "source": {
+        "label": "Official ECE Laboratories Page",
+        "url": "https://ece.northsouth.edu/research-labs/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  }
+]

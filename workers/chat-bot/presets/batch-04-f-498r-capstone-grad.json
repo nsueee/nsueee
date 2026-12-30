@@ -1,0 +1,2811 @@
+[
+  {
+    "id": "curr-498r-form-noc001",
+    "type": "fact",
+    "topic": "internship_498r",
+    "status": "active",
+    "shortSummary": "Form NOC.001 is the official No Objection Certificate form collected from ECE for 498R internship.",
+    "variants": [
+      "What is Form NOC.001 for EEE 498R?",
+      "Where do I collect the NOC.001 form for internship?",
+      "Purpose of NOC.001 in the NSU ECE internship process",
+      "Which form ID is the 498R No Objection Certificate?",
+      "NOC.001 form explanation NSU ECE",
+      "EEE 498R er jonno Form NOC.001 ki?",
+      "Internship er NOC.001 form kothay theke collect korbo?",
+      "498R process e NOC.001 er kaj ki?",
+      "NOC form ID ki ECE te?",
+      "NOC.001 somporke bolo NSU ECE er"
+    ],
+    "keywords": [
+      "noc.001",
+      "noc",
+      "001",
+      "form",
+      "498r"
+    ],
+    "synonyms": [
+      "noc 001 pdf",
+      "internship noc form"
+    ],
+    "blockerWords": [
+      "inf.001",
+      "dr001",
+      "int.eval.001",
+      "loaf.001",
+      "ev.001",
+      "credits"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Form NOC.001 is the official No Objection Certificate (NOC) form collected from the ECE Department during 498R internship pre-enrollment (and also relevant if seeking concurrent-course NOC approval).",
+      "statementBn": "Form NOC.001 holo 498R internship pre-enrollment er somoy ECE Department theke collect korar official No Objection Certificate (NOC) form (concurrent course permission er khetreo proyojon).",
+      "source": {
+        "label": "ECE Internship (498R) Guideline",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-498r-form-inf001",
+    "type": "fact",
+    "topic": "internship_498r",
+    "status": "active",
+    "shortSummary": "Form INF.001 is submitted together with the advising slip after registering for EEE 498R.",
+    "variants": [
+      "What is Form INF.001 for EEE 498R?",
+      "What do I submit along with Form INF.001?",
+      "When is INF.001 turned in for the ECE internship?",
+      "Purpose of INF.001 and advising slip in 498R",
+      "INF.001 submission step NSU ECE",
+      "EEE 498R er jonno Form INF.001 ki?",
+      "INF.001 er sathe ar ki joma dite hoy?",
+      "Kokhon Form INF.001 submit korte hoy internship e?",
+      "Advising slip er sathe kon form submit korte hoy 498R e?",
+      "INF.001 form somporke bolo"
+    ],
+    "keywords": [
+      "inf.001",
+      "inf",
+      "001",
+      "form",
+      "advising",
+      "slip"
+    ],
+    "synonyms": [
+      "inf 001 internship",
+      "submit inf 001"
+    ],
+    "blockerWords": [
+      "noc.001",
+      "dr001",
+      "int.eval.001",
+      "loaf.001",
+      "ev.001",
+      "credits"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "After registering for EEE 498R during advising, students submit Form INF.001 together with their advising slip to finalize internship enrollment.",
+      "statementBn": "Advising e EEE 498R register korar por student der advising slip er sathe Form INF.001 submit korte hoy.",
+      "source": {
+        "label": "ECE Internship (498R) Guideline",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-498r-offer-letter-reqs",
+    "type": "fact",
+    "topic": "internship_498r",
+    "status": "active",
+    "shortSummary": "498R company offer letter must be on official letterhead with student name, start/end dates, and contact person.",
+    "variants": [
+      "What must be written on the company offer letter for EEE 498R?",
+      "Does the 498R offer letter have to be on official company letterhead?",
+      "Required fields in an ECE internship offer letter",
+      "Must start and end dates be on the 498R offer letter?",
+      "Offer letter checklist for NSU ECE 498R",
+      "EEE 498R er company offer letter e ki ki thakte hobe?",
+      "Offer letter ki official company letterhead e hote hoy?",
+      "Internship offer letter e start/end date ar contact person thakte hoy ki?",
+      "498R offer letter checklist ta ki?",
+      "Company offer letter format somporke bolo"
+    ],
+    "keywords": [
+      "offer",
+      "letter",
+      "letterhead",
+      "dates",
+      "contact",
+      "498r"
+    ],
+    "synonyms": [
+      "company offer letter reqs",
+      "498r letter format"
+    ],
+    "blockerWords": [
+      "dr001",
+      "noc.001",
+      "credits",
+      "minimum"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Your host company offer letter for 498R must be on official company letterhead and include: (1) student name, (2) start and end dates, and (3) a company contact person.",
+      "statementBn": "498R er host company offer letter oboshshoi official company letterhead e hote hobe ebong ete (1) student er naam, (2) start o end date, ebong (3) contact person er tottho thakte hobe.",
+      "source": {
+        "label": "ECE Internship (498R) Guideline",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-498r-secure-prior-sem",
+    "type": "fact",
+    "topic": "internship_498r",
+    "status": "active",
+    "shortSummary": "Students must search for and secure a major-related engineering internship in the semester PRIOR to enrolling in 498R.",
+    "variants": [
+      "When should I search for and secure an internship for EEE 498R?",
+      "Must I land an internship the semester before registering for 498R?",
+      "Timing to find a major-related company for 498R",
+      "Can I enroll in 498R before getting an offer letter?",
+      "Prior semester rule for ECE internship",
+      "EEE 498R er internship kobe khuje thik korte hoy?",
+      "498R register korar ager semester ei ki internship secure korte hoy?",
+      "Offer letter pawar age ki 498R neya jay?",
+      "Major-related engineering internship secure korar timing ki?",
+      "Prior semester internship rule bolo"
+    ],
+    "keywords": [
+      "prior",
+      "semester",
+      "secure",
+      "before",
+      "enrolling",
+      "498r"
+    ],
+    "synonyms": [
+      "when find internship",
+      "semester before 498r"
+    ],
+    "blockerWords": [
+      "dr001",
+      "credits",
+      "minimum",
+      "hours"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Students must search for and secure a major-related engineering internship in the semester PRIOR to enrolling in 498R.",
+      "statementBn": "498R e enroll korar AGER semester ei student der ekta major-related engineering internship khuje secure korte hobe.",
+      "source": {
+        "label": "ECE Internship (498R) Guideline",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-498r-paid-unpaid-parttime",
+    "type": "fact",
+    "topic": "internship_498r",
+    "status": "active",
+    "shortSummary": "A 498R internship may be paid or unpaid, and full-time or part-time (still must hit 320 hrs / 8-12 weeks).",
+    "variants": [
+      "Can an unpaid internship count for EEE 498R at NSU?",
+      "Are part-time engineering internships accepted for 498R?",
+      "Paid vs unpaid rule for NSU ECE 498R",
+      "Does 498R require a full-time paid job?",
+      "Part-time or unpaid 498R acceptance rule",
+      "Unpaid internship ki EEE 498R e accept hoy?",
+      "Part-time engineering internship kore ki 498R kora jay?",
+      "498R ki shudhu paid full-time hote hoy?",
+      "Paid ba unpaid 498R rule ta ki?",
+      "Part-time internship rule bolo NSU ECE er"
+    ],
+    "keywords": [
+      "paid",
+      "unpaid",
+      "part-time",
+      "full-time",
+      "498r"
+    ],
+    "synonyms": [
+      "unpaid internship allowed",
+      "part time 498r"
+    ],
+    "blockerWords": [
+      "remote",
+      "family business",
+      "credits"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes — a 498R internship may be paid or unpaid, and full-time or part-time, as long as it fulfills the minimum 320 work hours across 8-12 calendar weeks and meets all other eligibility rules.",
+      "statementBn": "Hyan — 498R internship paid ba unpaid ebong full-time ba part-time hote pare, shudhu 8-12 calendar week e minimum 320 work hour ebong onno shob rule puron korte hobe.",
+      "source": {
+        "label": "ECE Internship (498R) Guideline",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-498r-40-days-not-valid",
+    "type": "fact",
+    "topic": "internship_498r",
+    "status": "active",
+    "shortSummary": "Working 40 consecutive days does NOT satisfy the 498R 8-12 week duration requirement.",
+    "variants": [
+      "Does working 40 consecutive days (8 hrs/day) count as 320 hours for 498R?",
+      "Why is 40 straight days rejected for EEE 498R?",
+      "Central NSU 8-10 weeks + 2 weeks report writing vs ECE 8-12 weeks",
+      "Can I finish 498R early in 6 weeks by working extra hours?",
+      "8-12 calendar week duration rule for 498R",
+      "Lagatar 40 din kaj korle ki 498R complete hoy?",
+      "40 consecutive days keno 498R e count hoy na?",
+      "6 soptaho te beshi ghonta kaj kore ki 498R sesh kora jay?",
+      "8-12 calendar week er rule ta ki 498R er?",
+      "40 days vs 8-12 weeks rule bolo"
+    ],
+    "keywords": [
+      "40",
+      "consecutive",
+      "days",
+      "8-12",
+      "weeks",
+      "498r"
+    ],
+    "synonyms": [
+      "40 days valid 498r",
+      "calendar weeks 498r"
+    ],
+    "blockerWords": [
+      "paid",
+      "unpaid",
+      "remote",
+      "credits"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "No — working 40 consecutive days does NOT satisfy 498R. You must log at least 320 work hours spread across 8 to 12 calendar weeks (central NSU policy mentions 8-10 weeks plus 2 weeks report writing).",
+      "statementBn": "Na — lagatar 40 din kaj korle 498R puron hoy na. 8 theke 12 calendar week dhore kompokhe 320 work hour lagbe (central NSU policy te 8-10 week + 2 week report writing bola ache).",
+      "source": {
+        "label": "ECE Internship (498R) Guideline",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-498r-approval-window-hours",
+    "type": "fact",
+    "topic": "internship_498r",
+    "status": "active",
+    "shortSummary": "Only hours worked between the official approval date and course end date count toward 498R.",
+    "variants": [
+      "Do hours worked before official ECE approval count toward 498R?",
+      "Which dates define countable work hours for EEE 498R?",
+      "Can I count internship hours started last month before approval?",
+      "Official start date to course end date rule for 498R",
+      "When do 498R countable work hours start?",
+      "Official approval er ager kajer ghonta ki 498R e count hoy?",
+      "498R e kon tarikh theke kon tarikh er kaj count hoy?",
+      "Approval pawar age start kora internship hour count hobe ki?",
+      "Countable hours window ki 498R er?",
+      "Approval date rule bolo 498R er"
+    ],
+    "keywords": [
+      "approval",
+      "date",
+      "end",
+      "hours",
+      "count",
+      "498r"
+    ],
+    "synonyms": [
+      "prior hours count",
+      "before approval 498r"
+    ],
+    "blockerWords": [
+      "40 consecutive",
+      "paid",
+      "remote",
+      "credits"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Only work hours logged BETWEEN the official ECE approval date and the course end date count toward the 320-hour 498R requirement.",
+      "statementBn": "Shudhu official ECE approval date ebong course end date er MODDHE kora kajer ghonta gulo 320-hour 498R requirement e count hoy.",
+      "source": {
+        "label": "ECE Internship (498R) Guideline",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-498r-remote-20pct-exception",
+    "type": "fact",
+    "topic": "internship_498r",
+    "status": "active",
+    "shortSummary": "Remote/telecommuting >20% is ineligible for 498R UNLESS approved by a faculty advisor or involving on-site client deployment.",
+    "variants": [
+      "Are there exceptions to the 20% remote work limit in EEE 498R?",
+      "Can a faculty advisor approve >20% remote work for 498R?",
+      "Does on-site client deployment qualify as a 498R remote exception?",
+      "When is telecommuting over 20% allowed in ECE internship?",
+      "Work-from-home exception rules for 498R",
+      "498R e 20% er beshi remote work er kono exception ache ki?",
+      "Faculty advisor approve korle ki 20% er beshi remote allow hoy?",
+      "On-site client deployment thakle ki remote rule e char pawa jay?",
+      "Remote / WFH exception rule ta ki 498R er?",
+      "Telecommuting >20% exception bolo"
+    ],
+    "keywords": [
+      "remote",
+      "20%",
+      "telecommuting",
+      "exception",
+      "client",
+      "498r"
+    ],
+    "synonyms": [
+      "wfh internship exception",
+      "remote approval 498r"
+    ],
+    "blockerWords": [
+      "family business",
+      "political",
+      "credits",
+      "minimum"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Remote work or telecommuting above 20% of total time is normally ineligible for 498R, UNLESS approved by your faculty advisor or involving on-site client deployment.",
+      "statementBn": "Mot somoyer 20% er beshi remote work sadharonoto 498R e allow hoy na — tobe faculty advisor approve korle ba on-site client deployment thakle exception hote pare.",
+      "source": {
+        "label": "ECE Internship (498R) Guideline",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-498r-weekly-email-reports",
+    "type": "fact",
+    "topic": "internship_498r",
+    "status": "active",
+    "shortSummary": "498R weekly email reports (20%): send from @northsouth.edu; if under NDA, redact sensitive info and CC manager.",
+    "variants": [
+      "What percentage are weekly email reports in EEE 498R?",
+      "Must 498R weekly reports be sent from my @northsouth.edu email?",
+      "How do I submit 498R weekly journals if my internship is under NDA?",
+      "Manager CC rule for NDA-redacted 498R weekly reports",
+      "Weekly journal grading weight in 498R",
+      "498R e weekly email report er marks koto percent?",
+      "Weekly report ki @northsouth.edu email thekei pathate hoy?",
+      "NDA thakle weekly report kivabe submit korbo 498R e?",
+      "NDA-redacted report e ki manager ke CC korte hoy?",
+      "Weekly journal 20% rule bolo 498R er"
+    ],
+    "keywords": [
+      "weekly",
+      "email",
+      "20%",
+      "northsouth.edu",
+      "nda",
+      "498r"
+    ],
+    "synonyms": [
+      "weekly journal 498r",
+      "nda weekly report"
+    ],
+    "blockerWords": [
+      "int.eval.001",
+      "loaf.001",
+      "ev.001",
+      "4-week"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Weekly email reports/journals account for 20% of the 498R grade and must be sent from your @northsouth.edu email. If the work is under NDA, submit NDA-redacted reports with your company manager CCed.",
+      "statementBn": "Weekly email report/journal e 498R er 20% marks thake ebong eta apnar @northsouth.edu email theke pathate hoy. Kaaj NDA er adhine thakle NDA-redacted report manager ke CC kore pathan.",
+      "source": {
+        "label": "ECE Internship (498R) Guideline",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-498r-four-week-meetings",
+    "type": "fact",
+    "topic": "internship_498r",
+    "status": "active",
+    "shortSummary": "498R 4-week faculty supervisor meetings = 10% (missing this requirement results in failing 498R).",
+    "variants": [
+      "How often must I meet my faculty supervisor during EEE 498R?",
+      "What happens if I miss the 4-week progress meetings in 498R?",
+      "Grading percentage for periodic faculty meetings in 498R",
+      "Can missing periodic meetings cause an automatic fail in 498R?",
+      "4-week meeting rule NSU ECE internship",
+      "498R chola kalin koy shoptaho por por faculty supervisor er sathe dekha korte hoy?",
+      "4-week progress meeting miss korle ki 498R fail hoy?",
+      "Periodic supervisor meeting e koto percent marks 498R e?",
+      "Faculty meeting er niyom ki 498R er?",
+      "4-week meeting 10% rule bolo"
+    ],
+    "keywords": [
+      "4-week",
+      "periodic",
+      "meetings",
+      "10%",
+      "fail",
+      "498r"
+    ],
+    "synonyms": [
+      "supervisor meeting 498r",
+      "miss 4 week meeting"
+    ],
+    "blockerWords": [
+      "weekly email",
+      "int.eval.001",
+      "loaf.001",
+      "ev.001"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Periodic progress meetings with your faculty supervisor once every 4 weeks carry 10% of the 498R grade. Missing this requirement results in FAILING the course.",
+      "statementBn": "Proti 4 soptaho por por faculty supervisor er sathe progress meeting e 10% marks thake. Ei meeting requirement miss korle course e FAIL hoy.",
+      "source": {
+        "label": "ECE Internship (498R) Guideline",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-498r-form-int-eval-001",
+    "type": "fact",
+    "topic": "internship_498r",
+    "status": "active",
+    "shortSummary": "Manager evaluation Form INT.EVAL.001 = 30% of 498R (request 2 weeks before end; mandatory to pass).",
+    "variants": [
+      "What is Form INT.EVAL.001 in EEE 498R?",
+      "When should I request the manager evaluation for 498R?",
+      "Is the company manager evaluation mandatory to pass 498R?",
+      "Weightage of INT.EVAL.001 in NSU ECE internship",
+      "30% manager evaluation 2 weeks before end rule",
+      "EEE 498R e Form INT.EVAL.001 ki?",
+      "Manager evaluation kobe request korte hoy 498R sesh er age?",
+      "INT.EVAL.001 ki pass korar jonno mandatory?",
+      "Manager evaluation e koto percent marks 498R e?",
+      "INT.EVAL.001 somporke bolo"
+    ],
+    "keywords": [
+      "int.eval.001",
+      "manager",
+      "evaluation",
+      "30%",
+      "2",
+      "weeks"
+    ],
+    "synonyms": [
+      "int eval 001",
+      "manager eval 498r"
+    ],
+    "blockerWords": [
+      "loaf.001",
+      "ev.001",
+      "noc.001",
+      "inf.001",
+      "dr001"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Company reporting manager evaluation (Form INT.EVAL.001) carries 30% of the 498R grade. Request it 2 weeks before the internship ends; it is MANDATORY to pass 498R.",
+      "statementBn": "Company reporting manager evaluation (Form INT.EVAL.001) e 498R er 30% marks thake. Internship sesh er 2 soptaho age request korte hoy; pass korar jonno eta MANDATORY.",
+      "source": {
+        "label": "ECE Internship (498R) Guideline",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-498r-form-loaf-001-report",
+    "type": "fact",
+    "topic": "internship_498r",
+    "status": "active",
+    "shortSummary": "Final 498R report (with weekly journals + LOAF.001) = 30%; if Incomplete granted, due in 1st month of next sem or automatic F.",
+    "variants": [
+      "What is Form LOAF.001 in the 498R final report?",
+      "How much does the final internship report count in EEE 498R?",
+      "What is the deadline if an Incomplete (I) is granted on the 498R report?",
+      "Does an overdue 498R Incomplete turn into an automatic F?",
+      "498R final report 30% and LOAF.001 rule",
+      "498R final report e Form LOAF.001 ki?",
+      "Final internship report e koto percent marks thake?",
+      "498R report e Incomplete (I) pele koydin e joma dite hoy?",
+      "Poroborti semester er 1st month e 498R report na dile ki F ashe?",
+      "LOAF.001 o final report 30% rule bolo"
+    ],
+    "keywords": [
+      "loaf.001",
+      "final",
+      "report",
+      "30%",
+      "incomplete",
+      "1st",
+      "month"
+    ],
+    "synonyms": [
+      "loaf 001 498r",
+      "498r incomplete deadline"
+    ],
+    "blockerWords": [
+      "int.eval.001",
+      "ev.001",
+      "general incomplete",
+      "regular course"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The Final Internship Report (attaching weekly journals and Form LOAF.001) counts for 30% of 498R and is due within the semester. If an Incomplete (I) is granted for 498R specifically, it is due within the 1st month of the next semester or becomes an automatic F.",
+      "statementBn": "Final Internship Report (weekly journal o Form LOAF.001 shoho) e 498R er 30% marks thake ebong semester er moddhe joma dite hoy. Shudhu 498R e Incomplete (I) pele poroborti semester er 1st month er moddhe dite hoy, na hole automatic F hoy.",
+      "source": {
+        "label": "ECE Internship (498R) Guideline",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-498r-form-ev-001-viva",
+    "type": "fact",
+    "topic": "internship_498r",
+    "status": "active",
+    "shortSummary": "Exit Viva / Final Presentation (Form EV.001) = 10% of 498R (may be held at company premises if under NDA).",
+    "variants": [
+      "What is Form EV.001 in EEE 498R?",
+      "What percentage is the Exit Viva / Final Presentation in 498R?",
+      "Can the 498R exit viva be held at company premises if under NDA?",
+      "How is the final internship presentation evaluated in ECE?",
+      "EV.001 exit viva rule 498R",
+      "EEE 498R e Form EV.001 ki?",
+      "498R Exit Viva ba Final Presentation e koto percent marks?",
+      "NDA thakle ki company office e exit viva deya jay?",
+      "Internship final presentation kivabe evaluate hoy?",
+      "EV.001 exit viva somporke bolo"
+    ],
+    "keywords": [
+      "ev.001",
+      "exit",
+      "viva",
+      "presentation",
+      "10%",
+      "nda"
+    ],
+    "synonyms": [
+      "ev 001 498r",
+      "viva company premises"
+    ],
+    "blockerWords": [
+      "int.eval.001",
+      "loaf.001",
+      "noc.001",
+      "inf.001"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The Final Presentation / Exit Viva (evaluated via Form EV.001) carries 10% of the 498R grade. If the project is under NDA, the viva may be held at the host company premises.",
+      "statementBn": "Final Presentation / Exit Viva (Form EV.001 diye evaluated) e 498R er 10% marks thake. Kaaj NDA er adhine thakle viva host company er premises eo hote pare.",
+      "source": {
+        "label": "ECE Internship (498R) Guideline",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-498r-dr001-deliverables",
+    "type": "fact",
+    "topic": "internship_498r",
+    "status": "active",
+    "shortSummary": "Directed Research (DR001.pdf) deliverables: reports, projects, research papers, exams, or portfolios; min cr/CGPA NOT FOUND.",
+    "variants": [
+      "What deliverables are accepted in Directed Research 498R?",
+      "Is a CGPA published specifically for Directed Research 498R?",
+      "What goes into Form DR001.pdf for NSU ECE?",
+      "Directed Research vs internship deliverables list",
+      "Accepted outcomes under DR001.pdf",
+      "Directed Research (498R) e ki ki deliverable joma deya jay?",
+      "Directed Research er jonno alada CGPA ki published?",
+      "DR001.pdf form e ki deliverable thake?",
+      "Research paper, project ba portfolio ki 498R DR te chole?",
+      "DR001 deliverables somporke bolo"
+    ],
+    "keywords": [
+      "dr001",
+      "dr001.pdf",
+      "deliverables",
+      "directed",
+      "research"
+    ],
+    "synonyms": [
+      "directed research min cgpa",
+      "dr deliverables"
+    ],
+    "blockerWords": [
+      "int.eval.001",
+      "loaf.001",
+      "noc.001",
+      "credits required"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Under Directed Research (498R, Form DR001.pdf), agreed deliverables with your faculty supervisor may include reports, projects, research papers, exams, or portfolios. Specific minimum credits or CGPA solely for Directed Research 498R are NOT published in our verified notes.",
+      "statementBn": "Directed Research (498R, Form DR001.pdf) e faculty supervisor er sathe mil kora deliverable gulo hote pare report, project, research paper, exam ba portfolio. Shudhu Directed Research 498R er jonno alada min credit ba CGPA published nei.",
+      "source": {
+        "label": "ECE Directed Research (498R) Page",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-499-sequence-3cr-vs-4cr",
+    "type": "fact",
+    "topic": "capstone_499",
+    "status": "active",
+    "shortSummary": "Senior Design = EEE 499A (1.5 cr) + EEE 499B (1.5 cr) = 3.0 cr; BS-EEE header also lists \"4 Credits\" alongside EEE 299 (1 cr).",
+    "variants": [
+      "Why does the BS-EEE page say 4 credits for Capstone Design while 499A+499B is 3 credits?",
+      "How many credits total are EEE 499A and EEE 499B combined?",
+      "Is EEE 299 (1 cr) counted in the 4-credit Capstone Design header?",
+      "Total Senior Design credits in NSU BS-EEE",
+      "3.0 credits vs 4 credits capstone header explained",
+      "BS-EEE page e Capstone 4 credit lekha keno jokhon 499A ar 499B mile 3 credit?",
+      "EEE 499A ar 499B mile mot koy credit?",
+      "EEE 299 (1 cr) jog korle ki Capstone 4 credit hoy?",
+      "Senior Design mot koy credit BS-EEE te?",
+      "499A+499B credit sum somporke bolo"
+    ],
+    "keywords": [
+      "499a",
+      "499b",
+      "3.0",
+      "4",
+      "credits",
+      "299",
+      "header"
+    ],
+    "synonyms": [
+      "capstone total credits",
+      "why 4 credits capstone"
+    ],
+    "blockerWords": [
+      "498r",
+      "similarity",
+      "template"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/courses/eee-499/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Senior Design comprises two semesters: EEE 499A (1.5 cr) + EEE 499B (1.5 cr) = 3.0 credits total. Separately, the BS-EEE curriculum page displays a category header \"EEE Major Capstone Design Project: 4 Credits\" alongside EEE 299 Junior Design Project I (1 credit).",
+      "statementBn": "Senior Design 2 semester e chole: EEE 499A (1.5 cr) + EEE 499B (1.5 cr) = mot 3.0 credit. Alada bhabe BS-EEE curriculum page e EEE 299 Junior Design Project I (1 cr) er pashapashi \"4 Credits\" header dekhano ache.",
+      "source": {
+        "label": "ECE BS-EEE Curriculum / EEE 499 Page",
+        "url": "https://ece.northsouth.edu/courses/eee-499/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-499a-min-100-credits",
+    "type": "fact",
+    "topic": "capstone_499",
+    "status": "active",
+    "shortSummary": "EEE 499A (Senior Design Project I) requires at least 100 completed credit hours.",
+    "variants": [
+      "How many completed credits do I need before taking EEE 499A?",
+      "Is 100 credits the minimum to start Senior Design I (EEE 499A)?",
+      "Can I enroll in EEE 499A with 90 credits?",
+      "Minimum credit hours to register for EEE 499A",
+      "100-credit threshold for BS-EEE capstone",
+      "EEE 499A (Senior Design I) nite minimum koy credit complete lagbe?",
+      "Senior Design I shuru korte ki 100 credit lagbe?",
+      "90 credit niye ki EEE 499A register kora jay?",
+      "499A er minimum credit requirement koto?",
+      "100 credit rule bolo EEE 499A er"
+    ],
+    "keywords": [
+      "499a",
+      "100",
+      "credits",
+      "minimum",
+      "completed"
+    ],
+    "synonyms": [
+      "100 credit capstone",
+      "start senior design"
+    ],
+    "blockerWords": [
+      "498r",
+      "110",
+      "80",
+      "similarity"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/courses/eee-499/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "EEE 499A (Senior Design Project I) requires at least 100 completed credit hours (plus prerequisite courses — note the discrepancy between eee-499/ and cse-499/ pages; verify exact course prerequisites on RDS).",
+      "statementBn": "EEE 499A (Senior Design Project I) nite kompokhe 100 completed credit hour lagbe (ebong prerequisite course — eee-499/ o cse-499/ page e alada list ache, tai exact course RDS e check korun).",
+      "source": {
+        "label": "ECE EEE 499 Course Page",
+        "url": "https://ece.northsouth.edu/courses/eee-499/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-499a-combined-page-prereqs",
+    "type": "fact",
+    "topic": "capstone_499",
+    "status": "active",
+    "shortSummary": "Combined cse-499/ page requires 100 cr + all major core, math/science, and Ethics/Language/Communication courses.",
+    "variants": [
+      "What prerequisites does the combined cse-499/ page list for 499A?",
+      "Does cse-499/ list Ethics, Language, and Communication before 499A?",
+      "Combined CSE499A/EEE499A/ETE499A course page requirements",
+      "What does courses/cse-499/ say about Senior Design I?",
+      "Difference on the combined 499A webpage",
+      "Combined cse-499/ page e 499A er jonno ki ki prerequisite bola ache?",
+      "cse-499/ page e ki Ethics, Language ar Communication course er kotha ache?",
+      "CSE499A/EEE499A/ETE499A combined page requirement ki?",
+      "Combined 499 page somporke bolo",
+      "Senior Design I combined page prereq ki?"
+    ],
+    "keywords": [
+      "cse-499",
+      "combined",
+      "499a",
+      "ethics",
+      "language",
+      "communication"
+    ],
+    "synonyms": [
+      "499a combined page",
+      "cse 499 prereq"
+    ],
+    "blockerWords": [
+      "similarity",
+      "report template",
+      "498r"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/courses/eee-499/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "On courses/cse-499/ (CSE499A/EEE499A/ETE499A), prerequisites are at least 100 credit hours including all required major core courses, math and science courses, and Ethics, Language, and Communication related courses.",
+      "statementBn": "courses/cse-499/ (CSE499A/EEE499A/ETE499A) onujayi prerequisite holo kompokhe 100 credit hour — shob required major core, math/science, ebong Ethics, Language o Communication course soho.",
+      "source": {
+        "label": "ECE Combined 499A Course Page",
+        "url": "https://ece.northsouth.edu/courses/eee-499/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-499a-eee-page-listed-codes",
+    "type": "fact",
+    "topic": "capstone_499",
+    "status": "active",
+    "shortSummary": "ECE courses/eee-499/ specifically lists EEE 452, 321, 312/ETE 312, 362, and 342 (plus 100 cr) for EEE 499A.",
+    "variants": [
+      "Which specific 5 EEE courses are named on eee-499/ before EEE 499A?",
+      "Must I finish EEE 452, 321, 312, 362, and 342 before Senior Design I?",
+      "Specific course codes listed on courses/eee-499/ for 499A",
+      "Does EEE 499A list EEE 452 and EEE 342 as prerequisites?",
+      "List of EEE courses required by eee-499/ before 499A",
+      "courses/eee-499/ page e 499A er age kon kon 5 ta EEE course er kotha ache?",
+      "499A er age ki EEE 452, 321, 312, 362 ar 342 lagbe?",
+      "eee-499/ page er specific course list ki?",
+      "EEE 499A specific 5 code list bolo",
+      "Senior Design I er age kon EEE course gulo lage?"
+    ],
+    "keywords": [
+      "eee-499",
+      "452",
+      "321",
+      "312",
+      "362",
+      "342",
+      "499a"
+    ],
+    "synonyms": [
+      "5 eee courses 499a",
+      "specific 499a codes"
+    ],
+    "blockerWords": [
+      "cse-499",
+      "similarity",
+      "report template"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/courses/eee-499/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The ECE courses/eee-499/ page specifically lists EEE 452, EEE 321, EEE 312/ETE 312, EEE 362, and EEE 342 alongside 100 completed credits for EEE 499A. Because courses/cse-499/ lists a broader description, confirm active prerequisites on RDS.",
+      "statementBn": "ECE courses/eee-499/ page e 100 completed credit er sathe specific bhabe EEE 452, EEE 321, EEE 312/ETE 312, EEE 362 ebong EEE 342 er kotha lekha ache. courses/cse-499/ er sathe alada wording thakay active prerequisite RDS e check korun.",
+      "source": {
+        "label": "ECE EEE 499 Course Page",
+        "url": "https://ece.northsouth.edu/courses/eee-499/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-499b-fall25-15cr-showcase",
+    "type": "fact",
+    "topic": "capstone_499",
+    "status": "active",
+    "shortSummary": "Fall 2025 offered-courses list confirms EEE 499B is 1.5 credits; May 2025 Showcase confirms 499A+499B sequence.",
+    "variants": [
+      "Do recent 2025 NSU records confirm EEE 499B is 1.5 credits?",
+      "What did the May 2025 Capstone Showcase confirm about 499A and 499B?",
+      "Official credit value of EEE 499B in Fall 2025 offered courses",
+      "Is the two-semester 499A + 499B sequence active in 2025?",
+      "Fall 2025 confirmation for Senior Design II (499B)",
+      "Fall 2025 offered-courses sheet e ki EEE 499B ke 1.5 credit dekhano ache?",
+      "May 2025 Capstone Showcase ki 499A+499B sequence confirm koreche?",
+      "2025 er record onujayi 499B koy credit?",
+      "Senior Design II active credit confirmation ki?",
+      "EEE 499B Fall 2025 info bolo"
+    ],
+    "keywords": [
+      "499b",
+      "1.5",
+      "fall",
+      "2025",
+      "showcase",
+      "may"
+    ],
+    "synonyms": [
+      "capstone showcase 2025",
+      "499b offered credit"
+    ],
+    "blockerWords": [
+      "499a prereq",
+      "similarity",
+      "report template"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list.pdf",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "oldDocFlag": "NSU Offered Courses sheet (2025)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes — Fall 2025 offered-courses lists confirm EEE 499B is 1.5 credits, and official May 2025 Capstone Showcase notices confirm the active two-semester 499A + 499B sequence.",
+      "statementBn": "Hyan — Fall 2025 offered-courses list confirm kore je EEE 499B holo 1.5 credit, ebong May 2025 Capstone Showcase notice two-semester 499A + 499B sequence ti confirm kore.",
+      "source": {
+        "label": "Fall 2025 Offered Courses / May 2025 Showcase",
+        "url": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list.pdf",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-499b-2015-page-caveat",
+    "type": "fact",
+    "topic": "capstone_499",
+    "status": "active",
+    "shortSummary": "Official combined Senior Design II page (cse-499b-senior-design-project-ii/) was last updated 14 September 2015.",
+    "variants": [
+      "Why is the official Senior Design II webpage missing credit hours?",
+      "When was the combined EEE 499B webpage last updated?",
+      "Is the 2015 Senior Design II page outdated?",
+      "Missing 499A prerequisite field on the old 499B page",
+      "Date of cse-499b-senior-design-project-ii/ webpage",
+      "Official Senior Design II (499B) webpage kobe last update hoyeche?",
+      "499B er page e credit ar prereq field missing keno?",
+      "14 September 2015 er 499B page ta ki purono?",
+      "499B website outdated caveat ki?",
+      "Outdated 499B webpage somporke bolo"
+    ],
+    "keywords": [
+      "499b",
+      "2015",
+      "september",
+      "outdated",
+      "page"
+    ],
+    "synonyms": [
+      "why 499b page old",
+      "14 sep 2015"
+    ],
+    "blockerWords": [
+      "fall 2025",
+      "showcase",
+      "report template"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/courses/eee-499/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "oldDocFlag": "Official Senior Design II page (last updated 14 September 2015)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The official combined Senior Design II webpage (courses/cse-499b-senior-design-project-ii/) was last updated on 14 September 2015 and omits explicit credit hours and formal 499A prerequisite fields. Confirm active enrollment instructions with the ECE Department.",
+      "statementBn": "Official combined Senior Design II webpage (courses/cse-499b-senior-design-project-ii/) last update hoyechilo 14 September 2015 e ebong ete explicit credit o 499A prerequisite missing. Current enrollment rule ECE Department e check korun.",
+      "source": {
+        "label": "ECE Senior Design II Page (2015)",
+        "url": "https://ece.northsouth.edu/courses/eee-499/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "curr-ece-forms-templates-hub",
+    "type": "fact",
+    "topic": "capstone_499",
+    "status": "active",
+    "shortSummary": "ECE Forms & Templates hub hosts 498R forms/guidelines, 499 template, Degree Analysis Template, and Exit Survey.",
+    "variants": [
+      "Where can I download all official NSU ECE forms and templates?",
+      "What files are on ece.northsouth.edu/resources/forms_templates/?",
+      "Official download link for ECE student forms",
+      "One link for 498R, 499, Degree Analysis, and Exit Survey forms",
+      "NSU ECE forms and templates directory",
+      "NSU ECE er shob official form ar template kotha theke download korbo?",
+      "ece.northsouth.edu/resources/forms_templates/ e ki ki form ache?",
+      "498R, 499, Degree Analysis ar Exit Survey form er ek link dao",
+      "ECE forms hub URL ki?",
+      "Official ECE templates page somporke bolo"
+    ],
+    "keywords": [
+      "forms",
+      "templates",
+      "hub",
+      "resources",
+      "ece"
+    ],
+    "synonyms": [
+      "ece forms page",
+      "where download ece forms"
+    ],
+    "blockerWords": [
+      "lab manual",
+      "report outdated",
+      "fao form"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The official ECE Forms & Templates page (https://ece.northsouth.edu/resources/forms_templates/) hosts: Application Form for Internship (498R), Internship Guideline, Application Form for Direct Research (498R), 498R Final Report Template, 499 Capstone Final Report Template, Degree Analysis Template-BSEEE (130 Credits), and Senior Student Exit Survey.",
+      "statementBn": "Official ECE Forms & Templates page (https://ece.northsouth.edu/resources/forms_templates/) e ache: 498R Internship Application o Guideline, Direct Research Application, 498R Final Report Template, 499 Capstone Final Report Template, Degree Analysis Template-BSEEE (130 Credits), ebong Senior Student Exit Survey.",
+      "source": {
+        "label": "ECE Forms & Templates",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-6year-completion-limit",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "BS-EEE must be completed within 6 years from enrollment (extensions require Academic Council approval).",
+    "variants": [
+      "What is the maximum time limit to complete BS-EEE at NSU?",
+      "Must I finish my BS-EEE degree within 6 years?",
+      "Who approves an extension beyond 6 years at NSU?",
+      "Academic Council degree extension rule NSU",
+      "Maximum years allowed for NSU undergraduate graduation",
+      "NSU BS-EEE degree sesh korar maximum shomoy shima koto bochor?",
+      "6 bochorer moddhe degree sesh na korle ki hoy?",
+      "6 bochorer por extension er jonno kar approval lage?",
+      "Academic Council extension rule ta ki?",
+      "Degree completion max time limit koto NSU te?"
+    ],
+    "keywords": [
+      "6",
+      "years",
+      "completion",
+      "limit",
+      "extension",
+      "academic",
+      "council"
+    ],
+    "synonyms": [
+      "max years bs eee",
+      "time limit degree"
+    ],
+    "blockerWords": [
+      "waiver time bar",
+      "4 years",
+      "12 semesters"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "BS-EEE students must complete the minimum 130 approved credits within 6 years from enrollment. Any extension beyond 6 years requires Academic Council approval.",
+      "statementBn": "Enrollment theke 6 bochorer moddhe minimum 130 approved credit complete korte hoy. 6 bochorer por kono extension er jonno Academic Council approval lage.",
+      "source": {
+        "label": "NSU Academic / Graduation Rules",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-overall-cgpa-200",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Overall CGPA requirement for BS-EEE graduation: at least 2.00.",
+    "variants": [
+      "What minimum overall CGPA is required to graduate from BS-EEE?",
+      "Can I graduate from NSU with a 1.95 overall CGPA?",
+      "Overall CGPA graduation threshold at North South University",
+      "Minimum cumulative GPA to earn a BS-EEE degree",
+      "Is 2.00 overall CGPA enough to graduate?",
+      "BS-EEE graduate hote minimum overall CGPA koto lagbe?",
+      "1.95 overall CGPA niye ki graduate kora jay?",
+      "Overall CGPA 2.00 hole ki graduation rule puron hoy?",
+      "Cumulative GPA graduation minimum koto?",
+      "Overall graduation CGPA bolo"
+    ],
+    "keywords": [
+      "overall",
+      "cgpa",
+      "2.00",
+      "graduation",
+      "minimum"
+    ],
+    "synonyms": [
+      "min overall cgpa graduate"
+    ],
+    "blockerWords": [
+      "major core cgpa",
+      "probation",
+      "alumni 3.80"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "To graduate with BS-EEE, students need an overall CGPA of at least 2.00 (alongside EEE Major Core CGPA >= 2.00 and 130 approved credits within 6 years).",
+      "statementBn": "BS-EEE graduate hote overall CGPA kompokhe 2.00 lagbe (pashapashi EEE Major Core CGPA >= 2.00 ebong 6 bochorer moddhe 130 approved credit).",
+      "source": {
+        "label": "NSU Graduation Requirements",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-major-core-cgpa-200",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "EEE Major Core CGPA requirement for BS-EEE graduation: at least 2.00.",
+    "variants": [
+      "What minimum EEE Major Core CGPA is required to graduate?",
+      "Is there a separate 2.00 CGPA requirement for EEE Major Core courses?",
+      "What if my overall CGPA is 2.50 but my EEE Major Core CGPA is below 2.00?",
+      "Major core GPA graduation rule in NSU BS-EEE",
+      "Separate major CGPA threshold for graduation",
+      "BS-EEE graduate hote ki alada EEE Major Core CGPA 2.00 lagbe?",
+      "Overall CGPA 2.50 kintu Major Core CGPA 2.00 er niche hole ki hoy?",
+      "Major Core CGPA minimum koto lagbe BS-EEE te?",
+      "Alada major core GPA rule ta ki?",
+      "EEE core CGPA graduation threshold bolo"
+    ],
+    "keywords": [
+      "major",
+      "core",
+      "cgpa",
+      "2.00",
+      "graduation"
+    ],
+    "synonyms": [
+      "eee core gpa",
+      "major cgpa graduate"
+    ],
+    "blockerWords": [
+      "overall cgpa",
+      "probation",
+      "alumni 3.80"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes — in addition to Overall CGPA >= 2.00, BS-EEE graduation separately requires an EEE Major Core CGPA of at least 2.00.",
+      "statementBn": "Hyan — Overall CGPA >= 2.00 er pashapashi BS-EEE graduate hote alada bhabe EEE Major Core CGPA o kompokhe 2.00 lagbe.",
+      "source": {
+        "label": "NSU Graduation Requirements",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-degree-analysis-template-name",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Official template for 110+ credit advising: \"Degree Analysis Template-BSEEE (130 Credits)\" on ECE Forms & Templates.",
+    "variants": [
+      "What is the exact name of the BS-EEE degree analysis template?",
+      "Who verifies the Degree Analysis Template before my Faculty Advisor?",
+      "Where do I download the Degree Analysis Template-BSEEE (130 Credits)?",
+      "ECE pre-graduation checklist template name",
+      "Program Officer verification of degree analysis sheet",
+      "BS-EEE degree analysis template er exact naam ki?",
+      "Faculty Advisor er age kar kache Degree Analysis Template verify korte hoy?",
+      "Degree Analysis Template-BSEEE (130 Credits) kothay pabo?",
+      "Pre-graduation degree check form ta ki?",
+      "Program Officer degree analysis verify rule bolo"
+    ],
+    "keywords": [
+      "degree",
+      "analysis",
+      "template",
+      "bseee",
+      "130",
+      "program",
+      "officer"
+    ],
+    "synonyms": [
+      "bseee template",
+      "degree check form"
+    ],
+    "blockerWords": [
+      "exit survey",
+      "499 template",
+      "498r"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Download \"Degree Analysis Template-BSEEE (130 Credits)\" from https://ece.northsouth.edu/resources/forms_templates/, complete it at 110+ credits, and get it verified by the ECE Program Officer before meeting your Faculty Advisor.",
+      "statementBn": "https://ece.northsouth.edu/resources/forms_templates/ theke \"Degree Analysis Template-BSEEE (130 Credits)\" download korun, 110+ credit e fill korun, ebong Faculty Advisor er kache jawar age ECE Program Officer diye verify kore nin.",
+      "source": {
+        "label": "ECE Forms & Templates",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-senior-exit-survey",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "ECE Forms & Templates hosts the \"Form for ECE Senior Student Exit Survey\" for graduating seniors.",
+    "variants": [
+      "Where is the Form for ECE Senior Student Exit Survey?",
+      "Does NSU ECE have a senior exit survey for graduating students?",
+      "Where to download the ECE Senior Exit Survey form",
+      "Senior Student Exit Survey link NSU ECE",
+      "Pre-graduation survey form in ECE department",
+      "ECE Senior Student Exit Survey form kothay pawa jay?",
+      "Graduating senior der jonno ki exit survey form ache ECE te?",
+      "Exit survey form download link dao NSU ECE er",
+      "Senior exit survey kisher jonno?",
+      "ECE exit survey form somporke bolo"
+    ],
+    "keywords": [
+      "exit",
+      "survey",
+      "senior",
+      "student",
+      "form",
+      "ece"
+    ],
+    "synonyms": [
+      "senior exit survey",
+      "graduating survey ece"
+    ],
+    "blockerWords": [
+      "degree analysis",
+      "498r",
+      "499"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The \"Form for ECE Senior Student Exit Survey\" is hosted on the official ECE Forms & Templates page (https://ece.northsouth.edu/resources/forms_templates/).",
+      "statementBn": "\"Form for ECE Senior Student Exit Survey\" official ECE Forms & Templates page (https://ece.northsouth.edu/resources/forms_templates/) e pawa jay.",
+      "source": {
+        "label": "ECE Forms & Templates",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-conv28-fall26-dept-sims",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "28th Convocation dept SIMS deadline for Fall 2026 graduates: 7 April 2027 (student RDS deadline: 31 March 2027).",
+    "variants": [
+      "When is the departmental SIMS deadline for Fall 2026 28th Convocation candidates?",
+      "What is the 7 April 2027 convocation deadline?",
+      "When do departments forward Fall 2026 degree apps to Controller of Examinations?",
+      "SIMS forwarding deadline for Fall 2026 graduates",
+      "Fall 2026 department verification date 28th Convocation",
+      "28th Convocation e Fall 2026 graduate der dept SIMS deadline kobe?",
+      "7 April 2027 deadline ta kisher jonno?",
+      "Department kobe Fall 2026 degree application Controller e forward korbe?",
+      "SIMS forwarding date Fall 2026 er ki?",
+      "Fall 2026 dept deadline bolo 28th Convocation er"
+    ],
+    "keywords": [
+      "28th",
+      "convocation",
+      "7",
+      "april",
+      "2027",
+      "sims",
+      "fall"
+    ],
+    "synonyms": [
+      "fall 2026 sims deadline",
+      "7 apr 2027"
+    ],
+    "blockerWords": [
+      "7 january 2027",
+      "summer 2026",
+      "31 march 2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": "2027-04-08",
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "For 28th Convocation candidates who completed degrees in or before Fall 2026, departments verify and forward checked degree applications via SIMS to the Controller of Examinations by 7 April 2027 (student RDS deadline is 31 March 2027).",
+      "statementBn": "28th Convocation e jara Fall 2026 ba tar age degree sesh korechen, tader check kora degree application department SIMS er maddhome Controller of Examinations e pathanor deadline holo 7 April 2027 (student RDS deadline 31 March 2027).",
+      "source": {
+        "label": "28th Convocation Notice (24 Dec 2026)",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-oa-level-passport-match",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "O/A-Level students must match RDS Name, Date of Birth, and Parents Name to their Passport (not SSC certificate).",
+    "variants": [
+      "Which document do O/A-Level students use to match their RDS profile for convocation?",
+      "Should English-medium students match RDS name and DOB to Passport or SSC?",
+      "Passport matching rule for O/A-Level degree application at NSU",
+      "RDS profile verification document for O/A-Level graduates",
+      "Convocation profile check for Cambridge/Edexcel students",
+      "O/A-Level student ra convocation er RDS profile kon document er sathe milabe?",
+      "English medium student der jonno Passport naki SSC milate hoy?",
+      "Degree application e O/A-Level student der DOB ar name verification rule ki?",
+      "Passport match rule ta ki NSU RDS e?",
+      "O/A level profile check somporke bolo"
+    ],
+    "keywords": [
+      "o-level",
+      "a-level",
+      "passport",
+      "rds",
+      "profile",
+      "match"
+    ],
+    "synonyms": [
+      "english medium rds match",
+      "dob passport convocation"
+    ],
+    "blockerWords": [
+      "ssc certificate",
+      "700 bdt",
+      "id digit 6"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "When submitting the degree application, O/A-Level students must ensure their RDS profile (Name, Date of Birth, and Parents Name) matches their PASSPORT. SSC/HSC students match against their SSC Certificate.",
+      "statementBn": "Degree application er somoy O/A-Level student der RDS profile (Name, Date of Birth ebong Parents Name) tader PASSPORT er sathe milate hoy. SSC/HSC student ra SSC Certificate er sathe milaben.",
+      "source": {
+        "label": "28th Convocation Notice (24 Dec 2026)",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-fee-provisional-cert",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Provisional Degree Certificate fee: 2,000 BDT via RDS (eligible after C of E final degree analysis approval).",
+    "variants": [
+      "How much is the NSU Provisional Degree Certificate fee?",
+      "When am I eligible to apply for a Provisional Degree Certificate at NSU?",
+      "Does a Provisional Certificate cost 2,000 BDT via RDS?",
+      "Fee for Provisional Degree Certificate from Controller of Examinations",
+      "2,000 BDT provisional certificate rule NSU",
+      "NSU Provisional Degree Certificate er fee koto taka?",
+      "Provisional certificate er jonno kokhon apply kora jay?",
+      "RDS e Provisional Degree Certificate ki 2,000 BDT?",
+      "C of E approval er por provisional certificate nite koto lage?",
+      "Provisional certificate fee bolo NSU er"
+    ],
+    "keywords": [
+      "provisional",
+      "degree",
+      "certificate",
+      "2000",
+      "bdt",
+      "rds"
+    ],
+    "synonyms": [
+      "provisional cert cost",
+      "provisional 2000"
+    ],
+    "blockerWords": [
+      "transcript",
+      "300",
+      "100",
+      "main certificate",
+      "moi"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The Provisional Degree Certificate costs 2,000 BDT via RDS. Students become eligible after final degree analysis approval by the Office of the Controller of Examinations.",
+      "statementBn": "RDS er maddhome Provisional Degree Certificate er fee 2,000 BDT. Office of the Controller of Examinations theke final degree analysis approve howar por apply kora jay.",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-fee-official-transcript",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Official Transcript fee: 300 BDT via RDS (or COE Form-3 at C of E office + nominated bank if no RDS access).",
+    "variants": [
+      "How much is an Official Transcript at NSU?",
+      "Does an official NSU transcript cost 300 BDT via RDS?",
+      "Price of NSU official academic transcript",
+      "How to order an official transcript if I have RDS access",
+      "300 BDT official transcript fee NSU",
+      "NSU Official Transcript er fee koto taka?",
+      "RDS diye official transcript order korte ki 300 BDT lage?",
+      "Official transcript nite RDS e 300 BDT fee keno?",
+      "Transcript fee 300 taka rule bolo",
+      "Official academic transcript cost koto?"
+    ],
+    "keywords": [
+      "official",
+      "transcript",
+      "300",
+      "bdt",
+      "rds"
+    ],
+    "synonyms": [
+      "official transcript price",
+      "transcript 300"
+    ],
+    "blockerWords": [
+      "unofficial",
+      "100",
+      "provisional",
+      "2000",
+      "coe form-3"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "An Official Transcript costs 300 BDT via RDS. If you do not have RDS access, use COE Form-3 at the C of E office and pay via a nominated bank.",
+      "statementBn": "RDS diye Official Transcript er fee 300 BDT. RDS access na thakle C of E office theke COE Form-3 niye nominated bank e pay korun.",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-proc-coe-form-3-no-rds",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "No RDS access? Request an Official Transcript using COE Form-3 at the C of E office + nominated bank payment.",
+    "variants": [
+      "How do I get an NSU official transcript if I no longer have RDS access?",
+      "What is COE Form-3 at the Controller of Examinations?",
+      "How can alumni without RDS login request a transcript?",
+      "Ordering transcript without RDS access at NSU",
+      "COE Form-3 purpose NSU",
+      "RDS access na thakle official transcript kivabe nibo NSU theke?",
+      "Controller office e COE Form-3 kiser jonno?",
+      "Alumni der RDS login na thakle transcript request process ki?",
+      "Without RDS official transcript nite ki form lage?",
+      "COE Form-3 somporke bolo"
+    ],
+    "keywords": [
+      "coe",
+      "form-3",
+      "form",
+      "3",
+      "no",
+      "rds",
+      "transcript"
+    ],
+    "synonyms": [
+      "alumni no rds transcript",
+      "lost rds transcript"
+    ],
+    "blockerWords": [
+      "form-9",
+      "third party",
+      "unofficial",
+      "provisional"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Students or alumni without RDS access can request an Official Transcript by filling out COE Form-3 at the Office of the Controller of Examinations and paying at a nominated bank.",
+      "statementBn": "RDS access na thakle Office of the Controller of Examinations e COE Form-3 fill up kore nominated bank e taka joma diye Official Transcript neya jay.",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-fee-unofficial-transcript",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Unofficial Transcript fee: 100 BDT via RDS (available to enrolled students only).",
+    "variants": [
+      "How much is an Unofficial Transcript at NSU?",
+      "Who can order an Unofficial Transcript on RDS?",
+      "Does an unofficial NSU transcript cost 100 BDT?",
+      "Are alumni allowed to request unofficial transcripts?",
+      "100 BDT unofficial transcript rule NSU",
+      "NSU Unofficial Transcript er fee koto taka?",
+      "Shudhu enrolled student rai ki unofficial transcript nite pare?",
+      "Unofficial transcript ki 100 BDT RDS e?",
+      "Unofficial transcript er dam ar rule ki NSU te?",
+      "100 taka unofficial transcript bolo"
+    ],
+    "keywords": [
+      "unofficial",
+      "transcript",
+      "100",
+      "bdt",
+      "enrolled"
+    ],
+    "synonyms": [
+      "unofficial transcript price",
+      "100 taka transcript"
+    ],
+    "blockerWords": [
+      "official transcript",
+      "300",
+      "provisional",
+      "2000",
+      "moi"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "An Unofficial Transcript costs 100 BDT via RDS and is available to currently enrolled students only.",
+      "statementBn": "Unofficial Transcript er fee 100 BDT (RDS e) ebong eta shudhu currently enrolled student der jonnoi available.",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-fee-moi-certificate",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Medium of Instruction (MOI) Certificate fee: 100 BDT via RDS (or official COE forms).",
+    "variants": [
+      "How much is a Medium of Instruction (MOI) certificate at NSU?",
+      "How do I get an MOI certificate from NSU Controller of Examinations?",
+      "Does an MOI certificate cost 100 BDT via RDS?",
+      "NSU MOI fee and request method",
+      "English medium instruction letter cost NSU",
+      "NSU te Medium of Instruction (MOI) certificate er fee koto taka?",
+      "MOI certificate RDS diye nite ki 100 BDT lage?",
+      "MOI letter kotha theke ar koto takay pabo?",
+      "Medium of Instruction fee koto NSU te?",
+      "MOI certificate cost bolo"
+    ],
+    "keywords": [
+      "moi",
+      "medium",
+      "instruction",
+      "certificate",
+      "100"
+    ],
+    "synonyms": [
+      "moi fee nsu",
+      "english medium letter 100"
+    ],
+    "blockerWords": [
+      "migration",
+      "character",
+      "testimonial",
+      "provisional",
+      "transcript"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "A Medium of Instruction (MOI) Certificate costs 100 BDT via RDS (or via official COE forms listed on controller-office/).",
+      "statementBn": "Medium of Instruction (MOI) Certificate er fee 100 BDT (RDS ba controller-office/ e listed official COE form er maddhome).",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-fee-migration-certificate",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Migration Certificate fee: 100 BDT via RDS (or official COE forms).",
+    "variants": [
+      "How much is a Migration Certificate at NSU?",
+      "How do I request a migration certificate from C of E?",
+      "Does an NSU migration certificate cost 100 BDT via RDS?",
+      "NSU migration certificate fee",
+      "Cost to get migration certificate NSU",
+      "NSU te Migration Certificate er fee koto taka?",
+      "Migration certificate RDS diye nite ki 100 BDT lage?",
+      "Migration certificate er dam koto NSU te?",
+      "C of E migration certificate fee koto?",
+      "Migration certificate cost bolo"
+    ],
+    "keywords": [
+      "migration",
+      "certificate",
+      "100",
+      "bdt"
+    ],
+    "synonyms": [
+      "migration fee nsu",
+      "nsu migration cost"
+    ],
+    "blockerWords": [
+      "moi",
+      "character",
+      "testimonial",
+      "provisional",
+      "transcript"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "A Migration Certificate costs 100 BDT via RDS (or via official COE forms listed on controller-office/).",
+      "statementBn": "Migration Certificate er fee 100 BDT (RDS ba controller-office/ e listed official COE form er maddhome).",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-fee-character-certificate",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Character Certificate fee: 100 BDT via RDS (or official COE forms).",
+    "variants": [
+      "How much is a Character Certificate at NSU?",
+      "Does an NSU character certificate cost 100 BDT via RDS?",
+      "Fee for Character Certificate from Controller of Examinations",
+      "How to request a character certificate at NSU",
+      "100 BDT character certificate cost",
+      "NSU te Character Certificate er fee koto taka?",
+      "Character certificate RDS e ki 100 BDT?",
+      "Character certificate er dam koto NSU te?",
+      "C of E theke character certificate nite koto lage?",
+      "Character certificate cost bolo"
+    ],
+    "keywords": [
+      "character",
+      "certificate",
+      "100",
+      "bdt"
+    ],
+    "synonyms": [
+      "character cert fee nsu",
+      "conduct certificate"
+    ],
+    "blockerWords": [
+      "moi",
+      "migration",
+      "testimonial",
+      "provisional",
+      "transcript"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "A Character Certificate costs 100 BDT via RDS (or via official COE forms listed on controller-office/).",
+      "statementBn": "Character Certificate er fee 100 BDT (RDS ba controller-office/ e listed official COE form er maddhome).",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-fee-testimonial",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Testimonial fee: 100 BDT via RDS (or official COE forms).",
+    "variants": [
+      "How much is a Testimonial at NSU?",
+      "Does an NSU testimonial cost 100 BDT via RDS?",
+      "Fee to get a testimonial from NSU C of E",
+      "Cost of official student testimonial NSU",
+      "100 BDT testimonial certificate fee",
+      "NSU te Testimonial er fee koto taka?",
+      "Testimonial RDS e nite ki 100 BDT lage?",
+      "NSU testimonial er dam koto?",
+      "C of E testimonial fee koto?",
+      "Testimonial cost bolo NSU er"
+    ],
+    "keywords": [
+      "testimonial",
+      "certificate",
+      "100",
+      "bdt"
+    ],
+    "synonyms": [
+      "testimonial fee nsu",
+      "nsu testimonial cost"
+    ],
+    "blockerWords": [
+      "moi",
+      "migration",
+      "character",
+      "provisional",
+      "transcript"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "A Testimonial costs 100 BDT via RDS (or via official COE forms listed on controller-office/).",
+      "statementBn": "Testimonial er fee 100 BDT (RDS ba controller-office/ e listed official COE form er maddhome).",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-fee-date-result-publication",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Date of Result Publication Certificate fee: 100 BDT via RDS (or official COE forms).",
+    "variants": [
+      "How much is a Date of Result Publication certificate at NSU?",
+      "Does a result publication date certificate cost 100 BDT via RDS?",
+      "NSU Date of Result Publication fee",
+      "How to request Date of Result Publication from C of E",
+      "100 BDT result publication letter NSU",
+      "NSU te Date of Result Publication certificate er fee koto taka?",
+      "Result publication certificate ki RDS e 100 BDT?",
+      "Result prokasher tarikh certificate er dam koto?",
+      "C of E result publication certificate fee ki?",
+      "Date of Result Publication cost bolo"
+    ],
+    "keywords": [
+      "date",
+      "result",
+      "publication",
+      "certificate",
+      "100"
+    ],
+    "synonyms": [
+      "result publication cert",
+      "result date letter"
+    ],
+    "blockerWords": [
+      "moi",
+      "migration",
+      "character",
+      "fall 2026 grade"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "A Date of Result Publication Certificate costs 100 BDT via RDS (or via official COE forms listed on controller-office/).",
+      "statementBn": "Date of Result Publication Certificate er fee 100 BDT (RDS ba controller-office/ e listed official COE form er maddhome).",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-fee-studentship-certificate",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Studentship Certificate fee: 100 BDT via RDS (or official COE forms).",
+    "variants": [
+      "How much is a Studentship Certificate at NSU?",
+      "Does a studentship certificate cost 100 BDT via RDS?",
+      "Fee for proof of studentship from NSU Controller of Examinations",
+      "How to get a studentship certificate at NSU",
+      "100 BDT studentship certificate NSU",
+      "NSU te Studentship Certificate er fee koto taka?",
+      "Studentship certificate ki RDS e 100 BDT?",
+      "Enrolled student proof certificate er dam koto?",
+      "C of E studentship certificate fee koto?",
+      "Studentship certificate cost bolo"
+    ],
+    "keywords": [
+      "studentship",
+      "certificate",
+      "100",
+      "bdt"
+    ],
+    "synonyms": [
+      "studentship letter fee",
+      "enrollment proof 100"
+    ],
+    "blockerWords": [
+      "moi",
+      "migration",
+      "character",
+      "testimonial"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "A Studentship Certificate costs 100 BDT via RDS (or via official COE forms listed on controller-office/).",
+      "statementBn": "Studentship Certificate er fee 100 BDT (RDS ba controller-office/ e listed official COE form er maddhome).",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-fee-leave-of-absence-cert",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Leave of Absence (LOA) Certificate fee: 100 BDT via RDS (or official COE forms).",
+    "variants": [
+      "How much is a Leave of Absence certificate at NSU?",
+      "Does an LOA certificate cost 100 BDT via RDS?",
+      "Fee for Leave of Absence certificate from C of E",
+      "How to request LOA proof at North South University",
+      "100 BDT Leave of Absence letter NSU",
+      "NSU te Leave of Absence (LOA) certificate er fee koto taka?",
+      "LOA certificate ki RDS e 100 BDT?",
+      "Leave of Absence certificate er dam koto?",
+      "C of E LOA certificate fee koto?",
+      "LOA certificate cost bolo NSU er"
+    ],
+    "keywords": [
+      "leave",
+      "absence",
+      "loa",
+      "certificate",
+      "100"
+    ],
+    "synonyms": [
+      "loa cert fee",
+      "leave of absence cost"
+    ],
+    "blockerWords": [
+      "loaf.001",
+      "moi",
+      "migration",
+      "character"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "A Leave of Absence certificate costs 100 BDT via RDS (or via official COE forms listed on controller-office/).",
+      "statementBn": "Leave of Absence certificate er fee 100 BDT (RDS ba controller-office/ e listed official COE form er maddhome).",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-coe-form-9-third-party",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Third-party main degree certificate collection requires COE Form-9 + representative NID copy + email/delivery slip copy.",
+    "variants": [
+      "Can someone else collect my main degree certificate from NSU?",
+      "What documents are needed for third-party certificate collection?",
+      "What is COE Form-9 at the Controller of Examinations?",
+      "Does a representative need NID photocopy to pick up my degree?",
+      "Authorizing a family member to collect main certificate NSU",
+      "Onno keu ki amar main degree certificate NSU theke collect korte parbe?",
+      "Third-party certificate pickup er jonno kon form ar kagoj lage?",
+      "COE Form-9 kiser jonno Controller office e?",
+      "Representative er NID copy ki lagbe certificate nite?",
+      "Onno keu certificate collect korar niyom ki?"
+    ],
+    "keywords": [
+      "coe",
+      "form-9",
+      "form",
+      "9",
+      "third",
+      "party",
+      "nid"
+    ],
+    "synonyms": [
+      "someone else collect certificate",
+      "proxy certificate pickup"
+    ],
+    "blockerWords": [
+      "form-3",
+      "provisional",
+      "transcript"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes — for third-party main degree certificate collection at C of E, the representative must bring COE Form-9, a photocopy of the representative NID, and a copy of the email/delivery slip.",
+      "statementBn": "Hyan — third-party (onno keu) main degree certificate collect korte chaile COE Form-9, representative er NID er photocopy ebong email/delivery slip er copy niye C of E te jete hobe.",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-legacy-2018-5000-fee-note",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Old Summer 2018 convocation notice cited a 5,000 BDT fee + physical slips; 24 Dec 2026 notice omits both.",
+    "variants": [
+      "Why do some older sources say the NSU graduation application fee is 5,000 BDT?",
+      "Are physical Accounts, Library, and Lab clearance slips still listed in the Dec 2026 notice?",
+      "Does the 24 December 2026 28th Convocation notice mention a 5,000 BDT fee?",
+      "Summer 2018 convocation fee vs 2026 online RDS workflow",
+      "Current status of the 5,000 BDT graduation fee at NSU",
+      "Purono notice e graduation fee 5,000 BDT chilo, Dec 2026 notice e nei keno?",
+      "28th Convocation notice e ki physical clearance slip er kotha lekha ache?",
+      "5,000 taka graduation fee ekhono lage kina?",
+      "2018 convocation notice vs 2026 RDS process ki?",
+      "Graduation fee 5,000 BDT note somporke bolo"
+    ],
+    "keywords": [
+      "2018",
+      "5000",
+      "graduation",
+      "fee",
+      "physical",
+      "slips"
+    ],
+    "synonyms": [
+      "old convocation fee",
+      "clearance slip 2018"
+    ],
+    "blockerWords": [
+      "5000 conduct fine",
+      "provisional 2000",
+      "31 march 2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "oldDocFlag": "Summer 2018 Convocation notice (12 September 2018 — verify current workflow with C of E)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Older convocation notices (e.g., Summer 2018, dated 12 September 2018) cited a 5,000 BDT graduation application fee and physical clearance slips from Accounts, Library, and Lab. However, the 24 December 2026 28th Convocation notice omits any fee amount and physical slip steps. Confirm current fees inside RDS or with C of E.",
+      "statementBn": "Purono convocation notice (12 September 2018) e 5,000 BDT fee ar Accounts/Library/Lab clearance slip er kotha chilo. Kintu 24 December 2026 er 28th Convocation notice e kono fee amount ba physical slip er kotha nei. Current fee RDS ba C of E te confirm korun.",
+      "source": {
+        "label": "Summer 2018 Notice vs 24 Dec 2026 Notice",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-all-100-bdt-certs-list",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "7 certificates/transcripts priced at 100 BDT each via RDS: Unofficial Transcript, MOI, Migration, Character, Testimonial, Result Date, Studentship, LOA (actually 8 items!).",
+    "variants": [
+      "Which NSU C of E certificates and transcripts cost 100 BDT each?",
+      "List every 100-taka document available via RDS at NSU",
+      "All 8 certificates priced at 100 BDT by Controller of Examinations",
+      "What documents cost 100 BDT on NSU RDS?",
+      "Summary of 100 BDT C of E document fees",
+      "NSU RDS e 100 taka kore kon kon certificate ar transcript pawa jay?",
+      "C of E er 100 BDT document gulor list dao",
+      "100 taka fee er shob NSU certificate ki ki?",
+      "RDS e 100 tk certificate list bolo",
+      "All 100 BDT C of E documents NSU"
+    ],
+    "keywords": [
+      "100",
+      "bdt",
+      "certificates",
+      "list",
+      "rds"
+    ],
+    "synonyms": [
+      "all 100 taka certs",
+      "cheap certificates coe"
+    ],
+    "blockerWords": [
+      "provisional 2000",
+      "official 300",
+      "500 renewal"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Eight NSU C of E items cost 100 BDT each via RDS (official COE forms also listed at controller-office/): (1) Unofficial Transcript (enrolled students only), (2) Medium of Instruction (MOI), (3) Migration, (4) Character, (5) Testimonial, (6) Date of Result Publication, (7) Studentship, and (8) Leave of Absence certificate.",
+      "statementBn": "8 ti NSU C of E document RDS e 100 BDT kore pawa jay: (1) Unofficial Transcript (shudhu enrolled student), (2) Medium of Instruction (MOI), (3) Migration, (4) Character, (5) Testimonial, (6) Date of Result Publication, (7) Studentship, ebong (8) Leave of Absence certificate.",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-main-cert-hours-break",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Main degree certificate collection hours at C of E: 10:00 AM - 4:00 PM (prayer & lunch break 1:00 PM - 2:00 PM).",
+    "variants": [
+      "What time can I collect my main degree certificate at NSU C of E?",
+      "Is there a lunch and prayer break during certificate collection?",
+      "When does the Controller of Examinations break run (1 PM to 2 PM)?",
+      "Main degree pickup timing at North South University",
+      "10 AM to 4 PM certificate collection window NSU",
+      "Main degree certificate collect korar somoy kokhon NSU C of E te?",
+      "Certificate collection er somoy lunch o prayer break kokhon?",
+      "10:00 AM - 4:00 PM er moddhe break ki 1:00 PM - 2:00 PM?",
+      "Degree certificate pickup hours ki C of E te?",
+      "Main cert collection somoy bolo"
+    ],
+    "keywords": [
+      "main",
+      "certificate",
+      "collection",
+      "hours",
+      "10:00",
+      "4:00",
+      "break"
+    ],
+    "synonyms": [
+      "pickup time main cert",
+      "lunch break coe"
+    ],
+    "blockerWords": [
+      "required documents",
+      "form-9",
+      "proctor",
+      "fao"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Main degree certificates are collected at the Office of the Controller of Examinations from 10:00 AM to 4:00 PM (Prayer & Lunch Break: 1:00 PM - 2:00 PM). Operating days are not explicitly printed on controller-office/ (standard NSU admin offices run Sun-Thu).",
+      "statementBn": "Main degree certificate Office of the Controller of Examinations theke 10:00 AM - 4:00 PM er moddhe neya jay (Prayer o Lunch Break: 1:00 PM - 2:00 PM). Operating day page e print nei (standard office Sun-Thu chole).",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-spring24-orientation-clearance-ref",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Spring 2024 Orientation Package referenced \"Payment verification for degree clearance and approval\" (verify current RDS step).",
+    "variants": [
+      "What did the Spring 2024 Orientation Package say about degree clearance payment?",
+      "Does NSU mention payment verification for degree clearance?",
+      "Orientation package reference to graduation approval payment",
+      "Older 2024 note on degree clearance verification",
+      "Degree clearance payment verification note NSU",
+      "Spring 2024 Orientation Package e degree clearance payment niye ki bola ache?",
+      "Degree approval er jonno payment verification reference ta ki?",
+      "2024 orientation package er clearance note ki?",
+      "Degree clearance payment verify rule somporke bolo",
+      "Orientation 2024 graduation note ki?"
+    ],
+    "keywords": [
+      "spring",
+      "2024",
+      "orientation",
+      "clearance",
+      "verification"
+    ],
+    "synonyms": [
+      "degree clearance payment",
+      "2024 orientation note"
+    ],
+    "blockerWords": [
+      "2018",
+      "5000",
+      "2026"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "oldDocFlag": "Spring 2024 Orientation Package (verify current RDS workflow with C of E)",
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The Spring 2024 Orientation Package referenced \"Payment verification for degree clearance and approval\", though the 24 December 2026 28th Convocation notice omits specific fee amounts or physical slip steps. Confirm active clearance steps on RDS or with C of E.",
+      "statementBn": "Spring 2024 Orientation Package e \"Payment verification for degree clearance and approval\" lekha chilo, kintu 24 December 2026 er 28th Convocation notice e specific fee ba physical slip er kotha nei. RDS ba C of E te confirm korun.",
+      "source": {
+        "label": "Spring 2024 Orientation Package",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-all-498r-forms-names-list",
+    "type": "fact",
+    "topic": "internship_498r",
+    "status": "active",
+    "shortSummary": "All 5 498R form IDs referenced in the guideline: NOC.001, INF.001, INT.EVAL.001, LOAF.001, EV.001 (plus DR001.pdf).",
+    "variants": [
+      "List all form codes required for EEE 498R internship and directed research",
+      "What are NOC.001, INF.001, INT.EVAL.001, LOAF.001, EV.001, and DR001?",
+      "All 498R form IDs summary at NSU ECE",
+      "Every official form code used in 498R",
+      "Complete list of EEE 498R form numbers",
+      "EEE 498R er shob form ID er list dao",
+      "NOC.001, INF.001, INT.EVAL.001, LOAF.001, EV.001 ar DR001 ki?",
+      "Internship er shob form code ek sathe bolo",
+      "498R er kon form kisher jonno?",
+      "Complete 498R form IDs list NSU"
+    ],
+    "keywords": [
+      "all",
+      "498r",
+      "form",
+      "ids",
+      "list",
+      "noc.001",
+      "inf.001"
+    ],
+    "synonyms": [
+      "list 498r forms",
+      "all internship form codes"
+    ],
+    "blockerWords": [
+      "499 template",
+      "coe form-3",
+      "coe form-9"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "498R form codes referenced in the ECE guideline: NOC.001 (No Objection Certificate), INF.001 (enrollment submission w/ advising slip), INT.EVAL.001 (company manager evaluation, 30%), LOAF.001 (attached to final report, 30%), EV.001 (exit viva evaluation, 10%), and DR001.pdf (Directed Research alternative).",
+      "statementBn": "ECE guideline e 498R er form code gulo: NOC.001 (No Objection Certificate), INF.001 (advising slip soho submit), INT.EVAL.001 (manager evaluation, 30%), LOAF.001 (final report attachment, 30%), EV.001 (exit viva, 10%), ebong DR001.pdf (Directed Research).",
+      "source": {
+        "label": "ECE Internship (498R) Guideline",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-conv28-fall26-post-deadline-window",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "28th Convocation Fall 2026 gap: student RDS deadline 31 March 2027 -> dept SIMS forward 7 April 2027 (7 days apart).",
+    "variants": [
+      "What is the timeline between student RDS submission and department SIMS forwarding for Fall 2026 28th Convocation?",
+      "Explain the two dates (31 March and 7 April 2027) for 28th Convocation",
+      "How long after 31 March 2027 does the department forward Fall 2026 apps?",
+      "Fall 2026 convocation sequence of dates",
+      "Both Spring 2027 dates for 28th Convocation Fall 2026 graduates",
+      "28th Convocation er 31 March ar 7 April 2027 er moddhe parthokko ki?",
+      "Student apply er koydin por department SIMS e forward kore?",
+      "Fall 2026 graduate der 28th Convocation timeline ki?",
+      "31 March o 7 April 2027 date duitar mane ki?",
+      "Convocation Fall 2026 two-date sequence bolo"
+    ],
+    "keywords": [
+      "31",
+      "march",
+      "7",
+      "april",
+      "gap",
+      "convocation"
+    ],
+    "synonyms": [
+      "timeline 28th convocation",
+      "convocation dates fall 2026"
+    ],
+    "blockerWords": [
+      "summer 2026",
+      "7 january"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": "2027-04-08",
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "For 28th Convocation Fall 2026 graduates: (1) Student online RDS Degree Application deadline is 31 March 2027; (2) Department verification and SIMS forwarding to Controller of Examinations deadline is 7 April 2027 (7 days later).",
+      "statementBn": "28th Convocation Fall 2026 graduate der jonno: (1) Student online RDS deadline 31 March 2027; (2) Department verification o SIMS forwarding deadline 7 April 2027 (7 din por).",
+      "source": {
+        "label": "28th Convocation Notice (24 Dec 2026)",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-degree-app-all-5-steps",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Summary of all 5 NSU online Degree Application steps (RDS apply, profile/photo, digit 6, waivers, I/X grades).",
+    "variants": [
+      "List all 5 steps to complete the NSU Degree Application for convocation",
+      "Full checklist for NSU online Degree Application on RDS",
+      "What are Steps 1 to 5 for 28th Convocation degree application?",
+      "Convocation degree application complete checklist NSU",
+      "Overview of all 5 degree application verification steps",
+      "NSU Degree Application er 5 ta step er full checklist dao",
+      "28th Convocation e apply korar shob 5 ta step ki ki?",
+      "RDS degree application checklist somporke bolo",
+      "Step 1 theke Step 5 porjonto degree app summary dao",
+      "All 5 convocation application steps NSU"
+    ],
+    "keywords": [
+      "5",
+      "steps",
+      "degree",
+      "application",
+      "checklist"
+    ],
+    "synonyms": [
+      "convocation checklist",
+      "all degree app steps"
+    ],
+    "blockerWords": [
+      "main certificate collection",
+      "coe form-9"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU Degree Application 5-step checklist: (1) Submit online Degree Application via RDS before deadline (31 Mar 2027 for Fall 2026); (2) Check RDS photo/Name/DOB/Parents Name match SSC (or Passport for O/A-Level); (3) If ID is *** **** 6, contact Registrar; (4) Confirm MAT 112/116/ENG 102 waivers in RDS; (5) Resolve any I or X grades.",
+      "statementBn": "NSU Degree Application er 5 ta step: (1) Deadline er age RDS e apply (Fall 2026 er jonno 31 Mar 2027); (2) Photo/Name/DOB/Parents Name SSC (O/A-Level e Passport) er sathe milano; (3) ID *** **** 6 hole Registrar e jogajog; (4) MAT 112/116/ENG 102 waiver check; (5) I ba X grade resolve kora.",
+      "source": {
+        "label": "28th Convocation Notice (24 Dec 2026)",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grad-main-cert-docs-summary",
+    "type": "fact",
+    "topic": "graduation",
+    "status": "active",
+    "shortSummary": "Main certificate pickup requires attested SSC/HSC (or copies+originals), NSU ID copy, and Provisional copy (if taken).",
+    "variants": [
+      "Should SSC/HSC copies be attested or accompanied by originals to pick up my main certificate?",
+      "Do I need to bring a copy of my Provisional Certificate if I already collected it?",
+      "NSU ID card photocopy requirement for main degree certificate",
+      "Unattested copies with originals rule at C of E",
+      "Document checklist to pick up main degree in person",
+      "Main degree certificate nite ki attested SSC/HSC copy naki original lagbe?",
+      "Provisional certificate age niye thakle ki tar copy o ante hoy?",
+      "Original certificate collection e NSU ID copy lagbe ki?",
+      "In-person main degree pickup checklist ki?",
+      "Unattested copy ar original rule bolo C of E er"
+    ],
+    "keywords": [
+      "main",
+      "certificate",
+      "attested",
+      "ssc",
+      "hsc",
+      "provisional",
+      "copy"
+    ],
+    "synonyms": [
+      "pickup checklist original cert"
+    ],
+    "blockerWords": [
+      "form-9",
+      "third party",
+      "hours"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 498R grading percentages?",
+      "What are the C of E certificate fees?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "When collecting your main degree certificate in person at C of E, bring: (1) attested photocopies of SSC/O-Level and HSC/A-Level certificates/transcripts (OR unattested photocopies together with the originals), (2) photocopy of your NSU ID card, and (3) photocopy of Provisional Degree Certificate (if already collected).",
+      "statementBn": "Nije main degree certificate nite C of E te niye jan: (1) SSC/O-Level ar HSC/A-Level certificate/transcript er attested photocopy (ba unattested copy o original), (2) NSU ID card er photocopy, ebong (3) Provisional Degree Certificate er photocopy (age niye thakle).",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  }
+]

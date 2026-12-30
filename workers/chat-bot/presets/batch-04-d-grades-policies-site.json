@@ -1,0 +1,3992 @@
+[
+  {
+    "id": "grade-scale-a-grade",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "NSU grade A: 93 and above marks = 4.00 GPA points.",
+    "variants": [
+      "What is the mark range and GPA point for grade A at NSU?",
+      "How many marks do you need for A grade at NSU?",
+      "How many GPA points is an A grade worth at NSU?",
+      "NSU grading scale percentage for A",
+      "Grade A points and marks NSU",
+      "NSU te A grade pete koto marks lagbe?",
+      "A grade er GPA point koto NSU te?",
+      "Grading scale e A er range koto percent?",
+      "Koto number pele A grade ashe NSU te?",
+      "NSU te A grade somporke bolo"
+    ],
+    "keywords": [
+      "a",
+      "grade",
+      "points",
+      "marks",
+      "scale"
+    ],
+    "synonyms": [
+      "a gpa",
+      "a range",
+      "a marks"
+    ],
+    "blockerWords": [
+      "retake",
+      "improve",
+      "koybar",
+      "repeat",
+      "table",
+      "a-",
+      "b+",
+      "b-",
+      "c+",
+      "c-",
+      "d+",
+      "f"
+    ],
+    "sourceUrl": "https://nsueee.com/infos#grading",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the full NSU grading scale table?",
+      "Which grades are excluded from GPA calculation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "On the NSU grading scale, grade A corresponds to 93 and above marks and carries 4.00 GPA points.",
+      "statementBn": "NSU grading scale onujayi A grade er marks range holo 93 and above ebong er GPA point 4.00.",
+      "source": {
+        "label": "NSU Grading Chart (grading-policy.json)",
+        "url": "https://nsueee.com/infos#grading",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grade-scale-a-minus",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "NSU grade A-: 90 to 92 marks = 3.70 GPA points.",
+    "variants": [
+      "What is the mark range and GPA point for grade A- at NSU?",
+      "How many marks do you need for A- grade at NSU?",
+      "How many GPA points is an A- grade worth at NSU?",
+      "NSU grading scale percentage for A-",
+      "Grade A- points and marks NSU",
+      "NSU te A- grade pete koto marks lagbe?",
+      "A- grade er GPA point koto NSU te?",
+      "Grading scale e A- er range koto percent?",
+      "Koto number pele A- grade ashe NSU te?",
+      "NSU te A- grade somporke bolo"
+    ],
+    "keywords": [
+      "a-",
+      "grade",
+      "points",
+      "marks",
+      "scale"
+    ],
+    "synonyms": [
+      "a- gpa",
+      "a- range",
+      "a- marks"
+    ],
+    "blockerWords": [
+      "retake",
+      "improve",
+      "koybar",
+      "repeat",
+      "table",
+      "b+",
+      "b-",
+      "c+",
+      "c-",
+      "d+",
+      "f"
+    ],
+    "sourceUrl": "https://nsueee.com/infos#grading",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the full NSU grading scale table?",
+      "Which grades are excluded from GPA calculation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "On the NSU grading scale, grade A- corresponds to 90 to 92 marks and carries 3.70 GPA points.",
+      "statementBn": "NSU grading scale onujayi A- grade er marks range holo 90 to 92 ebong er GPA point 3.70.",
+      "source": {
+        "label": "NSU Grading Chart (grading-policy.json)",
+        "url": "https://nsueee.com/infos#grading",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grade-scale-b-plus",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "NSU grade B+: 87 to 89 marks = 3.30 GPA points.",
+    "variants": [
+      "What is the mark range and GPA point for grade B+ at NSU?",
+      "How many marks do you need for B+ grade at NSU?",
+      "How many GPA points is an B+ grade worth at NSU?",
+      "NSU grading scale percentage for B+",
+      "Grade B+ points and marks NSU",
+      "NSU te B+ grade pete koto marks lagbe?",
+      "B+ grade er GPA point koto NSU te?",
+      "Grading scale e B+ er range koto percent?",
+      "Koto number pele B+ grade ashe NSU te?",
+      "NSU te B+ grade somporke bolo"
+    ],
+    "keywords": [
+      "b+",
+      "grade",
+      "points",
+      "marks",
+      "scale"
+    ],
+    "synonyms": [
+      "b+ gpa",
+      "b+ range",
+      "b+ marks"
+    ],
+    "blockerWords": [
+      "retake",
+      "improve",
+      "koybar",
+      "repeat",
+      "table",
+      "a-",
+      "b-",
+      "c+",
+      "c-",
+      "d+",
+      "f"
+    ],
+    "sourceUrl": "https://nsueee.com/infos#grading",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the full NSU grading scale table?",
+      "Which grades are excluded from GPA calculation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "On the NSU grading scale, grade B+ corresponds to 87 to 89 marks and carries 3.30 GPA points.",
+      "statementBn": "NSU grading scale onujayi B+ grade er marks range holo 87 to 89 ebong er GPA point 3.30.",
+      "source": {
+        "label": "NSU Grading Chart (grading-policy.json)",
+        "url": "https://nsueee.com/infos#grading",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grade-scale-b-plain",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "NSU grade B: 83 to 86 marks = 3.00 GPA points.",
+    "variants": [
+      "What is the mark range and GPA point for grade B at NSU?",
+      "How many marks do you need for B grade at NSU?",
+      "How many GPA points is an B grade worth at NSU?",
+      "NSU grading scale percentage for B",
+      "Grade B points and marks NSU",
+      "NSU te B grade pete koto marks lagbe?",
+      "B grade er GPA point koto NSU te?",
+      "Grading scale e B er range koto percent?",
+      "Koto number pele B grade ashe NSU te?",
+      "NSU te B grade somporke bolo"
+    ],
+    "keywords": [
+      "b",
+      "grade",
+      "points",
+      "marks",
+      "scale"
+    ],
+    "synonyms": [
+      "b gpa",
+      "b range",
+      "b marks"
+    ],
+    "blockerWords": [
+      "retake",
+      "improve",
+      "koybar",
+      "repeat",
+      "table",
+      "a-",
+      "b+",
+      "b-",
+      "c+",
+      "c-",
+      "d+",
+      "f"
+    ],
+    "sourceUrl": "https://nsueee.com/infos#grading",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the full NSU grading scale table?",
+      "Which grades are excluded from GPA calculation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "On the NSU grading scale, grade B corresponds to 83 to 86 marks and carries 3.00 GPA points.",
+      "statementBn": "NSU grading scale onujayi B grade er marks range holo 83 to 86 ebong er GPA point 3.00.",
+      "source": {
+        "label": "NSU Grading Chart (grading-policy.json)",
+        "url": "https://nsueee.com/infos#grading",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grade-scale-b-minus",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "NSU grade B-: 80 to 82 marks = 2.70 GPA points.",
+    "variants": [
+      "What is the mark range and GPA point for grade B- at NSU?",
+      "How many marks do you need for B- grade at NSU?",
+      "How many GPA points is an B- grade worth at NSU?",
+      "NSU grading scale percentage for B-",
+      "Grade B- points and marks NSU",
+      "NSU te B- grade pete koto marks lagbe?",
+      "B- grade er GPA point koto NSU te?",
+      "Grading scale e B- er range koto percent?",
+      "Koto number pele B- grade ashe NSU te?",
+      "NSU te B- grade somporke bolo"
+    ],
+    "keywords": [
+      "b-",
+      "grade",
+      "points",
+      "marks",
+      "scale"
+    ],
+    "synonyms": [
+      "b- gpa",
+      "b- range",
+      "b- marks"
+    ],
+    "blockerWords": [
+      "retake",
+      "improve",
+      "koybar",
+      "repeat",
+      "table",
+      "a-",
+      "b+",
+      "c+",
+      "c-",
+      "d+",
+      "f"
+    ],
+    "sourceUrl": "https://nsueee.com/infos#grading",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the full NSU grading scale table?",
+      "Which grades are excluded from GPA calculation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "On the NSU grading scale, grade B- corresponds to 80 to 82 marks and carries 2.70 GPA points.",
+      "statementBn": "NSU grading scale onujayi B- grade er marks range holo 80 to 82 ebong er GPA point 2.70.",
+      "source": {
+        "label": "NSU Grading Chart (grading-policy.json)",
+        "url": "https://nsueee.com/infos#grading",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grade-scale-c-plus",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "NSU grade C+: 77 to 79 marks = 2.30 GPA points.",
+    "variants": [
+      "What is the mark range and GPA point for grade C+ at NSU?",
+      "How many marks do you need for C+ grade at NSU?",
+      "How many GPA points is an C+ grade worth at NSU?",
+      "NSU grading scale percentage for C+",
+      "Grade C+ points and marks NSU",
+      "NSU te C+ grade pete koto marks lagbe?",
+      "C+ grade er GPA point koto NSU te?",
+      "Grading scale e C+ er range koto percent?",
+      "Koto number pele C+ grade ashe NSU te?",
+      "NSU te C+ grade somporke bolo"
+    ],
+    "keywords": [
+      "c+",
+      "grade",
+      "points",
+      "marks",
+      "scale"
+    ],
+    "synonyms": [
+      "c+ gpa",
+      "c+ range",
+      "c+ marks"
+    ],
+    "blockerWords": [
+      "retake",
+      "improve",
+      "koybar",
+      "repeat",
+      "table",
+      "a-",
+      "b+",
+      "b-",
+      "c-",
+      "d+",
+      "f"
+    ],
+    "sourceUrl": "https://nsueee.com/infos#grading",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the full NSU grading scale table?",
+      "Which grades are excluded from GPA calculation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "On the NSU grading scale, grade C+ corresponds to 77 to 79 marks and carries 2.30 GPA points.",
+      "statementBn": "NSU grading scale onujayi C+ grade er marks range holo 77 to 79 ebong er GPA point 2.30.",
+      "source": {
+        "label": "NSU Grading Chart (grading-policy.json)",
+        "url": "https://nsueee.com/infos#grading",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grade-scale-c-plain",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "NSU grade C: 73 to 76 marks = 2.00 GPA points.",
+    "variants": [
+      "What is the mark range and GPA point for grade C at NSU?",
+      "How many marks do you need for C grade at NSU?",
+      "How many GPA points is an C grade worth at NSU?",
+      "NSU grading scale percentage for C",
+      "Grade C points and marks NSU",
+      "NSU te C grade pete koto marks lagbe?",
+      "C grade er GPA point koto NSU te?",
+      "Grading scale e C er range koto percent?",
+      "Koto number pele C grade ashe NSU te?",
+      "NSU te C grade somporke bolo"
+    ],
+    "keywords": [
+      "c",
+      "grade",
+      "points",
+      "marks",
+      "scale"
+    ],
+    "synonyms": [
+      "c gpa",
+      "c range",
+      "c marks"
+    ],
+    "blockerWords": [
+      "retake",
+      "improve",
+      "koybar",
+      "repeat",
+      "table",
+      "a-",
+      "b+",
+      "b-",
+      "c+",
+      "c-",
+      "d+",
+      "f"
+    ],
+    "sourceUrl": "https://nsueee.com/infos#grading",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the full NSU grading scale table?",
+      "Which grades are excluded from GPA calculation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "On the NSU grading scale, grade C corresponds to 73 to 76 marks and carries 2.00 GPA points.",
+      "statementBn": "NSU grading scale onujayi C grade er marks range holo 73 to 76 ebong er GPA point 2.00.",
+      "source": {
+        "label": "NSU Grading Chart (grading-policy.json)",
+        "url": "https://nsueee.com/infos#grading",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grade-scale-c-minus",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "NSU grade C-: 70 to 72 marks = 1.70 GPA points.",
+    "variants": [
+      "What is the mark range and GPA point for grade C- at NSU?",
+      "How many marks do you need for C- grade at NSU?",
+      "How many GPA points is an C- grade worth at NSU?",
+      "NSU grading scale percentage for C-",
+      "Grade C- points and marks NSU",
+      "NSU te C- grade pete koto marks lagbe?",
+      "C- grade er GPA point koto NSU te?",
+      "Grading scale e C- er range koto percent?",
+      "Koto number pele C- grade ashe NSU te?",
+      "NSU te C- grade somporke bolo"
+    ],
+    "keywords": [
+      "c-",
+      "grade",
+      "points",
+      "marks",
+      "scale"
+    ],
+    "synonyms": [
+      "c- gpa",
+      "c- range",
+      "c- marks"
+    ],
+    "blockerWords": [
+      "retake",
+      "improve",
+      "koybar",
+      "repeat",
+      "table",
+      "a-",
+      "b+",
+      "b-",
+      "c+",
+      "d+",
+      "f"
+    ],
+    "sourceUrl": "https://nsueee.com/infos#grading",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the full NSU grading scale table?",
+      "Which grades are excluded from GPA calculation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "On the NSU grading scale, grade C- corresponds to 70 to 72 marks and carries 1.70 GPA points.",
+      "statementBn": "NSU grading scale onujayi C- grade er marks range holo 70 to 72 ebong er GPA point 1.70.",
+      "source": {
+        "label": "NSU Grading Chart (grading-policy.json)",
+        "url": "https://nsueee.com/infos#grading",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grade-scale-d-plus",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "NSU grade D+: 67 to 69 marks = 1.30 GPA points.",
+    "variants": [
+      "What is the mark range and GPA point for grade D+ at NSU?",
+      "How many marks do you need for D+ grade at NSU?",
+      "How many GPA points is an D+ grade worth at NSU?",
+      "NSU grading scale percentage for D+",
+      "Grade D+ points and marks NSU",
+      "NSU te D+ grade pete koto marks lagbe?",
+      "D+ grade er GPA point koto NSU te?",
+      "Grading scale e D+ er range koto percent?",
+      "Koto number pele D+ grade ashe NSU te?",
+      "NSU te D+ grade somporke bolo"
+    ],
+    "keywords": [
+      "d+",
+      "grade",
+      "points",
+      "marks",
+      "scale"
+    ],
+    "synonyms": [
+      "d+ gpa",
+      "d+ range",
+      "d+ marks"
+    ],
+    "blockerWords": [
+      "retake",
+      "improve",
+      "koybar",
+      "repeat",
+      "table",
+      "a-",
+      "b+",
+      "b-",
+      "c+",
+      "c-",
+      "f"
+    ],
+    "sourceUrl": "https://nsueee.com/infos#grading",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the full NSU grading scale table?",
+      "Which grades are excluded from GPA calculation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "On the NSU grading scale, grade D+ corresponds to 67 to 69 marks and carries 1.30 GPA points.",
+      "statementBn": "NSU grading scale onujayi D+ grade er marks range holo 67 to 69 ebong er GPA point 1.30.",
+      "source": {
+        "label": "NSU Grading Chart (grading-policy.json)",
+        "url": "https://nsueee.com/infos#grading",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grade-scale-d-plain",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "NSU grade D: 60 to 66 marks = 1.00 GPA points.",
+    "variants": [
+      "What is the mark range and GPA point for grade D at NSU?",
+      "How many marks do you need for D grade at NSU?",
+      "How many GPA points is an D grade worth at NSU?",
+      "NSU grading scale percentage for D",
+      "Grade D points and marks NSU",
+      "NSU te D grade pete koto marks lagbe?",
+      "D grade er GPA point koto NSU te?",
+      "Grading scale e D er range koto percent?",
+      "Koto number pele D grade ashe NSU te?",
+      "NSU te D grade somporke bolo"
+    ],
+    "keywords": [
+      "d",
+      "grade",
+      "points",
+      "marks",
+      "scale"
+    ],
+    "synonyms": [
+      "d gpa",
+      "d range",
+      "d marks"
+    ],
+    "blockerWords": [
+      "retake",
+      "improve",
+      "koybar",
+      "repeat",
+      "table",
+      "a-",
+      "b+",
+      "b-",
+      "c+",
+      "c-",
+      "d+",
+      "f"
+    ],
+    "sourceUrl": "https://nsueee.com/infos#grading",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the full NSU grading scale table?",
+      "Which grades are excluded from GPA calculation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "On the NSU grading scale, grade D corresponds to 60 to 66 marks and carries 1.00 GPA points.",
+      "statementBn": "NSU grading scale onujayi D grade er marks range holo 60 to 66 ebong er GPA point 1.00.",
+      "source": {
+        "label": "NSU Grading Chart (grading-policy.json)",
+        "url": "https://nsueee.com/infos#grading",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grade-scale-f-fail",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "NSU grade F: Below 60 marks = 0.00 GPA points.",
+    "variants": [
+      "What is the mark range and GPA point for grade F at NSU?",
+      "How many marks do you need for F grade at NSU?",
+      "How many GPA points is an F grade worth at NSU?",
+      "NSU grading scale percentage for F",
+      "Grade F points and marks NSU",
+      "NSU te F grade pete koto marks lagbe?",
+      "F grade er GPA point koto NSU te?",
+      "Grading scale e F er range koto percent?",
+      "Koto number pele F grade ashe NSU te?",
+      "NSU te F grade somporke bolo"
+    ],
+    "keywords": [
+      "f",
+      "grade",
+      "points",
+      "marks",
+      "scale"
+    ],
+    "synonyms": [
+      "f gpa",
+      "f range",
+      "f marks"
+    ],
+    "blockerWords": [
+      "retake",
+      "improve",
+      "koybar",
+      "repeat",
+      "table",
+      "a-",
+      "b+",
+      "b-",
+      "c+",
+      "c-",
+      "d+"
+    ],
+    "sourceUrl": "https://nsueee.com/infos#grading",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the full NSU grading scale table?",
+      "Which grades are excluded from GPA calculation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "On the NSU grading scale, grade F corresponds to Below 60 marks and carries 0.00 GPA points.",
+      "statementBn": "NSU grading scale onujayi F grade er marks range holo Below 60 ebong er GPA point 0.00.",
+      "source": {
+        "label": "NSU Grading Chart (grading-policy.json)",
+        "url": "https://nsueee.com/infos#grading",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grade-scale-i-incomplete",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "Grade I (Incomplete): 0.00 points and excluded from GPA/CGPA computation.",
+    "variants": [
+      "How does an I (Incomplete) grade affect NSU GPA and CGPA?",
+      "How many points is an Incomplete (I) grade worth at NSU?",
+      "Is an I grade counted in NSU CGPA calculation?",
+      "What does grade I stand for on an NSU transcript?",
+      "I grade GPA weight North South University",
+      "NSU te I (Incomplete) grade ki CGPA te count hoy?",
+      "I grade er GPA point koto NSU te?",
+      "Incomplete grade pele ki CGPA kome jay?",
+      "Transcript e I grade mane ki NSU te?",
+      "I grade GPA calculation somporke bolo"
+    ],
+    "keywords": [
+      "i",
+      "incomplete",
+      "grade",
+      "gpa",
+      "cgpa",
+      "excluded"
+    ],
+    "synonyms": [
+      "incomplete grade gpa",
+      "i grade points"
+    ],
+    "blockerWords": [
+      "deadline",
+      "turn to f",
+      "1-month",
+      "convocation",
+      "degree app",
+      "w grade"
+    ],
+    "sourceUrl": "https://nsueee.com/infos#grading",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "How does a W (Withdrawal) grade affect GPA?",
+      "Is the general I grade clearance deadline verified here?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "On the official NSU grading chart, I (Incomplete) carries 0.0 points and is EXCLUDED from GPA/CGPA computation.",
+      "statementBn": "Official NSU grading chart onujayi I (Incomplete) grade er point 0.0 ebong eta GPA/CGPA calculation theke bad (excluded) thake.",
+      "source": {
+        "label": "NSU Grading Chart (grading-policy.json)",
+        "url": "https://nsueee.com/infos#grading",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grade-scale-w-withdrawal",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "Grade W (Withdrawal): 0.00 points and excluded from GPA/CGPA computation.",
+    "variants": [
+      "How does a W (Withdrawal) grade affect NSU GPA and CGPA?",
+      "How many points is a W grade worth at NSU?",
+      "Does a W grade hurt your CGPA at North South University?",
+      "Is a Withdrawal (W) grade counted in CGPA calculation?",
+      "W grade GPA weight NSU",
+      "NSU te W (Withdrawal) grade ki CGPA te count hoy?",
+      "W grade er GPA point koto NSU te?",
+      "W grade pele ki CGPA kome jay?",
+      "Withdrawal grade GPA te affect kore ki?",
+      "W grade GPA calculation somporke bolo"
+    ],
+    "keywords": [
+      "w",
+      "withdrawal",
+      "grade",
+      "gpa",
+      "cgpa",
+      "excluded"
+    ],
+    "synonyms": [
+      "w grade affect cgpa",
+      "withdrawal points"
+    ],
+    "blockerWords": [
+      "drop deadline",
+      "week 3",
+      "week 6",
+      "week 12",
+      "i grade"
+    ],
+    "sourceUrl": "https://nsueee.com/infos#grading",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "When does a dropped course show W on the transcript?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "On the official NSU grading chart, W (Withdrawal) carries 0.0 points and is EXCLUDED from GPA/CGPA computation.",
+      "statementBn": "Official NSU grading chart onujayi W (Withdrawal) grade er point 0.0 ebong eta GPA/CGPA calculation theke bad (excluded) thake.",
+      "source": {
+        "label": "NSU Grading Chart (grading-policy.json)",
+        "url": "https://nsueee.com/infos#grading",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "pol-add-course-window",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "Adding a course: Week 1 with advisor OK (if space); Week 2 also needs instructor OK; no adding after.",
+    "variants": [
+      "Until when can I add a course at NSU?",
+      "Can I add a course in Week 2 at NSU?",
+      "Whose permission is needed to add a course during Week 1 and Week 2?",
+      "NSU course add deadline rule",
+      "Is adding courses allowed after Week 2 at NSU?",
+      "NSU te koy soptaho porjonto course add kora jay?",
+      "Week 1 ar Week 2 te course add korte kar OK lagbe?",
+      "Week 2 er por ki course add kora jay NSU te?",
+      "Course add korar niyom ki NSU te?",
+      "Late course add deadline kobe?"
+    ],
+    "keywords": [
+      "add",
+      "course",
+      "week",
+      "1",
+      "2",
+      "advisor",
+      "instructor"
+    ],
+    "synonyms": [
+      "add deadline",
+      "late course add"
+    ],
+    "blockerWords": [
+      "drop",
+      "withdraw",
+      "refund"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/grading-policy.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU grading scale?",
+      "What CGPA puts an undergrad on probation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Course adding rule (NSU grading-policy.json): Week 1 with your advisor approval, if there is space. Week 2 also needs the instructor approval. After Week 2, no adding.",
+      "statementBn": "Course add korar niyom: Seat thakle Week 1 e advisor er OK niye add kora jay. Week 2 te instructor er OK o lagbe. Erpor ar course add kora jay na.",
+      "source": {
+        "label": "NSU Academic Policies (grading-policy.json)",
+        "url": "https://www.northsouth.edu/academic/grading-policy.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "pol-drop-missing-classes",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "Missing 3 classes in a row or skipping the first 2 weeks without notice can get you dropped.",
+    "variants": [
+      "Can I be dropped for missing classes at NSU?",
+      "How many consecutive missed classes can get you dropped at NSU?",
+      "What happens if you miss the first 2 weeks of class without telling the instructor?",
+      "NSU consecutive absence drop policy",
+      "Will an instructor drop me for skipping 3 classes in a row?",
+      "Tana class miss korle ki NSU te course drop kore dey?",
+      "Koyta class ektana miss korle drop hote pare?",
+      "Prothom 2 soptaho class na korle ki hoy NSU te?",
+      "Attendance na thakle ki dropped hoye jay?",
+      "Missing classes drop rule bolo NSU er"
+    ],
+    "keywords": [
+      "missing",
+      "classes",
+      "absent",
+      "3",
+      "row",
+      "dropped"
+    ],
+    "synonyms": [
+      "attendance drop",
+      "miss 3 classes",
+      "first 2 weeks absent"
+    ],
+    "blockerWords": [
+      "proxy",
+      "self drop",
+      "refund",
+      "w grade"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/grading-policy.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU grading scale?",
+      "What CGPA puts an undergrad on probation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes. Missing 3 classes in a row can get you dropped. So can never coming in the first 2 weeks without telling the instructor.",
+      "statementBn": "Hyan. Ektana 3 ti class miss korle apnake drop kora hote pare. Prothom 2 soptaho instructor ke na janiye ekbaro na eleo drop hote pare.",
+      "source": {
+        "label": "NSU Academic Policies (grading-policy.json)",
+        "url": "https://www.northsouth.edu/academic/grading-policy.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "pol-stop-attending-f-grade",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "Stopping classes without withdrawing gives F in every course; withdraw via Registrar by week 6 (12 sem).",
+    "variants": [
+      "What if I just stop going to classes at NSU?",
+      "How do I withdraw from an entire term properly at NSU?",
+      "Do you get F in every course if you stop attending without dropping?",
+      "Semester withdrawal deadline through Registrar Office at NSU",
+      "Penalty for ghosting classes instead of officially withdrawing",
+      "Class e jawa bondho kore dile ki hoy NSU te?",
+      "Properly ekta term withdraw korbo kivabe?",
+      "Na janiye class chere dile ki shob course e F ashe?",
+      "Registrar Office diye semester withdraw er deadline ki?",
+      "Just class quit korar consequence ki NSU te?"
+    ],
+    "keywords": [
+      "stop",
+      "going",
+      "classes",
+      "quit",
+      "f",
+      "withdraw"
+    ],
+    "synonyms": [
+      "ghost class",
+      "leave term properly",
+      "semester withdrawal"
+    ],
+    "blockerWords": [
+      "retake",
+      "probation",
+      "refund"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/grading-policy.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU grading scale?",
+      "What CGPA puts an undergrad on probation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "If you just stop going to classes, you get an F in every course. To leave a term properly, withdraw through the Registrar Office by week 6 (week 12 in the semester system).",
+      "statementBn": "Shudhu class e jawa bondho kore dile shob course e F ashbe. Shothik bhabe term chere dite chaile week 6 (semester system e week 12) er moddhe Registrar Office er maddhome withdraw korun.",
+      "source": {
+        "label": "NSU Academic Policies (grading-policy.json)",
+        "url": "https://www.northsouth.edu/academic/grading-policy.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "pol-full-time-credit-load",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "Full-time load at NSU: at least 12 credits per trimester, or 15 credits per semester.",
+    "variants": [
+      "How many credits is full-time at NSU?",
+      "Minimum credit load to be a full-time student in NSU trimester",
+      "Full-time credits per trimester vs semester at NSU",
+      "Is 12 credits considered full-time in BS-EEE?",
+      "NSU full-time enrollment credit definition",
+      "NSU te full-time student hote koy credit lagbe?",
+      "Trimester e koto credit nile full-time dhora hoy?",
+      "12 credit ki full-time BS-EEE te?",
+      "Semester system e full-time credit koto?",
+      "Full-time credit load rule ki NSU te?"
+    ],
+    "keywords": [
+      "full",
+      "time",
+      "credits",
+      "12",
+      "15",
+      "trimester"
+    ],
+    "synonyms": [
+      "fulltime status",
+      "minimum full time"
+    ],
+    "blockerWords": [
+      "overload",
+      "max credit",
+      "14 credits",
+      "waiver annual"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/grading-policy.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU grading scale?",
+      "What CGPA puts an undergrad on probation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Full-time enrollment at NSU is at least 12 credits per trimester, or 15 credits per semester.",
+      "statementBn": "NSU te full-time enrollment holo trimester e kompokhe 12 credit, ba semester system e 15 credit.",
+      "source": {
+        "label": "NSU Academic Policies (grading-policy.json)",
+        "url": "https://www.northsouth.edu/academic/grading-policy.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "pol-probation-graduate-threshold",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "Graduate probation CGPA: below 2.75 (below 2.70 for EMBA).",
+    "variants": [
+      "What CGPA puts a graduate student on probation at NSU?",
+      "What is the academic probation threshold for EMBA at NSU?",
+      "Graduate vs EMBA probation CGPA at North South University",
+      "Is masters probation below 2.75 CGPA at NSU?",
+      "NSU MS / graduate probation CGPA rule",
+      "Graduate / Masters student der probation CGPA koto NSU te?",
+      "EMBA er jonno probation threshold koto?",
+      "2.75 er niche gele ki grad student probation e pore?",
+      "MS program e probation rule ki NSU te?",
+      "Grad probation CGPA bolo NSU er"
+    ],
+    "keywords": [
+      "graduate",
+      "probation",
+      "2.75",
+      "2.70",
+      "emba",
+      "cgpa"
+    ],
+    "synonyms": [
+      "grad probation cgpa",
+      "masters probation"
+    ],
+    "blockerWords": [
+      "undergrad",
+      "2.00",
+      "woff"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/grading-policy.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU grading scale?",
+      "What CGPA puts an undergrad on probation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "For graduate programs at NSU, academic probation starts below CGPA 2.75 (below 2.70 for EMBA).",
+      "statementBn": "NSU er graduate program gulote CGPA 2.75 er niche gele probation hoy (EMBA er jonno 2.70 er niche).",
+      "source": {
+        "label": "NSU Academic Policies (grading-policy.json)",
+        "url": "https://www.northsouth.edu/academic/grading-policy.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "pol-100-level-registration-lock",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "Required 100-level courses must pass by 3rd term; failing one twice locks everything except English.",
+    "variants": [
+      "Why are my higher courses locked after failing a 100-level course twice?",
+      "By which term must I pass required 100-level courses at NSU?",
+      "What happens if I fail a required 100-level course two times?",
+      "100-level registration lock rule at NSU",
+      "Why can I only register for English courses at NSU?",
+      "Required 100-level course kon term er moddhe pass korte hoy?",
+      "Ekta 100-level course duibar fail korle ki shob course lock hoy?",
+      "Higher course register korte parchi na keno 100-level baki thakle?",
+      "100-level fail lock rule ta ki NSU er?",
+      "Required 100-level course 2 bar fail korle registration lock hoy kokhon?"
+    ],
+    "keywords": [
+      "100",
+      "level",
+      "locked",
+      "3rd",
+      "term",
+      "twice"
+    ],
+    "synonyms": [
+      "higher courses locked",
+      "failed 100 level twice"
+    ],
+    "blockerWords": [
+      "english hold",
+      "eng 105",
+      "4th term",
+      "5th semester"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/grading-policy.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official NSU grading scale?",
+      "What CGPA puts an undergrad on probation?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Pass your required 100-level courses by your 3rd term, or other courses stay locked. Failing a required 100-level course twice locks everything except English until you pass it. (Note: for BS-EEE English hold deadline conflict, ask specifically about the English hold deadline.)",
+      "statementBn": "Apnar required 100-level course gulo 3rd term er moddhe pass korte hoy, na hole onno course lock thake. Kono required 100-level course 2 bar fail korle pass na kora porjonto English chara shob lock hoye jay.",
+      "source": {
+        "label": "NSU Academic Policies (grading-policy.json)",
+        "url": "https://www.northsouth.edu/academic/grading-policy.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grade-scale-minimum-passing",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "Minimum passing grade at NSU is D (60 to 66 marks = 1.00 GPA point); below 60 is F (0.00).",
+    "variants": [
+      "What is the minimum passing grade and mark at NSU?",
+      "Do you need 60% to pass a course at NSU?",
+      "What is the lowest passing letter grade at North South University?",
+      "Passing marks threshold NSU grading scale",
+      "Is D grade considered passing at NSU?",
+      "NSU te pass korte minimum koto marks ar kon grade lagbe?",
+      "Lowest passing grade ki D (60%) NSU te?",
+      "60 er niche pele ki fail (F) hoy?",
+      "Minimum pass mark koto NSU te?",
+      "Passing grade rule bolo NSU er"
+    ],
+    "keywords": [
+      "minimum",
+      "passing",
+      "pass",
+      "grade",
+      "60",
+      "d"
+    ],
+    "synonyms": [
+      "lowest pass mark",
+      "pass threshold nsu"
+    ],
+    "blockerWords": [
+      "graduation cgpa",
+      "probation",
+      "retake"
+    ],
+    "sourceUrl": "https://nsueee.com/infos#grading",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the full NSU grading scale table?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The minimum passing grade at NSU is D (60 to 66 marks, 1.00 GPA point). Any score below 60 is F (0.00 GPA points).",
+      "statementBn": "NSU te minimum passing grade holo D (60 theke 66 marks, 1.00 GPA point). 60 er niche pele F (0.00 GPA point).",
+      "source": {
+        "label": "NSU Grading Chart (grading-policy.json)",
+        "url": "https://nsueee.com/infos#grading",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "grade-scale-non-credit-excluded",
+    "type": "fact",
+    "topic": "grades_retake",
+    "status": "active",
+    "shortSummary": "Non-credit grades excluded from GPA/CGPA: I (Incomplete) and W (Withdrawal).",
+    "variants": [
+      "Which grades are excluded from NSU GPA and CGPA calculation?",
+      "What are the non-credit grades on the NSU grading chart?",
+      "List grades that carry 0.0 points and do not affect CGPA at NSU",
+      "Which letter grades are ignored in GPA computation at NSU?",
+      "Excluded grades I and W NSU",
+      "NSU te kon kon grade GPA/CGPA calculation theke bad thake?",
+      "Non-credit grade gulo ki ki NSU grading chart e?",
+      "Kon grade er point 0.0 kintu CGPA te affect kore na?",
+      "GPA te count hoy na kon kon grade?",
+      "I ar W grade er common rule ki?"
+    ],
+    "keywords": [
+      "excluded",
+      "non-credit",
+      "grades",
+      "gpa",
+      "cgpa",
+      "i",
+      "w"
+    ],
+    "synonyms": [
+      "ignored grades gpa",
+      "grades not in cgpa"
+    ],
+    "blockerWords": [
+      "f grade",
+      "retake",
+      "drop deadline"
+    ],
+    "sourceUrl": "https://nsueee.com/infos#grading",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the full NSU grading scale table?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Two grades are marked as non-credit and excluded from GPA/CGPA computation on the NSU grading chart: I (Incomplete) and W (Withdrawal), both listed with 0.0 points. (By contrast, F is 0.0 points and DOES count in CGPA until replaced.)",
+      "statementBn": "NSU grading chart onujayi 2 ti grade non-credit ebong GPA/CGPA calculation theke bad thake: I (Incomplete) ebong W (Withdrawal), duitai 0.0 point. (Kintu F 0.0 holeo replace na howa porjonto CGPA te count hoy.)",
+      "source": {
+        "label": "NSU Grading Chart (grading-policy.json)",
+        "url": "https://nsueee.com/infos#grading",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-about-nsueee",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "NSUEEE is an unofficial, free, ad-free student resource portal for NSU BS-EEE students (not official NSU).",
+    "variants": [
+      "Is nsueee.com an official North South University website?",
+      "What is NSUEEE and who is it for?",
+      "Does NSUEEE have ads, accounts, or fees?",
+      "What timezone does nsueee.com use?",
+      "Tell me about the NSUEEE website",
+      "nsueee.com ki official NSU website?",
+      "NSUEEE website ta ki ebong kader jonno?",
+      "NSUEEE te ki ad, account ba kono taka lage?",
+      "NSUEEE kon timezone follow kore?",
+      "Ei website somporke bolo"
+    ],
+    "keywords": [
+      "about",
+      "nsueee",
+      "unofficial",
+      "free",
+      "ads"
+    ],
+    "synonyms": [
+      "what is nsueee",
+      "nsueee official"
+    ],
+    "blockerWords": [
+      "who made you",
+      "who are you",
+      "tipoli"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSUEEE (nsueee.com) is an unofficial, free, ad-free student resource portal for North South University (NSU) BS-EEE students. It is NOT an official NSU website, has no ads, no accounts, and no tracking cookies. Dates follow Asia/Dhaka (UTC+06:00).",
+      "statementBn": "NSUEEE (nsueee.com) holo North South University (NSU) BS-EEE student der jonno ekta unofficial, free ebong ad-free student resource portal. Eta official NSU website na; kono ad, account ba tracking cookie nei. Shob date Asia/Dhaka (UTC+06:00) onujayi chole.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-privacy-local-storage",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "NSUEEE has zero accounts/ads/tracking cookies; Course Map progress uses browser localStorage only; CGPA is never saved.",
+    "variants": [
+      "Does nsueee.com save my grades or personal data?",
+      "Does NSUEEE use tracking cookies or user accounts?",
+      "Where is my Course Map completion progress stored?",
+      "Is my CGPA calculator data saved anywhere on NSUEEE?",
+      "Privacy policy of nsueee.com website",
+      "nsueee.com ki amar grade ba personal data save kore?",
+      "NSUEEE te ki tracking cookie ba login account ache?",
+      "Course Map er progress kothay save thake?",
+      "CGPA calculator er data ki save hoy?",
+      "NSUEEE website er privacy rule ki?"
+    ],
+    "keywords": [
+      "privacy",
+      "localstorage",
+      "cookies",
+      "saved",
+      "data"
+    ],
+    "synonyms": [
+      "does nsueee save grades",
+      "tracking cookies"
+    ],
+    "blockerWords": [
+      "chatbot privacy",
+      "student id",
+      "gemini"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSUEEE has no user accounts, no ads, and no tracking cookies. The CGPA calculator runs purely in memory and never saves grades. Course Map progress is stored only inside your own browser (localStorage).",
+      "statementBn": "NSUEEE te kono account, ad ba tracking cookie nei. CGPA calculator shudhu memory te chole ebong grade kothao save kore na. Course Map progress shudhu apnar browser er localStorage e save thake.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-chatbot-privacy-note",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Do not share student IDs, passwords, phone numbers, emails, or personal info in this chat.",
+    "variants": [
+      "Should I share my student ID or password in this chat?",
+      "What personal info should I avoid typing in TIPOLI?",
+      "Can I paste my phone number or email into the chatbot?",
+      "Why does TIPOLI warn against sharing personal information?",
+      "Privacy rules for chatting with TIPOLI",
+      "Ei chat e ki amar student ID ba password deya jabe?",
+      "TIPOLI te kon kon personal tottho deya nishedh?",
+      "Chatbot e ki phone number ba email share kora safe?",
+      "TIPOLI te personal information na deyar warning keno?",
+      "Chat privacy rule ki NSUEEE te?"
+    ],
+    "keywords": [
+      "chatbot",
+      "privacy",
+      "share",
+      "id",
+      "phone",
+      "password"
+    ],
+    "synonyms": [
+      "safe to share id",
+      "tipoli privacy"
+    ],
+    "blockerWords": [
+      "localstorage",
+      "cookies",
+      "cgpa saved"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Do not share your student ID, password, phone number, email address, or personal information in this chat. Ask questions in general terms; personal records can only be checked on RDS or with the right NSU office.",
+      "statementBn": "Ei chat e apnar student ID, password, phone number, email ba kono personal tottho diben na. General bhabe proshno korun; personal record shudhu RDS ba official NSU office e check korte parben.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-page-home",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "NSUEEE Home (/): quick course search, 12-semester roadmap preview, FAQ chips, notices, events, and NSU links.",
+    "variants": [
+      "What is on the NSUEEE home page?",
+      "Where do I find quick course search on nsueee.com?",
+      "Features available on the nsueee.com homepage",
+      "What shortcuts are shown on NSUEEE Home?",
+      "Overview of nsueee.com landing page",
+      "NSUEEE er home page e ki ki ache?",
+      "Quick course search kothay pabo nsueee.com e?",
+      "Homepage e ki notice ar event dekhay?",
+      "NSUEEE main page er feature gulo ki?",
+      "Home page somporke bolo nsueee.com er"
+    ],
+    "keywords": [
+      "home",
+      "page",
+      "homepage",
+      "features"
+    ],
+    "synonyms": [
+      "nsueee home",
+      "landing page"
+    ],
+    "blockerWords": [
+      "course map",
+      "calculator",
+      "events page",
+      "notices page"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The NSUEEE Home page (/) includes quick course search, a 12-semester roadmap preview, quick academic FAQ chips, latest notices, recent chapter events, and official NSU links.",
+      "statementBn": "NSUEEE Home page (/) e ache quick course search, 12-semester roadmap preview, quick academic FAQ chip, latest notice, chapter event, ebong official NSU link.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-page-courses-map",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Course Map (/courses): 12-semester BS-EEE flowchart, 98 entries (130 cr), completion tracker, drop-impact, PDF & PNG export.",
+    "variants": [
+      "What features does the NSUEEE Course Map page (/courses) have?",
+      "Can I export the BS-EEE flowchart as PDF or PNG on NSUEEE?",
+      "Does NSUEEE have a drop-impact checker and completion tracker?",
+      "Where is the interactive 12-semester BS-EEE prerequisite map?",
+      "How to use nsueee.com/courses",
+      "NSUEEE er Course Map (/courses) page e ki ki feature ache?",
+      "Course flowchart ki PDF ba PNG te export kora jay?",
+      "Completion tracker ar drop-impact checker kothay pabo?",
+      "Interactive 12-semester map kon page e ache?",
+      "Course Map page somporke bolo nsueee.com er"
+    ],
+    "keywords": [
+      "course",
+      "map",
+      "page",
+      "flowchart",
+      "png",
+      "pdf"
+    ],
+    "synonyms": [
+      "courses page",
+      "prerequisite flowchart"
+    ],
+    "blockerWords": [
+      "home page",
+      "core courses page",
+      "credits page"
+    ],
+    "sourceUrl": "https://nsueee.com/courses",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Course Map (/courses): interactive 12-semester BS-EEE prerequisite flowchart covering 98 entries (130 credits counted once per choice group), browser-only completion tracker, drop-impact checker, trail browser, PDF print, and PNG export.",
+      "statementBn": "Course Map (/courses): 98 ti entry er interactive 12-semester BS-EEE prerequisite flowchart (choice group ekbar count kore 130 credit), browser completion tracker, drop-impact checker, trail browser, PDF print ebong PNG export.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/courses",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-page-cgpa-calculator",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "CGPA Calculator (/calculator): in-memory CGPA, semester GPA, retake, and target CGPA calculator (nothing saved).",
+    "variants": [
+      "Does NSUEEE have a free CGPA calculator?",
+      "What can the NSUEEE CGPA Calculator (/calculator) calculate?",
+      "Can I calculate semester GPA and target CGPA on nsueee.com?",
+      "Where is the NSU CGPA calculator page?",
+      "Free online NSU target CGPA calculator",
+      "NSUEEE te ki CGPA calculator ache?",
+      "/calculator page e ki ki calculate kora jay?",
+      "Target CGPA ar semester GPA calculate korbo kothay?",
+      "NSU CGPA calculator er link ba path ki?",
+      "CGPA calculator tool somporke bolo"
+    ],
+    "keywords": [
+      "cgpa",
+      "calculator",
+      "page",
+      "target",
+      "retake"
+    ],
+    "synonyms": [
+      "gpa calculator nsueee",
+      "calculate cgpa"
+    ],
+    "blockerWords": [
+      "probation",
+      "grading scale",
+      "course map"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "CGPA Calculator (/calculator): free in-memory tool for cumulative CGPA, semester GPA, retake calculations, and target CGPA planning. Nothing is saved to disk or sent to any server.",
+      "statementBn": "CGPA Calculator (/calculator): free in-memory tool, jekhane CGPA, semester GPA, retake ebong target CGPA calculate kora jay. Kono grade save hoy na.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-page-events",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Events (/events): IEEE & ACM events sorted Upcoming / Ongoing / Past (Asia/Dhaka), poster viewer & .ics download.",
+    "variants": [
+      "What does the NSUEEE Events page (/events) offer?",
+      "Can I download .ics calendar files for chapter events on NSUEEE?",
+      "How are events sorted on nsueee.com/events?",
+      "Where can I view IEEE and ACM event posters on NSUEEE?",
+      "NSUEEE events page features",
+      "NSUEEE er Events (/events) page e ki ki ache?",
+      "Event er .ics calendar file ki download kora jay?",
+      "Events gulo Upcoming / Ongoing / Past kivabe sort hoy?",
+      "IEEE ar ACM er event poster kothay dekhbo?",
+      "Events page somporke bolo nsueee.com er"
+    ],
+    "keywords": [
+      "events",
+      "page",
+      "ics",
+      "poster",
+      "upcoming"
+    ],
+    "synonyms": [
+      "events calendar nsueee",
+      "download ics"
+    ],
+    "blockerWords": [
+      "2027 acm events",
+      "2027 ieee events",
+      "notices"
+    ],
+    "sourceUrl": "https://nsueee.com/events",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Events (/events): IEEE and ACM chapter events sorted Upcoming / Ongoing / Past using Asia/Dhaka time (+06:00), with a poster viewer (crop/full modal) and .ics calendar download.",
+      "statementBn": "Events (/events): Asia/Dhaka (+06:00) somoy onujayi IEEE o ACM er event Upcoming / Ongoing / Past bhabe dekhano hoy, poster viewer ebong .ics calendar download soho.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/events",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-page-notices",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Notices (/notices): official NSU exam, grade submission, and advising notices linked to northsouth.edu.",
+    "variants": [
+      "What is on the NSUEEE Notices page (/notices)?",
+      "Where can I read archived and pinned NSU notices on nsueee.com?",
+      "Do notices on NSUEEE link back to official northsouth.edu pages?",
+      "NSUEEE notices page overview",
+      "Where to check advising and exam notices on NSUEEE",
+      "NSUEEE er Notices (/notices) page e ki ki pawa jay?",
+      "NSU exam ar advising notice gulo nsueee.com er kon page e?",
+      "Notices page ki official northsouth.edu link dey?",
+      "Pinned notice kothay dekhbo NSUEEE te?",
+      "Notices page somporke bolo"
+    ],
+    "keywords": [
+      "notices",
+      "page",
+      "circulars",
+      "advising"
+    ],
+    "synonyms": [
+      "nsueee notices",
+      "official notices page"
+    ],
+    "blockerWords": [
+      "events page",
+      "infos page",
+      "fall 2026 final"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Notices (/notices): official NSU exam, grade submission, and advising notices linked directly to northsouth.edu sources.",
+      "statementBn": "Notices (/notices): official NSU exam, grade submission, ebong advising notice gulo, ja sorasori northsouth.edu source er sathe link kora.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-page-infos",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Infos (/infos): tabbed reference for 14 ECE labs, NSU grading scale/policies, and 67 Code of Conduct rules.",
+    "variants": [
+      "What is on the NSUEEE Infos page (/infos)?",
+      "Which tabs are inside nsueee.com/infos?",
+      "Where can I browse labs, grading scale, and conduct rules together?",
+      "NSUEEE /infos reference page summary",
+      "Student reference tabs on nsueee.com",
+      "NSUEEE er Infos (/infos) page e ki ki tab ache?",
+      "Lab, grading scale ar code of conduct ek sathe kon page e pabo?",
+      "nsueee.com/infos page e ki ki tottho ache?",
+      "Infos page er summary dao",
+      "Student reference page somporke bolo"
+    ],
+    "keywords": [
+      "infos",
+      "page",
+      "tabs",
+      "reference"
+    ],
+    "synonyms": [
+      "nsueee infos",
+      "student reference page"
+    ],
+    "blockerWords": [
+      "notices page",
+      "events page",
+      "credits page"
+    ],
+    "sourceUrl": "https://nsueee.com/infos",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Infos (/infos): tabbed student reference covering 14 ECE labs, NSU grading scale and academic policies, and 67 searchable Code of Conduct rules.",
+      "statementBn": "Infos (/infos): tabbed student reference jekhane 14 ti ECE lab, NSU grading scale o academic policy, ebong 67 ti searchable Code of Conduct rule ache.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/infos",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-page-credits",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Credits Breakdown (/credits): 130-credit BS-EEE graduation breakdown by category and semester.",
+    "variants": [
+      "What is on the NSUEEE Credits Breakdown page (/credits)?",
+      "Where can I see BS-EEE credits broken down by category and semester?",
+      "NSUEEE /credits page overview",
+      "Link or path to the 130-credit breakdown on nsueee.com",
+      "Graduation credit breakdown page on NSUEEE",
+      "NSUEEE er Credits Breakdown (/credits) page e ki ache?",
+      "Category ar semester onujayi 130 credit breakdown kothay dekhbo?",
+      "/credits page somporke bolo",
+      "BS-EEE credit distribution page konta?",
+      "NSUEEE credits page ki dekhay?"
+    ],
+    "keywords": [
+      "credits",
+      "page",
+      "breakdown",
+      "130"
+    ],
+    "synonyms": [
+      "nsueee credits page",
+      "graduation breakdown page"
+    ],
+    "blockerWords": [
+      "core courses page",
+      "electives page",
+      "total cost"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Credits Breakdown (/credits): shows the 130-credit BS-EEE graduation breakdown organized by course category and semester.",
+      "statementBn": "Credits Breakdown (/credits): course category ebong semester onujayi 130-credit BS-EEE graduation breakdown dekhay.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-page-core-courses",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Core Courses (/core-courses): filterable list of BS-EEE core, GED, lab, and capstone courses.",
+    "variants": [
+      "What is on the NSUEEE Core Courses page (/core-courses)?",
+      "Where can I filter BS-EEE core, GED, lab, and capstone courses?",
+      "NSUEEE /core-courses page summary",
+      "Filterable list of mandatory courses on nsueee.com",
+      "Where is the core courses list page on NSUEEE?",
+      "NSUEEE er Core Courses (/core-courses) page e ki ache?",
+      "Core, GED, lab ar capstone filter korar page konta?",
+      "/core-courses page somporke bolo",
+      "Mandatory course list kon page e ache NSUEEE te?",
+      "Core courses page ki dekhay?"
+    ],
+    "keywords": [
+      "core",
+      "courses",
+      "page",
+      "filterable"
+    ],
+    "synonyms": [
+      "nsueee core courses",
+      "filter core courses"
+    ],
+    "blockerWords": [
+      "course map",
+      "electives page",
+      "credits page"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Core Courses (/core-courses): provides a filterable list of BS-EEE core, GED, lab, and capstone courses.",
+      "statementBn": "Core Courses (/core-courses): BS-EEE er core, GED, lab ebong capstone course gulor filterable list dey.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-page-electives",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Electives (/electives): 29 BS-EEE major electives grouped across 5 specialization trails.",
+    "variants": [
+      "What is on the NSUEEE Electives page (/electives)?",
+      "Where can I browse all 29 BS-EEE electives across 5 trails?",
+      "NSUEEE /electives page summary",
+      "Specialization trails directory page on nsueee.com",
+      "Path to view BS-EEE major electives on NSUEEE",
+      "NSUEEE er Electives (/electives) page e ki ache?",
+      "5 ta trail er 29 ta elective ek sathe kon page e dekhbo?",
+      "/electives page somporke bolo",
+      "Major electives page konta NSUEEE te?",
+      "Electives page ki dekhay?"
+    ],
+    "keywords": [
+      "electives",
+      "page",
+      "29",
+      "5",
+      "trails"
+    ],
+    "synonyms": [
+      "nsueee electives page",
+      "browse trails"
+    ],
+    "blockerWords": [
+      "core courses page",
+      "credits page",
+      "solid state trail"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Electives (/electives): lists all 29 BS-EEE major electives grouped across the 5 specialization trails.",
+      "statementBn": "Electives (/electives): 5 ti specialization trail e bhag kora 29 ti BS-EEE major elective dekhay.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-page-conduct",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Code of Conduct page (/conduct): dedicated searchable page of all 67 NSU student conduct rules.",
+    "variants": [
+      "What is on the NSUEEE Code of Conduct page (/conduct)?",
+      "Where can I search all 67 NSU Code of Conduct rules?",
+      "Link to the searchable Code of Conduct page on nsueee.com",
+      "NSUEEE /conduct page overview",
+      "Dedicated page for NSU disciplinary rules on NSUEEE",
+      "NSUEEE er Code of Conduct (/conduct) page e ki ache?",
+      "67 ta code of conduct rule search korar page konta?",
+      "nsueee.com/conduct page er link dao",
+      "Code of conduct dedicated page somporke bolo",
+      "Searchable conduct rules kothay pabo?"
+    ],
+    "keywords": [
+      "conduct",
+      "page",
+      "searchable",
+      "67",
+      "rules"
+    ],
+    "synonyms": [
+      "nsueee conduct page",
+      "code of conduct page"
+    ],
+    "blockerWords": [
+      "smoking",
+      "parking",
+      "proxy",
+      "complaint"
+    ],
+    "sourceUrl": "https://nsueee.com/conduct",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Code of Conduct page (/conduct): dedicated searchable page listing all 67 NSU Code of Conduct rules across 7 categories, penalty definitions, and the 4-step complaint/appeal procedure.",
+      "statementBn": "Code of Conduct page (/conduct): 7 ti category er 67 ti searchable NSU Code of Conduct rule, penalty definition ebong 4-step complaint/appeal procedure ek jagay pawa jay.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/conduct",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-tool-lab-cover-page",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Lab Cover Page Generator (/tools/lab-cover-page): free NSU ECE lab report cover maker with PDF & PNG export.",
+    "variants": [
+      "Does NSUEEE have a Lab Report Cover Page Generator?",
+      "Where can I make an NSU ECE lab cover page for free?",
+      "Can I export a lab cover page as PDF or PNG on nsueee.com?",
+      "Path to the Lab Cover Page tool on NSUEEE",
+      "Free NSU lab report cover page maker",
+      "NSUEEE te ki Lab Report Cover Page Generator ache?",
+      "Free te NSU ECE lab cover page kothay banabo?",
+      "Lab cover page ki PDF ba PNG te export hoy?",
+      "/tools/lab-cover-page tool ta ki?",
+      "Lab cover maker somporke bolo"
+    ],
+    "keywords": [
+      "lab",
+      "cover",
+      "page",
+      "generator",
+      "pdf",
+      "png"
+    ],
+    "synonyms": [
+      "lab report cover",
+      "ece cover maker"
+    ],
+    "blockerWords": [
+      "assignment cover",
+      "docx",
+      "499 report template"
+    ],
+    "sourceUrl": "https://nsueee.com/tools",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU ECE Lab Report Cover Page Generator (/tools/lab-cover-page): free tool to create lab report cover pages with PDF and PNG export.",
+      "statementBn": "NSU ECE Lab Report Cover Page Generator (/tools/lab-cover-page): PDF ebong PNG export soho free lab report cover page bananor tool.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/tools",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-tool-assignment-maker",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Assignment Cover Page Maker (/tools/assignment-maker): any NSU department; exports PDF, DOCX, and PNG.",
+    "variants": [
+      "Does NSUEEE have an Assignment Cover Page Maker?",
+      "Can non-EEE NSU departments use the assignment cover maker?",
+      "Can I export an assignment cover page as DOCX, PDF, or PNG?",
+      "Where is the free NSU assignment cover maker tool?",
+      "nsueee.com/tools/assignment-maker features",
+      "NSUEEE te ki Assignment Cover Page Maker ache?",
+      "Any department er student ki assignment cover page banate parbe?",
+      "Assignment cover page ki DOCX, PDF ar PNG te download hoy?",
+      "/tools/assignment-maker tool ta ki?",
+      "Assignment cover maker somporke bolo"
+    ],
+    "keywords": [
+      "assignment",
+      "cover",
+      "page",
+      "maker",
+      "docx",
+      "pdf",
+      "png"
+    ],
+    "synonyms": [
+      "assignment cover maker",
+      "word cover page"
+    ],
+    "blockerWords": [
+      "lab cover",
+      "499 report template"
+    ],
+    "sourceUrl": "https://nsueee.com/tools",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU Assignment Cover Page Maker (/tools/assignment-maker): works for any NSU department and exports PDF, DOCX, and PNG files for free.",
+      "statementBn": "NSU Assignment Cover Page Maker (/tools/assignment-maker): NSU er je kono department er jonno kaj kore ebong PDF, DOCX, o PNG file free te export kore.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/tools",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-form-report-outdated",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Report outdated info on NSUEEE using the linked Google Form (no login/backend on site).",
+    "variants": [
+      "How do I report outdated or wrong info on nsueee.com?",
+      "Is there a Google Form to report errors on NSUEEE?",
+      "Where is the report outdated info link on NSUEEE?",
+      "How to tell NSUEEE about a broken link or wrong prerequisite",
+      "Feedback form for wrong data on nsueee.com",
+      "nsueee.com e kono bhul ba purono tottho thakle report korbo kivabe?",
+      "Report outdated info er Google Form link dao",
+      "NSUEEE te wrong info fix korte kothay janabo?",
+      "Feedback ba correction form ache ki nsueee.com e?",
+      "Outdated info report form somporke bolo"
+    ],
+    "keywords": [
+      "report",
+      "outdated",
+      "form",
+      "google",
+      "feedback"
+    ],
+    "synonyms": [
+      "fix wrong info",
+      "report error nsueee"
+    ],
+    "blockerWords": [
+      "submit resource",
+      "submit event",
+      "complaint proctor"
+    ],
+    "sourceUrl": "https://docs.google.com/forms/d/e/1FAIpQLSf2MTBWMVSUcrF0tZ_oFFoclHvl6EN6K--AlNStIN0NQ9S88A/viewform",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "To report outdated or incorrect info on NSUEEE, use the linked Google Form: https://docs.google.com/forms/d/e/1FAIpQLSf2MTBWMVSUcrF0tZ_oFFoclHvl6EN6K--AlNStIN0NQ9S88A/viewform",
+      "statementBn": "NSUEEE e kono purono ba bhul tottho report korte ei Google Form ti use korun: https://docs.google.com/forms/d/e/1FAIpQLSf2MTBWMVSUcrF0tZ_oFFoclHvl6EN6K--AlNStIN0NQ9S88A/viewform",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSf2MTBWMVSUcrF0tZ_oFFoclHvl6EN6K--AlNStIN0NQ9S88A/viewform",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "site-forms-submit-resource-pending",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Submit Resource and Submit Event Google Forms are not yet configured in site-config.json.",
+    "variants": [
+      "Is there a form to submit notes or resources to NSUEEE?",
+      "How can a chapter submit a new event form to nsueee.com?",
+      "Are the submit resource and submit event forms live on NSUEEE?",
+      "Where do I upload study notes on nsueee.com?",
+      "Status of NSUEEE submit resource and submit event URLs",
+      "NSUEEE te note ba resource submit korar form ache ki?",
+      "Event submit korar Google Form link ache ki nsueee.com e?",
+      "Submit resource ar submit event form ki ekhono configure hoyeche?",
+      "Study notes upload korar link kothay?",
+      "Resource submit form somporke bolo"
+    ],
+    "keywords": [
+      "submit",
+      "resource",
+      "notes",
+      "event",
+      "form"
+    ],
+    "synonyms": [
+      "upload notes form",
+      "submit event form"
+    ],
+    "blockerWords": [
+      "report outdated",
+      "report wrong info"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What free tools are available on NSUEEE?",
+      "What is the official RDS portal link?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Submit Resource and Submit Event Google Forms are not yet configured in NSUEEE site-config.json (left blank pending maintainer setup). Only the Report Outdated Info form is currently wired.",
+      "statementBn": "Submit Resource ebong Submit Event er Google Form ekhono NSUEEE site-config.json e configure kora hoyni (maintainer setup pending). Shudhu Report Outdated Info form ti ekhon active ache.",
+      "source": {
+        "label": "NSUEEE Site Guide (site-config.json / 01-site-guide.txt)",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "link-nsu-rds-portal",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "RDS Student Portal: https://rds3.northsouth.edu/ — Course registration, advising, grades, attendance, and billing.",
+    "variants": [
+      "What is the official link for RDS Student Portal?",
+      "Give me the URL of NSU's RDS Student Portal",
+      "Where can I access RDS Student Portal online?",
+      "Official website address for RDS Student Portal",
+      "RDS Student Portal link NSU",
+      "RDS Student Portal er official link dao",
+      "NSU RDS Student Portal website er URL ki?",
+      "RDS Student Portal kothay pabo online e?",
+      "RDS Student Portal er portal link ki?",
+      "NSU er RDS Student Portal address bolo"
+    ],
+    "keywords": [
+      "rds",
+      "portal",
+      "link",
+      "url"
+    ],
+    "synonyms": [
+      "rds3 link",
+      "rds login url"
+    ],
+    "blockerWords": [
+      "canvas",
+      "library",
+      "admissions",
+      "calendar",
+      "announcements"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official RDS portal link?",
+      "What is the official ECE Department website?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "RDS Student Portal: https://rds3.northsouth.edu/ — Course registration, advising, grades, attendance, and billing.",
+      "statementBn": "RDS Student Portal: https://rds3.northsouth.edu/ — Course registration, advising, grades, attendance, and billing.",
+      "source": {
+        "label": "NSUEEE Official Evergreen NSU Links (site-config.json)",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "link-nsu-canvas-lms",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "NSU Canvas LMS: https://www.northsouth.edu/canvas/ — Official Canvas login guide and course classroom dashboard.",
+    "variants": [
+      "What is the official link for NSU Canvas LMS?",
+      "Give me the URL of NSU's NSU Canvas LMS",
+      "Where can I access NSU Canvas LMS online?",
+      "Official website address for NSU Canvas LMS",
+      "NSU Canvas LMS link NSU",
+      "NSU Canvas LMS er official link dao",
+      "NSU NSU Canvas LMS website er URL ki?",
+      "NSU Canvas LMS kothay pabo online e?",
+      "NSU Canvas LMS er portal link ki?",
+      "NSU er NSU Canvas LMS address bolo"
+    ],
+    "keywords": [
+      "canvas",
+      "lms",
+      "link",
+      "url"
+    ],
+    "synonyms": [
+      "canvas guide url",
+      "canvas portal link"
+    ],
+    "blockerWords": [
+      "rds",
+      "library",
+      "admissions",
+      "helpdesk"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/canvas/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official RDS portal link?",
+      "What is the official ECE Department website?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU Canvas LMS: https://www.northsouth.edu/canvas/ — Official Canvas login guide and course classroom dashboard.",
+      "statementBn": "NSU Canvas LMS: https://www.northsouth.edu/canvas/ — Official Canvas login guide and course classroom dashboard.",
+      "source": {
+        "label": "NSUEEE Official Evergreen NSU Links (site-config.json)",
+        "url": "https://www.northsouth.edu/canvas/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "link-nsu-academic-calendar",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Academic Calendar: https://www.northsouth.edu/academic/academic-calendar/ — Official trimester and bi-semester dates, holidays, and exams.",
+    "variants": [
+      "What is the official link for Academic Calendar?",
+      "Give me the URL of NSU's Academic Calendar",
+      "Where can I access Academic Calendar online?",
+      "Official website address for Academic Calendar",
+      "Academic Calendar link NSU",
+      "Academic Calendar er official link dao",
+      "NSU Academic Calendar website er URL ki?",
+      "Academic Calendar kothay pabo online e?",
+      "Academic Calendar er portal link ki?",
+      "NSU er Academic Calendar address bolo"
+    ],
+    "keywords": [
+      "academic",
+      "calendar",
+      "link",
+      "url"
+    ],
+    "synonyms": [
+      "calendar page url",
+      "calendar link"
+    ],
+    "blockerWords": [
+      "2027 published",
+      "rds",
+      "library"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official RDS portal link?",
+      "What is the official ECE Department website?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Academic Calendar: https://www.northsouth.edu/academic/academic-calendar/ — Official trimester and bi-semester dates, holidays, and exams.",
+      "statementBn": "Academic Calendar: https://www.northsouth.edu/academic/academic-calendar/ — Official trimester and bi-semester dates, holidays, and exams.",
+      "source": {
+        "label": "NSUEEE Official Evergreen NSU Links (site-config.json)",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "link-nsu-library",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "NSU Library: https://library.northsouth.edu/ — Online journals, books, e-resources, and library services.",
+    "variants": [
+      "What is the official link for NSU Library?",
+      "Give me the URL of NSU's NSU Library",
+      "Where can I access NSU Library online?",
+      "Official website address for NSU Library",
+      "NSU Library link NSU",
+      "NSU Library er official link dao",
+      "NSU NSU Library website er URL ki?",
+      "NSU Library kothay pabo online e?",
+      "NSU Library er portal link ki?",
+      "NSU er NSU Library address bolo"
+    ],
+    "keywords": [
+      "library",
+      "link",
+      "url",
+      "journals"
+    ],
+    "synonyms": [
+      "nsu library website",
+      "library portal"
+    ],
+    "blockerWords": [
+      "rds",
+      "canvas",
+      "library fee",
+      "it helpdesk"
+    ],
+    "sourceUrl": "https://library.northsouth.edu/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official RDS portal link?",
+      "What is the official ECE Department website?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU Library: https://library.northsouth.edu/ — Online journals, books, e-resources, and library services.",
+      "statementBn": "NSU Library: https://library.northsouth.edu/ — Online journals, books, e-resources, and library services.",
+      "source": {
+        "label": "NSUEEE Official Evergreen NSU Links (site-config.json)",
+        "url": "https://library.northsouth.edu/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "link-nsu-ece-department",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "ECE Department: https://ece.northsouth.edu/ — Department of Electrical & Computer Engineering portal and faculty.",
+    "variants": [
+      "What is the official link for ECE Department?",
+      "Give me the URL of NSU's ECE Department",
+      "Where can I access ECE Department online?",
+      "Official website address for ECE Department",
+      "ECE Department link NSU",
+      "ECE Department er official link dao",
+      "NSU ECE Department website er URL ki?",
+      "ECE Department kothay pabo online e?",
+      "ECE Department er portal link ki?",
+      "NSU er ECE Department address bolo"
+    ],
+    "keywords": [
+      "ece",
+      "department",
+      "link",
+      "url",
+      "website"
+    ],
+    "synonyms": [
+      "ece portal url",
+      "ece website"
+    ],
+    "blockerWords": [
+      "rds",
+      "canvas",
+      "ece office room",
+      "advising"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official RDS portal link?",
+      "What is the official ECE Department website?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "ECE Department: https://ece.northsouth.edu/ — Department of Electrical & Computer Engineering portal and faculty.",
+      "statementBn": "ECE Department: https://ece.northsouth.edu/ — Department of Electrical & Computer Engineering portal and faculty.",
+      "source": {
+        "label": "NSUEEE Official Evergreen NSU Links (site-config.json)",
+        "url": "https://ece.northsouth.edu/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "link-nsu-announcements",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "NSU Announcements: https://www.northsouth.edu/nsu-announcements/ — University-wide circulars, exam schedules, and registration notices.",
+    "variants": [
+      "What is the official link for NSU Announcements?",
+      "Give me the URL of NSU's NSU Announcements",
+      "Where can I access NSU Announcements online?",
+      "Official website address for NSU Announcements",
+      "NSU Announcements link NSU",
+      "NSU Announcements er official link dao",
+      "NSU NSU Announcements website er URL ki?",
+      "NSU Announcements kothay pabo online e?",
+      "NSU Announcements er portal link ki?",
+      "NSU er NSU Announcements address bolo"
+    ],
+    "keywords": [
+      "announcements",
+      "notices",
+      "link",
+      "url"
+    ],
+    "synonyms": [
+      "nsu circular link",
+      "announcements page"
+    ],
+    "blockerWords": [
+      "rds",
+      "calendar",
+      "admissions"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official RDS portal link?",
+      "What is the official ECE Department website?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU Announcements: https://www.northsouth.edu/nsu-announcements/ — University-wide circulars, exam schedules, and registration notices.",
+      "statementBn": "NSU Announcements: https://www.northsouth.edu/nsu-announcements/ — University-wide circulars, exam schedules, and registration notices.",
+      "source": {
+        "label": "NSUEEE Official Evergreen NSU Links (site-config.json)",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "link-nsu-admissions",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "NSU Admissions: https://admissions.northsouth.edu/ — Undergraduate and graduate admissions information and portal.",
+    "variants": [
+      "What is the official link for NSU Admissions?",
+      "Give me the URL of NSU's NSU Admissions",
+      "Where can I access NSU Admissions online?",
+      "Official website address for NSU Admissions",
+      "NSU Admissions link NSU",
+      "NSU Admissions er official link dao",
+      "NSU NSU Admissions website er URL ki?",
+      "NSU Admissions kothay pabo online e?",
+      "NSU Admissions er portal link ki?",
+      "NSU er NSU Admissions address bolo"
+    ],
+    "keywords": [
+      "admissions",
+      "portal",
+      "link",
+      "url"
+    ],
+    "synonyms": [
+      "nsu admission website",
+      "admission portal"
+    ],
+    "blockerWords": [
+      "requirements",
+      "tuition",
+      "waiver"
+    ],
+    "sourceUrl": "https://admissions.northsouth.edu/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official RDS portal link?",
+      "What is the official ECE Department website?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU Admissions: https://admissions.northsouth.edu/ — Undergraduate and graduate admissions information and portal.",
+      "statementBn": "NSU Admissions: https://admissions.northsouth.edu/ — Undergraduate and graduate admissions information and portal.",
+      "source": {
+        "label": "NSUEEE Official Evergreen NSU Links (site-config.json)",
+        "url": "https://admissions.northsouth.edu/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "link-nsu-ug-admission-req",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "UG Admission Requirements: https://admissions.northsouth.edu/undergraduate_requirement — Official eligibility criteria for incoming undergraduate applicants.",
+    "variants": [
+      "What is the official link for UG Admission Requirements?",
+      "Give me the URL of NSU's UG Admission Requirements",
+      "Where can I access UG Admission Requirements online?",
+      "Official website address for UG Admission Requirements",
+      "UG Admission Requirements link NSU",
+      "UG Admission Requirements er official link dao",
+      "NSU UG Admission Requirements website er URL ki?",
+      "UG Admission Requirements kothay pabo online e?",
+      "UG Admission Requirements er portal link ki?",
+      "NSU er UG Admission Requirements address bolo"
+    ],
+    "keywords": [
+      "undergraduate",
+      "admission",
+      "requirements",
+      "link"
+    ],
+    "synonyms": [
+      "ug eligibility url",
+      "admission criteria link"
+    ],
+    "blockerWords": [
+      "tuition",
+      "waiver",
+      "merit"
+    ],
+    "sourceUrl": "https://admissions.northsouth.edu/undergraduate_requirement",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the official RDS portal link?",
+      "What is the official ECE Department website?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "UG Admission Requirements: https://admissions.northsouth.edu/undergraduate_requirement — Official eligibility criteria for incoming undergraduate applicants.",
+      "statementBn": "UG Admission Requirements: https://admissions.northsouth.edu/undergraduate_requirement — Official eligibility criteria for incoming undergraduate applicants.",
+      "source": {
+        "label": "NSUEEE Official Evergreen NSU Links (site-config.json)",
+        "url": "https://admissions.northsouth.edu/undergraduate_requirement",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "link-fb-ieee-sb",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "IEEE NSU Student Branch (IEEE SB) official Facebook page: https://www.facebook.com/ieeensusb",
+    "variants": [
+      "What is the official Facebook page for IEEE NSU Student Branch?",
+      "Give me the Facebook link for NSU IEEE SB",
+      "Where can I follow IEEE SB on Facebook?",
+      "Official FB page URL of IEEE NSU Student Branch",
+      "IEEE SB Facebook link NSU",
+      "IEEE NSU Student Branch er official Facebook page link dao",
+      "NSU IEEE SB er FB page URL ki?",
+      "Facebook e IEEE SB ke kothay follow korbo?",
+      "IEEE SB er facebook page konta?",
+      "IEEE NSU Student Branch FB link bolo"
+    ],
+    "keywords": [
+      "facebook",
+      "ieee",
+      "sb",
+      "page"
+    ],
+    "synonyms": [
+      "ieee nsu fb"
+    ],
+    "blockerWords": [
+      "pes",
+      "wie",
+      "ias",
+      "acm",
+      "join",
+      "recruiting"
+    ],
+    "sourceUrl": "https://nsueee.com/events",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Events page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Official Facebook page for IEEE NSU Student Branch (IEEE SB): https://www.facebook.com/ieeensusb",
+      "statementBn": "IEEE NSU Student Branch (IEEE SB) er official Facebook page: https://www.facebook.com/ieeensusb",
+      "source": {
+        "label": "NSUEEE Chapter Links (site-config.json)",
+        "url": "https://nsueee.com/events",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "link-fb-ieee-pes",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "IEEE NSU Power & Energy Society SBC (IEEE PES) official Facebook page: https://www.facebook.com/ieeensupes",
+    "variants": [
+      "What is the official Facebook page for IEEE NSU Power & Energy Society SBC?",
+      "Give me the Facebook link for NSU IEEE PES",
+      "Where can I follow IEEE PES on Facebook?",
+      "Official FB page URL of IEEE NSU Power & Energy Society SBC",
+      "IEEE PES Facebook link NSU",
+      "IEEE NSU Power & Energy Society SBC er official Facebook page link dao",
+      "NSU IEEE PES er FB page URL ki?",
+      "Facebook e IEEE PES ke kothay follow korbo?",
+      "IEEE PES er facebook page konta?",
+      "IEEE NSU Power & Energy Society SBC FB link bolo"
+    ],
+    "keywords": [
+      "facebook",
+      "ieee",
+      "pes",
+      "page"
+    ],
+    "synonyms": [
+      "ieee pes fb"
+    ],
+    "blockerWords": [
+      "wie",
+      "ias",
+      "acm",
+      "1 dollar",
+      "advisor"
+    ],
+    "sourceUrl": "https://nsueee.com/events",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Events page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Official Facebook page for IEEE NSU Power & Energy Society SBC (IEEE PES): https://www.facebook.com/ieeensupes",
+      "statementBn": "IEEE NSU Power & Energy Society SBC (IEEE PES) er official Facebook page: https://www.facebook.com/ieeensupes",
+      "source": {
+        "label": "NSUEEE Chapter Links (site-config.json)",
+        "url": "https://nsueee.com/events",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "link-fb-ieee-wie",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "IEEE NSU Women in Engineering AG (IEEE WIE) official Facebook page: https://www.facebook.com/ieeewiensu",
+    "variants": [
+      "What is the official Facebook page for IEEE NSU Women in Engineering AG?",
+      "Give me the Facebook link for NSU IEEE WIE",
+      "Where can I follow IEEE WIE on Facebook?",
+      "Official FB page URL of IEEE NSU Women in Engineering AG",
+      "IEEE WIE Facebook link NSU",
+      "IEEE NSU Women in Engineering AG er official Facebook page link dao",
+      "NSU IEEE WIE er FB page URL ki?",
+      "Facebook e IEEE WIE ke kothay follow korbo?",
+      "IEEE WIE er facebook page konta?",
+      "IEEE NSU Women in Engineering AG FB link bolo"
+    ],
+    "keywords": [
+      "facebook",
+      "ieee",
+      "wie",
+      "page"
+    ],
+    "synonyms": [
+      "ieee wie fb"
+    ],
+    "blockerWords": [
+      "pes",
+      "ias",
+      "acm",
+      "advisor"
+    ],
+    "sourceUrl": "https://nsueee.com/events",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Events page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Official Facebook page for IEEE NSU Women in Engineering AG (IEEE WIE): https://www.facebook.com/ieeewiensu",
+      "statementBn": "IEEE NSU Women in Engineering AG (IEEE WIE) er official Facebook page: https://www.facebook.com/ieeewiensu",
+      "source": {
+        "label": "NSUEEE Chapter Links (site-config.json)",
+        "url": "https://nsueee.com/events",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "link-fb-ieee-ias",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "IEEE NSU Industry Applications Society SBC (IEEE IAS) official Facebook page: https://www.facebook.com/ieeensuiassbc",
+    "variants": [
+      "What is the official Facebook page for IEEE NSU Industry Applications Society SBC?",
+      "Give me the Facebook link for NSU IEEE IAS",
+      "Where can I follow IEEE IAS on Facebook?",
+      "Official FB page URL of IEEE NSU Industry Applications Society SBC",
+      "IEEE IAS Facebook link NSU",
+      "IEEE NSU Industry Applications Society SBC er official Facebook page link dao",
+      "NSU IEEE IAS er FB page URL ki?",
+      "Facebook e IEEE IAS ke kothay follow korbo?",
+      "IEEE IAS er facebook page konta?",
+      "IEEE NSU Industry Applications Society SBC FB link bolo"
+    ],
+    "keywords": [
+      "facebook",
+      "ieee",
+      "ias",
+      "page"
+    ],
+    "synonyms": [
+      "ieee ias fb"
+    ],
+    "blockerWords": [
+      "pes",
+      "wie",
+      "acm",
+      "advisor"
+    ],
+    "sourceUrl": "https://nsueee.com/events",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Events page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Official Facebook page for IEEE NSU Industry Applications Society SBC (IEEE IAS): https://www.facebook.com/ieeensuiassbc",
+      "statementBn": "IEEE NSU Industry Applications Society SBC (IEEE IAS) er official Facebook page: https://www.facebook.com/ieeensuiassbc",
+      "source": {
+        "label": "NSUEEE Chapter Links (site-config.json)",
+        "url": "https://nsueee.com/events",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "link-fb-acm",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "NSU ACM Student Chapter (ACM) official Facebook page: https://www.facebook.com/nsuacmsc",
+    "variants": [
+      "What is the official Facebook page for NSU ACM Student Chapter?",
+      "Give me the Facebook link for NSU ACM",
+      "Where can I follow ACM on Facebook?",
+      "Official FB page URL of NSU ACM Student Chapter",
+      "ACM Facebook link NSU",
+      "NSU ACM Student Chapter er official Facebook page link dao",
+      "NSU ACM er FB page URL ki?",
+      "Facebook e ACM ke kothay follow korbo?",
+      "ACM er facebook page konta?",
+      "NSU ACM Student Chapter FB link bolo"
+    ],
+    "keywords": [
+      "facebook",
+      "acm",
+      "page"
+    ],
+    "synonyms": [
+      "nsu acm fb"
+    ],
+    "blockerWords": [
+      "ieee",
+      "pes",
+      "wie",
+      "ias",
+      "join",
+      "email"
+    ],
+    "sourceUrl": "https://nsueee.com/events",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Events page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Official Facebook page for NSU ACM Student Chapter (ACM): https://www.facebook.com/nsuacmsc",
+      "statementBn": "NSU ACM Student Chapter (ACM) er official Facebook page: https://www.facebook.com/nsuacmsc",
+      "source": {
+        "label": "NSUEEE Chapter Links (site-config.json)",
+        "url": "https://nsueee.com/events",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-rds",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "RDS: Registration and Data System — NSU official student portal for course registration, advising, grades, attendance, a",
+    "variants": [
+      "What does RDS stand for at NSU?",
+      "What is the full form of RDS at North South University?",
+      "Explain the term RDS in NSU context",
+      "Meaning of RDS for NSU BS-EEE students",
+      "RDS abbreviation meaning NSU",
+      "NSU te RDS er full form ba mane ki?",
+      "RDS bolte ki bujhay NSU te?",
+      "RDS er ortho ki?",
+      "BS-EEE te RDS mane ki?",
+      "RDS somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "rds",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "rds definition",
+      "what is rds"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "RDS: Registration and Data System — NSU official student portal for course registration, advising, grades, attendance, and billing.",
+      "statementBn": "RDS (Registration and Data System) holo NSU er official student portal — course registration, advising, grade, attendance ar billing er jonno.",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-sims",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "SIMS: Student Information Management System — the internal NSU system departments use to verify and forward degree applic",
+    "variants": [
+      "What does SIMS stand for at NSU?",
+      "What is the full form of SIMS at North South University?",
+      "Explain the term SIMS in NSU context",
+      "Meaning of SIMS for NSU BS-EEE students",
+      "SIMS abbreviation meaning NSU",
+      "NSU te SIMS er full form ba mane ki?",
+      "SIMS bolte ki bujhay NSU te?",
+      "SIMS er ortho ki?",
+      "BS-EEE te SIMS mane ki?",
+      "SIMS somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "sims",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "sims definition",
+      "what is sims"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "SIMS: Student Information Management System — the internal NSU system departments use to verify and forward degree applications to the Controller of Examinations.",
+      "statementBn": "SIMS holo internal NSU system jar maddhome department degree application verify kore Controller of Examinations e pathay.",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-noc",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "NOC: No Objection Certificate (Form NOC.001 for 498R internship) — official permission letter required from the host com",
+    "variants": [
+      "What does NOC stand for at NSU?",
+      "What is the full form of NOC at North South University?",
+      "Explain the term NOC in NSU context",
+      "Meaning of NOC for NSU BS-EEE students",
+      "NOC abbreviation meaning NSU",
+      "NSU te NOC er full form ba mane ki?",
+      "NOC bolte ki bujhay NSU te?",
+      "NOC er ortho ki?",
+      "BS-EEE te NOC mane ki?",
+      "NOC somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "noc",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "noc definition",
+      "what is noc"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NOC: No Objection Certificate (Form NOC.001 for 498R internship) — official permission letter required from the host company and/or ECE Department.",
+      "statementBn": "NOC (No Objection Certificate, jemon Form NOC.001) holo official onumoti potro, ja 498R internship ba concurrent course er jonno lage.",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-loa-loaf",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "LOAF.001 / LOA: LOA = Leave of Absence (certificate 100 BDT via RDS). LOAF.001 = 498R internship final report attachment form.",
+    "variants": [
+      "What does LOAF.001 / LOA stand for at NSU?",
+      "What is the full form of LOAF.001 / LOA at North South University?",
+      "Explain the term LOAF.001 / LOA in NSU context",
+      "Meaning of LOAF.001 / LOA for NSU BS-EEE students",
+      "LOAF.001 / LOA abbreviation meaning NSU",
+      "NSU te LOAF.001 / LOA er full form ba mane ki?",
+      "LOAF.001 / LOA bolte ki bujhay NSU te?",
+      "LOAF.001 / LOA er ortho ki?",
+      "BS-EEE te LOAF.001 / LOA mane ki?",
+      "LOAF.001 / LOA somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "loaf 001 loa",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "loaf 001 loa definition",
+      "what is loaf 001 loa"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/internship/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "LOAF.001 / LOA: LOA = Leave of Absence (certificate 100 BDT via RDS). LOAF.001 = 498R internship final report attachment form.",
+      "statementBn": "LOA = Leave of Absence (RDS e 100 BDT certificate). LOAF.001 = 498R internship final report er attachment form.",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://ece.northsouth.edu/internship/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-moi",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "MOI: Medium of Instruction Certificate — an official certificate from C of E confirming instruction is in English (100 B",
+    "variants": [
+      "What does MOI stand for at NSU?",
+      "What is the full form of MOI at North South University?",
+      "Explain the term MOI in NSU context",
+      "Meaning of MOI for NSU BS-EEE students",
+      "MOI abbreviation meaning NSU",
+      "NSU te MOI er full form ba mane ki?",
+      "MOI bolte ki bujhay NSU te?",
+      "MOI er ortho ki?",
+      "BS-EEE te MOI mane ki?",
+      "MOI somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "moi",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "moi definition",
+      "what is moi"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "MOI: Medium of Instruction Certificate — an official certificate from C of E confirming instruction is in English (100 BDT via RDS).",
+      "statementBn": "MOI (Medium of Instruction) holo C of E theke neya official certificate (RDS e 100 BDT).",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-fao",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "FAO: Financial Aid Office (Admin Building, Level 3) — handles tuition waivers, scholarships, renewals, and need-based ai",
+    "variants": [
+      "What does FAO stand for at NSU?",
+      "What is the full form of FAO at North South University?",
+      "Explain the term FAO in NSU context",
+      "Meaning of FAO for NSU BS-EEE students",
+      "FAO abbreviation meaning NSU",
+      "NSU te FAO er full form ba mane ki?",
+      "FAO bolte ki bujhay NSU te?",
+      "FAO er ortho ki?",
+      "BS-EEE te FAO mane ki?",
+      "FAO somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "fao",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "fao definition",
+      "what is fao"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "FAO: Financial Aid Office (Admin Building, Level 3) — handles tuition waivers, scholarships, renewals, and need-based aid applications.",
+      "statementBn": "FAO (Financial Aid Office, Admin Building Level 3) — tuition waiver, scholarship, renewal ebong need-based aid handle kore.",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-cpc",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "CPC: Career & Placement Center — NSU office handling professional career, job placement, and internship advising (room/h",
+    "variants": [
+      "What does CPC stand for at NSU?",
+      "What is the full form of CPC at North South University?",
+      "Explain the term CPC in NSU context",
+      "Meaning of CPC for NSU BS-EEE students",
+      "CPC abbreviation meaning NSU",
+      "NSU te CPC er full form ba mane ki?",
+      "CPC bolte ki bujhay NSU te?",
+      "CPC er ortho ki?",
+      "BS-EEE te CPC mane ki?",
+      "CPC somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "cpc",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "cpc definition",
+      "what is cpc"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "CPC: Career & Placement Center — NSU office handling professional career, job placement, and internship advising (room/hours/email unlisted in verified notes).",
+      "statementBn": "CPC (Career & Placement Center) — NSU er career, job placement ar internship advising office (exact room/hour/email amader note e nei).",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-coe",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "C of E: Office of the Controller of Examinations — oversees exams, convocation approvals, transcripts, and main/provisional",
+    "variants": [
+      "What does C of E stand for at NSU?",
+      "What is the full form of C of E at North South University?",
+      "Explain the term C of E in NSU context",
+      "Meaning of C of E for NSU BS-EEE students",
+      "C of E abbreviation meaning NSU",
+      "NSU te C of E er full form ba mane ki?",
+      "C of E bolte ki bujhay NSU te?",
+      "C of E er ortho ki?",
+      "BS-EEE te C of E mane ki?",
+      "C of E somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "c of e",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "c of e definition",
+      "what is c of e"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "C of E: Office of the Controller of Examinations — oversees exams, convocation approvals, transcripts, and main/provisional degree certificates.",
+      "statementBn": "C of E (Office of the Controller of Examinations) — porikkha, convocation approval, transcript ebong degree certificate handle kore.",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-woff",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "WoFF: Wards of Freedom Fighters — statutory tuition waiver quota under the Private University Act 2010 for children of fr",
+    "variants": [
+      "What does WoFF stand for at NSU?",
+      "What is the full form of WoFF at North South University?",
+      "Explain the term WoFF in NSU context",
+      "Meaning of WoFF for NSU BS-EEE students",
+      "WoFF abbreviation meaning NSU",
+      "NSU te WoFF er full form ba mane ki?",
+      "WoFF bolte ki bujhay NSU te?",
+      "WoFF er ortho ki?",
+      "BS-EEE te WoFF mane ki?",
+      "WoFF somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "woff",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "woff definition",
+      "what is woff"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "WoFF: Wards of Freedom Fighters — statutory tuition waiver quota under the Private University Act 2010 for children of freedom fighters.",
+      "statementBn": "WoFF (Wards of Freedom Fighters) — Private University Act 2010 onujayi muktijoddhader shontan der jonno quota-based tuition waiver.",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://www.northsouth.edu/resources/fao.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-arc",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "ARC: Academic Review Committee — endorses internal change-of-major applications from non-ECE NSU departments before Regi",
+    "variants": [
+      "What does ARC stand for at NSU?",
+      "What is the full form of ARC at North South University?",
+      "Explain the term ARC in NSU context",
+      "Meaning of ARC for NSU BS-EEE students",
+      "ARC abbreviation meaning NSU",
+      "NSU te ARC er full form ba mane ki?",
+      "ARC bolte ki bujhay NSU te?",
+      "ARC er ortho ki?",
+      "BS-EEE te ARC mane ki?",
+      "ARC somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "arc",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "arc definition",
+      "what is arc"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/resources/forms_templates/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "ARC: Academic Review Committee — endorses internal change-of-major applications from non-ECE NSU departments before Registrar updates records.",
+      "statementBn": "ARC (Academic Review Committee) — onno NSU department theke major change application endorse kore Registrar update er age.",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://ece.northsouth.edu/resources/forms_templates/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-seps",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "SEPS: School of Engineering and Physical Sciences — the NSU school housing ECE (BS-EEE, BS-CSE, BS-ETE), DMP, and CEE.",
+    "variants": [
+      "What does SEPS stand for at NSU?",
+      "What is the full form of SEPS at North South University?",
+      "Explain the term SEPS in NSU context",
+      "Meaning of SEPS for NSU BS-EEE students",
+      "SEPS abbreviation meaning NSU",
+      "NSU te SEPS er full form ba mane ki?",
+      "SEPS bolte ki bujhay NSU te?",
+      "SEPS er ortho ki?",
+      "BS-EEE te SEPS mane ki?",
+      "SEPS somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "seps",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "seps definition",
+      "what is seps"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "SEPS: School of Engineering and Physical Sciences — the NSU school housing ECE (BS-EEE, BS-CSE, BS-ETE), DMP, and CEE.",
+      "statementBn": "SEPS (School of Engineering and Physical Sciences) — NSU er school jar adhine ECE, DMP ebong CEE ache.",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://ece.northsouth.edu/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-dmp",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "DMP: Department of Mathematics & Physics — offers MAT and PHY courses (including PHY 107L labs in SAC 509/510) required",
+    "variants": [
+      "What does DMP stand for at NSU?",
+      "What is the full form of DMP at North South University?",
+      "Explain the term DMP in NSU context",
+      "Meaning of DMP for NSU BS-EEE students",
+      "DMP abbreviation meaning NSU",
+      "NSU te DMP er full form ba mane ki?",
+      "DMP bolte ki bujhay NSU te?",
+      "DMP er ortho ki?",
+      "BS-EEE te DMP mane ki?",
+      "DMP somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "dmp",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "dmp definition",
+      "what is dmp"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list.pdf",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "DMP: Department of Mathematics & Physics — offers MAT and PHY courses (including PHY 107L labs in SAC 509/510) required for BS-EEE.",
+      "statementBn": "DMP (Department of Mathematics & Physics) — BS-EEE er jonno proyojoniyo MAT ar PHY course (SAC 509/510 e PHY 107L soho) offer kore.",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://www.northsouth.edu/newassets/images/IT/252-offered-courses-list.pdf",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-dhp",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "DHP: Department of History & Philosophy — offers required Humanities GED courses such as HIS 102 and HIS 103.",
+    "variants": [
+      "What does DHP stand for at NSU?",
+      "What is the full form of DHP at North South University?",
+      "Explain the term DHP in NSU context",
+      "Meaning of DHP for NSU BS-EEE students",
+      "DHP abbreviation meaning NSU",
+      "NSU te DHP er full form ba mane ki?",
+      "DHP bolte ki bujhay NSU te?",
+      "DHP er ortho ki?",
+      "BS-EEE te DHP mane ki?",
+      "DHP somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "dhp",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "dhp definition",
+      "what is dhp"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/faq/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "DHP: Department of History & Philosophy — offers required Humanities GED courses such as HIS 102 and HIS 103.",
+      "statementBn": "DHP (Department of History & Philosophy) — HIS 102 o HIS 103 er moto Humanities GED course offer kore.",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://ece.northsouth.edu/faq/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-insb",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "INSB: IEEE NSU Student Branch — established in 2007 under the ECE Department, covering PES, IAS, RAS chapters and WIE aff",
+    "variants": [
+      "What does INSB stand for at NSU?",
+      "What is the full form of INSB at North South University?",
+      "Explain the term INSB in NSU context",
+      "Meaning of INSB for NSU BS-EEE students",
+      "INSB abbreviation meaning NSU",
+      "NSU te INSB er full form ba mane ki?",
+      "INSB bolte ki bujhay NSU te?",
+      "INSB er ortho ki?",
+      "BS-EEE te INSB mane ki?",
+      "INSB somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "insb",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "insb definition",
+      "what is insb"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://ieeensusb.org/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "INSB: IEEE NSU Student Branch — established in 2007 under the ECE Department, covering PES, IAS, RAS chapters and WIE affinity group.",
+      "statementBn": "INSB (IEEE NSU Student Branch) — 2007 sale ECE er adhine sthapito, jar adhine PES, IAS, RAS chapter ebong WIE AG ache.",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://ieeensusb.org/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-sig",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "SIG: Special Interest Group — optional parallel working groups inside NSU ACM SC (R&D, Web, Admin, M&D, D&D, Cultural).",
+    "variants": [
+      "What does SIG stand for at NSU?",
+      "What is the full form of SIG at North South University?",
+      "Explain the term SIG in NSU context",
+      "Meaning of SIG for NSU BS-EEE students",
+      "SIG abbreviation meaning NSU",
+      "NSU te SIG er full form ba mane ki?",
+      "SIG bolte ki bujhay NSU te?",
+      "SIG er ortho ki?",
+      "BS-EEE te SIG mane ki?",
+      "SIG somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "sig",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "sig definition",
+      "what is sig"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://nsusc.acm.org/join/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "SIG: Special Interest Group — optional parallel working groups inside NSU ACM SC (R&D, Web, Admin, M&D, D&D, Cultural).",
+      "statementBn": "SIG (Special Interest Group) — NSU ACM SC er bhetore optional parallel group (R&D, Web, Admin, M&D, D&D, Cultural).",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://nsusc.acm.org/join/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-mdt",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "MDT: Membership Development Team — the team running semesterly on-campus recruitment booths for IEEE NSU Student Branch.",
+    "variants": [
+      "What does MDT stand for at NSU?",
+      "What is the full form of MDT at North South University?",
+      "Explain the term MDT in NSU context",
+      "Meaning of MDT for NSU BS-EEE students",
+      "MDT abbreviation meaning NSU",
+      "NSU te MDT er full form ba mane ki?",
+      "MDT bolte ki bujhay NSU te?",
+      "MDT er ortho ki?",
+      "BS-EEE te MDT mane ki?",
+      "MDT somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "mdt",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "mdt definition",
+      "what is mdt"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://ieeensusb.org/join/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "MDT: Membership Development Team — the team running semesterly on-campus recruitment booths for IEEE NSU Student Branch.",
+      "statementBn": "MDT (Membership Development Team) — IEEE NSU Student Branch er semesterly campus recruitment booth run kore.",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://ieeensusb.org/join/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "glossary-bdt",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "BDT / tk: Bangladeshi Taka — currency used for all NSU local tuition, semester, admission, and certificate fees.",
+    "variants": [
+      "What does BDT / tk stand for at NSU?",
+      "What is the full form of BDT / tk at North South University?",
+      "Explain the term BDT / tk in NSU context",
+      "Meaning of BDT / tk for NSU BS-EEE students",
+      "BDT / tk abbreviation meaning NSU",
+      "NSU te BDT / tk er full form ba mane ki?",
+      "BDT / tk bolte ki bujhay NSU te?",
+      "BDT / tk er ortho ki?",
+      "BS-EEE te BDT / tk mane ki?",
+      "BDT / tk somporke shonkhepe bolo"
+    ],
+    "keywords": [
+      "bdt tk",
+      "meaning",
+      "full form",
+      "stand for"
+    ],
+    "synonyms": [
+      "bdt tk definition",
+      "what is bdt tk"
+    ],
+    "blockerWords": [
+      "fee amount",
+      "office hours",
+      "deadline",
+      "contact email",
+      "join"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is on the NSUEEE Infos page?"
+    ],
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2026-12-31",
+      "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "BDT / tk: Bangladeshi Taka — currency used for all NSU local tuition, semester, admission, and certificate fees.",
+      "statementBn": "BDT / tk (Bangladeshi Taka) — NSU er shob local tuition, semester, admission ar certificate fee er mudra.",
+      "source": {
+        "label": "NSU Official Knowledge Base / Glossary",
+        "url": "https://www.northsouth.edu/tuition-fees/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  }
+]
