@@ -1534,6 +1534,42 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-does-my-feedback-makes-you-better-72cbc7",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Donno might be or might not",
+      "variants": [
+        "Does my feedback makes you better"
+      ],
+      "keywords": [
+        "feedback",
+        "makes",
+        "better"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Donno might be or might not",
+        "statementBn": "Donno might be or might not",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
