@@ -182,7 +182,13 @@ const CASES = [
   ['bn', 'ইইই এর একটা কোর্স সাজেস্ট করো.. hum', 'EEE er ekta course suggest koro'],
   ['bn', 'আমি 2nd সেমিস্টারে আছি.. jak.', 'ami 2nd semester e achi'],
   ['bn', 'তুমি কেমন আছো. oh.', 'tumi kemon acho'],
-  ['bn', 'সবকিছু ঠিকঠাক', 'sobkichu thikthak']
+  ['bn', 'সবকিছু ঠিকঠাক', 'sobkichu thikthak'],
+
+  // --- Fuzzy NSU/EEE spelling auto-fix tests ---
+  ['en', 'what is the tution fee for semister 2?', 'what is the tuition fee for semester 2?'],
+  ['en', 'prereqisit for EEE 141?', 'prerequisite for EEE 141?'],
+  ['en', 'scholership and probasion rules', 'scholarship and probation rules'],
+  ['en', 'need transcirpt and certificte', 'need transcript and certificate']
 ];
 
 let pass = 0;

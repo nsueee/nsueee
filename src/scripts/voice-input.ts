@@ -298,20 +298,70 @@ function downsampleTo16k(input: Float32Array, fromRate: number): Float32Array {
   return out;
 }
 
+interface BrowserSpeechResultAlternative {
+  transcript: string;
+}
+
+interface BrowserSpeechResult {
+  isFinal: boolean;
+  length: number;
+  [index: number]: BrowserSpeechResultAlternative;
+}
+
+interface BrowserSpeechEvent {
+  results: {
+    length: number;
+    [index: number]: BrowserSpeechResult;
+  };
+}
+
+interface BrowserSpeechErrorEvent {
+  error: string;
+}
+
+interface BrowserSpeechRecognition {
+  lang: string;
+  continuous: boolean;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onresult: ((ev: BrowserSpeechEvent) => void) | null;
+  onerror: ((ev: BrowserSpeechErrorEvent) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+  abort: () => void;
+}
+
+type BrowserSpeechCtor = new () => BrowserSpeechRecognition;
+
+function getBrowserSpeechCtor(): BrowserSpeechCtor | null {
+  const w = window as unknown as {
+    SpeechRecognition?: BrowserSpeechCtor;
+    webkitSpeechRecognition?: BrowserSpeechCtor;
+  };
+  return w.SpeechRecognition || w.webkitSpeechRecognition || null;
+}
+
 export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerHandle {
   const { micBtn, langBtn, statusEl, input, onTranscriptChange, onFinalTranscript, isBusy } = opts;
 
-  const isSupported =
+  const speechCtor = getBrowserSpeechCtor();
+  const isTinyAsrSupported =
     typeof Worker !== 'undefined' &&
     typeof WebAssembly !== 'undefined' &&
     typeof navigator.mediaDevices?.getUserMedia === 'function' &&
     typeof AudioContext !== 'undefined';
 
-  if (!isSupported) {
+  if (!speechCtor && !isTinyAsrSupported) {
     micBtn.hidden = true;
     langBtn.hidden = true;
     return { reset: () => {} };
   }
+
+  let onlineRec: BrowserSpeechRecognition | null = null;
+  let onlineActive = false;
+  let onlineFinalText = '';
+  let onlineFallBackBlocked = false; // If browser blocks Google speech (e.g., Brave), skip straight to TinyASR for rest of session
 
   let mode: VoiceMode = readSavedMode();
   let activeLang: VoiceLang = mode === 'bn' ? 'bn' : 'en';
@@ -766,12 +816,25 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
   }
 
   async function cancelRecording(): Promise<void> {
-    if (!recording && !starting) return;
+    if (!recording && !starting && !onlineActive) return;
     recording = false;
     starting = false;
     stopping = false;
     detectingLang = false;
     acceptingEvents = false;
+    if (onlineRec) {
+      try {
+        onlineRec.onend = null;
+        onlineRec.onerror = null;
+        onlineRec.onresult = null;
+        onlineRec.abort();
+      } catch {
+        // ignore
+      }
+      onlineRec = null;
+    }
+    onlineActive = false;
+    onlineFinalText = '';
     releaseAudio();
     clearTranscriptBuffers();
     input.value = '';
@@ -786,6 +849,46 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
   }
 
   async function stopRecording(autoSubmit = true): Promise<void> {
+    if (onlineActive) {
+      const rec = onlineRec;
+      onlineRec = null;
+      onlineActive = false;
+      recording = false;
+      starting = false;
+      stopping = false;
+      clearSilenceTimer();
+      try {
+        rec?.stop();
+      } catch {
+        // ignore
+      }
+      const finalText = formatSpokenText((input.value || onlineFinalText).trim());
+      onlineFinalText = '';
+      clearTranscriptBuffers();
+      syncMicButton();
+      syncLangButton();
+      if (finalText && autoSubmit && onFinalTranscript) {
+        input.value = '';
+        onTranscriptChange();
+        setStatus('', 'info');
+        onFinalTranscript(finalText);
+      } else if (finalText) {
+        input.value = finalText.slice(0, input.maxLength > 0 ? input.maxLength : 500);
+        onTranscriptChange();
+        setStatus('', 'info');
+        input.focus();
+      } else {
+        input.value = '';
+        onTranscriptChange();
+        setStatus('No speech detected. Tap the mic and speak a bit closer.', 'info');
+        statusTimer = window.setTimeout(() => {
+          if (!recording && !starting && !stopping && statusEl.dataset.tone !== 'error') {
+            setStatus('', 'info');
+          }
+        }, 2800);
+      }
+      return;
+    }
     if (!recording && !starting) return;
     if (stopping) return;
 
@@ -853,7 +956,115 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     }
   }
 
-  async function startRecording(): Promise<void> {
+  function tryStartOnlineSpeech(): boolean {
+    if (!speechCtor || onlineFallBackBlocked || !navigator.onLine) return false;
+    try {
+      const rec = new speechCtor();
+      activeLang = mode === 'en' ? 'en' : 'bn';
+      rec.lang = mode === 'en' ? 'en-US' : 'bn-BD';
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+
+      prefixText = input.value.trim();
+      onlineFinalText = '';
+      hasSpoken = false;
+      lastSpeechAt = performance.now();
+      onlineRec = rec;
+      onlineActive = true;
+      recording = true;
+      starting = false;
+      syncMicButton();
+      syncLangButton();
+
+      const label =
+        mode === 'en'
+          ? 'Listening (English)…'
+          : mode === 'bn'
+            ? 'Listening (Bangla / Banglish)…'
+            : 'Listening (Auto BN / EN)…';
+      setStatus(label, 'recording', true);
+
+      rec.onresult = (ev: BrowserSpeechEvent) => {
+        if (!onlineActive) return;
+        let combined = '';
+        for (let i = 0; i < ev.results.length; i++) {
+          const res = ev.results[i];
+          if (res && res[0] && typeof res[0].transcript === 'string') {
+            combined += (combined ? ' ' : '') + res[0].transcript.trim();
+          }
+        }
+        if (combined) {
+          hasSpoken = true;
+          lastSpeechAt = performance.now();
+          onlineFinalText = combined;
+          const formatted = formatSpokenText(combined);
+          const full = prefixText ? `${prefixText} ${formatted}` : formatted;
+          input.value = full.slice(0, input.maxLength > 0 ? input.maxLength : 500);
+          onTranscriptChange();
+        }
+      };
+
+      rec.onerror = (ev: BrowserSpeechErrorEvent) => {
+        if (!onlineActive) return;
+        const errCode = ev.error || '';
+        // Silently fall back to offline TinyASR if browser blocks online speech (e.g., Brave or no network)
+        if (errCode === 'network' || errCode === 'service-not-allowed' || errCode === 'language-not-supported') {
+          onlineFallBackBlocked = true;
+          onlineRec = null;
+          onlineActive = false;
+          recording = false;
+          clearSilenceTimer();
+          if (isTinyAsrSupported) {
+            setStatus('Switching to offline voice engine…', 'info');
+            void startTinyAsrRecording();
+          } else {
+            syncMicButton();
+            syncLangButton();
+            setStatus('Online voice is blocked in this browser.', 'error');
+          }
+          return;
+        }
+        if (errCode === 'not-allowed') {
+          onlineRec = null;
+          onlineActive = false;
+          recording = false;
+          clearSilenceTimer();
+          syncMicButton();
+          syncLangButton();
+          setStatus('Microphone permission denied. Allow mic access in your browser to speak.', 'error');
+        }
+      };
+
+      rec.onend = () => {
+        if (onlineActive) {
+          void stopRecording(true);
+        }
+      };
+
+      rec.start();
+
+      silenceTimer = window.setInterval(() => {
+        if (!onlineActive || !hasSpoken) return;
+        if (performance.now() - lastSpeechAt >= AUTO_SILENCE_MS) {
+          void stopRecording(true);
+        }
+      }, 250);
+
+      return true;
+    } catch {
+      onlineRec = null;
+      onlineActive = false;
+      recording = false;
+      return false;
+    }
+  }
+
+  async function startTinyAsrRecording(): Promise<void> {
+    if (!isTinyAsrSupported) {
+      setStatus('Offline voice is not supported in this browser.', 'error');
+      return;
+    }
     if (recording || starting || stopping || isBusy()) return;
     starting = true;
     acceptingEvents = false;
@@ -951,6 +1162,13 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     }
   }
 
+  async function startRecording(): Promise<void> {
+    if (recording || starting || stopping || isBusy()) return;
+    // Prefer higher-accuracy free online browser speech when available; auto-fallback to offline TinyASR
+    if (tryStartOnlineSpeech()) return;
+    await startTinyAsrRecording();
+  }
+
   langBtn.addEventListener('click', () => {
     if (recording || starting || stopping) return;
     mode = nextMode(mode);
@@ -984,7 +1202,20 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
 
   // When user taps Send ↑ or presses Enter while recording, keep the box empty and stop cleanly
   input.form?.addEventListener('submit', () => {
-    const wasActive = recording || starting;
+    const wasActive = recording || starting || onlineActive;
+    if (onlineRec) {
+      try {
+        onlineRec.onend = null;
+        onlineRec.onerror = null;
+        onlineRec.onresult = null;
+        onlineRec.abort();
+      } catch {
+        // ignore
+      }
+      onlineRec = null;
+    }
+    onlineActive = false;
+    onlineFinalText = '';
     recording = false;
     starting = false;
     stopping = false;

@@ -165,6 +165,83 @@ function transliterateWordPhonetic(word: string): string {
   return out;
 }
 
+// Safe high-value NSU/EEE terms for edit-distance fuzzy snapping (length >= 6 only to avoid false positives)
+const FUZZY_NSU_VOCAB: ReadonlyArray<string> = [
+  'prerequisite', 'corequisite', 'tuition', 'scholarship', 'probation',
+  'advising', 'registration', 'semester', 'capstone', 'internship',
+  'elective', 'retake', 'waiver', 'graduation', 'convocation',
+  'transcript', 'certificate', 'provisional', 'migration', 'syllabus',
+  'calculator', 'library', 'faculty', 'department', 'deadline',
+  'schedule', 'attendance', 'midterm', 'withdraw', 'equivalence',
+  'accreditation', 'undertaking', 'installment', 'clearance', 'enrollment',
+  'thevenin', 'norton', 'kirchhoff', 'mosfet', 'capacitor',
+  'inductor', 'resistor', 'transformer', 'oscilloscope', 'multimeter',
+  'breadboard', 'arduino', 'simulink', 'verilog', 'fourier',
+  'laplace', 'impedance', 'rectifier', 'amplifier', 'transistor',
+  'microcontroller', 'semiconductor', 'electromagnetic', 'telecommunication'
+];
+const FUZZY_VOCAB_SET = new Set(FUZZY_NSU_VOCAB);
+// Common valid English words that could sit 1-2 edits away from a vocab word — never overwrite these
+const FUZZY_SKIP_WORDS = new Set([
+  'register', 'registered', 'semesterly', 'academic', 'graduate', 'graduated',
+  'calculates', 'calculated', 'department', 'departments', 'faculties',
+  'prerequisites', 'transform', 'transforms', 'transformed', 'corequisites',
+  'scheduling', 'scheduled', 'attending', 'attended', 'midterms', 'withdrawn',
+  'equivalent', 'accredited', 'installed', 'enrolled', 'required', 'requires',
+  'retaking', 'retaken', 'waivers', 'waived', 'advised', 'advises', 'advisor',
+  'advisors', 'tuitions', 'scholarships', 'probations', 'semesters', 'courses',
+  'credits', 'syllabus', 'libraries', 'deadlines', 'schedules', 'results',
+  'electives', 'internships', 'capstones', 'transcripts', 'certificates',
+  'tutorials', 'tutorial', 'transfer', 'transfers', 'versus', 'resistors',
+  'capacitors', 'inductors', 'transformers', 'amplifiers', 'transistors',
+  'biasing', 'renewal', 'renewed', 'renewing', 'clearance', 'clearances',
+  'exclusion', 'excluded', 'inclusion', 'included', 'student', 'students',
+  'teacher', 'teachers', 'office', 'offices', 'section', 'sections',
+  'change', 'changes', 'changing', 'parking', 'conduct', 'canvas', 'portal'
+]);
+
+function editDistanceBounded(a: string, b: string, maxDist: number): number {
+  if (Math.abs(a.length - b.length) > maxDist) return maxDist + 1;
+  const prev = new Array<number>(b.length + 1);
+  const curr = new Array<number>(b.length + 1);
+  for (let j = 0; j <= b.length; j++) prev[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    curr[0] = i;
+    let rowMin = curr[0];
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+      if (curr[j] < rowMin) rowMin = curr[j];
+    }
+    if (rowMin > maxDist) return maxDist + 1;
+    for (let j = 0; j <= b.length; j++) prev[j] = curr[j];
+  }
+  return prev[b.length];
+}
+
+function snapFuzzyNsuWords(text: string): string {
+  return text.replace(/\b[a-z]{6,}\b/g, (word) => {
+    if (FUZZY_VOCAB_SET.has(word) || FUZZY_SKIP_WORDS.has(word)) return word;
+    const maxDist = word.length >= 9 ? 2 : 1;
+    let bestWord = '';
+    let bestDist = maxDist + 1;
+    let tie = false;
+    for (const candidate of FUZZY_NSU_VOCAB) {
+      // First letter match guard reduces false positives drastically
+      if (candidate[0] !== word[0]) continue;
+      const d = editDistanceBounded(word, candidate, maxDist);
+      if (d < bestDist) {
+        bestDist = d;
+        bestWord = candidate;
+        tie = false;
+      } else if (d === bestDist && d <= maxDist) {
+        tie = true;
+      }
+    }
+    return !tie && bestWord ? bestWord : word;
+  });
+}
+
 function postProcessVoiceText(input: string): string {
   let text = input;
 
@@ -189,7 +266,8 @@ function postProcessVoiceText(input: string): string {
     .replace(/\s{2,}/g, ' ')
     .trim();
 
-  return text;
+  // Smart fuzzy snap for misheard NSU/EEE academic terms (e.g., "tution" -> "tuition", "prereqisit" -> "prerequisite")
+  return snapFuzzyNsuWords(text);
 }
 
 export function hasBanglaScript(text: string): boolean {
