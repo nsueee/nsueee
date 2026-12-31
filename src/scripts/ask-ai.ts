@@ -228,6 +228,14 @@ function initTipoli(): void {
       }))
     : [];
 
+  const makeEphemeralSessionId = (): string => {
+    try {
+      return crypto.randomUUID();
+    } catch {
+      return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+    }
+  };
+  let chatSessionId = makeEphemeralSessionId();
   let history: HistoryTurn[] = [];
   let busy = false;
   let activeController: AbortController | null = null;
@@ -739,7 +747,8 @@ function initTipoli(): void {
         signal: controller.signal,
         body: JSON.stringify({
           message: question,
-          history: history.slice(-MAX_LOCAL_HISTORY)
+          history: history.slice(-MAX_LOCAL_HISTORY),
+          sessionId: chatSessionId
         })
       });
 
@@ -858,7 +867,7 @@ function initTipoli(): void {
         appendMessage('note', "Reminder: Don't share student IDs, phone numbers, emails, or passwords.");
       }
 
-      if (data.source !== 'fallback') {
+      if (data.source !== 'fallback' && sourceStr !== 'smalltalk') {
         history.push({ role: 'user', text: question });
         history.push({ role: 'model', text: replyText });
         if (history.length > MAX_LOCAL_HISTORY) {
@@ -966,6 +975,7 @@ function initTipoli(): void {
   clearBtn?.addEventListener('click', () => {
     chatGeneration += 1;
     cancelActiveRequest();
+    chatSessionId = makeEphemeralSessionId();
     history = [];
     replyCache.clear();
     lastValidReply = null;

@@ -364,7 +364,7 @@ function normalizeBengaliNukta(text: string): string {
 }
 
 function cleanCreatorInput(raw: string): string {
-  const normScript = normalizeBengaliNukta(raw.normalize('NFC'));
+  const normScript = normalizeBengaliNukta(raw.replace(/[\u200B-\u200D\uFEFF]/g, '').normalize('NFC'));
   const stripped = normScript
     .toLowerCase()
     .replace(/['’`]/g, '')

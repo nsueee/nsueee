@@ -1660,6 +1660,14 @@ function renderAllQuestionsList() {
       histPill.textContent = 'FOLLOW-UP';
       meta.appendChild(histPill);
     }
+    if (Array.isArray(item.flags) && item.flags.length > 0) {
+      for (const fl of item.flags.slice(0, 3)) {
+        const flPill = document.createElement('span');
+        flPill.className = 'ad-pill is-warn';
+        flPill.textContent = String(fl).replace(/_/g, ' ').toUpperCase();
+        meta.appendChild(flPill);
+      }
+    }
     const age = formatAgeShort(item.lastSeenAt);
     if (age) {
       const ageSpan = document.createElement('span');
@@ -2094,7 +2102,7 @@ qaForm?.addEventListener('submit', async (e) => {
     }
     if (done) {
       resetQaForm();
-      await Promise.all([loadChatQa(), loadPendingPrs()]);
+      await Promise.all([loadChatQa(), loadAllQuestions(), loadPendingPrs()]);
     }
   } catch {
     showAlert(qaStatus, 'Network error while approving Q&A. Your edits are still here — try again.', 'err');

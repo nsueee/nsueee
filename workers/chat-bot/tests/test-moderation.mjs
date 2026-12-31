@@ -47,6 +47,8 @@ check('evasion tricks (elongation, leetspeak, asterisk, dotted/spaced) trigger c
     ['a$$', 'en'],
     ['s h 1 t', 'en'],
     ['f.u.c.k', 'en'],
+    ['f*u*c*k', 'en'],
+    ['fu\u200Bck', 'en'],
     ['baaaal', 'bn'],
     ['chudir bhai', 'bn'],
     ['kuttar bacha', 'bn'],

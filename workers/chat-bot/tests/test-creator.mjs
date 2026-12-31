@@ -56,6 +56,7 @@ check('English name variations and styles match EN answers', () => {
     'who is your developer',
     'who built this website',
     'who is Mahatir',
+    'Mah\u200Bathir',
     'who creatd tipoli',
     'tell me about NeeloY',
     'who is Mahathir 2111234042'

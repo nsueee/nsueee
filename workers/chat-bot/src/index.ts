@@ -17,6 +17,7 @@ import { buildKnowledgeAllowlist } from './allowlist';
 import { buildSystemInstruction, sanitizePlainTextReplyWithStats, type ChatTurn } from './prompt';
 import { checkBadWordsOrInsult, checkDistress } from './moderation';
 import { matchCreatorQuery } from './creator';
+import { matchEeeDatabase } from './eee-db';
 import { matchPreset, type PresetIndex } from './matcher';
 import {
   REPORT_KEY_PREFIX,
@@ -561,6 +562,33 @@ export default {
           reply: creatorHit.reply,
           source: 'smalltalk',
           matchedId: 'creator:mahathir',
+          expiry: null,
+          followUps: [],
+          privacyWarning: false,
+          reportsEnabled
+        },
+        200,
+        origin,
+        allowedOrigins
+      );
+    }
+
+    // Check #4: Local basic EEE database (no Gemini call, exact + safe single-typo match).
+    const eeeHit = matchEeeDatabase(message);
+    if (eeeHit) {
+      logEvent({
+        event: 'chat_eee_db',
+        status: 200,
+        matchedId: eeeHit.id,
+        lang: eeeHit.lang,
+        matchType: eeeHit.matchType,
+        durationMs: Date.now() - startMs
+      });
+      return jsonResponse(
+        {
+          reply: eeeHit.reply,
+          source: 'preset',
+          matchedId: `eee_db:${eeeHit.id}`,
           expiry: null,
           followUps: [],
           privacyWarning: false,

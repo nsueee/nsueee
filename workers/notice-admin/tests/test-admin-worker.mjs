@@ -415,6 +415,16 @@ try {
 
   await check('Chat Q&A full lifecycle: pending -> approve (English with "bn" word!) -> manifest lang check -> duplicate rejected -> delete', async () => {
     const candKey = 'qa:v1:en:' + '1'.repeat(32);
+    const matchingQlogDigest = crypto
+      .createHash('sha256')
+      .update('v1|how does bn course registration work')
+      .digest('hex')
+      .slice(0, 32);
+    const matchingQlogKey = `qlog:v1:${matchingQlogDigest}`;
+    await kv.put(
+      matchingQlogKey,
+      JSON.stringify({ v: 1, key: matchingQlogKey, question: 'How does BN course registration work?', reason: 'new_question' })
+    );
     await kv.put(
       candKey,
       JSON.stringify({
@@ -451,6 +461,7 @@ try {
     assert.equal(appRes.status, 200);
     assert.equal(appRes.json.kvSynced, true);
     assert.equal(kv.store.has(candKey), false, 'Candidate key should be removed after approve');
+    assert.equal(kv.store.has(matchingQlogKey), false, 'Matching All Questions ghost key should also be removed');
 
     const manifest = JSON.parse(kv.store.get('approved:manifest:v1'));
     assert.equal(manifest.entries.length, 1);

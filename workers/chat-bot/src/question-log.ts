@@ -55,7 +55,7 @@ const REASON_PRIORITY: Readonly<Record<QuestionLogReason, number>> = {
 };
 
 const NO_INFO_REPLY_RE =
-  /\b(?:could not generate an answer|not available in (?:our |the )?verified notes|no verified info|don'?t have (?:enough |that |this |verified )?(?:info|information|details|data)|do not have (?:enough |that |this |verified )?(?:info|information|details|data)|cannot (?:verify|confirm|answer|find)|unable to (?:verify|confirm|answer|find)|not sure|please rephrase|sorry[,.\s]+(?:i|we) (?:couldn'?t|could not|can'?t|cannot|don'?t|do not)|ei tottho ekhono prokash|verified note e ei tottho nei|amader kache ei tottho nei|confirm kora jacche na|nishchit bhabe bola jacche na)\b/i;
+  /\b(?:could not generate an answer|not available in (?:our |the )?verified notes|no verified info|don'?t have (?:enough |that |this |verified )?(?:info|information|details|data)|do not have (?:enough |that |this |verified )?(?:info|information|details|data)|no (?:info|information|details) (?:about|on|for|available)|not (?:mentioned|listed|specified|found|provided|included) in (?:our |the |these )?(?:notes|excerpts|verified|provided|context)|(?:does|do) not (?:mention|specify|include|list|contain)|doesn'?t (?:mention|specify|include|list|contain)|is not in the provided|cannot (?:verify|confirm|answer|find)|unable to (?:verify|confirm|answer|find)|not sure|please rephrase|sorry[,.\s]+(?:i|we) (?:couldn'?t|could not|can'?t|cannot|don'?t|do not)|ei tottho ekhono prokash|verified note e ei tottho nei|amader kache ei tottho nei|ei bishoye kono tottho nei|deya nei|ullekh nei|confirm kora jacche na|nishchit bhabe bola jacche na)\b/i;
 
 export function classifyAiReply(
   reply: string,

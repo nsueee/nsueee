@@ -48,6 +48,8 @@ await check('classifyAiReply detects ai_failed, no_info, flagged_reply, and new_
   assert.equal(classifyAiReply('I could not generate an answer from our verified notes.', cleanStats).reason, 'no_info');
   assert.equal(classifyAiReply('Sorry, I do not have enough info about that locker policy.', cleanStats).reason, 'no_info');
   assert.equal(classifyAiReply('Ei tottho ekhono prokash kora hoyni.', cleanStats).reason, 'no_info');
+  assert.equal(classifyAiReply('That locker rule is not mentioned in the provided excerpts.', cleanStats).reason, 'no_info');
+  assert.equal(classifyAiReply('Ei bishoye kono tottho nei amader kache.', cleanStats).reason, 'no_info');
   assert.equal(
     classifyAiReply('Check the official website for details.', {
       ...cleanStats,

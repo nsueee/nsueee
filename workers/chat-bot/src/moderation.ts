@@ -52,8 +52,14 @@ const LEET_MAP: Readonly<Record<string, string>> = {
 const QUESTION_CUE_RE =
   /\?|\b(?:what|when|where|why|how|who|which|whose|whom|can\s+i|could\s+i|do\s+i|does|is\s+there|are\s+there|tell\s+me|koto|kobe|kothay|kivabe|keno|konta|koy|parbo|jabe|course|class|exam|midterm|final|lab|fee|fees|tuition|prereq|prerequisite|schedule|cgpa|gpa|retake|advising|credit|credits|waiver|scholarship|deadline)\b|\b[a-z]{3}\s*-?\s*\d{3}[lrabc]?\b/i;
 
+const ZERO_WIDTH_RE = /[\u200B-\u200D\uFEFF]/g;
+
+function stripInvisible(raw: string): string {
+  return raw.replace(ZERO_WIDTH_RE, '');
+}
+
 function normalizePhraseText(raw: string): string {
-  return raw
+  return stripInvisible(raw)
     .toLowerCase()
     .replace(/[-_]+/g, ' ')
     .replace(/[^a-z0-9\s]/g, ' ')
@@ -174,7 +180,7 @@ interface TokenBundle {
 }
 
 function buildTokenBundle(rawMessage: string): TokenBundle {
-  const lower = rawMessage.toLowerCase();
+  const lower = stripInvisible(rawMessage).toLowerCase();
   // Keep whitespace tokens intact for de-leeting / wildcard checks ("sh1t", "a$$", "f*ck").
   const rawTokens = lower.split(/\s+/).map(stripEdgePunctKeepLeet).filter(Boolean);
 
@@ -218,11 +224,11 @@ function buildTokenBundle(rawMessage: string): TokenBundle {
 
   // Run on normalized whitespace tokens ("f u c k", "s h 1 t")
   collectSingleLetterRuns(normalizedTokens);
-  // Also handle dotted single-letter tokens ("f.u.c.k", "s.h.i.t")
+  // Also handle dotted/interleaved single-letter tokens ("f.u.c.k", "s.h.i.t", "f*u*c*k")
   for (const rt of rawTokens) {
-    if (/[._-]/.test(rt)) {
+    if (/[._*\-]/.test(rt)) {
       const subParts = rt
-        .split(/[._-]+/)
+        .split(/[._*\-]+/)
         .map((p) => deLeetToken(p).replace(/[^a-z0-9]/g, ''))
         .filter(Boolean);
       collectSingleLetterRuns(subParts);

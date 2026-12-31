@@ -1293,6 +1293,22 @@ async function syncApprovedManifest(kv: MinimalAdminKV, entries: ChatPresetFileE
   await kv.put(APPROVED_MANIFEST_KEY, JSON.stringify(manifest));
 }
 
+async function computeQlogKeyForCleanup(rawQuestion: string): Promise<string> {
+  const norm = rawQuestion
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const digest = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(`v1|${norm}`)
+  );
+  const hex = [...new Uint8Array(digest).slice(0, 16)]
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+  return `${QLOG_PREFIX}${hex}`;
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -1954,11 +1970,13 @@ export default {
         if (pr.ok && (pr.mode === 'direct-commit' || pr.mode === 'auto-merged') && env.CHAT_CACHE_KV) {
           try {
             await syncApprovedManifest(env.CHAT_CACHE_KV, updatedEntries);
-            if (candidateKey) {
-              await env.CHAT_CACHE_KV.delete(candidateKey);
-            }
-            if (inboxKey) {
-              await env.CHAT_CACHE_KV.delete(inboxKey);
+            const cleanupKeys = new Set<string>();
+            if (candidateKey) cleanupKeys.add(candidateKey);
+            if (inboxKey) cleanupKeys.add(inboxKey);
+            // Also clear any matching All Questions entry when approving from Chat Q&A or manual form.
+            cleanupKeys.add(await computeQlogKeyForCleanup(question));
+            for (const k of cleanupKeys) {
+              await env.CHAT_CACHE_KV.delete(k);
             }
             kvSynced = true;
           } catch {
