@@ -1676,6 +1676,43 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-bn-tomake-ke-baniyeche-f44b86",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Amake Mahathir J. Neloy baniyechhen. Amar somporke ba amar jonmer karon somporke aro jante apni tar personal website mahathirjneloy.github.i",
+      "variants": [
+        "tomake ke baniyeche",
+        "tomake ke baniyechen",
+        "tomake ke banaise"
+      ],
+      "keywords": [
+        "tomake",
+        "baniyeche"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Amake Mahathir J. Neloy baniyechhen. Amar somporke ba amar jonmer karon somporke aro jante apni tar personal website mahathirjneloy.github.io/ visit korte paren.",
+        "statementBn": "Amake Mahathir J. Neloy baniyechhen. Amar somporke ba amar jonmer karon somporke aro jante apni tar personal website mahathirjneloy.github.io/ visit korte paren.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
