@@ -259,6 +259,43 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-bn-cgpa-2-00-er-niche-gele-ki-hoy-8d7169",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "CGPA 2.00 er niche gele apni academic probation e thakben. Apni total 3 ta term paben CGPA 2.00 e return korar jonno. Jodi 4th term er moddh",
+      "variants": [
+        "CGPA 2.00 er niche gele ki hoy?"
+      ],
+      "keywords": [
+        "cgpa",
+        "niche",
+        "gele",
+        "hoy"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "CGPA 2.00 er niche gele apni academic probation e thakben. Apni total 3 ta term paben CGPA 2.00 e return korar jonno. Jodi 4th term er moddhe CGPA 2.00 er upore na othe, tobe university theke dismissal ba exclusion hobe. E niye aro detail jante https://www.northsouth.edu/academic/grading-policy.html check korun ba ECE department advising e jogajog korun.",
+        "statementBn": "CGPA 2.00 er niche gele apni academic probation e thakben. Apni total 3 ta term paben CGPA 2.00 e return korar jonno. Jodi 4th term er moddhe CGPA 2.00 er upore na othe, tobe university theke dismissal ba exclusion hobe. E niye aro detail jante https://www.northsouth.edu/academic/grading-policy.html check korun ba ECE department advising e jogajog korun.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
