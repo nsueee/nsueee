@@ -35,11 +35,9 @@
    - `src/data/code-of-conduct.json`: 67 searchable rules across 7 categories.
    - `src/content/events/`: 2 archived Fall 2026 events (`ieee-sb`, `acm`) with EXIF-stripped WebP posters.
    - `src/content/notices/`: 1 pinned Fall 2026 Final Exam Schedule notice (`NSU/C of E/24 (AC/CS/ES) V-2/2039`) linking to official `northsouth.edu`.
-   - `src/data/site-config.json`: Linked to `nsueee/nsueee`, 8 evergreen NSU links, Google Form wired to `reportOutdatedUrl`, IEEE SB and ACM logos/Facebook pages.
+   - `src/data/site-config.json`: Linked to `nsueee/nsueee`, 8 evergreen NSU links, Google Form confirmed for `reportOutdatedUrl` ("Report outdated info"), IEEE SB and ACM logos/Facebook pages.
 
 ## Pending Items (Ask Me Before Filling)
-- Confirm whether the existing Google Form URL is for "Report outdated info" or "Submit notes/resources" (and whether I have a second form URL).
-- IEEE PES, IEEE WIE, and IEEE IAS logos and social URLs.
 - My personal GitHub login (if different from `nsueee`) and chapter reps' GitHub usernames (2FA required) for `.github/chapter-editors.json`.
-- Deploying `sveltia-cms-auth` Worker and replacing `YOUR_SUBDOMAIN` in `public/admin/config.yml`.
-- Purchasing `nsueee.com` later and setting `PUBLIC_SITE_URL` to the `nsueee.com` HTTPS origin.
+- (Deferred / ignore for now) Deploying `sveltia-cms-auth` Worker and replacing `YOUR_SUBDOMAIN` in `public/admin/config.yml`.
+- (Deferred / ignore for now) Purchasing `nsueee.com` later and setting `PUBLIC_SITE_URL` to the `nsueee.com` HTTPS origin.
