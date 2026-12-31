@@ -33,6 +33,7 @@ export type IntentType =
   | 'course_unlocks'
   | 'course_semester'
   | 'course_lab'
+  | 'course_compare'
   | 'semester_courses'
   | 'total_degree_credits'
   | 'probation'
@@ -106,7 +107,15 @@ for (const c of COURSES) {
 // Dynamically compute post-requisites ("what does EEE 141 unlock?") and reverse theory-for-lab links from courses.json.
 const UNLOCKS_BY_CODE = new Map<string, CourseRecord[]>();
 const THEORY_FOR_LAB = new Map<string, CourseRecord[]>();
+const COURSES_BY_NUMBER = new Map<string, CourseRecord[]>();
 for (const c of COURSES) {
+  const numMatch = c.code.toUpperCase().match(/^[A-Z]+\s+(\d{3}[LRABC]?)$/);
+  if (numMatch) {
+    const key = numMatch[1];
+    const arr = COURSES_BY_NUMBER.get(key) || [];
+    arr.push(c);
+    COURSES_BY_NUMBER.set(key, arr);
+  }
   const seenPrereq = new Set<string>();
   for (const group of c.prerequisites || []) {
     for (const reqCode of group) {
@@ -1062,6 +1071,244 @@ function matchFullFormQuery(raw: string, norm: string, lang: 'en' | 'bn'): Inten
   };
 }
 
+// --- Dynamic 2-course comparison helpers (100% grounded in src/data/courses.json) ---
+const COURSE_COMPARE_BLOCK_RE =
+  /\b(harder|easier|tougher|better|best|worse|easier\s+to\s+get|kothin|sohoj|shohoj|bhalo|valo|teacher|faculty|recommend|suggest|should\s+i|my\s+cgpa|amar\s+cgpa|gpa)\b/i;
+
+const COURSE_COMPARE_TRIGGER_RE =
+  /\b(vs\.?|versus|compare|difference|diff|parthokko|tofat|which\s+comes\s+first|age\s+nibo|kon\s+ta\s+age|naki|or)\b/i;
+
+const COURSE_COMPARE_STRONG_TRIGGER_RE =
+  /\b(vs\.?|versus|compare|difference|diff|parthokko|tofat|which\s+comes\s+first|age\s+nibo|kon\s+ta\s+age)\b/i;
+
+const COURSE_COMPARE_FOLLOWUP_TRIGGER_RE =
+  /^(?:vs\.?|versus|compare\s+with|difference\s+with|diff\s+with)\s+|er\s+sathe\s+(?:parthokko|difference|diff|tofat|compare)\b/i;
+
+function getDeptPrefix(code: string): string | null {
+  const m = code.toUpperCase().match(/^([A-Z]+)\s+\d{3}[LRABC]?$/);
+  return m ? m[1] : null;
+}
+
+function resolveBareCourseNumber(rawNum: string, preferredDept?: string | null): CourseRecord | null {
+  const num = rawNum.toUpperCase().trim();
+  if (!/^\d{3}[LRABC]?$/.test(num)) return null;
+  if (preferredDept) {
+    const inherited = COURSE_BY_CODE.get(canonicalCode(`${preferredDept}${num}`));
+    if (inherited) return inherited;
+  }
+  const matches = COURSES_BY_NUMBER.get(num) || [];
+  if (matches.length === 0) return null;
+  const eeeMatch = matches.find((c) => c.code.toUpperCase().startsWith('EEE '));
+  if (eeeMatch) return eeeMatch;
+  return matches.length === 1 ? matches[0] : null;
+}
+
+// Check if ancestorCode is a direct or transitive prerequisite of targetCode using BFS over courses.json.
+function getPrereqRelation(codeA: string, codeB: string): 'direct' | 'indirect' | 'none' {
+  const keyA = canonicalCode(codeA);
+  const keyB = canonicalCode(codeB);
+  const target = COURSE_BY_CODE.get(keyB);
+  if (!target) return 'none';
+
+  const directKeys = new Set<string>();
+  for (const group of target.prerequisites || []) {
+    for (const req of group) {
+      directKeys.add(canonicalCode(req));
+    }
+  }
+  if (directKeys.has(keyA)) return 'direct';
+
+  const visited = new Set<string>([keyB]);
+  const queue = [...directKeys];
+  while (queue.length > 0) {
+    const cur = queue.shift()!;
+    if (visited.has(cur)) continue;
+    visited.add(cur);
+    if (cur === keyA) return 'indirect';
+    const curCourse = COURSE_BY_CODE.get(cur);
+    if (!curCourse) continue;
+    for (const group of curCourse.prerequisites || []) {
+      for (const req of group) {
+        const rk = canonicalCode(req);
+        if (!visited.has(rk)) queue.push(rk);
+      }
+    }
+  }
+  return 'none';
+}
+
+function formatCourseCompareBlock(course: CourseRecord, lang: 'en' | 'bn'): string {
+  const sem = course.semester ? (lang === 'bn' ? `Semester ${course.semester}` : `Sem ${course.semester}`) : (lang === 'bn' ? 'Unscheduled / Elective' : 'Elective / Unscheduled');
+  const cat = course.trail ? `${course.category} (${course.trail})` : course.category;
+  const prereq = formatPrereqList(course);
+  const coreq = course.corequisites && course.corequisites.length > 0 ? course.corequisites.join(', ') : '';
+  const unlocks = (UNLOCKS_BY_CODE.get(canonicalCode(course.code)) || []).map((u) => u.code);
+  const unlockText = unlocks.length === 0
+    ? (lang === 'bn' ? 'None' : 'None')
+    : unlocks.length <= 4
+      ? unlocks.join(', ')
+      : `${unlocks.slice(0, 3).join(', ')} (+${unlocks.length - 3} more)`;
+
+  const lines = [
+    `${course.code}: ${course.title}`,
+    `- Credits: ${course.credits} cr | ${cat} | ${sem}`,
+    `- Prerequisite: ${prereq}${coreq ? ` | Linked/Coreq: ${coreq}` : ''}`,
+    `- Unlocks: ${unlockText}`
+  ];
+  return lines.join('\n');
+}
+
+function renderCourseCompare(c1: CourseRecord, c2: CourseRecord, lang: 'en' | 'bn', usedHistory: boolean): IntentMatchResult {
+  const rel12 = getPrereqRelation(c1.code, c2.code);
+  const rel21 = getPrereqRelation(c2.code, c1.code);
+
+  let orderLine = '';
+  if (rel12 === 'direct') {
+    orderLine = lang === 'bn'
+      ? `Order: ${c1.code} holo ${c2.code} er direct prerequisite — tai ${c1.code} age nite hobe.`
+      : `Order: ${c1.code} is a direct prerequisite of ${c2.code}, so take ${c1.code} before ${c2.code}.`;
+  } else if (rel21 === 'direct') {
+    orderLine = lang === 'bn'
+      ? `Order: ${c2.code} holo ${c1.code} er direct prerequisite — tai ${c2.code} age nite hobe.`
+      : `Order: ${c2.code} is a direct prerequisite of ${c1.code}, so take ${c2.code} before ${c1.code}.`;
+  } else if (rel12 === 'indirect') {
+    orderLine = lang === 'bn'
+      ? `Order: ${c1.code} holo ${c2.code} er prerequisite chain er ager course — tai ${c1.code} age complete korte hobe.`
+      : `Order: ${c1.code} is an earlier prerequisite in the chain before ${c2.code}.`;
+  } else if (rel21 === 'indirect') {
+    orderLine = lang === 'bn'
+      ? `Order: ${c2.code} holo ${c1.code} er prerequisite chain er ager course — tai ${c2.code} age complete korte hobe.`
+      : `Order: ${c2.code} is an earlier prerequisite in the chain before ${c1.code}.`;
+  } else if (c1.semester && c2.semester) {
+    orderLine = lang === 'bn'
+      ? `Order: Duti course er moddhe direct/indirect prerequisite somporko nei (recommended: ${c1.code} Sem ${c1.semester}, ${c2.code} Sem ${c2.semester}).`
+      : `Order: Neither course is a prerequisite of the other (recommended: ${c1.code} in Semester ${c1.semester}, ${c2.code} in Semester ${c2.semester}).`;
+  }
+
+  const discNotes: string[] = [];
+  const d1 = formatDiscrepancyNote(c1, ['all'], lang).trim();
+  const d2 = formatDiscrepancyNote(c2, ['all'], lang).trim();
+  if (d1) discNotes.push(d1);
+  if (d2) discNotes.push(d2);
+
+  const header = lang === 'bn'
+    ? `${c1.code} vs ${c2.code} (courses.json onujayi):`
+    : `${c1.code} vs ${c2.code}:`;
+
+  const reply = [
+    header,
+    formatCourseCompareBlock(c1, lang),
+    formatCourseCompareBlock(c2, lang),
+    orderLine,
+    ...discNotes
+  ].filter(Boolean).join('\n\n');
+
+  const k1 = canonicalCode(c1.code);
+  const k2 = canonicalCode(c2.code);
+  return {
+    matched: true,
+    id: `course:compare:${k1}:${k2}`,
+    intent: 'course_compare',
+    entities: [c1.code, c2.code],
+    lang,
+    reply,
+    usedHistory,
+    sourceLabel: 'NSUEEE Course Map (courses.json)',
+    sourceUrl: 'https://nsueee.com/courses/'
+  };
+}
+
+function tryCourseCompare(
+  raw: string,
+  norm: string,
+  q: ReturnType<typeof analyzeQuery>,
+  history: ChatHistoryTurn[],
+  lang: 'en' | 'bn'
+): IntentMatchResult | null {
+  // Never hijack subjective/advisory/opinion/faculty/personal queries
+  if (COURSE_COMPARE_BLOCK_RE.test(raw) || COURSE_COMPARE_BLOCK_RE.test(norm)) return null;
+
+  // Reject if query mentions EEE concepts (e.g., "EEE 141 vs BJT")
+  const rawWithoutCodes = raw.replace(
+    /\b(?:EEE|CSE|ETE|ENG|BAN|BEN|HIS|PHI|LBA|MAT|PHY|CHE|BIO|CEE|ECO|POL|SOC|ANT|ENV|GEO|BUS|ACT|MIS|FIN|MKT|MGT|ARC|PBH|MIC|BBT|PAD|INB|CEG)\s*[-_]?\s*\d{3}[LRABC]?\b/gi,
+    ' '
+  );
+  const conceptCheck = matchConceptsInTokens(normalizeTextForMatch(rawWithoutCodes).split(/\s+/).filter(Boolean));
+  if (conceptCheck.conceptIds.length > 0) return null;
+
+  const extractBareNums = (text: string): string[] => {
+    const out: string[] = [];
+    for (const m of text.matchAll(/(?<![A-Za-z0-9])(\d{3}[LRABC]?)(?![A-Za-z0-9])/gi)) {
+      const val = m[1].toUpperCase();
+      // Ignore years / known unrelated 3-digit numbers if attached to non-course context
+      if (/\b(?:batch|credits?|cr|tk|taka|bdt|room|sac|nac)\s*$/i.test(text.slice(Math.max(0, (m.index ?? 0) - 10), m.index ?? 0))) {
+        continue;
+      }
+      out.push(val);
+    }
+    return out;
+  };
+
+  // Case A: Two explicit course codes ("EEE 141 vs EEE 241", "EEE 141 vs CSE 115", "EEE 141 vs EEE 141L")
+  if (q.courseCodes.length === 2) {
+    if (!COURSE_COMPARE_TRIGGER_RE.test(raw) && !COURSE_COMPARE_TRIGGER_RE.test(norm)) return null;
+    const c1 = COURSE_BY_CODE.get(canonicalCode(q.courseCodes[0]));
+    const c2 = COURSE_BY_CODE.get(canonicalCode(q.courseCodes[1]));
+    if (!c1 || !c2) return null;
+    if (canonicalCode(c1.code) === canonicalCode(c2.code)) return null;
+    return renderCourseCompare(c1, c2, lang, false);
+  }
+
+  // Case B (1 explicit + 1 bare number) OR Case D-explicit (follow-up: history course + 1 explicit code)
+  if (q.courseCodes.length === 1) {
+    const c1 = COURSE_BY_CODE.get(canonicalCode(q.courseCodes[0]));
+    if (!c1) return null;
+    const bareNums = extractBareNums(rawWithoutCodes);
+
+    if (bareNums.length === 1 && (COURSE_COMPARE_STRONG_TRIGGER_RE.test(raw) || COURSE_COMPARE_STRONG_TRIGGER_RE.test(norm))) {
+      const c2 = resolveBareCourseNumber(bareNums[0], getDeptPrefix(c1.code));
+      if (!c2 || canonicalCode(c1.code) === canonicalCode(c2.code)) return null;
+      return renderCourseCompare(c1, c2, lang, false);
+    }
+
+    // Multi-turn follow-up: Turn 1 had a course, Turn 2 says "vs EEE 241" / "compare with EEE 241" / "EEE 241 er sathe parthokko"
+    if (bareNums.length === 0 && COURSE_COMPARE_FOLLOWUP_TRIGGER_RE.test(raw.trim())) {
+      if (history.length === 0) return null;
+      const last = getLastEntityFromHistory(history);
+      if (!last || last.kind !== 'course') return null;
+      const prevCourse = COURSE_BY_CODE.get(last.code);
+      if (!prevCourse || canonicalCode(prevCourse.code) === canonicalCode(c1.code)) return null;
+      return renderCourseCompare(prevCourse, c1, lang, true);
+    }
+
+    return null;
+  }
+
+  // Case C (0 explicit + 2 bare numbers) OR Case D-bare (follow-up: history course + 1 bare number)
+  if (q.courseCodes.length === 0) {
+    const bareNums = extractBareNums(raw);
+    if (bareNums.length === 2 && (COURSE_COMPARE_STRONG_TRIGGER_RE.test(raw) || COURSE_COMPARE_STRONG_TRIGGER_RE.test(norm))) {
+      const c1 = resolveBareCourseNumber(bareNums[0]);
+      const c2 = resolveBareCourseNumber(bareNums[1], c1 ? getDeptPrefix(c1.code) : null);
+      if (!c1 || !c2 || canonicalCode(c1.code) === canonicalCode(c2.code)) return null;
+      return renderCourseCompare(c1, c2, lang, false);
+    }
+
+    if (bareNums.length === 1 && COURSE_COMPARE_FOLLOWUP_TRIGGER_RE.test(raw.trim())) {
+      if (history.length === 0) return null;
+      const last = getLastEntityFromHistory(history);
+      if (!last || last.kind !== 'course') return null;
+      const prevCourse = COURSE_BY_CODE.get(last.code);
+      if (!prevCourse) return null;
+      const c2 = resolveBareCourseNumber(bareNums[0], getDeptPrefix(prevCourse.code));
+      if (!c2 || canonicalCode(prevCourse.code) === canonicalCode(c2.code)) return null;
+      return renderCourseCompare(prevCourse, c2, lang, true);
+    }
+  }
+
+  return null;
+}
+
 function isBanglishQuery(raw: string, norm: string): boolean {
   const q = analyzeQuery(raw);
   if (q.isBanglish) return true;
@@ -1109,8 +1356,15 @@ export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] =
     };
   }
 
+  // --- 0b. Dynamic 2-course comparison (standalone & multi-turn follow-up, before single-course & concept handlers) ---
+  const compareHit = tryCourseCompare(trimmed, norm, q, history, lang);
+  if (compareHit) return compareHit;
+
   // --- 1. Course-code questions (NEVER fuzz course codes!) ---
   if (q.courseCodes.length === 1) {
+    // Guardrail: unresolved comparison prompts ("vs EEE 241", "EEE 141 vs EEE 141", "EEE 141 vs BJT")
+    // must NOT silently fall back to single-course info.
+    if (COURSE_COMPARE_FOLLOWUP_TRIGGER_RE.test(trimmed) || /\b(?:vs\.?|versus|compare|parthokko|tofat)\b/i.test(norm)) return null;
     const rawCode = q.courseCodes[0];
     const cKey = canonicalCode(rawCode);
     const course = COURSE_BY_CODE.get(cKey);

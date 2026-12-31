@@ -80,15 +80,16 @@ const PRONOUN_LESS_FOLLOWUP_CLIENT_RE =
   /^(?:more\s+)?(?:details?|detail|info|information|bio|biography|profile|background|intro|introduction|summary|lore|facts?|overview|more|skills?|skillset|tech\s*stack|stack|tools?|projects?|experience|website|web\s*site|portfolio|personal\s+site|github|socials?|aro(?:\s+bolo|\s+bolen|\s+dao)?|aaro(?:\s+bolo)?|bistaro|bistarito|porichoy|email|mail|office|room|chamber|desk|designation|rank|position|title|podobi|department|dept|initial|initials|status|adjunct|on\s+leave|active|prereq|prerequisite|prerequisites|credits?|cr|lab|labs|formula|formulas|equation|sutro|unit|units|ekok|use|uses|application|applications|unlocks?|next\s+course|what\s+comes\s+after|which\s+course|which\s+semester|semester|why|keno|koto\s+credit|lab\s+ache|er\s+por\s+ki|er\s+prereq|er\s+lab|er\s+credit|full\s+form(?:\s+ki)?|parthokko|difference)(?:\s+(?:please|pls|plz|dao|din|den|bolo|bolen|ki|koto|naki|ache))?$/i;
 
 const DIFF_FOLLOWUP_CLIENT_RE =
-  /^(?:(?:vs|versus|compare\s+with|difference\s+with)\s+[a-z0-9-]+(?:\s+[a-z0-9-]+)?|[a-z0-9-]+(?:\s+[a-z0-9-]+)?\s+er\s+sathe\s+(?:parthokko|difference|tofat)(?:\s+ki)?)$/i;
+  /^(?:(?:vs|versus|compare\s+with|difference\s+with|diff\s+with)\s+[a-z0-9-]+(?:\s+[a-z0-9-]+)?|[a-z0-9-]+(?:\s+[a-z0-9-]+)?\s+er\s+sathe\s+(?:parthokko|difference|diff|tofat|compare)(?:\s+(?:ki|koro))?)$/i;
 
 const SITUATIONAL_FOLLOWUP_CLIENT_RE =
   /^(?:koto\s+semester|koy\s+semester|koto\s+term|koybar|kotobar|taka\s+ferot|refund|cgpa\s+kome|cgpa\s+te\s+effect|best\s+grade|average|parents\s+lagbe|guardian\s+lagbe|chair\s+er\s+kache|undertaking|how\s+to\s+get\s+out|ber\s+hobo\s+kivabe|kivabe\s+ber\s+hobo|how\s+to\s+apply|kivabe\s+apply\s+korbo|keep\s+waiver|waiver\s+rakhte|extra\s+credit|clear\s+korte|koto\s+din|deadline|last\s+date|kobe\s+last\s+date|after\s+deadline|deadline\s+par\s+hole|readmit|abar\s+bhorti|fresh\s+start|probation\s+count)(?:\s+(?:time\s+pabo|pabo|lagbe|lage|hobe|hoy|kobe|koto|naki|ache|korbo|kora\s+jay|dewa\s+jay|count\s+hoy))?$/i;
 
 function isFollowUpForClientCache(raw: string): boolean {
-  const withoutCodes = raw.replace(COURSE_CODE_STRIP_RE, ' ');
-  if (FOLLOW_UP_CLIENT_RE.test(withoutCodes)) return true;
-  const trimmed = withoutCodes.trim().replace(/[?!.,;:]+$/g, '').trim();
+  if (FOLLOW_UP_CLIENT_RE.test(raw.replace(COURSE_CODE_STRIP_RE, ' '))) return true;
+  const rawTrim = raw.trim().replace(/[?!.,;:]+$/g, '').trim();
+  if (DIFF_FOLLOWUP_CLIENT_RE.test(rawTrim)) return true;
+  const trimmed = raw.replace(COURSE_CODE_STRIP_RE, ' ').trim().replace(/[?!.,;:]+$/g, '').trim();
   return PRONOUN_LESS_FOLLOWUP_CLIENT_RE.test(trimmed) || DIFF_FOLLOWUP_CLIENT_RE.test(trimmed) || SITUATIONAL_FOLLOWUP_CLIENT_RE.test(trimmed);
 }
 

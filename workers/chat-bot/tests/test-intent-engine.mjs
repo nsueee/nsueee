@@ -323,9 +323,67 @@ check('Empty history guardrails and cache-exclusion follow-up flags', () => {
   for (const bare of ['vs MOSFET', 'full form', 'full form ki', 'parthokko', 'compare with MOSFET', 'difference with MOSFET']) {
     assert.equal(matchIntentEngine(bare, []), null, `Expected null for empty-history "${bare}"`);
   }
-  for (const trig of ['full form', 'full form ki', 'parthokko', 'compare with MOSFET', 'difference with MOSFET', 'MOSFET er sathe parthokko']) {
+  for (const trig of ['full form', 'full form ki', 'parthokko', 'compare with MOSFET', 'difference with MOSFET', 'MOSFET er sathe parthokko', 'vs 241', 'vs EEE 241', 'compare with 241', 'difference with EEE 241', '241 er sathe compare koro']) {
     assert.equal(analyzeQuery(trig, []).isFollowUp, true, `Expected isFollowUp=true for "${trig}"`);
   }
+});
+
+// --- Dynamic 2-Course Comparison Tests ---
+check('Course compare: explicit codes, shorthand, and lab pair', () => {
+  const r1 = matchIntentEngine('EEE 141 vs EEE 241', []);
+  assert.ok(r1 && r1.intent === 'course_compare' && r1.id === 'course:compare:EEE141:EEE241' && r1.lang === 'en' && !r1.usedHistory, JSON.stringify(r1));
+  assert.ok(r1.reply.includes('Electrical Circuits I') && r1.reply.includes('Electrical Circuits II') && r1.reply.includes('direct prerequisite'), r1.reply);
+
+  const r2 = matchIntentEngine('difference between EEE 141 and CSE 115', []);
+  assert.ok(r2 && r2.intent === 'course_compare' && r2.id === 'course:compare:EEE141:CSE115', JSON.stringify(r2));
+
+  const r3 = matchIntentEngine('compare 141 and 241', []);
+  assert.ok(r3 && r3.intent === 'course_compare' && r3.id === 'course:compare:EEE141:EEE241', JSON.stringify(r3));
+
+  const r4 = matchIntentEngine('EEE 141 vs 241', []);
+  assert.ok(r4 && r4.intent === 'course_compare' && r4.id === 'course:compare:EEE141:EEE241', JSON.stringify(r4));
+
+  const r5 = matchIntentEngine('EEE 141 vs 141L', []);
+  assert.ok(r5 && r5.intent === 'course_compare' && r5.id === 'course:compare:EEE141:EEE141L', JSON.stringify(r5));
+});
+
+check('Course compare: Banglish and transitive prerequisite ordering', () => {
+  const bn1 = matchIntentEngine('EEE 141 ar EEE 241 er parthokko ki?', []);
+  assert.ok(bn1 && bn1.intent === 'course_compare' && bn1.lang === 'bn' && bn1.id === 'course:compare:EEE141:EEE241', JSON.stringify(bn1));
+  assert.ok(bn1.reply.includes('direct prerequisite'), bn1.reply);
+
+  const bn2 = matchIntentEngine('141 vs 241 kon ta age nibo?', []);
+  assert.ok(bn2 && bn2.intent === 'course_compare' && bn2.lang === 'bn' && bn2.id === 'course:compare:EEE141:EEE241', JSON.stringify(bn2));
+
+  // Transitive prereq chain: EEE 141 -> EEE 241 -> EEE 311 (or EEE 141 -> ... -> EEE 211)
+  const trans = matchIntentEngine('EEE 141 vs EEE 312', []);
+  assert.ok(trans && trans.intent === 'course_compare' && /earlier prerequisite|direct prerequisite/i.test(trans.reply), JSON.stringify(trans));
+});
+
+check('Course compare: multi-turn follow-up (usedHistory=true)', () => {
+  const t1 = matchIntentEngine('EEE 141', []);
+  assert.ok(t1 && t1.matched);
+  const h = [{ role: 'user', text: 'EEE 141' }, { role: 'model', text: t1.reply }];
+
+  const f1 = matchIntentEngine('vs 241', h);
+  assert.ok(f1 && f1.intent === 'course_compare' && f1.usedHistory === true && f1.id === 'course:compare:EEE141:EEE241', JSON.stringify(f1));
+
+  const f2 = matchIntentEngine('compare with EEE 241', h);
+  assert.ok(f2 && f2.intent === 'course_compare' && f2.usedHistory === true && f2.id === 'course:compare:EEE141:EEE241', JSON.stringify(f2));
+
+  const f3 = matchIntentEngine('241 er sathe compare koro', h);
+  assert.ok(f3 && f3.intent === 'course_compare' && f3.usedHistory === true && f3.id === 'course:compare:EEE141:EEE241', JSON.stringify(f3));
+});
+
+check('Course compare: strict anti-hijack guardrails', () => {
+  assert.equal(matchIntentEngine('Which is harder, EEE 141 or EEE 241?', []), null);
+  assert.equal(matchIntentEngine('EEE 141 ar EEE 241 er moddhe kon ta kothin?', []), null);
+  assert.equal(matchIntentEngine('vs EEE 241', []), null);
+  assert.equal(matchIntentEngine('vs 241', []), null);
+  assert.equal(matchIntentEngine('EEE 141 vs EEE 999', []), null);
+  assert.equal(matchIntentEngine('EEE 141 vs EEE 141', []), null);
+  assert.equal(matchIntentEngine('EEE 141 vs BJT', []), null);
+  assert.equal(matchIntentEngine('101 vs 102', []), null); // ambiguous non-EEE bare numbers
 });
 
 console.log(`\nALL INTENT ENGINE TESTS PASSED (${passed}/${passed}).`);

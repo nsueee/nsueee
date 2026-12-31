@@ -974,8 +974,8 @@ function detectFollowUp(
   // Short comparison / difference follow-up triggers (never cached in KV).
   const rawLowerTrim = raw.trim().toLowerCase().replace(/[?!.,;:]+$/g, '').trim();
   if (
-    /^(?:vs|versus|compare\s+with|difference\s+with)\s+[a-z0-9-]+(?:\s+[a-z0-9-]+)?$/i.test(normalized) ||
-    /^[a-z0-9-]+(?:\s+[a-z0-9-]+)?\s+er\s+sathe\s+(?:parthokko|difference|tofat)(?:\s+ki)?$/i.test(rawLowerTrim)
+    /^(?:vs|versus|compare\s+with|difference\s+with|diff\s+with)\s+[a-z0-9-]+(?:\s+[a-z0-9-]+)?$/i.test(normalized) ||
+    /^[a-z0-9-]+(?:\s+[a-z0-9-]+)?\s+er\s+sathe\s+(?:parthokko|difference|diff|tofat|compare)(?:\s+(?:ki|koro))?$/i.test(rawLowerTrim)
   ) {
     return true;
   }
