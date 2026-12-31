@@ -1063,6 +1063,41 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-hi-there-were-you-how-are-you-98a5b4",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Hello! I am TIPOLI, the unofficial student helper for NSUEEE. I am doing well, thank you for asking.",
+      "variants": [
+        "Hi there were you. How are you?"
+      ],
+      "keywords": [
+        "there",
+        "were"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Hello! I am TIPOLI, the unofficial student helper for NSUEEE. I am doing well, thank you for asking.",
+        "statementBn": "Hello! I am TIPOLI, the unofficial student helper for NSUEEE. I am doing well, thank you for asking.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
