@@ -276,25 +276,70 @@ async function fetchWithCache(url: string, onBytes?: (loaded: number, total: num
   return merged.buffer;
 }
 
-function downsampleTo16k(input: Float32Array, fromRate: number): Float32Array {
-  if (fromRate === TARGET_SAMPLE_RATE) return input;
-  const ratio = fromRate / TARGET_SAMPLE_RATE;
-  const outLen = Math.max(1, Math.round(input.length / ratio));
-  const out = new Float32Array(outLen);
-  let offsetResult = 0;
-  let offsetBuffer = 0;
-  while (offsetResult < out.length) {
-    const nextOffsetBuffer = Math.round((offsetResult + 1) * ratio);
-    let accum = 0;
-    let count = 0;
-    for (let i = offsetBuffer; i < nextOffsetBuffer && i < input.length; i++) {
-      accum += input[i];
-      count++;
-    }
-    out[offsetResult] = count > 0 ? accum / count : 0;
-    offsetResult++;
-    offsetBuffer = nextOffsetBuffer;
+function supportsRelaxedSimd(): boolean {
+  try {
+    // Verified standard Relaxed SIMD probe (i8x16.relaxed_swizzle = 0xfd 0x80 0x02)
+    const bytes = new Uint8Array([
+      0, 97, 115, 109, 1, 0, 0, 0,
+      1, 5, 1, 96, 0, 1, 123,
+      3, 2, 1, 0,
+      10, 15, 1, 13, 0,
+      65, 1, 253, 15, 65, 2, 253, 15, 253, 128, 2, 11
+    ]);
+    return WebAssembly.validate(bytes);
+  } catch {
+    return false;
   }
+}
+
+function downsampleTo16k(input: Float32Array, fromRate: number): Float32Array {
+  // 1. Remove mic DC offset for cleaner VAD & feature extraction
+  let mean = 0;
+  for (let i = 0; i < input.length; i++) mean += input[i];
+  mean /= Math.max(1, input.length);
+
+  // 2. Resample cleanly to 16 kHz (box-average anti-aliasing when downsampling)
+  let out: Float32Array;
+  if (fromRate === TARGET_SAMPLE_RATE) {
+    out = new Float32Array(input.length);
+    for (let i = 0; i < input.length; i++) out[i] = input[i] - mean;
+  } else {
+    const ratio = fromRate / TARGET_SAMPLE_RATE;
+    const outLen = Math.max(1, Math.round(input.length / ratio));
+    out = new Float32Array(outLen);
+    let offsetResult = 0;
+    let offsetBuffer = 0;
+    while (offsetResult < out.length) {
+      const nextOffsetBuffer = Math.round((offsetResult + 1) * ratio);
+      let accum = 0;
+      let count = 0;
+      for (let i = offsetBuffer; i < nextOffsetBuffer && i < input.length; i++) {
+        accum += input[i] - mean;
+        count++;
+      }
+      out[offsetResult] = count > 0 ? accum / count : 0;
+      offsetResult++;
+      offsetBuffer = nextOffsetBuffer;
+    }
+  }
+
+  // 3. Gentle soft gain boost for quiet/distant phone mics (never boosts pure silence)
+  let sumSq = 0;
+  let peak = 0;
+  for (let i = 0; i < out.length; i++) {
+    const v = out[i];
+    sumSq += v * v;
+    const av = Math.abs(v);
+    if (av > peak) peak = av;
+  }
+  const rms = Math.sqrt(sumSq / Math.max(1, out.length));
+  if (rms > 0.01 && rms < 0.075 && peak > 0) {
+    const gain = Math.min(2.6, 0.09 / rms, 0.95 / peak);
+    for (let i = 0; i < out.length; i++) {
+      out[i] *= gain;
+    }
+  }
+
   return out;
 }
 
@@ -612,12 +657,19 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       (async () => {
         try {
           setStatus(withFallbackNote('Loading voice engine…'), 'info', false, 15);
-          const [wasmBuf, vadGz] = await Promise.all([
-            fetchWithCache(`${BASE}/tinyasr.wasm`),
-            fetchWithCache(`${BASE}/models/silero_vad.onnx.gz`)
+          const wasmUrl = supportsRelaxedSimd()
+            ? `${BASE}/tinyasr-relaxed.wasm`
+            : `${BASE}/tinyasr.wasm`;
+          const [wasmBuf, vadGz, paraGz] = await Promise.all([
+            fetchWithCache(wasmUrl).catch(() => fetchWithCache(`${BASE}/tinyasr.wasm`)),
+            fetchWithCache(`${BASE}/models/silero_vad.onnx.gz`),
+            fetchWithCache(`${BASE}/models/tinypar.tpar.gz`).catch(() => null)
           ]);
           const vadBuf = await gunzipArrayBuffer(vadGz);
-          worker?.postMessage({ type: 'init', wasm: wasmBuf, vad: vadBuf }, [vadBuf]);
+          const paraBuf = paraGz ? await gunzipArrayBuffer(paraGz).catch(() => null) : null;
+          const transfer: Transferable[] = [vadBuf];
+          if (paraBuf) transfer.push(paraBuf);
+          worker?.postMessage({ type: 'init', wasm: wasmBuf, vad: vadBuf, para: paraBuf }, transfer);
         } catch (err) {
           workerReady = null;
           reject(err);

@@ -4,6 +4,7 @@
 let MEM = null;
 let x = null;
 let vad = null;
+let para = null;
 const models = Object.create(null);
 const BEAM = 4; // library default full-context second-pass beam width for max accuracy
 let S = 0;
@@ -63,6 +64,14 @@ function loadModel(file, buf) {
   const e = str(err);
   x.tinyasr_dealloc(err, 256);
   if (!m) throw new Error(e || 'Could not load model ' + file);
+  if (para && typeof x.tinyasr_set_para === 'function') {
+    const pb = put(para);
+    const pe = x.tinyasr_alloc(256);
+    mem()[pe] = 0;
+    x.tinyasr_set_para(m, pb[0], pb[1], pe, 256);
+    free(pb);
+    x.tinyasr_dealloc(pe, 256);
+  }
   models[file] = m;
 }
 
@@ -129,6 +138,7 @@ onmessage = (ev) => {
   try {
     if (m.type === 'init') {
       vad = new Uint8Array(m.vad);
+      para = m.para ? new Uint8Array(m.para) : null;
       const ex = new WebAssembly.Instance(new WebAssembly.Module(m.wasm), {
         env: { now: () => performance.now() / 1000 }
       }).exports;
