@@ -879,6 +879,45 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-how-much-money-it-takes-to-complete--73952e",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "12 lac+ for sure excluding retakes",
+      "variants": [
+        "How much money it takes to complete 130 courses"
+      ],
+      "keywords": [
+        "much",
+        "money",
+        "takes",
+        "complete",
+        "130",
+        "courses"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "12 lac+ for sure excluding retakes",
+        "statementBn": "12 lac+ for sure excluding retakes",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
