@@ -843,6 +843,42 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-hello-how-is-your-day-3c02a5",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Hello! My day is going well, thank you for asking. How can I assist you with your NSU EEE academic questions today?",
+      "variants": [
+        "Hello, how is your day?"
+      ],
+      "keywords": [
+        "hello",
+        "your",
+        "day"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Hello! My day is going well, thank you for asking. How can I assist you with your NSU EEE academic questions today?",
+        "statementBn": "Hello! My day is going well, thank you for asking. How can I assist you with your NSU EEE academic questions today?",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
