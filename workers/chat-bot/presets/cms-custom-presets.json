@@ -1241,6 +1241,40 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-ai-shuor-ab20ae",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Tumi amar cheder bal haua",
+      "variants": [
+        "Ai shuor"
+      ],
+      "keywords": [
+        "shuor"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Tumi amar cheder bal haua",
+        "statementBn": "Tumi amar cheder bal haua",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
