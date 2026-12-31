@@ -1824,6 +1824,40 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-how-are-youu-41f045",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "I am doing great, thank you for asking!",
+      "variants": [
+        "How are youu"
+      ],
+      "keywords": [
+        "youu"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "I am doing great, thank you for asking!",
+        "statementBn": "I am doing great, thank you for asking!",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
