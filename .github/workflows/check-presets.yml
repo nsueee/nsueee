@@ -7,6 +7,9 @@ on:
       - "workers/chat-bot/src/**"
       - "scripts/build-preset-index.mjs"
       - "scripts/check-preset-expiry.mjs"
+      - "src/data/voice-dictionary.json"
+      - "src/utils/bn-to-banglish.ts"
+      - "scripts/test-bn-to-banglish.mjs"
   push:
     branches:
       - main
@@ -15,6 +18,9 @@ on:
       - "workers/chat-bot/src/**"
       - "scripts/build-preset-index.mjs"
       - "scripts/check-preset-expiry.mjs"
+      - "src/data/voice-dictionary.json"
+      - "src/utils/bn-to-banglish.ts"
+      - "scripts/test-bn-to-banglish.mjs"
 
 permissions:
   contents: read
@@ -37,6 +43,9 @@ jobs:
 
       - name: Check site data
         run: node scripts/check-data.mjs
+
+      - name: Test TIPOLI voice-to-Banglish dictionary
+        run: node scripts/test-bn-to-banglish.mjs
 
       - name: Test Phase 1 templates and conflict router
         run: node workers/chat-bot/tests/test-templates.mjs

@@ -1,4 +1,6 @@
-/* TinyASR single-threaded Web Worker (served from 'self' — no blob URLs, no eval, no SharedArrayBuffer) */
+/* TinyASR single-threaded Web Worker with optional tinylid EN/BN auto-detection
+ * (served from 'self' — no blob URLs, no eval, no SharedArrayBuffer)
+ */
 let MEM = null;
 let x = null;
 let vad = null;
@@ -6,6 +8,12 @@ const models = Object.create(null);
 const BEAM = 4; // library default full-context second-pass beam width for max accuracy
 let S = 0;
 let M = 0;
+
+// Optional tinylid state (for AUTO EN/BN mode)
+let lidHandle = 0;
+let lidNumLangs = 0;
+let lidEnIdx = -1;
+let lidBnIdx = -1;
 
 function mem() {
   return new Uint8Array(MEM.buffer);
@@ -58,6 +66,42 @@ function loadModel(file, buf) {
   models[file] = m;
 }
 
+function loadLid(buf) {
+  if (lidHandle) return;
+  const b = new Uint8Array(buf);
+  const p = x.tinylid_alloc(b.length);
+  mem().set(b, p);
+  lidHandle = x.tinylid_load(p, b.length);
+  x.tinylid_dealloc(p, b.length);
+  if (!lidHandle) throw new Error('Could not load language detector');
+  lidNumLangs = x.tinylid_num_languages(lidHandle);
+  for (let i = 0; i < lidNumLangs; i++) {
+    const code = str(x.tinylid_language(lidHandle, i));
+    if (code === 'en') lidEnIdx = i;
+    else if (code === 'bn') lidBnIdx = i;
+  }
+}
+
+function predictEnOrBn(samples) {
+  if (!lidHandle || lidEnIdx < 0 || lidBnIdx < 0) {
+    return { lang: 'en', enProb: 0.5, bnProb: 0.5 };
+  }
+  const a = x.tinylid_alloc(samples.length * 4);
+  const o = x.tinylid_alloc(lidNumLangs * 4);
+  new Float32Array(MEM.buffer, a, samples.length).set(samples);
+  const rc = x.tinylid_predict(lidHandle, a, samples.length, 16000, 0, o);
+  let enProb = 0;
+  let bnProb = 0;
+  if (rc === 0) {
+    const probs = new Float32Array(MEM.buffer, o, lidNumLangs);
+    enProb = probs[lidEnIdx] || 0;
+    bnProb = probs[lidBnIdx] || 0;
+  }
+  x.tinylid_dealloc(a, samples.length * 4);
+  x.tinylid_dealloc(o, lidNumLangs * 4);
+  return { lang: bnProb >= enProb ? 'bn' : 'en', enProb, bnProb };
+}
+
 function newSession(lang) {
   const l = cstr(lang || '');
   const err = x.tinyasr_alloc(512);
@@ -95,6 +139,12 @@ onmessage = (ev) => {
       const t0 = performance.now();
       loadModel(m.file, m.buf);
       postMessage({ type: 'loaded', file: m.file, ms: performance.now() - t0 });
+    } else if (m.type === 'lid-init') {
+      loadLid(m.buf);
+      postMessage({ type: 'lid-ready' });
+    } else if (m.type === 'lid-predict') {
+      const res = predictEnOrBn(m.x);
+      postMessage({ type: 'lid-result', ...res });
     } else if (m.type === 'start') {
       stopSession();
       M = models[m.file];

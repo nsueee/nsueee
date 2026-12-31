@@ -176,7 +176,13 @@ const CASES = [
   ['en', 'is c plus plus needed for triple e', 'is C++ needed for EEE'],
   ['en', 'what is phase to phase voltage', 'what is phase to phase voltage'],
   ['en', 'tuition wafer for silicon wafer course', 'tuition waiver for silicon wafer course'],
-  ['en', 'a d v i s i n g slip in are d s', 'advising slip in RDS']
+  ['en', 'a d v i s i n g slip in are d s', 'advising slip in RDS'],
+
+  // --- Live screenshot regressions & filler cleanup ---
+  ['bn', 'ইইই এর একটা কোর্স সাজেস্ট করো.. hum', 'EEE er ekta course suggest koro'],
+  ['bn', 'আমি 2nd সেমিস্টারে আছি.. jak.', 'ami 2nd semester e achi'],
+  ['bn', 'তুমি কেমন আছো. oh.', 'tumi kemon acho'],
+  ['bn', 'সবকিছু ঠিকঠাক', 'sobkichu thikthak']
 ];
 
 let pass = 0;

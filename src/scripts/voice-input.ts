@@ -1,13 +1,17 @@
 /**
  * On-device speech-to-text for TIPOLI powered by Telegram TinyASR (WebAssembly).
- * Supports ONLY English (`en`) and Bangla / spoken Banglish (`bn`).
- * All models are served from 'self' in chunked .gz parts (< 25 MiB each)
- * and cached permanently in the browser's CacheStorage after the first download.
+ * Features:
+ *  - Only English (`en`), Bangla/Banglish (`bn`), and optional `auto` (EN/BN via tinylid).
+ *  - Hands-free auto-stop after ~2.2s of silence once the user has spoken.
+ *  - Same-origin AudioWorklet mic capture (with ScriptProcessorNode fallback).
+ *  - Visual download progress bar + permanent offline caching in CacheStorage.
+ *  - Strict submit/cancel lockout so old transcripts never leak into new recordings.
  */
 
 import { normalizeVoiceTranscript } from '../utils/bn-to-banglish';
 
 export type VoiceLang = 'en' | 'bn';
+export type VoiceMode = 'auto' | 'en' | 'bn';
 
 interface TinyAsrWord {
   text: string;
@@ -21,11 +25,13 @@ type TinyAsrEvent =
   | { type: 'partial'; open: TinyAsrWord[]; tail: TinyAsrWord[] };
 
 interface WorkerMessage {
-  type: 'ready' | 'loaded' | 'started' | 'events' | 'stopped' | 'error';
+  type: 'ready' | 'loaded' | 'started' | 'events' | 'stopped' | 'error' | 'lid-ready' | 'lid-result';
   file?: string;
   lang?: string;
   ev?: TinyAsrEvent[];
   text?: string;
+  enProb?: number;
+  bnProb?: number;
 }
 
 interface ModelSpec {
@@ -38,8 +44,11 @@ interface ModelSpec {
 
 const BASE = '/vendor/tinyasr';
 const CACHE_NAME = 'nsueee-tinyasr-v1';
-const LANG_STORAGE_KEY = 'tipoli_voice_lang_v1';
+const MODE_STORAGE_KEY = 'tipoli_voice_mode_v2';
 const TARGET_SAMPLE_RATE = 16000;
+const AUTO_SILENCE_MS = 2200;
+const SPEECH_RMS_THRESHOLD = 0.015;
+const LID_SAMPLE_COUNT = 24000; // 1.5s @ 16 kHz
 
 const MODELS: Record<VoiceLang, ModelSpec> = {
   en: {
@@ -78,21 +87,44 @@ export interface VoiceControllerHandle {
   reset: () => void;
 }
 
-function readSavedLang(): VoiceLang {
+function readSavedMode(): VoiceMode {
   try {
-    const val = window.localStorage.getItem(LANG_STORAGE_KEY);
-    return val === 'bn' ? 'bn' : 'en';
+    const v = window.localStorage.getItem(MODE_STORAGE_KEY);
+    if (v === 'auto' || v === 'en' || v === 'bn') return v;
+    const legacy = window.localStorage.getItem('tipoli_voice_lang_v1');
+    if (legacy === 'bn') return 'bn';
+    return 'en';
   } catch {
     return 'en';
   }
 }
 
-function saveLang(lang: VoiceLang): void {
+function saveMode(mode: VoiceMode): void {
   try {
-    window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+    window.localStorage.setItem(MODE_STORAGE_KEY, mode);
   } catch {
     // ignore storage restrictions
   }
+}
+
+function nextMode(mode: VoiceMode): VoiceMode {
+  if (mode === 'en') return 'bn';
+  if (mode === 'bn') return 'auto';
+  return 'en';
+}
+
+function modeBadge(mode: VoiceMode): string {
+  if (mode === 'bn') return 'BN';
+  if (mode === 'auto') return 'AUTO';
+  return 'EN';
+}
+
+function computeRms(samples: Float32Array): number {
+  let sum = 0;
+  for (let i = 0; i < samples.length; i++) {
+    sum += samples[i] * samples[i];
+  }
+  return Math.sqrt(sum / Math.max(1, samples.length));
 }
 
 function joinWords(words: TinyAsrWord[]): string {
@@ -204,7 +236,7 @@ async function fetchWithCache(url: string, onBytes?: (loaded: number, total: num
       try {
         await cache.put(url, clone);
       } catch {
-        // quota exceeded or private browsing
+        // quota exceeded
       }
     }
     return buf;
@@ -237,7 +269,7 @@ async function fetchWithCache(url: string, onBytes?: (loaded: number, total: num
         new Response(merged.slice().buffer, { headers: { 'Content-Type': 'application/octet-stream' } })
       );
     } catch {
-      // ignore cache quota failures
+      // ignore quota failures
     }
   }
 
@@ -281,27 +313,39 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     return { reset: () => {} };
   }
 
-  let lang: VoiceLang = readSavedLang();
+  let mode: VoiceMode = readSavedMode();
+  let activeLang: VoiceLang = mode === 'bn' ? 'bn' : 'en';
   let worker: Worker | null = null;
   let workerReady: Promise<void> | null = null;
   const loadedModels = new Set<string>();
   const modelLoads = new Map<string, Promise<void>>();
+  let lidReady = false;
+  let lidLoadPromise: Promise<void> | null = null;
 
   let recording = false;
   let starting = false;
   let acceptingEvents = false;
   let stopping = false;
+  let detectingLang = false;
+
   let audioCtx: AudioContext | null = null;
   let mediaStream: MediaStream | null = null;
   let sourceNode: MediaStreamAudioSourceNode | null = null;
+  let workletNode: AudioWorkletNode | null = null;
   let processorNode: ScriptProcessorNode | null = null;
   let pcmCarry: Float32Array = new Float32Array(0);
+  let lidBuffer: Float32Array[] = [];
+  let lidSampleCount = 0;
+
+  let hasSpoken = false;
+  let lastSpeechAt = 0;
+  let silenceTimer: number | null = null;
 
   let prefixText = '';
   let committedWords: TinyAsrWord[] = [];
   let openWords: TinyAsrWord[] = [];
   let tailWords: TinyAsrWord[] = [];
-  let pendingResolvers: Map<string, () => void> = new Map();
+  let pendingResolvers: Map<string, (val?: unknown) => void> = new Map();
   let statusTimer: number | null = null;
 
   function clearStatusTimer(): void {
@@ -311,14 +355,30 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     }
   }
 
+  function clearSilenceTimer(): void {
+    if (silenceTimer !== null) {
+      window.clearInterval(silenceTimer);
+      silenceTimer = null;
+    }
+  }
+
   function clearTranscriptBuffers(): void {
     prefixText = '';
     committedWords = [];
     openWords = [];
     tailWords = [];
+    lidBuffer = [];
+    lidSampleCount = 0;
+    hasSpoken = false;
+    lastSpeechAt = 0;
   }
 
-  function setStatus(text: string, tone: 'info' | 'recording' | 'error' = 'info', showCancel = false): void {
+  function setStatus(
+    text: string,
+    tone: 'info' | 'recording' | 'error' = 'info',
+    showCancel = false,
+    progressPct?: number
+  ): void {
     clearStatusTimer();
     if (!text) {
       statusEl.hidden = true;
@@ -330,6 +390,9 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     statusEl.dataset.tone = tone;
     statusEl.textContent = '';
 
+    const row = document.createElement('div');
+    row.className = 'askai-voice-status-row';
+
     const textWrap = document.createElement('span');
     textWrap.className = 'askai-voice-status-text';
     if (tone === 'recording') {
@@ -339,7 +402,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       textWrap.appendChild(dot);
     }
     textWrap.appendChild(document.createTextNode(text));
-    statusEl.appendChild(textWrap);
+    row.appendChild(textWrap);
 
     if (showCancel) {
       const cancelBtn = document.createElement('button');
@@ -350,20 +413,34 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       cancelBtn.addEventListener('click', () => {
         void cancelRecording();
       });
-      statusEl.appendChild(cancelBtn);
+      row.appendChild(cancelBtn);
+    }
+
+    statusEl.appendChild(row);
+
+    if (typeof progressPct === 'number') {
+      const track = document.createElement('div');
+      track.className = 'askai-voice-progress';
+      const fill = document.createElement('div');
+      fill.className = 'askai-voice-progress-fill';
+      fill.style.width = `${Math.max(2, Math.min(100, progressPct))}%`;
+      track.appendChild(fill);
+      statusEl.appendChild(track);
     }
   }
 
   function syncLangButton(): void {
-    langBtn.textContent = lang === 'bn' ? 'BN' : 'EN';
+    langBtn.textContent = modeBadge(mode);
+    langBtn.classList.toggle('is-auto', mode === 'auto');
     langBtn.disabled = recording || starting || stopping;
-    langBtn.setAttribute(
-      'aria-label',
-      lang === 'bn'
-        ? 'Voice language: Bangla & Banglish. Tap to switch to English.'
-        : 'Voice language: English. Tap to switch to Bangla & Banglish.'
-    );
-    langBtn.title = lang === 'bn' ? 'Voice: Bangla / Banglish (switch to EN)' : 'Voice: English (switch to BN)';
+    const desc =
+      mode === 'auto'
+        ? 'Voice language: Auto (EN / BN). Tap to switch to English.'
+        : mode === 'bn'
+          ? 'Voice language: Bangla & Banglish. Tap to switch to Auto.'
+          : 'Voice language: English. Tap to switch to Bangla & Banglish.';
+    langBtn.setAttribute('aria-label', desc);
+    langBtn.title = desc;
   }
 
   function syncMicButton(): void {
@@ -378,34 +455,35 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           ? 'Preparing offline voice model'
           : stopping
             ? 'Finishing voice transcription'
-            : `Speak in ${lang === 'bn' ? 'Bangla or Banglish' : 'English'}`
+            : `Speak (${modeBadge(mode)})`
     );
-    micBtn.title = recording
-      ? 'Tap to stop & send'
-      : `Voice input (${lang === 'bn' ? 'Bangla / Banglish' : 'English'})`;
+    micBtn.title = recording ? 'Tap to stop & send' : `Voice input (${modeBadge(mode)})`;
 
-    // Swap icon between Mic and Stop square for crystal-clear UX
     micBtn.textContent = '';
     micBtn.appendChild(recording ? createStopSvg() : createMicSvg());
   }
 
   function formatSpokenText(raw: string): string {
-    return normalizeVoiceTranscript(raw, lang);
+    return normalizeVoiceTranscript(raw, activeLang);
   }
 
   function updateInputFromTranscript(): void {
     const rawLive = joinWords([...committedWords, ...openWords, ...tailWords]);
+    if (rawLive.length > 0) {
+      hasSpoken = true;
+      lastSpeechAt = performance.now();
+    }
     const live = formatSpokenText(rawLive);
     const combined = prefixText ? (live ? `${prefixText} ${live}` : prefixText) : live;
     input.value = combined.slice(0, input.maxLength > 0 ? input.maxLength : 500);
     onTranscriptChange();
   }
 
-  function resolveKey(key: string): void {
+  function resolveKey(key: string, val?: unknown): void {
     const r = pendingResolvers.get(key);
     if (r) {
       pendingResolvers.delete(key);
-      r();
+      r(val);
     }
   }
 
@@ -427,12 +505,16 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
         } else if (m.type === 'loaded' && m.file) {
           loadedModels.add(m.file);
           resolveKey(`load:${m.file}`);
+        } else if (m.type === 'lid-ready') {
+          lidReady = true;
+          resolveKey('lid-ready');
+        } else if (m.type === 'lid-result') {
+          resolveKey('lid-result', m.lang === 'bn' ? 'bn' : 'en');
         } else if (m.type === 'started') {
           resolveKey('started');
         } else if (m.type === 'stopped') {
           resolveKey('stopped');
         } else if (m.type === 'events' && Array.isArray(m.ev)) {
-          // Guard against stale/late events arriving after a message was already sent or cancelled!
           if (!acceptingEvents) return;
           for (const e of m.ev) {
             if (e.type === 'commit') {
@@ -453,6 +535,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           setStatus(`Voice error: ${m.text || 'unknown error'}`, 'error');
           resolveKey('started');
           resolveKey('stopped');
+          resolveKey('lid-result', 'en');
         }
       };
 
@@ -465,7 +548,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
 
       (async () => {
         try {
-          setStatus('Loading voice engine…', 'info');
+          setStatus('Loading voice engine…', 'info', false, 15);
           const [wasmBuf, vadGz] = await Promise.all([
             fetchWithCache(`${BASE}/tinyasr.wasm`),
             fetchWithCache(`${BASE}/models/silero_vad.onnx.gz`)
@@ -479,6 +562,30 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       })();
     });
     return workerReady;
+  }
+
+  async function ensureLid(): Promise<void> {
+    if (lidReady) return;
+    if (lidLoadPromise) return lidLoadPromise;
+    lidLoadPromise = (async () => {
+      await ensureWorker();
+      setStatus('Loading auto language detector…', 'info', false, 20);
+      const gz = await fetchWithCache(`${BASE}/models/tinylid.bin.gz`, (loaded, total) => {
+        const pct = Math.min(99, Math.round((loaded / Math.max(1, total)) * 100));
+        setStatus(`Downloading auto-detect model… ${pct}%`, 'info', false, pct);
+      });
+      const buf = await gunzipArrayBuffer(gz);
+      await new Promise<void>((resolve) => {
+        pendingResolvers.set('lid-ready', () => resolve());
+        worker?.postMessage({ type: 'lid-init', buf }, [buf]);
+      });
+    })();
+    try {
+      await lidLoadPromise;
+    } catch (err) {
+      lidLoadPromise = null;
+      throw err;
+    }
   }
 
   async function ensureModel(spec: ModelSpec): Promise<void> {
@@ -497,7 +604,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
         const got = loadedPerPart.reduce((a, b) => a + b, 0);
         const tot = totalPerPart.reduce((a, b) => a + b, 0);
         const pct = Math.min(99, Math.round((got / Math.max(1, tot)) * 100));
-        setStatus(`Downloading ${spec.label} voice model… ${pct}% (saved offline)`, 'info');
+        setStatus(`Downloading ${spec.label} model… ${pct}% (offline cache)`, 'info', false, pct);
       };
 
       reportProgress();
@@ -511,7 +618,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
         )
       );
 
-      setStatus(`Preparing ${spec.label} model…`, 'info');
+      setStatus(`Preparing ${spec.label} model…`, 'info', false, 100);
       const totalLen = partBufs.reduce((sum, b) => sum + b.byteLength, 0);
       const joined = new Uint8Array(totalLen);
       let off = 0;
@@ -522,7 +629,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
 
       const modelBuf = await gunzipArrayBuffer(joined.buffer);
       await new Promise<void>((resolve) => {
-        pendingResolvers.set(`load:${spec.id}`, resolve);
+        pendingResolvers.set(`load:${spec.id}`, () => resolve());
         worker?.postMessage({ type: 'model', file: spec.id, buf: modelBuf }, [modelBuf]);
       });
     })();
@@ -537,6 +644,16 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
   }
 
   function releaseAudio(): void {
+    clearSilenceTimer();
+    if (workletNode) {
+      workletNode.port.onmessage = null;
+      try {
+        workletNode.disconnect();
+      } catch {
+        // ignore
+      }
+      workletNode = null;
+    }
     if (processorNode) {
       processorNode.onaudioprocess = null;
       try {
@@ -565,11 +682,95 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     pcmCarry = new Float32Array(0);
   }
 
+  async function startAsrSession(lang: VoiceLang, replayChunks: Float32Array[]): Promise<void> {
+    activeLang = lang;
+    const spec = MODELS[lang];
+    await ensureModel(spec);
+    if (!recording && !detectingLang) return;
+
+    await new Promise<void>((resolve) => {
+      const timer = window.setTimeout(() => resolve(), 4000);
+      pendingResolvers.set('started', () => {
+        window.clearTimeout(timer);
+        resolve();
+      });
+      worker?.postMessage({ type: 'start', file: spec.id, lang: spec.lang });
+    });
+
+    acceptingEvents = true;
+    for (const ch of replayChunks) {
+      const copy = ch.slice();
+      worker?.postMessage({ type: 'audio', x: copy }, [copy.buffer]);
+    }
+    setStatus(
+      lang === 'bn' ? 'Listening (Bangla / Banglish)…' : 'Listening (English)…',
+      'recording',
+      true
+    );
+  }
+
+  async function handlePcmFrame(rawFrame: Float32Array): Promise<void> {
+    if (!recording || !worker || !audioCtx) return;
+    const resampled = downsampleTo16k(rawFrame, audioCtx.sampleRate || 48000);
+
+    // Energy-based speech activity detection for hands-free auto-stop
+    if (computeRms(resampled) > SPEECH_RMS_THRESHOLD) {
+      hasSpoken = true;
+      lastSpeechAt = performance.now();
+    }
+
+    if (detectingLang) {
+      lidBuffer.push(resampled);
+      lidSampleCount += resampled.length;
+      if (lidSampleCount >= LID_SAMPLE_COUNT) {
+        detectingLang = false;
+        const merged = new Float32Array(lidSampleCount);
+        let off = 0;
+        for (const ch of lidBuffer) {
+          merged.set(ch, off);
+          off += ch.length;
+        }
+        const savedChunks = lidBuffer;
+        lidBuffer = [];
+        lidSampleCount = 0;
+
+        setStatus('Detecting language…', 'info', true);
+        const detected = await new Promise<VoiceLang>((resolve) => {
+          const timer = window.setTimeout(() => resolve('en'), 3000);
+          pendingResolvers.set('lid-result', (val) => {
+            window.clearTimeout(timer);
+            resolve(val === 'bn' ? 'bn' : 'en');
+          });
+          worker?.postMessage({ type: 'lid-predict', x: merged });
+        });
+        if (recording) {
+          await startAsrSession(detected, savedChunks);
+        }
+      }
+      return;
+    }
+
+    if (!acceptingEvents) return;
+    const merged = new Float32Array(pcmCarry.length + resampled.length);
+    merged.set(pcmCarry, 0);
+    merged.set(resampled, pcmCarry.length);
+
+    const CHUNK = 1600; // 100 ms @ 16 kHz
+    let pos = 0;
+    while (pos + CHUNK <= merged.length) {
+      const slice = merged.slice(pos, pos + CHUNK);
+      worker.postMessage({ type: 'audio', x: slice }, [slice.buffer]);
+      pos += CHUNK;
+    }
+    pcmCarry = merged.slice(pos);
+  }
+
   async function cancelRecording(): Promise<void> {
     if (!recording && !starting) return;
     recording = false;
     starting = false;
     stopping = false;
+    detectingLang = false;
     acceptingEvents = false;
     releaseAudio();
     clearTranscriptBuffers();
@@ -592,23 +793,25 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     recording = false;
     starting = false;
     stopping = true;
+    detectingLang = false;
+    clearSilenceTimer();
     syncMicButton();
     syncLangButton();
 
-    if (wasRecording && worker && pcmCarry.length > 0) {
+    if (wasRecording && acceptingEvents && worker && pcmCarry.length > 0) {
       const tailChunk = pcmCarry;
       pcmCarry = new Float32Array(0);
       worker.postMessage({ type: 'audio', x: tailChunk }, [tailChunk.buffer]);
     }
     releaseAudio();
 
-    if (wasRecording) {
+    if (wasRecording && acceptingEvents) {
       setStatus('Finishing transcript…', 'info');
     }
 
-    if (worker && wasRecording) {
+    if (worker && wasRecording && acceptingEvents) {
       await new Promise<void>((resolve) => {
-        const timer = window.setTimeout(resolve, 2500);
+        const timer = window.setTimeout(() => resolve(), 2500);
         pendingResolvers.set('stopped', () => {
           window.clearTimeout(timer);
           resolve();
@@ -617,7 +820,6 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       });
     }
 
-    // Lock out any late worker events from this finished session!
     acceptingEvents = false;
     stopping = false;
 
@@ -629,7 +831,6 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
 
     if (finalText) {
       if (autoSubmit && onFinalTranscript) {
-        // Clear input immediately BEFORE and AFTER submitting so no old text can ever linger
         input.value = '';
         onTranscriptChange();
         setStatus('', 'info');
@@ -661,7 +862,6 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     syncLangButton();
 
     try {
-      const spec = MODELS[lang];
       const streamPromise = navigator.mediaDevices.getUserMedia({
         audio: {
           channelCount: 1,
@@ -671,73 +871,73 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
         }
       });
 
-      const [stream] = await Promise.all([streamPromise, ensureModel(spec)]);
+      const prepPromise = mode === 'auto' ? ensureLid() : ensureModel(MODELS[mode]);
+      const [stream] = await Promise.all([streamPromise, prepPromise]);
       if (!starting) {
         stream.getTracks().forEach((t) => t.stop());
         return;
       }
 
       mediaStream = stream;
-      // Only keep prefix text if the user actually typed something new (never reuse already-sent voice text)
       prefixText = input.value.trim();
-      committedWords = [];
-      openWords = [];
-      tailWords = [];
-
-      await new Promise<void>((resolve) => {
-        const timer = window.setTimeout(resolve, 4000);
-        pendingResolvers.set('started', () => {
-          window.clearTimeout(timer);
-          resolve();
-        });
-        worker?.postMessage({ type: 'start', file: spec.id, lang: spec.lang });
-      });
-
       audioCtx = new AudioContext();
       if (audioCtx.state === 'suspended') {
         await audioCtx.resume();
       }
       sourceNode = audioCtx.createMediaStreamSource(stream);
-      processorNode = audioCtx.createScriptProcessor(4096, 1, 1);
 
-      acceptingEvents = true;
-      processorNode.onaudioprocess = (e) => {
-        if (!recording || !worker) return;
-        const ch = e.inputBuffer.getChannelData(0);
-        const resampled = downsampleTo16k(ch, audioCtx?.sampleRate || 48000);
-        const merged = new Float32Array(pcmCarry.length + resampled.length);
-        merged.set(pcmCarry, 0);
-        merged.set(resampled, pcmCarry.length);
-
-        const CHUNK = 1600; // 100 ms @ 16 kHz
-        let pos = 0;
-        while (pos + CHUNK <= merged.length) {
-          const slice = merged.slice(pos, pos + CHUNK);
-          worker.postMessage({ type: 'audio', x: slice }, [slice.buffer]);
-          pos += CHUNK;
+      // Prefer modern AudioWorklet (same-origin file); gracefully fall back to ScriptProcessorNode
+      let usedWorklet = false;
+      if (audioCtx.audioWorklet && typeof AudioWorkletNode !== 'undefined') {
+        try {
+          await audioCtx.audioWorklet.addModule(`${BASE}/pcm-worklet.js`);
+          workletNode = new AudioWorkletNode(audioCtx, 'tipoli-pcm-capture');
+          workletNode.port.onmessage = (e: MessageEvent<Float32Array>) => {
+            if (e.data) void handlePcmFrame(e.data);
+          };
+          sourceNode.connect(workletNode);
+          workletNode.connect(audioCtx.destination);
+          usedWorklet = true;
+        } catch {
+          workletNode = null;
         }
-        pcmCarry = merged.slice(pos);
-      };
+      }
 
-      sourceNode.connect(processorNode);
-      processorNode.connect(audioCtx.destination);
+      if (!usedWorklet) {
+        processorNode = audioCtx.createScriptProcessor(4096, 1, 1);
+        processorNode.onaudioprocess = (e) => {
+          void handlePcmFrame(e.inputBuffer.getChannelData(0));
+        };
+        sourceNode.connect(processorNode);
+        processorNode.connect(audioCtx.destination);
+      }
 
       starting = false;
       recording = true;
       syncMicButton();
       syncLangButton();
-      setStatus(
-        lang === 'bn'
-          ? 'Listening (Bangla / Banglish)…'
-          : 'Listening (English)…',
-        'recording',
-        true
-      );
+
+      if (mode === 'auto') {
+        detectingLang = true;
+        setStatus('Listening (Auto EN / BN)…', 'recording', true);
+      } else {
+        detectingLang = false;
+        await startAsrSession(mode, []);
+      }
+
+      // Hands-free auto-stop after ~2.2s of silence once the user has spoken
+      silenceTimer = window.setInterval(() => {
+        if (!recording || detectingLang || !hasSpoken) return;
+        if (performance.now() - lastSpeechAt >= AUTO_SILENCE_MS) {
+          void stopRecording(true);
+        }
+      }, 250);
     } catch (err) {
       releaseAudio();
       starting = false;
       recording = false;
       stopping = false;
+      detectingLang = false;
       acceptingEvents = false;
       clearTranscriptBuffers();
       syncMicButton();
@@ -753,14 +953,18 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
 
   langBtn.addEventListener('click', () => {
     if (recording || starting || stopping) return;
-    lang = lang === 'en' ? 'bn' : 'en';
-    saveLang(lang);
+    mode = nextMode(mode);
+    activeLang = mode === 'bn' ? 'bn' : 'en';
+    saveMode(mode);
     syncLangButton();
     syncMicButton();
-    setStatus(
-      lang === 'bn' ? 'Voice set to Bangla / Banglish (offline)' : 'Voice set to English (offline)',
-      'info'
-    );
+    const label =
+      mode === 'auto'
+        ? 'Voice set to Auto (EN / BN)'
+        : mode === 'bn'
+          ? 'Voice set to Bangla / Banglish'
+          : 'Voice set to English';
+    setStatus(label, 'info');
     statusTimer = window.setTimeout(() => {
       if (!recording && !starting && !stopping && statusEl.dataset.tone === 'info') {
         setStatus('', 'info');
@@ -778,13 +982,13 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     }
   });
 
-  // When the user submits manually (taps Send ↑ or presses Enter), the message is already being sent.
-  // Stop recording cleanly, discard buffers, and NEVER write old text back into the input box.
+  // When user taps Send ↑ or presses Enter while recording, keep the box empty and stop cleanly
   input.form?.addEventListener('submit', () => {
     const wasActive = recording || starting;
     recording = false;
     starting = false;
     stopping = false;
+    detectingLang = false;
     acceptingEvents = false;
     releaseAudio();
     clearTranscriptBuffers();
@@ -808,6 +1012,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       } else {
         acceptingEvents = false;
         stopping = false;
+        detectingLang = false;
         clearTranscriptBuffers();
         setStatus('', 'info');
         syncMicButton();

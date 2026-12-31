@@ -722,20 +722,48 @@ body.askai-scroll-locked {
   cursor: default;
 }
 
-/* On-device TinyASR voice controls (EN / BN) */
+/* On-device TinyASR voice controls (EN / BN / AUTO) */
 .askai-voice-status {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  flex-direction: column;
+  gap: 0.42rem;
   margin: 0 0 0.48rem;
-  padding: 0.42rem 0.72rem;
+  padding: 0.46rem 0.72rem;
   border-radius: 12px;
   font-size: 0.78rem;
   line-height: 1.35;
   color: var(--tipoli-muted);
   background: var(--tipoli-bg);
   border: 1px solid var(--tipoli-line);
+}
+
+.askai-voice-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.askai-voice-progress {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--tipoli-line);
+  overflow: hidden;
+}
+
+.askai-voice-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 180ms ease;
+}
+
+.askai-voice-lang.is-auto {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .askai-voice-status-text {
