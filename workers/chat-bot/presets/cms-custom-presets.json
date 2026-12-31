@@ -653,6 +653,44 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-should-i-choose-vlsi-trail-or-power--25ba7e",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Choosing between the VLSI (Solid State Electronics) or Power System Engineering trail depends on your personal interest and career goals, as",
+      "variants": [
+        "Should I choose VLSI trail or Power trail if my CGPA is 3.10?"
+      ],
+      "keywords": [
+        "choose",
+        "vlsi",
+        "trail",
+        "power",
+        "cgpa"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Choosing between the VLSI (Solid State Electronics) or Power System Engineering trail depends on your personal interest and career goals, as both are accessible with a CGPA of 3.10.",
+        "statementBn": "Choosing between the VLSI (Solid State Electronics) or Power System Engineering trail depends on your personal interest and career goals, as both are accessible with a CGPA of 3.10.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
