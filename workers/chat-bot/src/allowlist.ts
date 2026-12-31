@@ -67,6 +67,9 @@ export function buildKnowledgeAllowlist(docs: KnowledgeDoc[]): KnowledgeAllowlis
     }
   }
 
+  // Creator's personal website (used in verified creator follow-up replies; never stripped).
+  allowedUrls.add(canonicalKey('https://mahathirjneloy.github.io/'));
+
   return { allowedUrls, allowedEmails, allowedTimes };
 }
 

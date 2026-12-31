@@ -49,11 +49,18 @@ const BN_PRONOUN_RE =
 const AMBIGUOUS_BN_PRONOUN_RE = /\b(?:or|oke)\b/i;
 
 const BANGLISH_CUE_RE =
-  /\b(?:uni|onar|unar|onr|onake|unake|tini|tar|take|somporke|shomporke|bepare|niye|bolo|bolen|bolte|dao|din|den|ki|ke|kake|koi|kothay|kothai|podobi|porichoy|bistaro|bistarito|kaj|poren|pore|kore|korche|koren|jane|janen|pare|paren|agroh|agroho|skill|naam|nam|na|ache|achen|achhen|naki|holo|hocche|jante|chai|bujhi|eta|oi|kichu|ektu)\b/i;
+  /\b(?:uni|onar|unar|onr|onake|unake|tini|tar|take|somporke|shomporke|bepare|niye|aro|aaro|bolo|bolen|bolte|dao|din|den|ki|ke|kake|koi|kothay|kothai|podobi|porichoy|bistaro|bistarito|kaj|poren|pore|kore|korche|koren|jane|janen|pare|paren|agroh|agroho|skill|naam|nam|na|ache|achen|achhen|naki|holo|hocche|jante|chai|bujhi|eta|oi|kichu|ektu)\b/i;
 
-// Person-reference / bio / role / skill / faculty-field / private-detail cues.
+// Person-reference / bio / role / skill / website / faculty-field / private-detail cues.
 const PERSON_DETAIL_INTENT_RE =
-  /\b(?:details?|detail|info|information|bio|biography|profile|background|intro|introduction|about|more|summary|lore|facts?|overview|describe|tell\s+(?:me\s+)?(?:more|about)|explain|who\s+is|who's|whos|what\s+about|how\s+about|somporke|shomporke|bepare|porichoy|bistaro|bistarito|kichu\s+bolo|ektu\s+bolo|skills?|skillset|tech\s*stack|stack|tools?|software|languages?|programming|coding|hardware|frameworks?|experience|projects?|know|knows|use|uses|work|works|working|doing|do|does|study|studying|studies|major|dept|department|club|volunteer|volunteering|ieee|acm|role|activities|activity|hobby|hobbies|interest|interests|interested|passion|robotics|robot|designation|rank|position|title|podobi|post|status|initial|initials|short\s+form|full\s+name|name|naam|nam|chair|chairman|chairperson|dean|coordinator|leave|chuti|chutite|adjunct|part\s*time|full\s*time|regular|permanent|active|faculty|teacher|student|batch|joined|join|since|when\s+did|where\s+does|where\s+is|kaj|poren|pore|kore|korche|koren|jane|janen|pare|paren|agroho|phone|mobile|cell|number|contact|email|mail|address|birthday|bday|birth\s*date|dob|age|student\s*id|id|password|nid|gf|girlfriend|private|personal)\b/i;
+  /\b(?:details?|detail|info|information|bio|biography|profile|background|intro|introduction|about|more|summary|lore|facts?|overview|describe|tell\s+(?:me\s+)?(?:more|about)|explain|who\s+is|who's|whos|what\s+about|how\s+about|somporke|shomporke|bepare|porichoy|bistaro|bistarito|aro(?:\s+bolo|\s+bolen|\s+dao)?|aaro|kichu\s+bolo|ektu\s+bolo|skills?|skillset|tech\s*stack|stack|tools?|software|languages?|programming|coding|hardware|frameworks?|experience|projects?|website|web\s*site|portfolio|personal\s+site|site\s+link|link|url|github|social|socials|know|knows|use|uses|work|works|working|doing|do|does|study|studying|studies|major|dept|department|club|volunteer|volunteering|ieee|acm|role|activities|activity|hobby|hobbies|interest|interests|interested|passion|robotics|robot|designation|rank|position|title|podobi|post|status|initial|initials|short\s+form|full\s+name|name|naam|nam|chair|chairman|chairperson|dean|coordinator|leave|chuti|chutite|adjunct|part\s*time|full\s*time|regular|permanent|active|faculty|teacher|student|batch|joined|join|since|when\s+did|where\s+does|where\s+is|kaj|poren|pore|kore|korche|koren|jane|janen|pare|paren|agroho|office|room|chamber|desk|phone|mobile|cell|number|contact|email|mail|address|birthday|bday|birth\s*date|dob|age|student\s*id|id|password|nid|gf|girlfriend|private|personal)\b/i;
+
+// Explicit campus/service words so short pronoun-less queries like "registrar office" or "ece email" are never hijacked.
+const NON_PERSON_CAMPUS_GUARD_RE =
+  /\b(?:registrar|controller|proctor|helpdesk|fao|financial\s+aid|advising|admin\s+building|library|sac|nac|lab|labs|bus|parking|campus|nsu|admission|exam|exams|midterm|final|calendar|notice|notices|event|events|portal|rds|canvas|tuition|fee|fees|waiver|scholarship|retake|probation|cgpa|gpa|credit|credits|prereq|prerequisite|transfer|convocation|transcript|clearance|graduation|drop|withdraw|grading|grade|grades|syllabus|calculator|conduct|smoking|proxy|cheating)\b/i;
+
+const PRONOUN_LESS_INTENT_RE =
+  /\b(?:details?|detail|more|info|information|bio|biography|profile|background|intro|introduction|summary|lore|facts?|overview|tell\s+me\s+more|more\s+about|more\s+info|more\s+details|skills?|skillset|tech\s*stack|stack|tools?|projects?|experience|website|web\s*site|portfolio|personal\s+site|site\s+link|github|socials?|hobbies?|interests?|robotics|aro(?:\s+bolo|\s+bolen|\s+dao)?|aaro|bistaro|bistarito|porichoy|somporke|shomporke|email|mail|office|room|chamber|desk|designation|rank|position|title|podobi|department|dept|initial|initials|status|phone|mobile|number|contact|address|birthday|bday|dob|age|student\s*id|private|personal)\b/i;
 
 const BN_DETAIL_INTENT_RE =
   /(?:সম্পর্কে|পরিচয়|পরিচিতি|বিস্তারিত|বলো|বলুন|জানো|জানেন|কে|কি|কী|কাজ|পদবি|স্কিল|পড়ে|পড়েন|করে|করেন|কোন|ডিপার্টমেন্ট|ইনিশিয়াল|নাম|ফোন|ইমেইল|জন্মদিন|বয়স|আইডি|ঠিকানা)/;
@@ -67,6 +74,9 @@ const PM_EXCLUSION_RE =
 
 const CREATOR_PRIVATE_RE =
   /\b(?:phone|mobile|cell|number|email|mail|address|birthday|bday|birth\s*date|dob|age|student\s*id|\bid\b|password|nid|gf|girlfriend|personal\s+(?:info|details?|data)|private\s+(?:info|details?|data)|home\s+address|roll)\b|ফোন|ইমেইল|জন্মদিন|বয়স|আইডি|ঠিকানা/i;
+
+const CREATOR_WEBSITE_RE =
+  /\b(?:website|web\s*site|portfolio|personal\s+site|site\s+link|github|socials?)\b|ওয়েবসাইট|পোর্টফোলিও/i;
 
 const CREATOR_SKILLS_RE =
   /\b(?:skills?|skillset|tech\s*stack|stack|tools?|software|languages?|programming|coding|hardware|frameworks?|matlab|easyeda|multisim|esp32|stm32|arduino|python|robotics|robot|interests?|interested|hobbies?|hobby|passion|what\s+(?:can|does)\s+(?:he|she)\s+know|what\s+does\s+(?:he|she)\s+use|jane|janen|pare|paren|agroho)\b|স্কিল|রোবটিক্স/i;
@@ -108,6 +118,12 @@ function detectFollowUpLang(raw: string, baseIsBanglish: boolean): Lang {
 function classifyCreatorFollowUpKind(raw: string): CreatorFollowUpKind {
   // Check private questions first so "his phone" / "his id" never leaks anything.
   if (CREATOR_PRIVATE_RE.test(raw)) return 'private';
+  if (
+    CREATOR_WEBSITE_RE.test(raw) &&
+    !/\b(?:details?|detail|bio|profile|background|about|more|somporke|shomporke|porichoy|bistarito|aro|skills?|tech\s*stack)\b/i.test(raw)
+  ) {
+    return 'website';
+  }
   if (CREATOR_SKILLS_RE.test(raw) && !/\b(?:details?|detail|bio|profile|background|about|somporke|shomporke|porichoy|who\s+is)\b/i.test(raw)) {
     return 'skills';
   }
@@ -115,6 +131,35 @@ function classifyCreatorFollowUpKind(raw: string): CreatorFollowUpKind {
     return 'activity';
   }
   return 'details';
+}
+
+export function isPronounLessPersonFollowUp(
+  raw: string,
+  baseIsBanglish: boolean = false
+): { matched: true; lang: Lang } | null {
+  if (!raw || typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.length > 60) return null;
+  if (PM_EXCLUSION_RE.test(trimmed)) return null;
+  if (COURSE_CODE_RE.test(trimmed)) return null;
+  if (ACADEMIC_POLICY_GUARD_RE.test(trimmed)) return null;
+  if (NON_PERSON_CAMPUS_GUARD_RE.test(trimmed)) return null;
+
+  const words = trimmed
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}'\s]/gu, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+
+  if (words.length === 0 || words.length > 5) return null;
+
+  const hasIntent = PRONOUN_LESS_INTENT_RE.test(trimmed) || BN_DETAIL_INTENT_RE.test(trimmed);
+  if (!hasIntent) return null;
+
+  return {
+    matched: true,
+    lang: detectFollowUpLang(trimmed, baseIsBanglish)
+  };
 }
 
 export function isPersonFollowUpQuery(
@@ -191,11 +236,15 @@ export function matchPersonFollowUp(
   history: ChatHistoryTurn[],
   baseIsBanglish: boolean = false
 ): PersonFollowUpMatch | null {
-  const probe = isPersonFollowUpQuery(raw, baseIsBanglish);
+  const pronounProbe = isPersonFollowUpQuery(raw, baseIsBanglish);
+  const lastPerson = resolveLastPersonInHistory(history);
+
+  // Short pronoun-less follow-ups ("details", "more", "skills", "website", "aro bolo", "email", "room", ...)
+  // ONLY trigger when there IS a last person in history — never hijack empty history.
+  const probe = pronounProbe ?? (lastPerson ? isPronounLessPersonFollowUp(raw, baseIsBanglish) : null);
   if (!probe) return null;
 
   const lang = probe.lang;
-  const lastPerson = resolveLastPersonInHistory(history);
 
   if (lastPerson?.kind === 'creator') {
     const kind = classifyCreatorFollowUpKind(raw);

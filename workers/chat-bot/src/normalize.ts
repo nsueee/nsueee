@@ -934,6 +934,12 @@ function detectFollowUp(
   );
   if (thirdPersonPronounRe.test(rawWithoutCourseCodes)) return true;
 
+  // Short pronoun-less person follow-ups ("details", "more", "skills", "aro bolo", "email", "room", etc.)
+  // must NEVER be cached in KV even when sent with empty history.
+  const pronounLessFollowUpRe =
+    /^(?:tell\s+me\s+)?(?:more\s+)?(?:details?|detail|info|information|bio|biography|profile|background|intro|introduction|summary|lore|facts?|overview|more|skills?|skillset|tech\s*stack|stack|tools?|projects?|experience|website|web\s*site|portfolio|personal\s+site|github|socials?|aro(?:\s+bolo|\s+bolen|\s+dao)?|aaro(?:\s+bolo)?|bistaro|bistarito|porichoy|email|mail|office|room|chamber|desk|designation|rank|position|title|podobi|department|dept|initial|initials|status)(?:\s+(?:please|pls|plz|dao|din|den|bolo|bolen))?$/i;
+  if (pronounLessFollowUpRe.test(normalized)) return true;
+
   if (
     /\band\s+(?:the\s+|for\s+)?(?:fee|fees|deadline|cost|room|hours|time|date|dates|duration|waiver|lab|prereq|prerequisite|credit|credits|grade|limit|it|that|this|they|them|those)\s*\??$/i.test(
       normalized

@@ -25,6 +25,7 @@ check('answer lists match requested counts and contain no private details', () =
   assert.equal(CREATOR_ANSWERS.en.length, 7);
   assert.equal(CREATOR_ANSWERS.bn.length, 2);
   assert.equal(CREATOR_FACTS.length, 5);
+  assert.ok(CREATOR_FACTS[0].includes('https://mahathirjneloy.github.io/'), 'CREATOR_FACTS must reference personal website');
   for (const ans of [...CREATOR_ANSWERS.en, ...CREATOR_ANSWERS.bn]) {
     assert.ok(!/\b\d{7,10}\b/.test(ans), `Unexpected ID-like digits in: ${ans}`);
     assert.ok(!/01[3-9]\d{8}/.test(ans), `Unexpected phone number in: ${ans}`);

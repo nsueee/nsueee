@@ -42,6 +42,7 @@ function isSafeRelativePageLink(rawUrl: string): string | null {
 
 const ALLOWED_LINK_HOSTS = [
   'nsueee.com',
+  'mahathirjneloy.github.io',
   'northsouth.edu',
   'northsouth.instructure.com',
   'ieeensusb.org',
@@ -75,9 +76,14 @@ const COURSE_CODE_STRIP_RE =
 const FOLLOW_UP_CLIENT_RE =
   /(?:^|[\s,.;:!?()'"-])(?:he|him|himself|he's|hes|she|her|hers|herself|she's|shes|his(?!\s*-?\s*\d{3}\b)|they|them|their|theirs|it|its|uni|onar|unar|onr|onake|unake|tini|tar|take|tarpor|tarpore|erpor|erpore|oita|oitai|oitar|etar|etai|ota|otar|sheta|shetar|উনি|ওনার|উনার|ওনাকে|উনাকে|তিনি|তাঁর|তার|তাঁকে|তাকে|ওর|ওকে)(?=$|[\s,.;:!?()'"-])|\b(?:what\s+about|how\s+about|more\s+about|tell\s+me\s+more|what\s+else|anything\s+else|same\s+(?:for|with|thing))\b/i;
 
+const PRONOUN_LESS_FOLLOWUP_CLIENT_RE =
+  /^(?:more\s+)?(?:details?|detail|info|information|bio|biography|profile|background|intro|introduction|summary|lore|facts?|overview|more|skills?|skillset|tech\s*stack|stack|tools?|projects?|experience|website|web\s*site|portfolio|personal\s+site|github|socials?|aro(?:\s+bolo|\s+bolen|\s+dao)?|aaro(?:\s+bolo)?|bistaro|bistarito|porichoy|email|mail|office|room|chamber|desk|designation|rank|position|title|podobi|department|dept|initial|initials|status)(?:\s+(?:please|pls|plz|dao|din|den|bolo|bolen))?$/i;
+
 function isFollowUpForClientCache(raw: string): boolean {
   const withoutCodes = raw.replace(COURSE_CODE_STRIP_RE, ' ');
-  return FOLLOW_UP_CLIENT_RE.test(withoutCodes);
+  if (FOLLOW_UP_CLIENT_RE.test(withoutCodes)) return true;
+  const trimmed = withoutCodes.trim().replace(/[?!.,;:]+$/g, '').trim();
+  return PRONOUN_LESS_FOLLOWUP_CLIENT_RE.test(trimmed);
 }
 
 function normalizeCacheKey(raw: string): string {

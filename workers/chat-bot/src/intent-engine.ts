@@ -1188,10 +1188,7 @@ export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] =
   if (
     intent === 'probation' ||
     intent === 'drop' ||
-    intent === 'grading_policy' ||
-    intent === 'total_degree_credits' ||
-    intent === 'semester_courses' ||
-    intent === 'deadline'
+    intent === 'semester_courses'
   ) {
     return null;
   }

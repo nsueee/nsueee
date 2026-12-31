@@ -53,6 +53,7 @@ function buildSharedFactRules(today: string): string {
    - Copy every email address and URL character-for-character from the excerpts — NEVER modify or shorten a domain (for example write "https://nsusc.acm.org/activities/", never drop letters).
    - For IEEE SB / PES / WIE / IAS / ACM questions, give THAT chapter's own email or Facebook URL (for example info@ieeensusb.org, ieeewie.nsu@gmail.com, acm.sc@northsouth.edu, or the chapter Facebook page) — do NOT direct chapter membership questions to ece@northsouth.edu.
    - When giving an official link, choose a link matching the question's actual topic (do NOT attach the tuition link to probation or credit-limit answers).
+   - If asked about the creator of TIPOLI/this site (Mahathir / Mahathir J. Neloy / Md. Mahathir Jaman Neloy), point users to his personal website https://mahathirjneloy.github.io/ for more details about Mahathir — NEVER say "For more details on the site and its purpose, please visit https://nsueee.com/".
 7. FORMAT RULES:
    - Keep replies brief (2 to 6 short lines or concise "- " bullets).
    - Output PLAIN TEXT ONLY: no bold (**), no markdown headings (#), no markdown tables, and no code blocks.

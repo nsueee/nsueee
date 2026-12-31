@@ -14,7 +14,7 @@ export interface CreatorMatchResult {
 
 // Verified facts only (never store student ID, birthday, phone, address, or private info here).
 export const CREATOR_FACTS: readonly string[] = [
-  'Md. Mahathir Jaman Neloy (Mahathir J. Neloy), creator of TIPOLI and this website',
+  'Md. Mahathir Jaman Neloy (Mahathir J. Neloy), creator of TIPOLI and this website (personal site: https://mahathirjneloy.github.io/)',
   'EEE student at North South University since Sep 2025',
   'IEEE NSU volunteer: logistics/operations and PR/membership development',
   'Skills: MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, Python',
@@ -38,20 +38,20 @@ export const CREATOR_ANSWERS: Record<CreatorLang, readonly string[]> = {
   ]
 };
 
-export type CreatorFollowUpKind = 'details' | 'skills' | 'activity' | 'private';
+export type CreatorFollowUpKind = 'details' | 'skills' | 'activity' | 'website' | 'private';
 
 // Short Gen Z follow-up replies using ONLY the verified creator facts above (zero private details).
 export const CREATOR_FOLLOWUP_ANSWERS: Record<CreatorFollowUpKind, Record<CreatorLang, readonly string[]>> = {
   details: {
     en: [
-      'That’s Md. Mahathir Jaman Neloy (Mahathir J. Neloy) — the dev who built TIPOLI and this site 😎 EEE student at NSU since Sep 2025, IEEE NSU volunteer (logistics/operations & PR/membership development), into robotics, and works with MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, and Python.',
-      'Quick lore on my creator: Mahathir J. Neloy (Md. Mahathir Jaman Neloy), creator of TIPOLI and this website ⚡ Studying EEE at North South University since Sep 2025, volunteering with IEEE NSU in logistics/operations and PR/membership development, obsessed with robotics, and flexing MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, and Python.',
-      'Say less — Md. Mahathir Jaman Neloy is the brain behind TIPOLI and this website 🤖 NSU EEE since Sep 2025, IEEE NSU volunteer (logistics/operations & PR/membership development), robotics enthusiast. Stack: MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, Python.'
+      'That’s Md. Mahathir Jaman Neloy (Mahathir J. Neloy) — the dev who built TIPOLI and this site 😎 EEE student at NSU since Sep 2025, IEEE NSU volunteer (logistics/operations & PR/membership development), into robotics, and works with MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, and Python. More about him: https://mahathirjneloy.github.io/',
+      'Quick lore on my creator: Mahathir J. Neloy (Md. Mahathir Jaman Neloy), creator of TIPOLI and this website ⚡ Studying EEE at North South University since Sep 2025, volunteering with IEEE NSU in logistics/operations and PR/membership development, obsessed with robotics, and flexing MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, and Python. Peep his site: https://mahathirjneloy.github.io/',
+      'Say less — Md. Mahathir Jaman Neloy is the brain behind TIPOLI and this website 🤖 NSU EEE since Sep 2025, IEEE NSU volunteer (logistics/operations & PR/membership development), robotics enthusiast. Stack: MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, Python. Check out his site: https://mahathirjneloy.github.io/'
     ],
     bn: [
-      'Md. Mahathir Jaman Neloy (Mahathir J. Neloy) — TIPOLI ar ei website er creator 😎 Sep 2025 theke NSU te EEE porche, IEEE NSU volunteer (logistics/operations ar PR/membership development), robotics niye interest ache. Skills: MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, Python.',
-      'Amar creator er short intro: Md. Mahathir Jaman Neloy (Mahathir J. Neloy), TIPOLI ar ei website er creator ⚡ NSU te EEE student (Sep 2025 theke), IEEE NSU te logistics/operations ar PR/membership development e volunteer kore. Robotics lover, ar MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, Python niye kaj kore.',
-      'TIPOLI ar ei site ta banaise Md. Mahathir Jaman Neloy 🤖 Sep 2025 theke NSU EEE, IEEE NSU volunteer (logistics/operations & PR/membership development). Robotics e interest, skills holo MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino ar Python.'
+      'Md. Mahathir Jaman Neloy (Mahathir J. Neloy) — TIPOLI ar ei website er creator 😎 Sep 2025 theke NSU te EEE porche, IEEE NSU volunteer (logistics/operations ar PR/membership development), robotics niye interest ache. Skills: MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, Python. Aro jante onar site dekho: https://mahathirjneloy.github.io/',
+      'Amar creator er short intro: Md. Mahathir Jaman Neloy (Mahathir J. Neloy), TIPOLI ar ei website er creator ⚡ NSU te EEE student (Sep 2025 theke), IEEE NSU te logistics/operations ar PR/membership development e volunteer kore. Robotics lover, ar MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, Python niye kaj kore. Portfolio/site: https://mahathirjneloy.github.io/',
+      'TIPOLI ar ei site ta banaise Md. Mahathir Jaman Neloy 🤖 Sep 2025 theke NSU EEE, IEEE NSU volunteer (logistics/operations & PR/membership development). Robotics e interest, skills holo MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino ar Python. Aro details: https://mahathirjneloy.github.io/'
     ]
   },
   skills: {
@@ -73,6 +73,16 @@ export const CREATOR_FOLLOWUP_ANSWERS: Record<CreatorFollowUpKind, Record<Creato
     bn: [
       'Mahathir J. Neloy Sep 2025 theke NSU te EEE porche, IEEE NSU te logistics/operations ar PR/membership development e volunteer kore, robotics e interest ache, ar TIPOLI + ei website ta banaise 😎',
       'Md. Mahathir Jaman Neloy holo NSU EEE student (Sep 2025 theke), IEEE NSU volunteer (logistics/operations ar PR/membership development), robotics fan, ar TIPOLI er creator 🚀'
+    ]
+  },
+  website: {
+    en: [
+      'Peep Mahathir J. Neloy’s personal site right here: https://mahathirjneloy.github.io/ 😎',
+      'You can check out more about Mahathir on his personal website: https://mahathirjneloy.github.io/ ⚡'
+    ],
+    bn: [
+      'Mahathir J. Neloy er personal site ekhane: https://mahathirjneloy.github.io/ 😎',
+      'Mahathir somporke aro jante onar personal website dekho: https://mahathirjneloy.github.io/ ⚡'
     ]
   },
   private: {

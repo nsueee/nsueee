@@ -1174,11 +1174,11 @@ export function buildFacultyFollowUpAnswer(
     : `faculty:followup:name:${member.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   const note = lang === 'bn' ? member.noteBn : member.noteEn;
 
-  // Private / personal contact asks (we don't store phone/email/ID/birthday for faculty either).
-  if (/\b(?:phone|mobile|cell|number|email|mail|address|birthday|birth\s*date|dob|age|password|student\s*id|nid)\b/i.test(norm)) {
+  // Private / personal contact asks (we don't store phone/email/office/room/ID/birthday for faculty either).
+  if (/\b(?:phone|mobile|cell|number|email|mail|office|room|chamber|desk|address|birthday|birth\s*date|dob|age|password|student\s*id|nid)\b/i.test(norm)) {
     const text = lang === 'bn'
-      ? `${member.name} er personal phone, email ba private info amar kache save kora nei. Official directory link e public profile check korte paren.`
-      : `I don't have personal contact or private details saved for ${member.name}. You can check their public profile on the official directory link below.`;
+      ? `${member.name} er office/room, email, phone ba private info amar kache save kora nei. Official directory link e public profile check korte paren.`
+      : `I don't have office/room, email, phone, or private contact details saved for ${member.name}. You can check their public profile on the official directory link below.`;
     return makeAnswer(idKey, lang, text, src, []);
   }
 
