@@ -990,6 +990,40 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-is-eee-hard-9eedf9",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "The difficulty of the EEE program depends on individual study habits, but it involves rigorous coursework in mathematics, physics, and circu",
+      "variants": [
+        "Is eee hard"
+      ],
+      "keywords": [
+        "hard"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "The difficulty of the EEE program depends on individual study habits, but it involves rigorous coursework in mathematics, physics, and circuit theory.",
+        "statementBn": "The difficulty of the EEE program depends on individual study habits, but it involves rigorous coursework in mathematics, physics, and circuit theory.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
