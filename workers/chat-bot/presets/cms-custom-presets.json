@@ -954,6 +954,42 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-can-you-give-me-more-infos-about-cou-632e9c",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "- For students with ID # 261 and onwards, tuition is 8,000 BDT per credit. - Students up to batch 253 pay 6,500 BDT per credit. - You must p",
+      "variants": [
+        "Can you give me more infos about course fees"
+      ],
+      "keywords": [
+        "infos",
+        "course",
+        "fees"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "- For students with ID # 261 and onwards, tuition is 8,000 BDT per credit.\n- Students up to batch 253 pay 6,500 BDT per credit.\n- You must pay fixed semester fees of 10,500 BDT each semester, covering lab, student activity, library, and science lab fees.\n- Please check your final bill on https://rds3.northsouth.edu/ as fixed fees for older batches are not separately confirmed here.\n- For more details on official fee policies, visit https://www.northsouth.edu/tuition-fees/",
+        "statementBn": "- For students with ID # 261 and onwards, tuition is 8,000 BDT per credit.\n- Students up to batch 253 pay 6,500 BDT per credit.\n- You must pay fixed semester fees of 10,500 BDT each semester, covering lab, student activity, library, and science lab fees.\n- Please check your final bill on https://rds3.northsouth.edu/ as fixed fees for older batches are not separately confirmed here.\n- For more details on official fee policies, visit https://www.northsouth.edu/tuition-fees/",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
