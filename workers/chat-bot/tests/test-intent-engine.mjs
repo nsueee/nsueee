@@ -6,6 +6,8 @@ import { matchIntentEngine } from '../src/intent-engine.ts';
 import { checkOffTopic } from '../src/offtopic.ts';
 import { checkDistress } from '../src/moderation.ts';
 import { analyzeQuery } from '../src/normalize.ts';
+import { matchPreset } from '../src/matcher.ts';
+import presetIndexRaw from '../src/generated/preset-index.json' with { type: 'json' };
 
 let passed = 0;
 function check(name, fn) {
@@ -384,6 +386,15 @@ check('Course compare: strict anti-hijack guardrails', () => {
   assert.equal(matchIntentEngine('EEE 141 vs EEE 141', []), null);
   assert.equal(matchIntentEngine('EEE 141 vs BJT', []), null);
   assert.equal(matchIntentEngine('101 vs 102', []), null); // ambiguous non-EEE bare numbers
+
+  // Also confirm matcher.ts bypasses subjective 2-course comparisons straight to use_gemini (never preset or clarify)
+  for (const subj of [
+    'Which is harder, EEE 141 or EEE 241?',
+    'EEE 141 ar EEE 241 er moddhe kon ta kothin?'
+  ]) {
+    const mRes = matchPreset(subj, presetIndexRaw, { approvedOnly: true, history: [] });
+    assert.equal(mRes.action, 'use_gemini', `Expected matcher use_gemini for "${subj}", got ${mRes.action} (${mRes.reason})`);
+  }
 });
 
 console.log(`\nALL INTENT ENGINE TESTS PASSED (${passed}/${passed}).`);
