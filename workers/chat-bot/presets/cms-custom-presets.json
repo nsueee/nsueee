@@ -1460,6 +1460,43 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-happy-new-year-bro-05d2b9",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Happy New Year to you as well!",
+      "variants": [
+        "Happy new year bro"
+      ],
+      "keywords": [
+        "happy",
+        "new",
+        "year",
+        "bro"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Happy New Year to you as well!",
+        "statementBn": "Happy New Year to you as well!",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
