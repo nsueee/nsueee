@@ -918,6 +918,42 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-why-the-new-courses-are-expensive-8ffcbf",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "- The per-credit tuition fee for the BS-EEE program was revised to 8,000 BDT for students starting from batch 261 and onwards. - Students up",
+      "variants": [
+        "Why the new courses are expensive"
+      ],
+      "keywords": [
+        "new",
+        "courses",
+        "expensive"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "- The per-credit tuition fee for the BS-EEE program was revised to 8,000 BDT for students starting from batch 261 and onwards.\n- Students up to batch 253 continue to pay 6,500 BDT per credit.",
+        "statementBn": "- The per-credit tuition fee for the BS-EEE program was revised to 8,000 BDT for students starting from batch 261 and onwards.\n- Students up to batch 253 continue to pay 6,500 BDT per credit.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
