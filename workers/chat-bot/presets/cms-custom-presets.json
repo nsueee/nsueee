@@ -767,6 +767,45 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-so-you-are-saying-that-i-have-to-ask-a70d32",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Yes, asking your course instructor is the best way to determine if sample questions or guidelines are available for your specific course. Pl",
+      "variants": [
+        "So you are saying that I have to ask my faculty for previous year samples?"
+      ],
+      "keywords": [
+        "saying",
+        "ask",
+        "faculty",
+        "previous",
+        "year",
+        "samples"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Yes, asking your course instructor is the best way to determine if sample questions or guidelines are available for your specific course. Please note that faculty members are not required to provide past papers, and policies vary by instructor.",
+        "statementBn": "Yes, asking your course instructor is the best way to determine if sample questions or guidelines are available for your specific course. Please note that faculty members are not required to provide past papers, and policies vary by instructor.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
