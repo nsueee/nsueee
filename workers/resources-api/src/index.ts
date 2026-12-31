@@ -82,6 +82,9 @@ const BLOCKED_EXTENSIONS = new Set([
 let cachedJwks: { keys: GoogleJwk[]; expiresAt: number } | null = null;
 let jwksLastFetchedAt = 0;
 let cachedDriveToken: { token: string; expiresAt: number } | null = null;
+const SUMMARY_CACHE_KEY = 'cache:courses-summary:v1';
+const SUMMARY_MEMORY_TTL_MS = 60 * 1000;
+let cachedSummary: { courses: Array<{ courseCode: string; facultyCount: number; fileCount: number }>; expiresAt: number } | null = null;
 
 function safeParseArray<T>(raw: string | null): T[] {
   if (!raw) return [];
@@ -166,12 +169,12 @@ function corsHeaders(req: Request, env: Env): Record<string, string> {
   return headers;
 }
 
-function json(data: unknown, status: number, req: Request, env: Env): Response {
+function json(data: unknown, status: number, req: Request, env: Env, cacheControl = 'no-store'): Response {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store',
+      'Cache-Control': cacheControl,
       ...corsHeaders(req, env)
     }
   });
@@ -433,6 +436,62 @@ async function getFiles(env: Env, courseCode: string, facultyKey: string, folder
   return safeParseArray<StoredFile>(raw);
 }
 
+async function computeCourseSummaries(
+  env: Env
+): Promise<Array<{ courseCode: string; facultyCount: number; fileCount: number }>> {
+  const list = await env.RESOURCES_KV.list({ prefix: 'faculties:' });
+  const summaries = await Promise.all(
+    list.keys.map(async (k) => {
+      const raw = await env.RESOURCES_KV.get(k.name);
+      if (!raw) return null;
+      const faculties = safeParseArray<StoredFaculty>(raw);
+      if (faculties.length === 0) return null;
+      const courseCode = faculties[0]?.courseCode || k.name.replace('faculties:', '').toUpperCase();
+      const folderCounts = await Promise.all(
+        faculties.flatMap((fac) =>
+          Array.from(VALID_FOLDERS).map(async (fid) => {
+            const files = await getFiles(env, courseCode, fac.key, fid);
+            return files.length;
+          })
+        )
+      );
+      const totalFiles = folderCounts.reduce((sum, n) => sum + n, 0);
+      return { courseCode, facultyCount: faculties.length, fileCount: totalFiles };
+    })
+  );
+  return summaries.filter(
+    (s): s is { courseCode: string; facultyCount: number; fileCount: number } => s !== null
+  );
+}
+
+async function getCachedCourseSummaries(
+  env: Env,
+  forceRefresh = false
+): Promise<Array<{ courseCode: string; facultyCount: number; fileCount: number }>> {
+  if (!forceRefresh && cachedSummary && Date.now() < cachedSummary.expiresAt) {
+    return cachedSummary.courses;
+  }
+  if (!forceRefresh) {
+    const raw = await env.RESOURCES_KV.get(SUMMARY_CACHE_KEY);
+    if (raw) {
+      const parsed = safeParseArray<{ courseCode: string; facultyCount: number; fileCount: number }>(raw);
+      if (parsed.length > 0 || raw.trim() === '[]') {
+        cachedSummary = { courses: parsed, expiresAt: Date.now() + SUMMARY_MEMORY_TTL_MS };
+        return parsed;
+      }
+    }
+  }
+  const courses = await computeCourseSummaries(env);
+  cachedSummary = { courses, expiresAt: Date.now() + SUMMARY_MEMORY_TTL_MS };
+  await env.RESOURCES_KV.put(SUMMARY_CACHE_KEY, JSON.stringify(courses)).catch(() => {});
+  return courses;
+}
+
+async function invalidateSummaryCache(env: Env): Promise<void> {
+  cachedSummary = null;
+  await env.RESOURCES_KV.delete(SUMMARY_CACHE_KEY).catch(() => {});
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     if (req.method === 'OPTIONS') {
@@ -452,7 +511,8 @@ export default {
         },
         200,
         req,
-        env
+        env,
+        'public, max-age=300, stale-while-revalidate=600'
       );
     }
 
@@ -469,48 +529,45 @@ export default {
       if (!admin) return json({ error: 'Not authorized for Resources management.' }, 403, req, env);
 
       const list = await env.RESOURCES_KV.list({ prefix: 'faculties:' });
-      const courses: Array<{
-        courseCode: string;
-        faculties: Array<{
-          key: string;
-          name: string;
-          createdAt: string;
-          createdByEmail: string | null;
-          createdByName: string | null;
-          folders: Record<string, StoredFile[]>;
-          fileCount: number;
-        }>;
-      }> = [];
-
-      for (const k of list.keys) {
-        const raw = await env.RESOURCES_KV.get(k.name);
-        if (!raw) continue;
-        const faculties = safeParseArray<StoredFaculty>(raw);
-        if (faculties.length === 0) continue;
-        const courseCode = faculties[0]?.courseCode || k.name.replace('faculties:', '').toUpperCase();
-        const enrichedFacs = await Promise.all(
-          faculties.map(async (fac) => {
-            const folders: Record<string, StoredFile[]> = {};
-            let fileCount = 0;
-            for (const fid of VALID_FOLDERS) {
-              const files = await getFiles(env, courseCode, fac.key, fid);
-              if (files.length > 0) folders[fid] = files;
-              fileCount += files.length;
-            }
-            return {
-              key: fac.key,
-              name: fac.name,
-              createdAt: fac.createdAt,
-              createdByEmail: fac.createdByEmail || null,
-              createdByName: fac.createdByName || null,
-              folders,
-              fileCount
-            };
-          })
-        );
-        enrichedFacs.sort((a, b) => a.name.localeCompare(b.name));
-        courses.push({ courseCode, faculties: enrichedFacs });
-      }
+      const courseEntries = await Promise.all(
+        list.keys.map(async (k) => {
+          const raw = await env.RESOURCES_KV.get(k.name);
+          if (!raw) return null;
+          const faculties = safeParseArray<StoredFaculty>(raw);
+          if (faculties.length === 0) return null;
+          const courseCode = faculties[0]?.courseCode || k.name.replace('faculties:', '').toUpperCase();
+          const enrichedFacs = await Promise.all(
+            faculties.map(async (fac) => {
+              const folderEntries = await Promise.all(
+                Array.from(VALID_FOLDERS).map(async (fid) => ({
+                  fid,
+                  files: await getFiles(env, courseCode, fac.key, fid)
+                }))
+              );
+              const folders: Record<string, StoredFile[]> = {};
+              let fileCount = 0;
+              for (const { fid, files } of folderEntries) {
+                if (files.length > 0) folders[fid] = files;
+                fileCount += files.length;
+              }
+              return {
+                key: fac.key,
+                name: fac.name,
+                createdAt: fac.createdAt,
+                createdByEmail: fac.createdByEmail || null,
+                createdByName: fac.createdByName || null,
+                folders,
+                fileCount
+              };
+            })
+          );
+          enrichedFacs.sort((a, b) => a.name.localeCompare(b.name));
+          return { courseCode, faculties: enrichedFacs };
+        })
+      );
+      const courses = courseEntries.filter(
+        (c): c is NonNullable<typeof c> => c !== null
+      );
       courses.sort((a, b) => a.courseCode.localeCompare(b.courseCode));
       return json({ courses }, 200, req, env);
     }
@@ -604,6 +661,7 @@ export default {
         } else {
           await env.RESOURCES_KV.put(facultyListKey(courseCode), JSON.stringify(faculties));
         }
+        await invalidateSummaryCache(env);
 
         return json({ deleted: true, filesRemoved: allDriveIds.length }, 200, req, env);
       } catch (err) {
@@ -701,6 +759,7 @@ export default {
 
         files.splice(idx, 1);
         await env.RESOURCES_KV.put(filesListKey(courseCode, facultyKey, folderId), JSON.stringify(files));
+        await invalidateSummaryCache(env);
 
         return json({ deleted: true }, 200, req, env);
       } catch (err) {
@@ -710,23 +769,15 @@ export default {
 
     // GET /api/courses/summary
     if (req.method === 'GET' && path === '/api/courses/summary') {
-      const list = await env.RESOURCES_KV.list({ prefix: 'faculties:' });
-      const summaries: Array<{ courseCode: string; facultyCount: number; fileCount: number }> = [];
-      for (const k of list.keys) {
-        const raw = await env.RESOURCES_KV.get(k.name);
-        if (!raw) continue;
-        const faculties = safeParseArray<StoredFaculty>(raw);
-        let totalFiles = 0;
-        const courseCode = faculties[0]?.courseCode || k.name.replace('faculties:', '').toUpperCase();
-        for (const fac of faculties) {
-          for (const fid of VALID_FOLDERS) {
-            const files = await getFiles(env, courseCode, fac.key, fid);
-            totalFiles += files.length;
-          }
-        }
-        summaries.push({ courseCode, facultyCount: faculties.length, fileCount: totalFiles });
-      }
-      return json({ courses: summaries }, 200, req, env);
+      const fresh = url.searchParams.get('fresh') === '1';
+      const summaries = await getCachedCourseSummaries(env, fresh);
+      return json(
+        { courses: summaries },
+        200,
+        req,
+        env,
+        fresh ? 'no-store' : 'public, max-age=30, stale-while-revalidate=120'
+      );
     }
 
     // GET /api/courses/:course/faculties
@@ -737,12 +788,17 @@ export default {
       const faculties = await getFaculties(env, courseCode);
       const enriched = await Promise.all(
         faculties.map(async (fac) => {
+          const folderEntries = await Promise.all(
+            Array.from(VALID_FOLDERS).map(async (fid) => ({
+              fid,
+              count: (await getFiles(env, courseCode, fac.key, fid)).length
+            }))
+          );
           const folderCounts: Record<string, number> = {};
           let fileCount = 0;
-          for (const fid of VALID_FOLDERS) {
-            const files = await getFiles(env, courseCode, fac.key, fid);
-            folderCounts[fid] = files.length;
-            fileCount += files.length;
+          for (const { fid, count } of folderEntries) {
+            folderCounts[fid] = count;
+            fileCount += count;
           }
           return { key: fac.key, name: fac.name, createdAt: fac.createdAt, fileCount, folderCounts };
         })
@@ -790,6 +846,7 @@ export default {
         };
         existing.push(created);
         await env.RESOURCES_KV.put(facultyListKey(courseCode), JSON.stringify(existing));
+        await invalidateSummaryCache(env);
 
         return json(
           {
@@ -898,6 +955,7 @@ export default {
 
         existing.unshift(item);
         await env.RESOURCES_KV.put(filesListKey(courseCode, facultyKey, folderId), JSON.stringify(existing));
+        await invalidateSummaryCache(env);
 
         const { uploadedByEmail: _e, uploadedByName: _n, ...publicItem } = item;
         return json({ file: publicItem }, 201, req, env);

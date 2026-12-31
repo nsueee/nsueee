@@ -70,6 +70,8 @@ interface RouteState {
 }
 
 const SESSION_KEY = 'nsueee-resources-session';
+const SUMMARY_CACHE_KEY = 'nsueee-resources-summary-v1';
+const SUMMARY_CACHE_TTL_MS = 5 * 60 * 1000;
 
 const bootstrapEl = document.getElementById('resBootstrap');
 const viewportEl = document.getElementById('resViewport');
@@ -129,7 +131,7 @@ const courseByCode = new Map<string, EeeCourseInfo>(
   bootstrap.courses.map((c) => [c.code.toLowerCase(), c])
 );
 
-let apiOnline = false;
+let apiOnline = Boolean(bootstrap.config.apiBaseUrl);
 let googleClientId: string | null = null;
 let googleScriptLoaded = false;
 let session: SessionState | null = loadSession();
@@ -142,6 +144,36 @@ let facultySearch = '';
 const summariesCache = new Map<string, CourseResourceSummary>();
 const facultyListCache = new Map<string, FacultyFolderItem[]>();
 const filesCache = new Map<string, ResourceFileItem[]>();
+
+function loadCachedSummaries() {
+  try {
+    const raw = sessionStorage.getItem(SUMMARY_CACHE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw) as { savedAt?: number; courses?: CourseResourceSummary[] };
+    if (!parsed.savedAt || !Array.isArray(parsed.courses)) return;
+    if (Date.now() - parsed.savedAt > SUMMARY_CACHE_TTL_MS) return;
+    for (const item of parsed.courses) {
+      if (item && typeof item.courseCode === 'string') {
+        summariesCache.set(item.courseCode.toLowerCase(), item);
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function saveCachedSummaries(courses: CourseResourceSummary[]) {
+  try {
+    sessionStorage.setItem(
+      SUMMARY_CACHE_KEY,
+      JSON.stringify({ savedAt: Date.now(), courses })
+    );
+  } catch {
+    // ignore storage errors
+  }
+}
+
+loadCachedSummaries();
 
 let route: RouteState = readRouteFromUrl();
 let activeUploadTarget: { course: EeeCourseInfo; faculty: FacultyFolderItem; folder: MaterialFolderDef } | null = null;
@@ -325,23 +357,48 @@ async function fetchBackendConfig() {
     apiOnline = true;
     googleClientId = data.googleClientId || null;
     setStatusBanner(null);
-    await fetchSummaries();
   } catch {
     apiOnline = false;
     setStatusBanner('Upload service is not connected yet. You can explore every EEE course structure right now — uploads and live folders will activate once the Resources backend is deployed.');
   }
 }
 
-async function fetchSummaries() {
-  if (!apiOnline) return;
+function formatCourseFootLeft(course: EeeCourseInfo): string {
+  const summary = summariesCache.get(course.code.toLowerCase());
+  if (summary && summary.facultyCount > 0) {
+    return `${summary.facultyCount} faculty · ${summary.fileCount} ${summary.fileCount === 1 ? 'file' : 'files'}`;
+  }
+  if (typeof course.semester === 'number') {
+    return `Sem ${course.semester} · ${course.credits} cr`;
+  }
+  return `${course.credits} cr`;
+}
+
+function patchCourseCardSummaries() {
+  if (!viewportEl || route.courseCode) return;
+  const footNodes = viewportEl.querySelectorAll<HTMLElement>('[data-res-foot-code]');
+  for (const node of footNodes) {
+    const code = node.dataset.resFootCode;
+    if (!code) continue;
+    const course = courseByCode.get(code.toLowerCase());
+    if (course) node.textContent = formatCourseFootLeft(course);
+  }
+}
+
+async function fetchSummaries(force = false) {
+  if (!bootstrap.config.apiBaseUrl) return;
   try {
-    const res = await fetch(apiUrl('/api/courses/summary'));
+    const endpoint = force ? '/api/courses/summary?fresh=1' : '/api/courses/summary';
+    const res = await fetch(apiUrl(endpoint), force ? { cache: 'no-store' } : undefined);
     if (!res.ok) return;
     const data = (await res.json()) as { courses?: CourseResourceSummary[] };
+    const list = Array.isArray(data.courses) ? data.courses : [];
     summariesCache.clear();
-    for (const item of data.courses || []) {
+    for (const item of list) {
       summariesCache.set(item.courseCode.toLowerCase(), item);
     }
+    saveCachedSummaries(list);
+    patchCourseCardSummaries();
   } catch {
     // ignore transient error
   }
@@ -654,13 +711,9 @@ function renderCourseList() {
       card.appendChild(el('div', 'res-course-title', course.title));
 
       const foot = el('div', 'res-course-foot');
-      const summary = summariesCache.get(course.code.toLowerCase());
-      const leftText = summary && summary.facultyCount > 0
-        ? `${summary.facultyCount} faculty · ${summary.fileCount} ${summary.fileCount === 1 ? 'file' : 'files'}`
-        : typeof course.semester === 'number'
-        ? `Sem ${course.semester} · ${course.credits} cr`
-        : `${course.credits} cr`;
-      foot.appendChild(el('span', undefined, leftText));
+      const leftSpan = el('span', undefined, formatCourseFootLeft(course));
+      leftSpan.dataset.resFootCode = course.code;
+      foot.appendChild(leftSpan);
       foot.appendChild(el('span', 'res-card-arrow', 'Open →'));
       card.appendChild(foot);
 
@@ -1151,7 +1204,7 @@ facultyForm?.addEventListener('submit', async (e) => {
     }
     const courseCode = activeFacultyCourse.code;
     await fetchFacultyFolders(courseCode, true);
-    await fetchSummaries();
+    await fetchSummaries(true);
     closeFacultyModal();
     showToast(`Created folder "${data.faculty.name}" under ${courseCode}`);
     pushRoute({ courseCode, facultyKey: data.faculty.key, folderId: null });
@@ -1319,7 +1372,7 @@ uploadSubmit?.addEventListener('click', async () => {
     if (progressBar) progressBar.style.width = '100%';
     await fetchFolderFiles(course.code, faculty.key, folder.id, true);
     await fetchFacultyFolders(course.code, true);
-    await fetchSummaries();
+    await fetchSummaries(true);
     closeUploadModal();
     showToast(`Uploaded ${done === 1 ? '1 file' : `${done} files`} to ${folder.shortLabel}`);
     pushRoute({ courseCode: course.code, facultyKey: faculty.key, folderId: folder.id }, true);
@@ -1328,7 +1381,7 @@ uploadSubmit?.addEventListener('click', async () => {
     if (done > 0) {
       await fetchFolderFiles(course.code, faculty.key, folder.id, true);
       await fetchFacultyFolders(course.code, true);
-      await fetchSummaries();
+      await fetchSummaries(true);
     }
     if (uploadError) {
       uploadError.textContent = error instanceof Error ? error.message : 'Upload failed.';
@@ -1373,9 +1426,7 @@ window.addEventListener('popstate', () => {
   void renderCurrentView();
 });
 
-// Boot
+// Boot: render immediately, then hydrate live config & summaries in parallel
 syncAuthUi();
-void (async () => {
-  await fetchBackendConfig();
-  await renderCurrentView();
-})();
+void renderCurrentView();
+void Promise.all([fetchBackendConfig(), fetchSummaries()]);
