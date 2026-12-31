@@ -101,9 +101,25 @@ body.askai-scroll-locked {
   transform: scale(0.95);
 }
 
-/* Hide launcher whenever panel is open so desktop & mobile have one clean Close button */
-.askai-root.is-open .askai-launcher {
+/* Hide launcher whenever panel is open so desktop & mobile have one clean Close button.
+   During closing animation, smoothly bring the launcher back in. */
+.askai-root.is-open:not(.is-closing) .askai-launcher {
   display: none;
+}
+
+.askai-root.is-closing .askai-launcher {
+  animation: tipoliLauncherIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tipoliLauncherIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .askai-icon-bot,
@@ -151,17 +167,35 @@ body.askai-scroll-locked {
   box-shadow: var(--tipoli-shadow);
   overflow: hidden;
   z-index: 260;
-  animation: tipoliIn 170ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: bottom right;
+  animation: tipoliIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.askai-root.is-closing .askai-panel {
+  animation: tipoliOut 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
 }
 
 @keyframes tipoliIn {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.985);
+    transform: translateY(14px) scale(0.92);
   }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tipoliOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
   }
 }
 
@@ -173,6 +207,35 @@ body.askai-scroll-locked {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes tipoliSheetDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+
+@keyframes tipoliBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tipoliBackdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }
 
@@ -701,6 +764,12 @@ body.askai-scroll-locked {
     -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
     touch-action: none;
+    animation: tipoliBackdropIn 200ms ease;
+  }
+
+  .askai-root.is-closing .askai-backdrop {
+    animation: tipoliBackdropOut 200ms ease forwards;
+    pointer-events: none;
   }
 
   .askai-panel {
@@ -716,7 +785,13 @@ body.askai-scroll-locked {
     border-right: none;
     border-bottom: none;
     box-shadow: 0 -10px 40px rgba(12, 13, 31, 0.28);
-    animation: tipoliSheetUp 190ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: bottom center;
+    animation: tipoliSheetUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .askai-root.is-closing .askai-panel {
+    animation: tipoliSheetDown 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
+    pointer-events: none;
   }
 
   [data-theme="dark"] .askai-panel {
@@ -826,8 +901,10 @@ body.askai-scroll-locked {
 
 @media (prefers-reduced-motion: reduce) {
   .askai-panel,
+  .askai-backdrop,
+  .askai-launcher,
   .askai-dot {
-    animation: none;
+    animation: none !important;
   }
   .askai-dot {
     opacity: 0.7;

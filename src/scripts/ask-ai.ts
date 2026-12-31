@@ -245,6 +245,8 @@ function initTipoli(): void {
 
   const mobileMql = window.matchMedia(MOBILE_QUERY);
   const finePointerMql = window.matchMedia(FINE_POINTER_QUERY);
+  const reducedMotionMql = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const CLOSE_ANIM_MS = 200;
 
   const apiUrl = root.dataset.apiUrl?.trim() || '';
   const reportUrl = apiUrl ? apiUrl.replace(/\/api\/chat\/?$/, '/api/report') : '';
@@ -271,6 +273,8 @@ function initTipoli(): void {
   const replyCache = new Map<string, CachedReply>();
   let lastValidReply: CachedReply | null = null;
   let reportsAvailable = false;
+  let isOpen = false;
+  let closeTimerId: number | null = null;
 
   function canAutoFocus(): boolean {
     return finePointerMql.matches && !mobileMql.matches;
@@ -361,16 +365,35 @@ function initTipoli(): void {
     }
   }
 
-  function setOpen(open: boolean): void {
+  function finalizeClose(restoreFocus: boolean): void {
     if (!root || !panel || !launcher) return;
-    panel.hidden = !open;
-    root.classList.toggle('is-open', open);
-    launcher.setAttribute('aria-expanded', String(open));
-    launcher.setAttribute('aria-label', open ? 'Close TIPOLI' : 'Open TIPOLI');
-    panel.setAttribute('aria-modal', open && mobileMql.matches ? 'true' : 'false');
-    syncScrollLock(open);
+    closeTimerId = null;
+    if (isOpen) return;
+    panel.hidden = true;
+    root.classList.remove('is-open', 'is-closing');
+    syncScrollLock(false);
+    clearMobileViewportStyles();
+    if (restoreFocus && canAutoFocus()) {
+      launcher.focus();
+    }
+  }
+
+  function setOpen(open: boolean, restoreFocus = true): void {
+    if (!root || !panel || !launcher) return;
+    if (closeTimerId !== null) {
+      window.clearTimeout(closeTimerId);
+      closeTimerId = null;
+    }
 
     if (open) {
+      isOpen = true;
+      root.classList.remove('is-closing');
+      panel.hidden = false;
+      root.classList.add('is-open');
+      launcher.setAttribute('aria-expanded', 'true');
+      launcher.setAttribute('aria-label', 'Close TIPOLI');
+      panel.setAttribute('aria-modal', mobileMql.matches ? 'true' : 'false');
+      syncScrollLock(true);
       syncMobileViewport();
       requestAnimationFrame(() => {
         syncComposerState();
@@ -378,12 +401,24 @@ function initTipoli(): void {
           input?.focus();
         }
       });
-    } else {
-      clearMobileViewportStyles();
-      if (canAutoFocus()) {
-        launcher.focus();
-      }
+      return;
     }
+
+    if (!isOpen) return;
+    isOpen = false;
+    launcher.setAttribute('aria-expanded', 'false');
+    launcher.setAttribute('aria-label', 'Open TIPOLI');
+    panel.setAttribute('aria-modal', 'false');
+
+    if (reducedMotionMql.matches) {
+      finalizeClose(restoreFocus);
+      return;
+    }
+
+    root.classList.add('is-closing');
+    closeTimerId = window.setTimeout(() => {
+      finalizeClose(restoreFocus);
+    }, CLOSE_ANIM_MS);
   }
 
   function scrollToBottom(): void {
@@ -970,11 +1005,11 @@ function initTipoli(): void {
   }
 
   launcher.addEventListener('click', () => {
-    setOpen(panel.hidden);
+    setOpen(!isOpen);
   });
 
   backdrop?.addEventListener('click', () => {
-    setOpen(false);
+    setOpen(false, false);
   });
   backdrop?.addEventListener(
     'wheel',
@@ -1029,9 +1064,18 @@ function initTipoli(): void {
     });
   });
 
+  document.addEventListener('pointerdown', (e) => {
+    if (!isOpen) return;
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    const target = e.target;
+    if (!(target instanceof Node)) return;
+    if (panel.contains(target) || launcher.contains(target)) return;
+    setOpen(false, false);
+  });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !panel.hidden) {
-      setOpen(false);
+    if (e.key === 'Escape' && isOpen) {
+      setOpen(false, true);
     }
   });
 
