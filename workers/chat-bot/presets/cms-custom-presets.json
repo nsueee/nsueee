@@ -628,6 +628,41 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-eee-141-vs-241-ddd500",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "EEE 141 (Electrical Circuits I) and EEE 241 (Electrical Circuits II) are sequential core courses in the ECE curriculum. EEE 141 covers found",
+      "variants": [
+        "eee 141 vs 241"
+      ],
+      "keywords": [
+        "141",
+        "241"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "EEE 141 (Electrical Circuits I) and EEE 241 (Electrical Circuits II) are sequential core courses in the ECE curriculum.\nEEE 141 covers foundational concepts including resistive circuits, circuit analysis techniques (KVL, KCL, mesh, nodal), and network theorems.\nEEE 241 expands on these by introducing AC circuit analysis, phasors, frequency response, resonance, and polyphase circuits.\nYou can view the full 12-semester prerequisite roadmap on the NSUEEE Course Map at https://nsueee.com/courses.",
+        "statementBn": "EEE 141 (Electrical Circuits I) and EEE 241 (Electrical Circuits II) are sequential core courses in the ECE curriculum.\nEEE 141 covers foundational concepts including resistive circuits, circuit analysis techniques (KVL, KCL, mesh, nodal), and network theorems.\nEEE 241 expands on these by introducing AC circuit analysis, phasors, frequency response, resonance, and polyphase circuits.\nYou can view the full 12-semester prerequisite roadmap on the NSUEEE Course Map at https://nsueee.com/courses.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
