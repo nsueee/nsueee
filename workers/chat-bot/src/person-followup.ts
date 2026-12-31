@@ -98,13 +98,14 @@ const NO_PERSON_REPLIES: Record<Lang, readonly string[]> = {
 export function hasThirdPersonPronoun(raw: string): boolean {
   if (!raw || typeof raw !== 'string') return false;
   if (BN_PRONOUN_RE.test(raw)) return true;
+  const isBnContext = BENGALI_SCRIPT_RE.test(raw) || BANGLISH_CUE_RE.test(raw);
   if (COURSE_CODE_RE.test(raw)) {
     const withoutCodes = raw.replace(new RegExp(COURSE_CODE_RE.source, 'gi'), ' ');
     if (STRONG_PRONOUN_RE.test(withoutCodes)) return true;
-    return AMBIGUOUS_BN_PRONOUN_RE.test(withoutCodes) && PERSON_DETAIL_INTENT_RE.test(withoutCodes);
+    return isBnContext && AMBIGUOUS_BN_PRONOUN_RE.test(withoutCodes) && PERSON_DETAIL_INTENT_RE.test(withoutCodes);
   }
   if (STRONG_PRONOUN_RE.test(raw)) return true;
-  if (AMBIGUOUS_BN_PRONOUN_RE.test(raw) && PERSON_DETAIL_INTENT_RE.test(raw)) return true;
+  if (isBnContext && AMBIGUOUS_BN_PRONOUN_RE.test(raw) && PERSON_DETAIL_INTENT_RE.test(raw)) return true;
   return false;
 }
 

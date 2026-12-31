@@ -181,7 +181,10 @@ interface TokenBundle {
 }
 
 function buildTokenBundle(rawMessage: string): TokenBundle {
-  const lower = stripInvisible(rawMessage).toLowerCase();
+  // Strip benign Latin academic honors phrases so "cum" in "summa/magna cum laude" never triggers profanity.
+  const lower = stripInvisible(rawMessage)
+    .toLowerCase()
+    .replace(/\b(?:summa|magna)?\s*cum\s+laude\b/gi, ' ');
   // Keep whitespace tokens intact for de-leeting / wildcard checks ("sh1t", "a$$", "f*ck").
   const rawTokens = lower.split(/\s+/).map(stripEdgePunctKeepLeet).filter(Boolean);
 
