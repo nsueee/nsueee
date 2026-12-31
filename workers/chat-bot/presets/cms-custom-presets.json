@@ -1570,6 +1570,43 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-give-me-a-good-guideline-to-start-my-a51a38",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Study regularly, daily. Don't procrastinate. Listen your facultys advice",
+      "variants": [
+        "Give me a good guideline to start my semester."
+      ],
+      "keywords": [
+        "good",
+        "guideline",
+        "start",
+        "semester"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Study regularly, daily.\nDon't procrastinate. Listen your facultys advice",
+        "statementBn": "Study regularly, daily.\nDon't procrastinate. Listen your facultys advice",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
