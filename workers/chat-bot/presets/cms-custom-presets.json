@@ -1713,6 +1713,43 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-tumi-kemon-acho-ki-koro-5751e7",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "I am doing well, thank you. I am TIPOLI, the unofficial student helper for North South University EEE students. I assist by providing inform",
+      "variants": [
+        "tumi kemon acho. ki koro."
+      ],
+      "keywords": [
+        "tumi",
+        "kemon",
+        "acho",
+        "koro"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "I am doing well, thank you. I am TIPOLI, the unofficial student helper for North South University EEE students. I assist by providing information from the NSUEEE portal and official university sources.",
+        "statementBn": "I am doing well, thank you. I am TIPOLI, the unofficial student helper for North South University EEE students. I assist by providing information from the NSUEEE portal and official university sources.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
