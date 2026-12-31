@@ -1344,6 +1344,41 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-tell-me-something-about-semiconducto-155dad",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "A semiconductor is a material whose electrical conductivity sits between that of a conductor and an insulator, with silicon being the most w",
+      "variants": [
+        "Tell me something about semiconductor"
+      ],
+      "keywords": [
+        "something",
+        "semiconductor"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "A semiconductor is a material whose electrical conductivity sits between that of a conductor and an insulator, with silicon being the most widely used example. Its conductivity can be precisely controlled by adding trace impurities (doping) or applying an external electric field, voltage, or light. That tunability makes semiconductors the foundation of modern electronics, enabling components like diodes, transistors, and integrated circuits.",
+        "statementBn": "A semiconductor is a material whose electrical conductivity sits between that of a conductor and an insulator, with silicon being the most widely used example. Its conductivity can be precisely controlled by adding trace impurities (doping) or applying an external electric field, voltage, or light. That tunability makes semiconductors the foundation of modern electronics, enabling components like diodes, transistors, and integrated circuits.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
