@@ -968,8 +968,17 @@ function detectFollowUp(
   // Short pronoun-less person/course/concept/lab follow-ups ("details", "more", "skills", "prereq", "formula", "unit", "aro bolo", etc.)
   // must NEVER be cached in KV even when sent with empty history.
   const pronounLessFollowUpRe =
-    /^(?:tell\s+me\s+)?(?:more\s+)?(?:details?|detail|info|information|bio|biography|profile|background|intro|introduction|summary|lore|facts?|overview|more|skills?|skillset|tech\s*stack|stack|tools?|projects?|experience|website|web\s*site|portfolio|personal\s+site|github|socials?|aro(?:\s+bolo|\s+bolen|\s+dao)?|aaro(?:\s+bolo)?|bistaro|bistarito|porichoy|email|mail|office|room|chamber|desk|designation|rank|position|title|podobi|department|dept|initial|initials|status|adjunct|on\s+leave|active|prereq|prerequisite|prerequisites|credits?|cr|lab|labs|formula|formulas|equation|sutro|unit|units|ekok|use|uses|application|applications|unlocks?|next\s+course|what\s+comes\s+after|which\s+course|which\s+semester|semester|why|keno|koto\s+credit|lab\s+ache|er\s+por\s+ki|er\s+prereq|er\s+lab|er\s+credit)(?:\s+(?:please|pls|plz|dao|din|den|bolo|bolen|ki|koto|naki|ache))?$/i;
+    /^(?:tell\s+me\s+)?(?:more\s+)?(?:details?|detail|info|information|bio|biography|profile|background|intro|introduction|summary|lore|facts?|overview|more|skills?|skillset|tech\s*stack|stack|tools?|projects?|experience|website|web\s*site|portfolio|personal\s+site|github|socials?|aro(?:\s+bolo|\s+bolen|\s+dao)?|aaro(?:\s+bolo)?|bistaro|bistarito|porichoy|email|mail|office|room|chamber|desk|designation|rank|position|title|podobi|department|dept|initial|initials|status|adjunct|on\s+leave|active|prereq|prerequisite|prerequisites|credits?|cr|lab|labs|formula|formulas|equation|sutro|unit|units|ekok|use|uses|application|applications|unlocks?|next\s+course|what\s+comes\s+after|which\s+course|which\s+semester|semester|why|keno|koto\s+credit|lab\s+ache|er\s+por\s+ki|er\s+prereq|er\s+lab|er\s+credit|full\s+form(?:\s+ki)?|parthokko|difference)(?:\s+(?:please|pls|plz|dao|din|den|bolo|bolen|ki|koto|naki|ache))?$/i;
   if (pronounLessFollowUpRe.test(normalized)) return true;
+
+  // Short comparison / difference follow-up triggers (never cached in KV).
+  const rawLowerTrim = raw.trim().toLowerCase().replace(/[?!.,;:]+$/g, '').trim();
+  if (
+    /^(?:vs|versus|compare\s+with|difference\s+with)\s+[a-z0-9-]+(?:\s+[a-z0-9-]+)?$/i.test(normalized) ||
+    /^[a-z0-9-]+(?:\s+[a-z0-9-]+)?\s+er\s+sathe\s+(?:parthokko|difference|tofat)(?:\s+ki)?$/i.test(rawLowerTrim)
+  ) {
+    return true;
+  }
 
   // Anchored short situational follow-up triggers (never cached in Worker KV or browser replyCache).
   const situationalFollowUpRe =

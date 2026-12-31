@@ -1394,6 +1394,636 @@
       "id": "formulas_electronics",
       "answer_en": "Key basic electronics formulas:\n- Diode equation: I_D = I_S (e^(V_D / (nV_T)) - 1), V_T ≈ 25.8 mV at 300 K\n- BJT current relation: I_E = I_B + I_C, I_C = β I_B\n- MOSFET saturation (V_DS ≥ V_GS − V_th): I_D = ½ k_n (V_GS - V_th)²\n- Inverting op-amp gain: A_v = -R_f / R_in\n- Non-inverting op-amp gain: A_v = 1 + R_f / R_in\n- RC time constant: τ = R·C | RL time constant: τ = L/R\n- LED series resistor: R = (V_s - V_f) / I_f",
       "answer_bn": "Basic electronics er gurutwopurno sutro:\n- Diode equation: I_D = I_S (e^(V_D / (nV_T)) - 1), 300 K e V_T ≈ 25.8 mV\n- BJT current relation: I_E = I_B + I_C, I_C = β I_B\n- MOSFET saturation (V_DS ≥ V_GS − V_th): I_D = ½ k_n (V_GS - V_th)²\n- Inverting op-amp gain: A_v = -R_f / R_in\n- Non-inverting op-amp gain: A_v = 1 + R_f / R_in\n- RC time constant: τ = R·C | RL time constant: τ = L/R\n- LED series resistor: R = (V_s - V_f) / I_f"
+    },
+    {
+      "id": "cmrr_what",
+      "answer_en": "CMRR (Common-Mode Rejection Ratio) measures how well a differential amplifier or op-amp rejects signals common to both inputs while amplifying the difference.",
+      "answer_bn": "CMRR (Common-Mode Rejection Ratio) mapay je ekta differential amplifier ba op-amp duita input e common signal koto bhalo reject kore ebong difference amplify kore."
+    },
+    {
+      "id": "cmrr_formula",
+      "answer_en": "CMRR = |A_d / A_cm|; CMRR(dB) = 20 * log10(|A_d / A_cm|)",
+      "answer_bn": "CMRR = |A_d / A_cm|; CMRR(dB) = 20 * log10(|A_d / A_cm|)"
+    },
+    {
+      "id": "unit_cmrr",
+      "answer_en": "Decibel (dB) or dimensionless ratio.",
+      "answer_bn": "Decibel (dB) ba dimensionless ratio."
+    },
+    {
+      "id": "use_cmrr",
+      "answer_en": "Evaluating op-amps and instrumentation amplifiers in noisy sensor environments (like ECG or strain gauges).",
+      "answer_bn": "Noisy sensor environment (jemon ECG ba strain gauge) e op-amp ar instrumentation amplifier evaluate korte use hoy."
+    },
+    {
+      "id": "why_cmrr",
+      "answer_en": "Higher CMRR suppresses 50/60 Hz mains hum and common-mode noise picked up equally by both leads.",
+      "answer_bn": "Higher CMRR dui lead e eki bhabe asa 50/60 Hz mains hum ar common-mode noise suppress kore."
+    },
+    {
+      "id": "unit_kcl",
+      "answer_en": "Ampere (A).",
+      "answer_bn": "Ampere (A)."
+    },
+    {
+      "id": "use_kcl",
+      "answer_en": "Used in nodal analysis to find unknown node voltages and branch currents in circuits.",
+      "answer_bn": "Circuit e unknown node voltage ar branch current ber korte nodal analysis e use hoy."
+    },
+    {
+      "id": "why_kcl",
+      "answer_en": "Charge cannot accumulate or disappear at a circuit junction in steady state.",
+      "answer_bn": "Steady state e circuit junction e charge joma ba hariye jete pare na (conservation of charge)."
+    },
+    {
+      "id": "unit_kvl",
+      "answer_en": "Volt (V).",
+      "answer_bn": "Volt (V)."
+    },
+    {
+      "id": "use_kvl",
+      "answer_en": "Used in mesh analysis to find loop currents and voltage drops across components.",
+      "answer_bn": "Loop current ar component er voltage drop ber korte mesh analysis e use hoy."
+    },
+    {
+      "id": "why_kvl",
+      "answer_en": "A charge returning to its starting point in a closed loop has zero net change in electric potential energy.",
+      "answer_bn": "Closed loop e charge start point e fire ele electric potential energy er net change zero hoy (conservation of energy)."
+    },
+    {
+      "id": "unit_thevenin",
+      "answer_en": "V_th in Volts (V), R_th in Ohms (Ω).",
+      "answer_bn": "V_th er unit Volt (V), R_th er unit Ohm (Ω)."
+    },
+    {
+      "id": "use_thevenin",
+      "answer_en": "Simplifies complex networks when analyzing how different load resistors behave.",
+      "answer_bn": "Bhinno load resistor e circuit kemon behave kore ta analyze korte complex network simplify kore."
+    },
+    {
+      "id": "why_thevenin",
+      "answer_en": "Lets you change the load resistor and recalculate load current/power without re-solving the entire circuit.",
+      "answer_bn": "Puro circuit abar solve na korei load resistor bodliye load current/power calculate kora jay."
+    },
+    {
+      "id": "unit_norton",
+      "answer_en": "I_N in Amperes (A), R_N in Ohms (Ω).",
+      "answer_bn": "I_N er unit Ampere (A), R_N er unit Ohm (Ω)."
+    },
+    {
+      "id": "use_norton",
+      "answer_en": "Dual of Thevenin's theorem; useful for parallel load analysis and current-source models.",
+      "answer_bn": "Thevenin's theorem er dual; parallel load analysis ar current-source model e kaje lage."
+    },
+    {
+      "id": "why_norton",
+      "answer_en": "Simplifies circuits where parallel branches or current division are easier to solve than series loops.",
+      "answer_bn": "Jekhane series loop er cheye parallel branch ba current division solve kora sohoj sekhane circuit simplify kore."
+    },
+    {
+      "id": "unit_superposition",
+      "answer_en": "N/A (applies to voltage V or current I, NOT directly to power).",
+      "answer_bn": "N/A (voltage V ba current I te apply hoy, directly power e na)."
+    },
+    {
+      "id": "use_superposition",
+      "answer_en": "Analyzing linear circuits with multiple DC or different-frequency AC sources.",
+      "answer_bn": "Ekadhik DC ba different-frequency AC source wala linear circuit analyze korte use hoy."
+    },
+    {
+      "id": "why_superposition",
+      "answer_en": "Linearity guarantees responses add up, but power is nonlinear (P = I²R), so you must sum currents/voltages first, never powers.",
+      "answer_bn": "Linearity er karone response jog hoy, kintu power nonlinear (P = I²R), tai age current/voltage jog korte hoy, power na."
+    },
+    {
+      "id": "unit_max_power",
+      "answer_en": "Watt (W).",
+      "answer_bn": "Watt (W)."
+    },
+    {
+      "id": "use_max_power",
+      "answer_en": "RF/antenna impedance matching, audio amplifiers, and communication front-ends.",
+      "answer_bn": "RF/antenna impedance matching, audio amplifier ar communication front-end e use hoy."
+    },
+    {
+      "id": "why_max_power",
+      "answer_en": "At R_L = R_th efficiency is 50%, which is ideal for weak-signal communication systems (not for high-efficiency power grids).",
+      "answer_bn": "R_L = R_th hole efficiency 50% hoy, ja weak-signal communication system er jonno ideal (high-efficiency power grid er jonno na)."
+    },
+    {
+      "id": "unit_voltage_divider",
+      "answer_en": "Volt (V).",
+      "answer_bn": "Volt (V)."
+    },
+    {
+      "id": "use_voltage_divider",
+      "answer_en": "Sensor interfacing, level shifting (e.g., 5V to 3.3V), and BJT biasing.",
+      "answer_bn": "Sensor interfacing, level shifting (jemon 5V theke 3.3V), ar BJT biasing e use hoy."
+    },
+    {
+      "id": "why_voltage_divider",
+      "answer_en": "The same current flows through all series resistors, so voltage drop scales directly with resistance.",
+      "answer_bn": "Sob series resistor diye same current jay, tai voltage drop resistance er sathe directly scale kore."
+    },
+    {
+      "id": "unit_current_divider",
+      "answer_en": "Ampere (A).",
+      "answer_bn": "Ampere (A)."
+    },
+    {
+      "id": "use_current_divider",
+      "answer_en": "Finding branch currents in parallel networks and shunt ammeter design.",
+      "answer_bn": "Parallel network e branch current ber korte ar shunt ammeter design e use hoy."
+    },
+    {
+      "id": "why_current_divider",
+      "answer_en": "All parallel branches share the same voltage, so lower resistance draws more current.",
+      "answer_bn": "Sob parallel branch e same voltage thake, tai kom resistance beshi current tane."
+    },
+    {
+      "id": "unit_time_constant",
+      "answer_en": "Second (s).",
+      "answer_bn": "Second (s)."
+    },
+    {
+      "id": "use_time_constant",
+      "answer_en": "Filter cutoff design, debouncing switches, timing circuits, and transient analysis.",
+      "answer_bn": "Filter cutoff design, switch debouncing, timing circuit ar transient analysis e use hoy."
+    },
+    {
+      "id": "why_time_constant",
+      "answer_en": "Sets how fast a circuit responds to sudden voltage or current steps.",
+      "answer_bn": "Hotat voltage ba current change e circuit koto fast respond korbe seta nirdharon kore."
+    },
+    {
+      "id": "use_impedance",
+      "answer_en": "AC circuit analysis, phasors, filters, and RF/power impedance matching.",
+      "answer_bn": "AC circuit analysis, phasor, filter ar RF/power impedance matching e use hoy."
+    },
+    {
+      "id": "why_impedance",
+      "answer_en": "Unlike DC resistance, capacitors and inductors introduce frequency-dependent phase shifts in AC.",
+      "answer_bn": "DC resistance er moto na, capacitor ar inductor AC te frequency-dependent phase shift toiri kore."
+    },
+    {
+      "id": "unit_resonance",
+      "answer_en": "Hertz (Hz).",
+      "answer_bn": "Hertz (Hz)."
+    },
+    {
+      "id": "use_resonance",
+      "answer_en": "Radio tuners, bandpass/notch filters, oscillators, and wireless power transfer.",
+      "answer_bn": "Radio tuner, bandpass/notch filter, oscillator ar wireless power transfer e use hoy."
+    },
+    {
+      "id": "why_resonance",
+      "answer_en": "At resonance, energy oscillates cleanly between the inductor's magnetic field and the capacitor's electric field.",
+      "answer_bn": "Resonance e energy inductor er magnetic field ar capacitor er electric field er moddhe oscillate kore."
+    },
+    {
+      "id": "unit_rms",
+      "answer_en": "Volt (V) or Ampere (A).",
+      "answer_bn": "Volt (V) ba Ampere (A)."
+    },
+    {
+      "id": "use_rms",
+      "answer_en": "Specifying mains voltage (e.g., 220V AC in Bangladesh is RMS; peak is ~311V) and AC power calculations.",
+      "answer_bn": "Mains voltage (jemon Bangladesh e 220V AC holo RMS; peak ~311V) ar AC power calculation e use hoy."
+    },
+    {
+      "id": "why_rms",
+      "answer_en": "The average of a symmetric sine wave is zero, so RMS is needed to measure real heating/power capability.",
+      "answer_bn": "Symmetric sine wave er average zero, tai real heating/power mapte RMS lagbe."
+    },
+    {
+      "id": "unit_power_factor",
+      "answer_en": "Dimensionless (0 to 1, leading or lagging).",
+      "answer_bn": "Dimensionless (0 theke 1, leading ba lagging)."
+    },
+    {
+      "id": "use_power_factor",
+      "answer_en": "Power grid efficiency and industrial capacitor banks for power factor correction.",
+      "answer_bn": "Power grid efficiency ar industrial capacitor bank e power factor correction er jonno use hoy."
+    },
+    {
+      "id": "unit_diode",
+      "answer_en": "Forward drop in Volts (V) — Silicon ≈ 0.7 V, Germanium ≈ 0.3 V.",
+      "answer_bn": "Forward drop Volt (V) e — Silicon ≈ 0.7 V, Germanium ≈ 0.3 V."
+    },
+    {
+      "id": "use_diode",
+      "answer_en": "Rectifiers (AC to DC), clippers, clampers, reverse-polarity protection, and flyback protection.",
+      "answer_bn": "Rectifier (AC to DC), clipper, clamper, reverse-polarity protection ar flyback protection e use hoy."
+    },
+    {
+      "id": "why_diode",
+      "answer_en": "Forward bias narrows the depletion region so carriers cross; reverse bias widens it to block current.",
+      "answer_bn": "Forward bias e depletion region choto hoye carrier pass kore; reverse bias e boro hoye current block kore."
+    },
+    {
+      "id": "zener_formula",
+      "answer_en": "V_out ≈ V_Z (in reverse breakdown with series current-limiting resistor R_s).",
+      "answer_bn": "V_out ≈ V_Z (reverse breakdown e series current-limiting resistor R_s soho)."
+    },
+    {
+      "id": "unit_zener",
+      "answer_en": "Zener voltage V_Z in Volts (V).",
+      "answer_bn": "Zener voltage V_Z er unit Volt (V)."
+    },
+    {
+      "id": "use_zener",
+      "answer_en": "Simple shunt voltage regulation, voltage references, and overvoltage clamping.",
+      "answer_bn": "Simple shunt voltage regulation, voltage reference ar overvoltage clamping e use hoy."
+    },
+    {
+      "id": "why_zener",
+      "answer_en": "In reverse breakdown, voltage stays almost flat even as current varies over a wide range.",
+      "answer_bn": "Reverse breakdown e current onek change holeo voltage pray flat thake."
+    },
+    {
+      "id": "unit_rectifier",
+      "answer_en": "Volt (V).",
+      "answer_bn": "Volt (V)."
+    },
+    {
+      "id": "use_rectifier",
+      "answer_en": "DC power supplies, battery chargers, and AC adapters (followed by a filter capacitor and regulator).",
+      "answer_bn": "DC power supply, battery charger ar AC adapter e use hoy (tarpor filter capacitor ar regulator thake)."
+    },
+    {
+      "id": "why_rectifier",
+      "answer_en": "Electronic ICs require steady DC voltage, whereas wall outlets supply AC.",
+      "answer_bn": "Electronic IC te steady DC voltage lage, kintu wall outlet AC supply dey."
+    },
+    {
+      "id": "unit_bjt",
+      "answer_en": "Current gain β (h_FE) is dimensionless.",
+      "answer_bn": "Current gain β (h_FE) dimensionless."
+    },
+    {
+      "id": "use_bjt",
+      "answer_en": "Analog signal amplifiers, low-side switches, current mirrors, and logic drivers.",
+      "answer_bn": "Analog signal amplifier, low-side switch, current mirror ar logic driver e use hoy."
+    },
+    {
+      "id": "why_bjt",
+      "answer_en": "A small base current controls a much larger collector-emitter current in active mode, or saturates as a closed switch.",
+      "answer_bn": "Active mode e choto base current onek boro collector-emitter current control kore, ba saturate hoye switch er moto kaj kore."
+    },
+    {
+      "id": "unit_mosfet",
+      "answer_en": "Threshold voltage V_th in Volts (V); R_DS(on) in Ohms (Ω).",
+      "answer_bn": "Threshold voltage V_th er unit Volt (V); R_DS(on) er unit Ohm (Ω)."
+    },
+    {
+      "id": "use_mosfet",
+      "answer_en": "CMOS digital ICs/CPUs, motor drivers, SMPS power electronics, and high-speed switches.",
+      "answer_bn": "CMOS digital IC/CPU, motor driver, SMPS power electronics ar high-speed switch e use hoy."
+    },
+    {
+      "id": "why_mosfet",
+      "answer_en": "Near-zero static gate current and tiny on-resistance make MOSFETs far more power-efficient for digital logic and switching than BJTs.",
+      "answer_bn": "Pray zero static gate current ar khub kom on-resistance thakay digital logic ar switching e MOSFET BJT er cheye onek beshi efficient."
+    },
+    {
+      "id": "unit_opamp",
+      "answer_en": "Voltage gain A_v is dimensionless (or in dB: 20*log10|A_v|).",
+      "answer_bn": "Voltage gain A_v dimensionless (ba dB te: 20*log10|A_v|)."
+    },
+    {
+      "id": "use_opamp",
+      "answer_en": "Signal conditioning, active filters, instrumentation amplifiers, comparators, and analog PID controllers.",
+      "answer_bn": "Signal conditioning, active filter, instrumentation amplifier, comparator ar analog PID controller e use hoy."
+    },
+    {
+      "id": "why_opamp",
+      "answer_en": "Huge open-loop gain with negative feedback forces V+ ≈ V- (virtual short), making closed-loop gain depend only on external resistor ratios.",
+      "answer_bn": "Boro open-loop gain ar negative feedback V+ ≈ V- (virtual short) kore, tai gain shudhu external resistor ratio er upor depend kore."
+    },
+    {
+      "id": "unit_logic_gate",
+      "answer_en": "Logic levels: 0 (LOW) and 1 (HIGH).",
+      "answer_bn": "Logic level: 0 (LOW) ar 1 (HIGH)."
+    },
+    {
+      "id": "use_logic_gate",
+      "answer_en": "ALUs, adders, multiplexers, decoders, and all digital hardware.",
+      "answer_bn": "ALU, adder, multiplexer, decoder ar sob digital hardware e use hoy."
+    },
+    {
+      "id": "why_logic_gate",
+      "answer_en": "Using universal gates (especially NAND/NOR in CMOS) simplifies IC fabrication.",
+      "answer_bn": "Universal gate (bishesh kore CMOS e NAND/NOR) use korle IC fabrication sohoj hoy."
+    },
+    {
+      "id": "flip_flop_formula",
+      "answer_en": "D-FF: Q_next = D; T-FF: Q_next = T XOR Q; JK-FF: Q_next = J*Q' + K'*Q",
+      "answer_bn": "D-FF: Q_next = D; T-FF: Q_next = T XOR Q; JK-FF: Q_next = J*Q' + K'*Q"
+    },
+    {
+      "id": "unit_flip_flop",
+      "answer_en": "1 bit of storage.",
+      "answer_bn": "1 bit storage."
+    },
+    {
+      "id": "use_flip_flop",
+      "answer_en": "Registers, counters, shift registers, synchronizers, and finite state machines (FSMs).",
+      "answer_bn": "Register, counter, shift register, synchronizer ar finite state machine (FSM) e use hoy."
+    },
+    {
+      "id": "why_flip_flop",
+      "answer_en": "Edge triggering prevents race conditions and keeps synchronous digital systems aligned to a single clock.",
+      "answer_bn": "Edge triggering race condition bondho kore ar synchronous digital system ke ekta clock e aligned rakhe."
+    },
+    {
+      "id": "multiplexer_formula",
+      "answer_en": "Inputs = 2^n for n select lines (e.g., 16:1 MUX like 74HC4067 needs 4 select pins).",
+      "answer_bn": "n select line er jonno Inputs = 2^n (jemon 16:1 MUX 74HC4067 e 4 ta select pin lage)."
+    },
+    {
+      "id": "unit_multiplexer",
+      "answer_en": "N/A (2^n:1 selection ratio).",
+      "answer_bn": "N/A (2^n:1 selection ratio)."
+    },
+    {
+      "id": "use_multiplexer",
+      "answer_en": "Reading many sensors with fewer MCU ADC pins, data routing, and implementing Boolean functions.",
+      "answer_bn": "Kom MCU ADC pin diye onek sensor porte, data routing e ar Boolean function implement korte use hoy."
+    },
+    {
+      "id": "why_multiplexer",
+      "answer_en": "Saves microcontroller I/O pins and wiring complexity by time-sharing one channel.",
+      "answer_bn": "Ekta channel time-share kore microcontroller er I/O pin ar wiring complexity bachay."
+    },
+    {
+      "id": "unit_pwm",
+      "answer_en": "Duty cycle in % (0–100%), Frequency in Hz.",
+      "answer_bn": "Duty cycle % (0–100%), Frequency Hz e."
+    },
+    {
+      "id": "use_pwm",
+      "answer_en": "DC motor speed control, LED dimming, servo positioning, and switch-mode power supplies.",
+      "answer_bn": "DC motor speed control, LED dimming, servo positioning ar SMPS e use hoy."
+    },
+    {
+      "id": "why_pwm",
+      "answer_en": "Switching transistors fully ON or OFF wastes far less heat than burning power in a linear resistor.",
+      "answer_bn": "Transistor full ON/OFF switch korle linear resistor e power burn korar cheye onek kom heat waste hoy."
+    },
+    {
+      "id": "unit_adc",
+      "answer_en": "Resolution in bits (e.g., 10-bit, 12-bit); sampling rate in SPS/Hz.",
+      "answer_bn": "Resolution bit e (jemon 10-bit, 12-bit); sampling rate SPS/Hz e."
+    },
+    {
+      "id": "use_adc",
+      "answer_en": "Reading analog sensors (IR arrays, temperature, potentiometers) on MCUs and generating audio/control voltages (DAC).",
+      "answer_bn": "MCU te analog sensor (IR, temperature, potentiometer) porte ar audio/control voltage generate korte (DAC) use hoy."
+    },
+    {
+      "id": "why_adc",
+      "answer_en": "Microcontrollers process binary numbers, while physical sensors produce continuous analog voltages.",
+      "answer_bn": "Microcontroller binary number process kore, kintu physical sensor continuous analog voltage dey."
+    },
+    {
+      "id": "pullup_what",
+      "answer_en": "Resistors (typically 4.7k–10k Ω) connected between a digital input pin and VCC (pull-up) or GND (pull-down) to guarantee a known logic state when a switch is open.",
+      "answer_bn": "Digital input pin ar VCC (pull-up) ba GND (pull-down) er majhe lagano resistor (4.7k–10k Ω) jate switch open thakle known logic state thake."
+    },
+    {
+      "id": "pullup_formula",
+      "answer_en": "Typical value: 4.7 kΩ to 10 kΩ (lower for fast I2C lines).",
+      "answer_bn": "Typical value: 4.7 kΩ theke 10 kΩ (fast I2C line er jonno ektu kom)."
+    },
+    {
+      "id": "unit_pullup",
+      "answer_en": "Ohm (Ω).",
+      "answer_bn": "Ohm (Ω)."
+    },
+    {
+      "id": "use_pullup",
+      "answer_en": "Push buttons, reset pins, and open-drain buses like I2C.",
+      "answer_bn": "Push button, reset pin ar open-drain bus jemon I2C te use hoy."
+    },
+    {
+      "id": "unit_pid",
+      "answer_en": "Controller output u(t) depends on actuator (e.g., PWM duty or voltage).",
+      "answer_bn": "Controller output u(t) actuator er upor depend kore (jemon PWM duty ba voltage)."
+    },
+    {
+      "id": "use_pid",
+      "answer_en": "Line-following robots, drones, motor speed control, temperature ovens, and industrial automation.",
+      "answer_bn": "Line-following robot, drone, motor speed control, temperature oven ar industrial automation e use hoy."
+    },
+    {
+      "id": "why_pid",
+      "answer_en": "P speeds response, I eliminates steady-state error, and D damps overshoot and oscillation.",
+      "answer_bn": "P response fast kore, I steady-state error kete dey ar D overshoot o oscillation komay."
+    },
+    {
+      "id": "unit_nyquist",
+      "answer_en": "Hertz (Hz) or samples/second (SPS).",
+      "answer_bn": "Hertz (Hz) ba samples/second (SPS)."
+    },
+    {
+      "id": "use_nyquist",
+      "answer_en": "Digital audio (44.1 kHz for 20 kHz audio), ADC sampling design, and DSP anti-aliasing filters.",
+      "answer_bn": "Digital audio (20 kHz audio er jonno 44.1 kHz), ADC sampling design ar DSP anti-aliasing filter e use hoy."
+    },
+    {
+      "id": "unit_fourier",
+      "answer_en": "Frequency in Hz or rad/s.",
+      "answer_bn": "Frequency Hz ba rad/s e."
+    },
+    {
+      "id": "use_fourier",
+      "answer_en": "Spectrum analysis, audio/image compression, communication modulation, and filter design.",
+      "answer_bn": "Spectrum analysis, audio/image compression, communication modulation ar filter design e use hoy."
+    },
+    {
+      "id": "why_fourier",
+      "answer_en": "Many filtering and system problems that are hard convolutions in time become simple multiplication in the frequency domain.",
+      "answer_bn": "Time domain e je filtering/convolution kothin, frequency domain e ta simple multiplication hoye jay."
+    },
+    {
+      "id": "unit_laplace",
+      "answer_en": "s in rad/s (complex frequency).",
+      "answer_bn": "s er unit rad/s (complex frequency)."
+    },
+    {
+      "id": "use_laplace",
+      "answer_en": "Circuit transient analysis, control system stability (poles/zeros), and transfer function modeling.",
+      "answer_bn": "Circuit transient analysis, control system stability (pole/zero) ar transfer function modeling e use hoy."
+    },
+    {
+      "id": "why_laplace",
+      "answer_en": "Turns calculus (differentiation/integration) into algebra and reveals system stability via pole locations in the s-plane.",
+      "answer_bn": "Calculus ke algebra banay ar s-plane e pole location diye system stability dekhay."
+    },
+    {
+      "id": "unit_decibel",
+      "answer_en": "Decibel (dB); dBm is power relative to 1 mW.",
+      "answer_bn": "Decibel (dB); dBm holo 1 mW er relative power."
+    },
+    {
+      "id": "use_decibel",
+      "answer_en": "Bode plots, filter cutoff frequencies (-3 dB point), RF link budgets, and SNR.",
+      "answer_bn": "Bode plot, filter cutoff frequency (-3 dB point), RF link budget ar SNR e use hoy."
+    },
+    {
+      "id": "why_decibel",
+      "answer_en": "Compresses huge ratios (millions to 1) into small numbers and turns cascaded gain multiplication into simple addition.",
+      "answer_bn": "Boro ratio ke choto number e ane ar cascaded gain multiplication ke simple addition banay."
+    },
+    {
+      "id": "modulation_formula",
+      "answer_en": "AM: s(t) = A_c * (1 + m*cos(w_m*t)) * cos(w_c*t); FM Carson's Rule BW ≈ 2*(delta_f + f_m)",
+      "answer_bn": "AM: s(t) = A_c * (1 + m*cos(w_m*t)) * cos(w_c*t); FM Carson's Rule BW ≈ 2*(delta_f + f_m)"
+    },
+    {
+      "id": "unit_modulation",
+      "answer_en": "Bandwidth in Hz.",
+      "answer_bn": "Bandwidth Hz e."
+    },
+    {
+      "id": "use_modulation",
+      "answer_en": "Radio broadcasting, Wi-Fi, 4G/5G cellular, and satellite links.",
+      "answer_bn": "Radio broadcasting, Wi-Fi, 4G/5G cellular ar satellite link e use hoy."
+    },
+    {
+      "id": "why_modulation",
+      "answer_en": "Allows practical antenna sizes, long-distance wireless propagation, and sharing the spectrum among many channels.",
+      "answer_bn": "Practical antenna size, long-distance wireless propagation ar ekadhik channel share korte dey."
+    },
+    {
+      "id": "unit_transformer",
+      "answer_en": "Rated in VA / kVA / MVA (not Watts, because losses depend on V and I regardless of power factor).",
+      "answer_bn": "VA / kVA / MVA te rated hoy (Watt e na, karon loss power factor charai V ar I er upor depend kore)."
+    },
+    {
+      "id": "use_transformer",
+      "answer_en": "High-voltage power transmission, distribution substations, power adapters, and galvanic isolation.",
+      "answer_bn": "High-voltage power transmission, distribution substation, power adapter ar galvanic isolation e use hoy."
+    },
+    {
+      "id": "induction_motor_what",
+      "answer_en": "An AC motor where rotor current is induced by the stator's rotating magnetic field. The rotor always turns slightly slower than synchronous speed (slip > 0) to induce torque.",
+      "answer_bn": "AC motor jekhane stator er rotating magnetic field rotor e current induce kore. Torque toiri korte rotor synchronous speed er ektu niche ghure (slip > 0)."
+    },
+    {
+      "id": "induction_motor_formula",
+      "answer_en": "N_s = (120 * f) / P (RPM); Slip s = (N_s - N_r) / N_s",
+      "answer_bn": "N_s = (120 * f) / P (RPM); Slip s = (N_s - N_r) / N_s"
+    },
+    {
+      "id": "unit_induction_motor",
+      "answer_en": "Speed in RPM; Slip is dimensionless (or %).",
+      "answer_bn": "Speed RPM e; Slip dimensionless (ba %)."
+    },
+    {
+      "id": "use_induction_motor",
+      "answer_en": "Industrial pumps, fans, compressors, conveyors, and elevators.",
+      "answer_bn": "Industrial pump, fan, compressor, conveyor ar elevator e use hoy."
+    },
+    {
+      "id": "why_induction_motor",
+      "answer_en": "Rugged, brushless, self-starting (3-phase), and low maintenance.",
+      "answer_bn": "Rugged, brushless, self-starting (3-phase) ar low maintenance."
+    },
+    {
+      "id": "unit_three_phase",
+      "answer_en": "Power in W/kW, Voltage in V.",
+      "answer_bn": "Power W/kW e, Voltage V te."
+    },
+    {
+      "id": "use_three_phase",
+      "answer_en": "Power generation, grid transmission, and heavy industrial motors.",
+      "answer_bn": "Power generation, grid transmission ar heavy industrial motor e use hoy."
+    },
+    {
+      "id": "oscilloscope_formula",
+      "answer_en": "Frequency f = 1 / T (where T = horizontal divisions * Time/Div); V_pp = vertical divisions * Volts/Div",
+      "answer_bn": "Frequency f = 1 / T (T = horizontal divisions * Time/Div); V_pp = vertical divisions * Volts/Div"
+    },
+    {
+      "id": "unit_oscilloscope",
+      "answer_en": "Volts/div (vertical), Seconds/div (horizontal).",
+      "answer_bn": "Volts/div (vertical), Seconds/div (horizontal)."
+    },
+    {
+      "id": "use_oscilloscope",
+      "answer_en": "Measuring waveform amplitude, frequency, phase shift, ripple, PWM duty cycle, and debugging digital signals.",
+      "answer_bn": "Waveform amplitude, frequency, phase shift, ripple, PWM duty cycle mapte ar digital signal debug korte use hoy."
+    },
+    {
+      "id": "why_oscilloscope",
+      "answer_en": "Multimeters only give single average/RMS numbers; a scope reveals transients, distortion, and timing.",
+      "answer_bn": "Multimeter shudhu average/RMS number dey; oscilloscope transient, distortion ar timing dekhay."
+    },
+    {
+      "id": "multimeter_formula",
+      "answer_en": "Connect voltmeter in PARALLEL (high internal resistance); connect ammeter in SERIES (very low internal resistance); measure resistance with power OFF.",
+      "answer_bn": "Voltmeter PARALLEL e lagaben (high resistance); ammeter SERIES e lagaben (very low resistance); resistance power OFF kore mapben."
+    },
+    {
+      "id": "unit_multimeter",
+      "answer_en": "V, A, Ω (Ohm).",
+      "answer_bn": "V, A, Ω (Ohm)."
+    },
+    {
+      "id": "use_multimeter",
+      "answer_en": "Troubleshooting breadboards, verifying supply rails, checking shorts/continuity, and testing components.",
+      "answer_bn": "Breadboard troubleshoot, supply rail verify, short/continuity check ar component test korte use hoy."
+    },
+    {
+      "id": "why_multimeter",
+      "answer_en": "Connecting an ammeter in parallel across a voltage source creates a dead short and blows the meter's fuse.",
+      "answer_bn": "Voltage source er parallel e ammeter lagale dead short hoye meter er fuse ure jay."
+    },
+    {
+      "id": "breadboard_formula",
+      "answer_en": "Outer power rails run lengthwise; inner 5-hole terminal strips run perpendicular to the center trench, which isolates DIP IC pins.",
+      "answer_bn": "Bairer power rail lomba hoye chole; bhitorer 5-hole row center trench er perpendicular thake, ja DIP IC pin isolate kore."
+    },
+    {
+      "id": "unit_breadboard",
+      "answer_en": "Standard 2.54 mm (0.1 inch) pitch.",
+      "answer_bn": "Standard 2.54 mm (0.1 inch) pitch."
+    },
+    {
+      "id": "use_breadboard",
+      "answer_en": "Fast circuit prototyping and EEE lab experiments without soldering.",
+      "answer_bn": "Soldering chara druto circuit prototyping ar EEE lab experiment e use hoy."
+    },
+    {
+      "id": "why_breadboard",
+      "answer_en": "Knowing the internal row/rail wiring prevents accidental short circuits when placing resistors and ICs.",
+      "answer_bn": "Internal row/rail wiring janle resistor ar IC bosanor somoy short circuit hoy na."
+    },
+    {
+      "id": "color_code_formula",
+      "answer_en": "4-band: (Band1 Band2) * 10^(Band3) Ω ± Band4 (e.g., Red-Violet-Orange-Gold = 27 * 10³ = 27 kΩ ±5%)",
+      "answer_bn": "4-band: (Band1 Band2) * 10^(Band3) Ω ± Band4 (jemon Red-Violet-Orange-Gold = 27 * 10³ = 27 kΩ ±5%)"
+    },
+    {
+      "id": "unit_color_code",
+      "answer_en": "Ohm (Ω).",
+      "answer_bn": "Ohm (Ω)."
+    },
+    {
+      "id": "use_color_code",
+      "answer_en": "Quickly identifying through-hole resistor values in the lab without measuring every resistor.",
+      "answer_bn": "Protita resistor na mepei lab e druto through-hole resistor er value bujhte use hoy."
+    },
+    {
+      "id": "why_color_code",
+      "answer_en": "Through-hole resistors are too small for printed numbers to remain readable after handling.",
+      "answer_bn": "Through-hole resistor khub choto, tai print kora number handle korar por pora kothin."
+    },
+    {
+      "id": "diff_ram_rom",
+      "answer_en": "RAM vs ROM:\n- RAM (Random Access Memory): Volatile (loses data when power is off), fast read/write, holds active variables/programs (SRAM uses flip-flops, DRAM uses capacitors).\n- ROM / Flash: Non-volatile (keeps data without power), stores firmware/bootloader.",
+      "answer_bn": "RAM vs ROM:\n- RAM (Random Access Memory): Volatile (power off hole data haray), fast read/write, active variable/program rakhe (SRAM flip-flop, DRAM capacitor use kore).\n- ROM / Flash: Non-volatile (power charao data thake), firmware/bootloader store kore."
     }
   ]
 }

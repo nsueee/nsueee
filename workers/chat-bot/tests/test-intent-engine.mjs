@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { matchIntentEngine } from '../src/intent-engine.ts';
 import { checkOffTopic } from '../src/offtopic.ts';
 import { checkDistress } from '../src/moderation.ts';
+import { analyzeQuery } from '../src/normalize.ts';
 
 let passed = 0;
 function check(name, fn) {
@@ -213,6 +214,118 @@ check('Empty history: bare follow-ups do not hallucinate or leak', () => {
 check('Precision check: personal advice & multi-question fall through to Gemini', () => {
   const q = 'I got 2.1 CGPA and failed EEE 141, should I drop or retake?';
   assert.equal(matchIntentEngine(q, []), null);
+});
+
+// --- Phase 8 EEE Enrichment Pack Tests ---
+check('Enrichment concepts across circuits, electronics, digital, embedded, power, lab', () => {
+  // New concept: CMRR
+  const cmrrDef = matchIntentEngine('What is CMRR?', []);
+  assert.ok(cmrrDef && cmrrDef.id === 'eee:cmrr_what', JSON.stringify(cmrrDef));
+  const cmrrForm = matchIntentEngine('CMRR formula', []);
+  assert.ok(cmrrForm && cmrrForm.id === 'eee:cmrr_formula', JSON.stringify(cmrrForm));
+  const cmrrUnit = matchIntentEngine('CMRR unit', []);
+  assert.ok(cmrrUnit && cmrrUnit.id === 'eee:unit_cmrr', JSON.stringify(cmrrUnit));
+  const cmrrUse = matchIntentEngine('CMRR use', []);
+  assert.ok(cmrrUse && cmrrUse.id === 'eee:use_cmrr', JSON.stringify(cmrrUse));
+  const cmrrWhy = matchIntentEngine('why CMRR', []);
+  assert.ok(cmrrWhy && cmrrWhy.id === 'eee:why_cmrr', JSON.stringify(cmrrWhy));
+
+  // Merged missing fields: circuits, digital, embedded, power, lab
+  assert.ok(matchIntentEngine('KCL unit', [])?.id === 'eee:unit_kcl');
+  assert.ok(matchIntentEngine('Thevenin use', [])?.id === 'eee:use_thevenin');
+  assert.ok(matchIntentEngine('why KVL', [])?.id === 'eee:why_kvl');
+  assert.ok(matchIntentEngine('what is a multiplexer', [])?.id === 'eee:multiplexer_what');
+  assert.ok(matchIntentEngine('multiplexer formula', [])?.id === 'eee:multiplexer_formula');
+  assert.ok(matchIntentEngine('flip flop formula', [])?.id === 'eee:flip_flop_formula');
+  assert.ok(matchIntentEngine('PWM use', [])?.id === 'eee:use_pwm');
+  assert.ok(matchIntentEngine('induction motor formula', [])?.id === 'eee:induction_motor_formula');
+  assert.ok(matchIntentEngine('breadboard formula', [])?.id === 'eee:breadboard_formula');
+  assert.ok(matchIntentEngine('resistor color code formula', [])?.id === 'eee:color_code_formula');
+  assert.ok(matchIntentEngine('oscilloscope unit', [])?.id === 'eee:unit_oscilloscope');
+  assert.ok(matchIntentEngine('multimeter why', [])?.id === 'eee:why_multimeter');
+});
+
+check('X-vs-Y comparisons in English and Banglish', () => {
+  const bjtMosfet = matchIntentEngine('BJT vs MOSFET', []);
+  assert.ok(bjtMosfet && bjtMosfet.intent === 'difference' && bjtMosfet.id === 'eee:diff_0', JSON.stringify(bjtMosfet));
+
+  const i2cSpi = matchIntentEngine('I2C vs SPI', []);
+  assert.ok(i2cSpi && i2cSpi.intent === 'difference' && i2cSpi.id === 'eee:diff_uart_spi_i2c', JSON.stringify(i2cSpi));
+
+  const threeWay = matchIntentEngine('I2C vs SPI vs UART', []);
+  assert.ok(threeWay && threeWay.intent === 'difference' && threeWay.id === 'eee:diff_uart_spi_i2c', JSON.stringify(threeWay));
+
+  const kvlKclBn = matchIntentEngine('KVL ar KCL er parthokko', []);
+  assert.ok(kvlKclBn && kvlKclBn.intent === 'difference' && kvlKclBn.lang === 'bn' && kvlKclBn.id === 'eee:diff_kcl_kvl', JSON.stringify(kvlKclBn));
+
+  const ramRom = matchIntentEngine('RAM vs ROM', []);
+  assert.ok(ramRom && ramRom.intent === 'difference' && ramRom.id === 'eee:diff_ram_rom', JSON.stringify(ramRom));
+
+  const combSeq = matchIntentEngine('combinational vs sequential', []);
+  assert.ok(combSeq && combSeq.intent === 'difference' && combSeq.id === 'eee:diff_7', JSON.stringify(combSeq));
+
+  const actPass = matchIntentEngine('active vs passive components', []);
+  assert.ok(actPass && actPass.intent === 'difference' && actPass.id === 'eee:diff_6', JSON.stringify(actPass));
+});
+
+check('Acronym full_form intent and guardrails (no course code or faculty collision)', () => {
+  const cmrr = matchIntentEngine('full form of CMRR', []);
+  assert.ok(cmrr && cmrr.intent === 'full_form' && cmrr.reply.includes('Common-Mode Rejection Ratio'), JSON.stringify(cmrr));
+
+  const pwmBn = matchIntentEngine('PWM er full form ki?', []);
+  assert.ok(pwmBn && pwmBn.intent === 'full_form' && pwmBn.lang === 'bn' && pwmBn.reply.includes('Pulse Width Modulation'), JSON.stringify(pwmBn));
+
+  const pllBn = matchIntentEngine('PLL mane ki', []);
+  assert.ok(pllBn && pllBn.intent === 'full_form' && pllBn.reply.includes('Phase-Locked Loop'), JSON.stringify(pllBn));
+
+  const dso = matchIntentEngine('what does DSO stand for', []);
+  assert.ok(dso && dso.intent === 'full_form' && dso.reply.includes('Digital Storage Oscilloscope'), JSON.stringify(dso));
+
+  // Guardrails: never hijack course codes or faculty initials
+  const ffCourse = matchIntentEngine('full form of EEE 141', []);
+  assert.ok(ffCourse && ffCourse.intent === 'course_info' && ffCourse.entities[0] === 'EEE 141', JSON.stringify(ffCourse));
+  assert.equal(matchIntentEngine('full form of RtK', []), null);
+  assert.equal(matchIntentEngine('full form of SVS', []), null);
+  const eee141 = matchIntentEngine('EEE 141', []);
+  assert.ok(eee141 && eee141.intent === 'course_info');
+  assert.equal(matchIntentEngine('Who is RtK?', []), null);
+});
+
+check('Multi-turn enrichment chains (usedHistory=true -> cacheable=false)', () => {
+  // What is BJT? -> vs MOSFET / MOSFET er sathe parthokko?
+  const bjt = matchIntentEngine('What is BJT?', []);
+  assert.ok(bjt && bjt.matched);
+  const bjtHist = [{ role: 'user', text: 'What is BJT?' }, { role: 'model', text: bjt.reply }];
+  const vsMosfet = matchIntentEngine('vs MOSFET', bjtHist);
+  assert.ok(vsMosfet && vsMosfet.matched && vsMosfet.usedHistory === true && vsMosfet.intent === 'difference', JSON.stringify(vsMosfet));
+  const bnDiff = matchIntentEngine('MOSFET er sathe parthokko?', bjtHist);
+  assert.ok(bnDiff && bnDiff.matched && bnDiff.usedHistory === true && bnDiff.intent === 'difference', JSON.stringify(bnDiff));
+
+  // full form of PWM -> formula
+  const pwmFF = matchIntentEngine('full form of PWM', []);
+  assert.ok(pwmFF && pwmFF.intent === 'full_form');
+  const pwmHist = [{ role: 'user', text: 'full form of PWM' }, { role: 'model', text: pwmFF.reply }];
+  const pwmFormula = matchIntentEngine('formula', pwmHist);
+  assert.ok(pwmFormula && pwmFormula.matched && pwmFormula.usedHistory === true && pwmFormula.intent === 'formula', JSON.stringify(pwmFormula));
+
+  // What is a transformer? -> formula -> unit
+  const tx = matchIntentEngine('What is a transformer?', []);
+  assert.ok(tx && tx.matched);
+  const txH1 = [{ role: 'user', text: 'What is a transformer?' }, { role: 'model', text: tx.reply }];
+  const txF = matchIntentEngine('formula', txH1);
+  assert.ok(txF && txF.matched && txF.usedHistory === true && txF.intent === 'formula', JSON.stringify(txF));
+  const txH2 = [...txH1, { role: 'user', text: 'formula' }, { role: 'model', text: txF.reply }];
+  const txU = matchIntentEngine('unit', txH2);
+  assert.ok(txU && txU.matched && txU.usedHistory === true && txU.intent === 'unit', JSON.stringify(txU));
+});
+
+check('Empty history guardrails and cache-exclusion follow-up flags', () => {
+  for (const bare of ['vs MOSFET', 'full form', 'full form ki', 'parthokko', 'compare with MOSFET', 'difference with MOSFET']) {
+    assert.equal(matchIntentEngine(bare, []), null, `Expected null for empty-history "${bare}"`);
+  }
+  for (const trig of ['full form', 'full form ki', 'parthokko', 'compare with MOSFET', 'difference with MOSFET', 'MOSFET er sathe parthokko']) {
+    assert.equal(analyzeQuery(trig, []).isFollowUp, true, `Expected isFollowUp=true for "${trig}"`);
+  }
 });
 
 console.log(`\nALL INTENT ENGINE TESTS PASSED (${passed}/${passed}).`);

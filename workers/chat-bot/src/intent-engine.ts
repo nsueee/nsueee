@@ -17,6 +17,7 @@ import {
 } from './normalize.ts';
 import { getDhakaTodayIso, renderTemplate, type AnswerPayload } from './templates.ts';
 import { matchSituationalQuery, isPersonalMultiConditionDilemma } from './situational.ts';
+import { ALL_FACULTY } from './faculty-data.ts';
 
 export type IntentType =
   | 'define'
@@ -24,6 +25,7 @@ export type IntentType =
   | 'unit'
   | 'use'
   | 'difference'
+  | 'full_form'
   | 'why'
   | 'course_info'
   | 'course_credits'
@@ -308,6 +310,88 @@ interface ConceptDef {
   useId?: string;
 }
 
+// Guardrail: faculty initials (case-insensitive) always take priority over acronyms.
+const FACULTY_INITIALS_LOWER = new Set<string>(
+  ALL_FACULTY.map((f) => f.initials.trim().toLowerCase()).filter(Boolean)
+);
+
+// 44 curated evergreen EEE acronyms (zero overlap with NSU faculty initials as of 2026-12-31).
+const EEE_ACRONYMS: Readonly<Record<string, string>> = {
+  bjt: 'Bipolar Junction Transistor',
+  mosfet: 'Metal-Oxide-Semiconductor Field-Effect Transistor',
+  jfet: 'Junction Field-Effect Transistor',
+  igbt: 'Insulated-Gate Bipolar Transistor',
+  cmos: 'Complementary Metal-Oxide-Semiconductor',
+  opamp: 'Operational Amplifier',
+  'op-amp': 'Operational Amplifier',
+  kvl: "Kirchhoff's Voltage Law",
+  kcl: "Kirchhoff's Current Law",
+  pwm: 'Pulse Width Modulation',
+  adc: 'Analog-to-Digital Converter',
+  dac: 'Digital-to-Analog Converter',
+  uart: 'Universal Asynchronous Receiver-Transmitter',
+  spi: 'Serial Peripheral Interface',
+  i2c: 'Inter-Integrated Circuit',
+  gpio: 'General-Purpose Input/Output',
+  pcb: 'Printed Circuit Board',
+  smd: 'Surface-Mount Device',
+  ic: 'Integrated Circuit',
+  vlsi: 'Very-Large-Scale Integration',
+  fpga: 'Field-Programmable Gate Array',
+  asic: 'Application-Specific Integrated Circuit',
+  dsp: 'Digital Signal Processing (or Processor)',
+  pll: 'Phase-Locked Loop',
+  cmrr: 'Common-Mode Rejection Ratio',
+  snr: 'Signal-to-Noise Ratio',
+  thd: 'Total Harmonic Distortion',
+  rms: 'Root Mean Square',
+  emf: 'Electromotive Force',
+  mmf: 'Magnetomotive Force',
+  hvdc: 'High-Voltage Direct Current',
+  hvac: 'High-Voltage Alternating Current (in Power Systems) / Heating, Ventilation, and Air Conditioning',
+  scada: 'Supervisory Control and Data Acquisition',
+  plc: 'Programmable Logic Controller',
+  ups: 'Uninterruptible Power Supply',
+  smps: 'Switched-Mode Power Supply',
+  scr: 'Silicon-Controlled Rectifier',
+  pid: 'Proportional-Integral-Derivative',
+  dso: 'Digital Storage Oscilloscope',
+  dmm: 'Digital Multimeter',
+  led: 'Light-Emitting Diode',
+  alu: 'Arithmetic Logic Unit',
+  fsm: 'Finite State Machine',
+  lfr: 'Line-Following Robot'
+};
+
+// Map acronyms that also map to a concept ID under a different key.
+const ACRONYM_TO_CONCEPT: Readonly<Record<string, string>> = {
+  bjt: 'bjt',
+  mosfet: 'mosfet',
+  jfet: 'jfet',
+  cmos: 'cmos',
+  opamp: 'opamp',
+  'op-amp': 'opamp',
+  kvl: 'kvl',
+  kcl: 'kcl',
+  pwm: 'pwm',
+  adc: 'adc',
+  dac: 'dac',
+  uart: 'uart',
+  spi: 'spi',
+  i2c: 'i2c',
+  pcb: 'pcb',
+  vlsi: 'vlsi',
+  cmrr: 'cmrr',
+  rms: 'rms',
+  emf: 'voltage',
+  smps: 'smps',
+  scr: 'thyristor',
+  pid: 'pid',
+  dso: 'oscilloscope',
+  dmm: 'multimeter',
+  led: 'led'
+};
+
 const CONCEPTS: ConceptDef[] = [
   { id: 'eee', aliases: ['eee', 'triple e', 'bseee', 'bs eee', 'electrical engineering', 'electrical and electronic engineering'], whatId: 'eee_what', formulaId: 'eee_formula', whyId: 'eee_why', useId: 'eee_work' },
   { id: 'ohm', aliases: ['ohm', 'ohms', 'ohm law', 'ohms law', 'om'], whatId: 'ohm_what', formulaId: 'ohm_formula' },
@@ -316,52 +400,53 @@ const CONCEPTS: ConceptDef[] = [
   { id: 'current', aliases: ['current', 'amp', 'amps', 'ampere', 'amperes', 'amperage'], whatId: 'current_what', formulaId: 'current_formula', unitId: 'unit_current' },
   { id: 'resistance', aliases: ['resistance', 'resistor', 'resistors'], whatId: 'resistance_what', formulaId: 'resistance_formula', unitId: 'unit_resistance' },
   { id: 'power', aliases: ['power', 'electric power', 'watt', 'watts', 'wattage'], whatId: 'power_what', formulaId: 'power_formula', unitId: 'unit_power' },
-  { id: 'kcl', aliases: ['kcl', 'kirchhoff current law', 'kirchhoffs current law'], whatId: 'kcl_what', formulaId: 'kcl_formula' },
-  { id: 'kvl', aliases: ['kvl', 'kirchhoff voltage law', 'kirchhoffs voltage law'], whatId: 'kvl_what', formulaId: 'kvl_formula' },
+  { id: 'kcl', aliases: ['kcl', 'kirchhoff current law', 'kirchhoffs current law', 'current law', 'nodal law'], whatId: 'kcl_what', formulaId: 'kcl_formula', unitId: 'unit_kcl', useId: 'use_kcl', whyId: 'why_kcl' },
+  { id: 'kvl', aliases: ['kvl', 'kirchhoff voltage law', 'kirchhoffs voltage law', 'voltage law', 'loop law'], whatId: 'kvl_what', formulaId: 'kvl_formula', unitId: 'unit_kvl', useId: 'use_kvl', whyId: 'why_kvl' },
   { id: 'capacitor', aliases: ['capacitor', 'capacitors', 'capacitance', 'cap'], whatId: 'capacitor_what', formulaId: 'capacitor_formula', unitId: 'unit_capacitance' },
   { id: 'inductor', aliases: ['inductor', 'inductors', 'inductance', 'coil'], whatId: 'inductor_what', formulaId: 'inductor_formula', unitId: 'unit_inductance' },
-  { id: 'time_constant', aliases: ['time constant', 'rc time constant', 'rl time constant'], whatId: 'time_constant_what', formulaId: 'time_constant_formula' },
+  { id: 'time_constant', aliases: ['time constant', 'rc time constant', 'rl time constant', 'tau'], whatId: 'time_constant_what', formulaId: 'time_constant_formula', unitId: 'unit_time_constant', useId: 'use_time_constant', whyId: 'why_time_constant' },
   { id: 'ac', aliases: ['ac', 'ac circuit', 'ac circuits', 'alternating current'], whatId: 'ac_dc_what', formulaId: 'formulas_ac', whyId: 'why_ac_transmission' },
   { id: 'dc', aliases: ['dc', 'dc circuit', 'dc circuits', 'direct current'], whatId: 'ac_dc_what', formulaId: 'formulas_dc' },
-  { id: 'rms', aliases: ['rms', 'root mean square'], whatId: 'rms_what', formulaId: 'rms_formula' },
+  { id: 'rms', aliases: ['rms', 'root mean square', 'rms voltage', 'rms current'], whatId: 'rms_what', formulaId: 'rms_formula', unitId: 'unit_rms', useId: 'use_rms', whyId: 'why_rms' },
   { id: 'peak', aliases: ['peak', 'peak voltage', 'peak value'], whatId: 'diff_rms_peak' },
   { id: 'frequency', aliases: ['frequency', 'freq', 'hertz', 'hz'], whatId: 'frequency_what', formulaId: 'frequency_formula', unitId: 'unit_frequency' },
-  { id: 'impedance', aliases: ['impedance'], whatId: 'impedance_what', formulaId: 'impedance_formula', unitId: 'unit_impedance' },
-  { id: 'reactance', aliases: ['reactance'], unitId: 'unit_reactance' },
-  { id: 'resonance', aliases: ['resonance', 'resonant'], whatId: 'resonance_what', formulaId: 'resonance_formula' },
-  { id: 'power_factor', aliases: ['power factor', 'pf'], whatId: 'power_factor_what', formulaId: 'power_factor_formula', whyId: 'why_power_factor_correction' },
-  { id: 'three_phase', aliases: ['three phase', '3 phase'], whatId: 'three_phase_what', formulaId: 'three_phase_formula', whyId: 'why_three_phase' },
-  { id: 'thevenin', aliases: ['thevenin', 'thevenins', 'thevenin theorem'], whatId: 'thevenin_what', formulaId: 'thevenin_formula' },
-  { id: 'norton', aliases: ['norton', 'nortons', 'norton theorem'], whatId: 'norton_what', formulaId: 'norton_formula' },
-  { id: 'superposition', aliases: ['superposition', 'superposition theorem'], whatId: 'superposition_what' },
-  { id: 'max_power', aliases: ['maximum power transfer', 'max power transfer'], whatId: 'max_power_what', formulaId: 'max_power_formula' },
+  { id: 'impedance', aliases: ['impedance', 'ac impedance'], whatId: 'impedance_what', formulaId: 'impedance_formula', unitId: 'unit_impedance', useId: 'use_impedance', whyId: 'why_impedance' },
+  { id: 'reactance', aliases: ['reactance', 'capacitive reactance', 'inductive reactance'], unitId: 'unit_reactance' },
+  { id: 'resonance', aliases: ['resonance', 'resonant', 'resonant frequency', 'rlc resonance', 'series resonance', 'parallel resonance'], whatId: 'resonance_what', formulaId: 'resonance_formula', unitId: 'unit_resonance', useId: 'use_resonance', whyId: 'why_resonance' },
+  { id: 'power_factor', aliases: ['power factor', 'pf'], whatId: 'power_factor_what', formulaId: 'power_factor_formula', unitId: 'unit_power_factor', useId: 'use_power_factor', whyId: 'why_power_factor_correction' },
+  { id: 'three_phase', aliases: ['three phase', '3 phase', 'star delta', 'wye delta', 'line voltage', 'phase voltage'], whatId: 'three_phase_what', formulaId: 'three_phase_formula', unitId: 'unit_three_phase', useId: 'use_three_phase', whyId: 'why_three_phase' },
+  { id: 'thevenin', aliases: ['thevenin', 'thevenins', 'thevenin theorem', 'thevenins theorem', 'vth', 'rth'], whatId: 'thevenin_what', formulaId: 'thevenin_formula', unitId: 'unit_thevenin', useId: 'use_thevenin', whyId: 'why_thevenin' },
+  { id: 'norton', aliases: ['norton', 'nortons', 'norton theorem', 'nortons theorem', 'inorton', 'rn'], whatId: 'norton_what', formulaId: 'norton_formula', unitId: 'unit_norton', useId: 'use_norton', whyId: 'why_norton' },
+  { id: 'superposition', aliases: ['superposition', 'superposition theorem'], whatId: 'superposition_what', unitId: 'unit_superposition', useId: 'use_superposition', whyId: 'why_superposition' },
+  { id: 'max_power', aliases: ['maximum power transfer', 'max power transfer', 'mptt', 'load matching'], whatId: 'max_power_what', formulaId: 'max_power_formula', unitId: 'unit_max_power', useId: 'use_max_power', whyId: 'why_max_power' },
   { id: 'series', aliases: ['series', 'series circuit'], whatId: 'series_parallel_what', formulaId: 'series_parallel_formula' },
   { id: 'parallel', aliases: ['parallel', 'parallel circuit'], whatId: 'series_parallel_what', formulaId: 'series_parallel_formula' },
-  { id: 'voltage_divider', aliases: ['voltage divider'], whatId: 'voltage_divider_what', formulaId: 'voltage_divider_formula' },
-  { id: 'current_divider', aliases: ['current divider'], whatId: 'current_divider_what', formulaId: 'current_divider_formula' },
-  { id: 'diode', aliases: ['diode', 'diodes', 'pn junction', 'normal diode'], whatId: 'diode_what', formulaId: 'diode_formula' },
-  { id: 'zener', aliases: ['zener', 'zener diode'], whatId: 'zener_what' },
+  { id: 'voltage_divider', aliases: ['voltage divider', 'potential divider', 'vdr'], whatId: 'voltage_divider_what', formulaId: 'voltage_divider_formula', unitId: 'unit_voltage_divider', useId: 'use_voltage_divider', whyId: 'why_voltage_divider' },
+  { id: 'current_divider', aliases: ['current divider', 'cdr'], whatId: 'current_divider_what', formulaId: 'current_divider_formula', unitId: 'unit_current_divider', useId: 'use_current_divider', whyId: 'why_current_divider' },
+  { id: 'diode', aliases: ['diode', 'diodes', 'pn junction', 'normal diode', 'pn diode', 'silicon diode'], whatId: 'diode_what', formulaId: 'diode_formula', unitId: 'unit_diode', useId: 'use_diode', whyId: 'why_diode' },
+  { id: 'zener', aliases: ['zener', 'zener diode', 'zener breakdown', 'voltage regulator diode'], whatId: 'zener_what', formulaId: 'zener_formula', unitId: 'unit_zener', useId: 'use_zener', whyId: 'why_zener' },
   { id: 'led', aliases: ['led', 'leds', 'light emitting diode'], whatId: 'led_what', formulaId: 'led_formula' },
-  { id: 'rectifier', aliases: ['rectifier', 'rectifiers'], whatId: 'rectifier_what', formulaId: 'rectifier_formula' },
+  { id: 'rectifier', aliases: ['rectifier', 'rectifiers', 'bridge rectifier', 'rectification'], whatId: 'rectifier_what', formulaId: 'rectifier_formula', unitId: 'unit_rectifier', useId: 'use_rectifier', whyId: 'why_rectifier' },
   { id: 'semiconductor', aliases: ['semiconductor', 'semiconductors'], whatId: 'semiconductor_what' },
   { id: 'silicon', aliases: ['silicon', 'si'], whyId: 'why_silicon_over_germanium' },
   { id: 'germanium', aliases: ['germanium', 'ge'], whyId: 'why_silicon_over_germanium' },
   { id: 'transistor', aliases: ['transistor', 'transistors'], whatId: 'transistor_what' },
-  { id: 'bjt', aliases: ['bjt', 'bjts', 'bipolar junction transistor'], whatId: 'bjt_what', formulaId: 'bjt_formula' },
-  { id: 'mosfet', aliases: ['mosfet', 'mosfets'], whatId: 'mosfet_what', formulaId: 'mosfet_formula' },
+  { id: 'bjt', aliases: ['bjt', 'bjts', 'bipolar junction transistor', 'transistor beta'], whatId: 'bjt_what', formulaId: 'bjt_formula', unitId: 'unit_bjt', useId: 'use_bjt', whyId: 'why_bjt' },
+  { id: 'mosfet', aliases: ['mosfet', 'mosfets', 'field effect transistor', 'fet'], whatId: 'mosfet_what', formulaId: 'mosfet_formula', unitId: 'unit_mosfet', useId: 'use_mosfet', whyId: 'why_mosfet' },
   { id: 'jfet', aliases: ['jfet', 'jfets'], whatId: 'jfet_what', formulaId: 'jfet_formula' },
   { id: 'nmos', aliases: ['nmos'], whatId: 'diff_nmos_pmos' },
   { id: 'pmos', aliases: ['pmos'], whatId: 'diff_nmos_pmos' },
   { id: 'cmos', aliases: ['cmos'], whatId: 'cmos_what' },
-  { id: 'opamp', aliases: ['opamp', 'op amp', 'operational amplifier'], whatId: 'opamp_what', formulaId: 'opamp_formula' },
+  { id: 'opamp', aliases: ['opamp', 'op amp', 'operational amplifier', 'virtual short'], whatId: 'opamp_what', formulaId: 'opamp_formula', unitId: 'unit_opamp', useId: 'use_opamp', whyId: 'why_opamp' },
+  { id: 'cmrr', aliases: ['cmrr', 'common mode rejection ratio'], whatId: 'cmrr_what', formulaId: 'cmrr_formula', unitId: 'unit_cmrr', useId: 'use_cmrr', whyId: 'why_cmrr' },
   { id: 'amplifier', aliases: ['amplifier', 'amplifiers', 'amp'], whatId: 'amplifier_what', formulaId: 'amplifier_formula' },
   { id: 'oscillator', aliases: ['oscillator'], whatId: 'oscillator_what' },
   { id: 'filter', aliases: ['filter', 'filters'], whatId: 'filter_what', formulaId: 'filter_formula' },
-  { id: 'transformer', aliases: ['transformer', 'transformers'], whatId: 'transformer_what', formulaId: 'transformer_formula', whyId: 'why_transformer_ac_only' },
+  { id: 'transformer', aliases: ['transformer', 'transformers', 'turns ratio'], whatId: 'transformer_what', formulaId: 'transformer_formula', unitId: 'unit_transformer', useId: 'use_transformer', whyId: 'why_transformer_ac_only' },
   { id: 'motor', aliases: ['motor', 'motors'], whatId: 'motor_what', formulaId: 'motor_formula' },
   { id: 'generator', aliases: ['generator', 'generators'], whatId: 'generator_what', formulaId: 'generator_formula' },
   { id: 'faraday', aliases: ['faraday', 'faradays law', 'faraday law'], whatId: 'faraday_what', formulaId: 'faraday_formula' },
-  { id: 'logic_gate', aliases: ['logic gate', 'logic gates', 'digital', 'digital logic', 'digital circuit', 'digital circuits'], whatId: 'logic_gate_what', formulaId: 'formulas_digital' },
+  { id: 'logic_gate', aliases: ['logic gate', 'logic gates', 'digital', 'digital logic', 'digital circuit', 'digital circuits', 'universal gate', 'universal gates', 'nand gate', 'nor gate', 'xor gate'], whatId: 'logic_gate_what', formulaId: 'formulas_digital', unitId: 'unit_logic_gate', useId: 'use_logic_gate', whyId: 'why_logic_gate' },
   { id: 'electronics', aliases: ['electronics', 'electronic', 'basic electronics'], formulaId: 'formulas_electronics' },
   { id: 'demorgan', aliases: ['demorgan', 'de morgan', 'demorgans'], whatId: 'demorgan_what', formulaId: 'demorgan_formula' },
   { id: 'microcontroller', aliases: ['microcontroller', 'mcu'], whatId: 'microcontroller_what' },
@@ -371,9 +456,9 @@ const CONCEPTS: ConceptDef[] = [
   { id: 'stm32', aliases: ['stm32'], whatId: 'stm32_what' },
   { id: 'raspberry_pi', aliases: ['raspberry pi', 'rpi'], whatId: 'raspberry_pi_what' },
   { id: 'pcb', aliases: ['pcb', 'printed circuit board'], whatId: 'pcb_what' },
-  { id: 'nyquist', aliases: ['nyquist', 'nyquist theorem', 'sampling theorem', 'aliasing'], whatId: 'nyquist_what', formulaId: 'nyquist_formula', whyId: 'why_nyquist_rate' },
-  { id: 'laplace', aliases: ['laplace', 'laplace transform'], whatId: 'laplace_what', formulaId: 'laplace_formula' },
-  { id: 'fourier', aliases: ['fourier', 'fourier transform', 'fft'], whatId: 'fourier_what', formulaId: 'fourier_formula' },
+  { id: 'nyquist', aliases: ['nyquist', 'nyquist theorem', 'nyquist rate', 'sampling theorem', 'aliasing'], whatId: 'nyquist_what', formulaId: 'nyquist_formula', unitId: 'unit_nyquist', useId: 'use_nyquist', whyId: 'why_nyquist_rate' },
+  { id: 'laplace', aliases: ['laplace', 'laplace transform', 's domain'], whatId: 'laplace_what', formulaId: 'laplace_formula', unitId: 'unit_laplace', useId: 'use_laplace', whyId: 'why_laplace' },
+  { id: 'fourier', aliases: ['fourier', 'fourier transform', 'fft', 'dft', 'frequency domain'], whatId: 'fourier_what', formulaId: 'fourier_formula', unitId: 'unit_fourier', useId: 'use_fourier', whyId: 'why_fourier' },
   { id: 'charge', aliases: ['charge', 'electric charge', 'coulomb'], whatId: 'charge_what', formulaId: 'charge_formula', unitId: 'unit_charge' },
   { id: 'energy', aliases: ['energy', 'electrical energy', 'joule'], whatId: 'energy_what', formulaId: 'energy_formula', unitId: 'unit_energy' },
   { id: 'conductance', aliases: ['conductance'], whatId: 'conductance_what', formulaId: 'conductance_formula', unitId: 'unit_conductance' },
@@ -385,18 +470,25 @@ const CONCEPTS: ConceptDef[] = [
   { id: 'fuse', aliases: ['fuse'], whatId: 'fuse_what' },
   { id: 'circuit_breaker', aliases: ['circuit breaker', 'breaker', 'mcb'], whatId: 'circuit_breaker_what' },
   { id: 'relay', aliases: ['relay'], whatId: 'relay_what' },
-  { id: 'pwm', aliases: ['pwm', 'pulse width modulation'], whatId: 'pwm_what', formulaId: 'pwm_formula' },
+  { id: 'pwm', aliases: ['pwm', 'pulse width modulation'], whatId: 'pwm_what', formulaId: 'pwm_formula', unitId: 'unit_pwm', useId: 'use_pwm', whyId: 'why_pwm' },
   { id: 'duty_cycle', aliases: ['duty cycle'], whatId: 'duty_cycle_what', formulaId: 'duty_cycle_formula' },
-  { id: 'pid', aliases: ['pid', 'pid controller'], whatId: 'pid_what', formulaId: 'pid_formula' },
+  { id: 'pid', aliases: ['pid', 'pid controller', 'proportional integral derivative'], whatId: 'pid_what', formulaId: 'pid_formula', unitId: 'unit_pid', useId: 'use_pid', whyId: 'why_pid' },
   { id: 'uart', aliases: ['uart'], whatId: 'uart_what' },
   { id: 'i2c', aliases: ['i2c'], whatId: 'i2c_what' },
   { id: 'spi', aliases: ['spi'], whatId: 'spi_what' },
-  { id: 'adc', aliases: ['adc'], whatId: 'adc_what', formulaId: 'adc_formula' },
-  { id: 'dac', aliases: ['dac'], whatId: 'dac_what' },
-  { id: 'flip_flop', aliases: ['flip flop', 'flipflop'], whatId: 'flip_flop_what' },
+  { id: 'adc', aliases: ['adc', 'analog to digital', 'adc resolution'], whatId: 'adc_what', formulaId: 'adc_formula', unitId: 'unit_adc', useId: 'use_adc', whyId: 'why_adc' },
+  { id: 'dac', aliases: ['dac', 'digital to analog'], whatId: 'dac_what', unitId: 'unit_adc', useId: 'use_adc', whyId: 'why_adc' },
+  { id: 'flip_flop', aliases: ['flip flop', 'flipflop', 'd flip flop', 'jk flip flop', 'sr flip flop', 't flip flop'], whatId: 'flip_flop_what', formulaId: 'flip_flop_formula', unitId: 'unit_flip_flop', useId: 'use_flip_flop', whyId: 'why_flip_flop' },
   { id: 'latch', aliases: ['latch'], whatId: 'diff_3' },
+  { id: 'multiplexer', aliases: ['mux', 'multiplexer', 'data selector', 'demux', 'demultiplexer'], whatId: 'multiplexer_what', formulaId: 'multiplexer_formula', unitId: 'unit_multiplexer', useId: 'use_multiplexer', whyId: 'why_multiplexer' },
+  { id: 'combinational', aliases: ['combinational', 'combinational logic'] },
+  { id: 'sequential', aliases: ['sequential', 'sequential logic'] },
+  { id: 'active', aliases: ['active component', 'active components', 'active'] },
+  { id: 'passive', aliases: ['passive component', 'passive components', 'passive'] },
+  { id: 'ram', aliases: ['ram', 'sram', 'dram'] },
+  { id: 'rom', aliases: ['rom'] },
   { id: '555_timer', aliases: ['555', '555 timer'], whatId: '555_timer_what', formulaId: '555_timer_formula' },
-  { id: 'pullup', aliases: ['pullup', 'pull up', 'pulldown', 'pull down', 'pull up resistor'], whyId: 'why_pullup_resistor' },
+  { id: 'pullup', aliases: ['pullup', 'pull up', 'pulldown', 'pull down', 'pull up resistor', 'pull down resistor', 'floating pin'], whatId: 'pullup_what', formulaId: 'pullup_formula', unitId: 'unit_pullup', useId: 'use_pullup', whyId: 'why_pullup_resistor' },
   { id: 'bypass', aliases: ['bypass capacitor', 'decoupling capacitor', 'decoupling'], whyId: 'why_bypass_capacitor' },
   { id: 'high_voltage', aliases: ['high voltage transmission', 'high voltage'], whyId: 'why_high_voltage_transmission' },
   { id: 'analog', aliases: ['analog', 'analogue'] },
@@ -409,8 +501,8 @@ const CONCEPTS: ConceptDef[] = [
   { id: 'n_type', aliases: ['n type', 'ntype'] },
   { id: 'forward_bias', aliases: ['forward bias'] },
   { id: 'reverse_bias', aliases: ['reverse bias'] },
-  { id: 'synchronous_motor', aliases: ['synchronous motor'] },
-  { id: 'induction_motor', aliases: ['induction motor'] },
+  { id: 'synchronous_motor', aliases: ['synchronous motor', 'synchronous'] },
+  { id: 'induction_motor', aliases: ['induction motor', 'asynchronous motor', 'motor slip', 'synchronous speed', 'induction'], whatId: 'induction_motor_what', formulaId: 'induction_motor_formula', unitId: 'unit_induction_motor', useId: 'use_induction_motor', whyId: 'why_induction_motor' },
   { id: 'open_loop', aliases: ['open loop'] },
   { id: 'closed_loop', aliases: ['closed loop'] },
   { id: 'inverting_opamp', aliases: ['inverting', 'inverting op amp', 'inverting opamp'] },
@@ -424,9 +516,9 @@ const CONCEPTS: ConceptDef[] = [
   { id: 'cse', aliases: ['cse', 'computer science'] },
   { id: 'electrical', aliases: ['electrical'] },
   { id: 'electronic', aliases: ['electronic'] },
-  { id: 'multimeter', aliases: ['multimeter'], whatId: 'multimeter_what' },
-  { id: 'oscilloscope', aliases: ['oscilloscope', 'scope'], whatId: 'oscilloscope_what' },
-  { id: 'breadboard', aliases: ['breadboard'], whatId: 'breadboard_what' },
+  { id: 'multimeter', aliases: ['multimeter', 'dmm', 'ammeter', 'voltmeter', 'continuity test'], whatId: 'multimeter_what', formulaId: 'multimeter_formula', unitId: 'unit_multimeter', useId: 'use_multimeter', whyId: 'why_multimeter' },
+  { id: 'oscilloscope', aliases: ['oscilloscope', 'scope', 'dso', 'cro'], whatId: 'oscilloscope_what', formulaId: 'oscilloscope_formula', unitId: 'unit_oscilloscope', useId: 'use_oscilloscope', whyId: 'why_oscilloscope' },
+  { id: 'breadboard', aliases: ['breadboard', 'protoboard', 'breadboard layout'], whatId: 'breadboard_what', formulaId: 'breadboard_formula', unitId: 'unit_breadboard', useId: 'use_breadboard', whyId: 'why_breadboard' },
   { id: 'smps', aliases: ['smps'], whatId: 'smps_what' },
   { id: 'inverter', aliases: ['inverter'], whatId: 'inverter_what' },
   { id: 'solar_cell', aliases: ['solar cell', 'solar panel'], whatId: 'solar_cell_what' },
@@ -454,14 +546,14 @@ const CONCEPTS: ConceptDef[] = [
   { id: 'control_system', aliases: ['control system', 'control systems'], whatId: 'control_system_what', formulaId: 'control_system_formula' },
   { id: 'signal', aliases: ['signal', 'signals'], whatId: 'signal_what' },
   { id: 'z_transform', aliases: ['z transform'], whatId: 'z_transform_what', formulaId: 'z_transform_formula' },
-  { id: 'modulation', aliases: ['modulation'], whatId: 'modulation_what' },
+  { id: 'modulation', aliases: ['modulation', 'amplitude modulation', 'frequency modulation'], whatId: 'modulation_what', formulaId: 'modulation_formula', unitId: 'unit_modulation', useId: 'use_modulation', whyId: 'why_modulation' },
   { id: 'antenna', aliases: ['antenna', 'antennas'], whatId: 'antenna_what', formulaId: 'antenna_formula' },
-  { id: 'decibel', aliases: ['decibel', 'db'], whatId: 'decibel_what', formulaId: 'decibel_formula' },
+  { id: 'decibel', aliases: ['decibel', 'db', 'dbm', 'power gain db', 'voltage gain db'], whatId: 'decibel_what', formulaId: 'decibel_formula', unitId: 'unit_decibel', useId: 'use_decibel', whyId: 'why_decibel' },
   { id: 'bandwidth', aliases: ['bandwidth'], whatId: 'bandwidth_what', formulaId: 'bandwidth_formula' },
   { id: 'phasor', aliases: ['phasor'], whatId: 'phasor_what' },
   { id: 'karnaugh_map', aliases: ['kmap', 'k map', 'karnaugh map'], whatId: 'karnaugh_map_what' },
   { id: 'binary', aliases: ['binary'], whatId: 'binary_what' },
-  { id: 'color_code', aliases: ['color code', 'resistor color code'], whatId: 'color_code_what' },
+  { id: 'color_code', aliases: ['color code', 'resistor color code', 'bbroygbvgw', 'resistor bands'], whatId: 'color_code_what', formulaId: 'color_code_formula', unitId: 'unit_color_code', useId: 'use_color_code', whyId: 'why_color_code' },
   { id: 'coulombs_law', aliases: ['coulomb law', 'coulombs law'], whatId: 'coulombs_law_what', formulaId: 'coulombs_law_formula' },
   { id: 'gauss_law', aliases: ['gauss law', 'gausss law'], whatId: 'gausss_law_what', formulaId: 'gausss_law_formula' },
   { id: 'ampere_law', aliases: ['ampere law', 'amperes law'], whatId: 'amperes_law_what', formulaId: 'amperes_law_formula' },
@@ -536,6 +628,12 @@ registerPair('circuit_breaker', 'fuse', 'diff_fuse_circuit_breaker');
 registerPair('adc', 'dac', 'diff_adc_dac');
 registerPair('closed_loop', 'open_loop', 'diff_open_closed_loop');
 registerPair('inverting_opamp', 'noninverting_opamp', 'diff_inverting_noninverting_opamp');
+registerPair('i2c', 'spi', 'diff_uart_spi_i2c');
+registerPair('uart', 'spi', 'diff_uart_spi_i2c');
+registerPair('uart', 'i2c', 'diff_uart_spi_i2c');
+registerPair('combinational', 'sequential', 'diff_7');
+registerPair('active', 'passive', 'diff_6');
+registerPair('ram', 'rom', 'diff_ram_rom');
 
 // --- Coverage Rule: Forbidden / Leftover words that MUST force pass-through ---
 const BLOCK_WORDS: ReadonlySet<string> = new Set([
@@ -584,7 +682,8 @@ const STOP_WORDS: ReadonlySet<string> = new Set([
   'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth',
   'tenth', 'eleventh', 'twelfth', 'ditio', 'tritio', 'protom', 'prothom', 'circuit', 'circuits',
   'unlock', 'unlocks', 'after', 'next', 'comes', 'come', 'follow', 'follows', 'then', 'por', 'porer',
-  'which', 'kon', 'have', 'has', 'naki', 'details', 'detail', 'more', 'info', 'aro', 'bistarito', 'theory', 'paired', 'linked', 'for', 'required', 'require'
+  'which', 'kon', 'have', 'has', 'naki', 'details', 'detail', 'more', 'info', 'aro', 'bistarito', 'theory', 'paired', 'linked', 'for', 'required', 'require',
+  'sathe', 'component', 'components', 'motors', 'amplifier', 'rectifier'
 ]);
 
 function extractOrdinalSemester(norm: string): number | null {
@@ -869,10 +968,16 @@ function getLastEntityFromHistory(
     // Check lab names (e.g. "Electrical Circuits Lab")
     const lab = findLabByText(hq.normalized);
     if (lab) return { kind: 'lab', id: lab.id };
-    // Check EEE concepts
+    // Check EEE concepts (including ACRONYM_TO_CONCEPT from full_form answers)
     const { conceptIds } = matchConceptsInTokens(hq.tokens);
     if (conceptIds.length > 0) {
       return { kind: 'concept', id: conceptIds[0] };
+    }
+    for (const tok of hq.tokens) {
+      const mapped = ACRONYM_TO_CONCEPT[tok];
+      if (mapped && CONCEPT_BY_ID.has(mapped)) {
+        return { kind: 'concept', id: mapped };
+      }
     }
   }
   return null;
@@ -905,6 +1010,56 @@ function hasUncoveredMeaningfulWords(tokens: string[], consumed: Set<number>): b
     return true;
   }
   return false;
+}
+
+// Match English/Banglish acronym full-form queries ("full form of CMRR", "PWM er full form ki", "PLL mane ki", etc.)
+// Guardrail: never matches course codes, faculty initials, or bare "full form" with no target.
+function matchFullFormQuery(raw: string, norm: string, lang: 'en' | 'bn'): IntentMatchResult | null {
+  const cleaned = raw.trim().replace(/[?!.,;:]+$/g, '').trim();
+  const patterns: RegExp[] = [
+    /^(?:what\s+(?:is|are)\s+(?:the\s+)?)?full\s*form\s+of\s+([a-z0-9-]{2,12})$/i,
+    /^what\s+does\s+([a-z0-9-]{2,12})\s+stand(?:s)?\s+for$/i,
+    /^([a-z0-9-]{2,12})\s+stand(?:s)?\s+for(?:\s+what)?$/i,
+    /^(?:what\s+(?:is|are)\s+(?:the\s+)?)?abbreviation\s+of\s+([a-z0-9-]{2,12})$/i,
+    /^expand\s+([a-z0-9-]{2,12})$/i,
+    /^([a-z0-9-]{2,12})\s+(?:er\s+)?full\s*form(?:\s+ki)?$/i,
+    /^([a-z0-9-]{2,12})\s+(?:er\s+)?mane(?:\s+ki)?$/i
+  ];
+
+  let candidate: string | null = null;
+  for (const re of patterns) {
+    const m = cleaned.match(re) || norm.match(re);
+    if (m && m[1]) {
+      candidate = m[1].toLowerCase().trim();
+      break;
+    }
+  }
+  if (!candidate) return null;
+
+  // Never hijack faculty initials
+  if (FACULTY_INITIALS_LOWER.has(candidate)) return null;
+
+  const fullForm = EEE_ACRONYMS[candidate];
+  if (!fullForm) return null;
+
+  const upper = candidate.toUpperCase();
+  const conceptId = ACRONYM_TO_CONCEPT[candidate];
+  const entities = conceptId ? [conceptId] : [candidate];
+  const hasConcept = Boolean(conceptId && CONCEPT_BY_ID.has(conceptId));
+
+  const reply = lang === 'bn'
+    ? `${upper} er full form holo: ${fullForm}.${hasConcept ? ' Formula, unit, ba use jante chaile jiggesh korte paren.' : ''}`
+    : `${upper} stands for ${fullForm}.${hasConcept ? ' You can ask for its formula, unit, or use.' : ''}`;
+
+  return {
+    matched: true,
+    id: `eee:acronym:${candidate}`,
+    intent: 'full_form',
+    entities,
+    lang,
+    reply,
+    usedHistory: false
+  };
 }
 
 function isBanglishQuery(raw: string, norm: string): boolean {
@@ -1400,19 +1555,24 @@ export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] =
     return null;
   }
 
-  // --- 3. EEE Concept entities ---
+  // --- 3. Full-form acronym lookup (strictly after course codes, faculty, and NSU policy intents) ---
+  const fullFormHit = matchFullFormQuery(trimmed, norm, lang);
+  if (fullFormHit) return fullFormHit;
+
+  // --- 3b. EEE Concept entities ---
   const { conceptIds, consumed } = matchConceptsInTokens(q.tokens);
 
   // Follow-up resolution:
   // (a) Pronoun or pronoun-less short follow-up with NO new entity -> look at last entity in history (course / lab / concept).
-  // (b) "vs [other concept]" / "difference with [other concept]" -> pair last concept in history with the new concept!
+  // (b) "vs [other concept]" / "difference with [other concept]" / "compare with [other concept]" / "X er sathe parthokko" -> pair last concept in history with the new concept!
   if (history.length > 0 && !q.isMultiQuestion && !q.hasExtraConditions) {
     const last = getLastEntityFromHistory(history);
     const hasPronounCue = /(?:^(?:or|ar|and|taile|tahole|then)\b|\b(?:er|tar|oitar|etar|its|it|that|this|what about|how about)\b)/i.test(rawQuery.trim());
     const isShortPronounLess = q.tokens.length <= 5 && /\b(prereq|prerequisite|prerequisites|credits?|cr|lab|labs|unlock|unlocks|next|after|semester|sem|formula|formulas|equation|sutro|unit|units|ekok|use|uses|application|applications|why|keno|details?|detail|more|info|aro|bistarito|course)\b/i.test(norm);
 
-    // (b) Concept "vs X" / "difference with X" follow-up
-    if (conceptIds.length === 1 && last && last.kind === 'concept' && last.id !== conceptIds[0] && /\b(vs|versus|difference|tofat|parthokko)\b/i.test(norm) && q.tokens.length <= 6) {
+    // (b) Concept "vs X" / "difference with X" / "compare with X" / "X er sathe parthokko" follow-up
+    const isDiffFollowUpCue = /\b(vs|versus|difference|tofat|parthokko|compare)\b/i.test(norm) || /\bparthokko\b/i.test(trimmed);
+    if (conceptIds.length === 1 && last && last.kind === 'concept' && last.id !== conceptIds[0] && isDiffFollowUpCue && q.tokens.length <= 7) {
       const key = [last.id, conceptIds[0]].sort().join('|');
       const diffId = PAIR_DIFF_MAP.get(key);
       const reply = diffId ? getEntryReply(diffId, lang) : null;
@@ -1535,6 +1695,26 @@ export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] =
       reply,
       usedHistory: false
     };
+  }
+
+  // --- 3a-bis. Three-way comparison: I2C vs SPI vs UART ---
+  if (conceptIds.length === 3 && intent === 'difference') {
+    const sorted3 = [...conceptIds].sort().join('|');
+    if (sorted3 === 'i2c|spi|uart') {
+      const reply = getEntryReply('diff_uart_spi_i2c', lang);
+      if (reply) {
+        return {
+          matched: true,
+          id: 'eee:diff_uart_spi_i2c',
+          intent: 'difference',
+          entities: conceptIds,
+          lang,
+          reply,
+          usedHistory: false
+        };
+      }
+    }
+    return null;
   }
 
   // --- 3b. Two concepts with "why" intent sharing the same whyId (e.g. silicon vs germanium) ---
