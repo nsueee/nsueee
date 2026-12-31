@@ -1204,6 +1204,43 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-i-will-make-sure-that-you-shut-down-880698",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Tui amar bal korbi",
+      "variants": [
+        "I will make sure that you shut down"
+      ],
+      "keywords": [
+        "make",
+        "sure",
+        "shut",
+        "down"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Tui amar bal korbi",
+        "statementBn": "Tui amar bal korbi",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
