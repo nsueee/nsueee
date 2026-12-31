@@ -401,6 +401,41 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-what-api-you-uses-fae99a",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "I do not use an external API. I am TIPOLI, a specialized assistant running on the NSUEEE platform, and I operate exclusively based on the in",
+      "variants": [
+        "What api you uses"
+      ],
+      "keywords": [
+        "api",
+        "uses"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "I do not use an external API. I am TIPOLI, a specialized assistant running on the NSUEEE platform, and I operate exclusively based on the internal data provided to me about the North South University EEE program.",
+        "statementBn": "I do not use an external API. I am TIPOLI, a specialized assistant running on the NSUEEE platform, and I operate exclusively based on the internal data provided to me about the North South University EEE program.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
