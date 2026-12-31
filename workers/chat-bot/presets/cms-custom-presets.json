@@ -471,6 +471,43 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-how-to-prepare-for-circuit-lab-viva-b59616",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "From senior : Chill lil one, Lab manual por viva easy e hoy To prepare for ECE circuit lab vivas (such as EEE 141L or EEE 241L), keep the fo",
+      "variants": [
+        "how to prepare for circuit lab viva"
+      ],
+      "keywords": [
+        "prepare",
+        "circuit",
+        "lab",
+        "viva"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "From senior : Chill lil one, Lab manual por viva easy e hoy\n\nTo prepare for ECE circuit lab vivas (such as EEE 141L or EEE 241L), keep the following points in mind:\n\n- Lab Policy: There is no department-wide official viva guideline or syllabus. Preparation methods, lab report formatting, and submission rules are determined by your specific Lab Instructor for your section.\n- Lab Manuals: Your primary study material is the lab manual distributed by your instructor. Review the theory, circuit diagrams, and procedures provided in the manual for each experiment.\n- Academic Integrity: Follow the NSU Academic Honesty Policy, as cheating or unauthorized assistance can lead to severe disciplinary action.\n- Confirmation: Since policies vary by instructor, consult your section's Lab Instructor during their consultation hours or via email for specific topics or viva patterns they expect.\n- General Lab Info: Remember that lab rooms (e.g., SAC 506 for EEE 241L, SAC 508 for EEE 141L) and schedules can change; always check your official schedule on RDS.\n\nFor course-specific queries or if you need to clarify lab expectations, you may contact the ECE Department office at ece@northsouth.edu.",
+        "statementBn": "From senior : Chill lil one, Lab manual por viva easy e hoy\n\nTo prepare for ECE circuit lab vivas (such as EEE 141L or EEE 241L), keep the following points in mind:\n\n- Lab Policy: There is no department-wide official viva guideline or syllabus. Preparation methods, lab report formatting, and submission rules are determined by your specific Lab Instructor for your section.\n- Lab Manuals: Your primary study material is the lab manual distributed by your instructor. Review the theory, circuit diagrams, and procedures provided in the manual for each experiment.\n- Academic Integrity: Follow the NSU Academic Honesty Policy, as cheating or unauthorized assistance can lead to severe disciplinary action.\n- Confirmation: Since policies vary by instructor, consult your section's Lab Instructor during their consultation hours or via email for specific topics or viva patterns they expect.\n- General Lab Info: Remember that lab rooms (e.g., SAC 506 for EEE 241L, SAC 508 for EEE 141L) and schedules can change; always check your official schedule on RDS.\n\nFor course-specific queries or if you need to clarify lab expectations, you may contact the ECE Department office at ece@northsouth.edu.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
