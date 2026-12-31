@@ -180,6 +180,8 @@ function postProcessVoiceText(input: string): string {
     .replace(new RegExp(`\\b(${DEPT_CODES})\\s*[-_]?\\s*(499)\\s*([abAB])\\b`, 'gi'), (_, d: string, n: string, s: string) => `${d.toUpperCase()} ${n}${s.toUpperCase()}`)
     .replace(new RegExp(`\\b(${DEPT_CODES})\\s*[-_]?\\s*(\\d{3})\\b`, 'gi'), (_, d: string, n: string) => `${d.toUpperCase()} ${n}`)
     .replace(/\b([A-DF])\s*([+-])(?=\s|[?!.,;:]|$)/g, '$1$2')
+    .replace(/\.{2,}/g, '.')
+    .replace(/(?:[.,]\s*)+(?:hum|uh|um|umm|hmm)\.?\s*$/i, '')
     .replace(/\s+\?/g, '?')
     .replace(/\s+\./g, '.')
     .replace(/\s+,/g, ',')

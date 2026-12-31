@@ -724,14 +724,73 @@ body.askai-scroll-locked {
 
 /* On-device TinyASR voice controls (EN / BN) */
 .askai-voice-status {
-  margin: 0 0 0.42rem;
-  padding: 0.34rem 0.65rem;
-  border-radius: 10px;
-  font-size: 0.74rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.48rem;
+  padding: 0.42rem 0.72rem;
+  border-radius: 12px;
+  font-size: 0.78rem;
   line-height: 1.35;
   color: var(--tipoli-muted);
   background: var(--tipoli-bg);
   border: 1px solid var(--tipoli-line);
+}
+
+.askai-voice-status-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.46rem;
+  min-width: 0;
+}
+
+.askai-voice-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d92d20;
+  flex-shrink: 0;
+  animation: tipoliDotBlink 1s ease-in-out infinite;
+}
+
+@keyframes tipoliDotBlink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.askai-voice-cancel {
+  flex-shrink: 0;
+  border: 1px solid rgba(180, 35, 24, 0.32);
+  background: transparent;
+  color: #b42318;
+  border-radius: 999px;
+  padding: 0.16rem 0.62rem;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.askai-voice-cancel:hover {
+  background: rgba(180, 35, 24, 0.12);
+}
+
+[data-theme="dark"] .askai-voice-cancel {
+  color: #fda29b;
+  border-color: rgba(253, 162, 155, 0.4);
+}
+
+[data-theme="dark"] .askai-voice-cancel:hover {
+  background: rgba(253, 162, 155, 0.14);
 }
 
 .askai-voice-status[data-tone="recording"] {
@@ -760,34 +819,39 @@ body.askai-scroll-locked {
 }
 
 .askai-voice-lang {
-  height: 28px;
-  min-width: 32px;
-  padding: 0 0.42rem;
-  margin-bottom: 4px;
+  height: 30px;
+  min-width: 34px;
+  padding: 0 0.48rem;
+  margin-bottom: 3px;
   border-radius: 999px;
   border: 1px solid var(--tipoli-line-strong);
   background: transparent;
   color: var(--tipoli-header-fg);
   font: inherit;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   cursor: pointer;
   flex-shrink: 0;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
 }
 
-.askai-voice-lang:hover {
+.askai-voice-lang:hover:not(:disabled) {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--accent-soft);
 }
 
+.askai-voice-lang:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .askai-mic {
-  width: 34px;
-  height: 34px;
-  margin-bottom: 1px;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 0;
   border-radius: 50%;
   border: 1px solid transparent;
   background: transparent;
@@ -806,7 +870,7 @@ body.askai-scroll-locked {
 }
 
 .askai-mic:active {
-  transform: scale(0.94);
+  transform: scale(0.93);
 }
 
 .askai-mic.is-loading {
@@ -828,21 +892,36 @@ body.askai-scroll-locked {
     box-shadow: 0 0 0 0 rgba(217, 45, 32, 0.45);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(217, 45, 32, 0);
+    box-shadow: 0 0 0 7px rgba(217, 45, 32, 0);
   }
 }
 
 .tipoli-page-voice-lang {
-  height: 32px;
-  min-width: 36px;
-  margin-bottom: 4px;
-  font-size: 0.72rem;
+  height: 34px;
+  min-width: 38px;
+  margin-bottom: 3px;
+  font-size: 0.74rem;
 }
 
 .tipoli-page-mic {
-  width: 38px;
-  height: 38px;
-  margin-bottom: 1px;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .askai-voice-status {
+    font-size: 0.8rem;
+    padding: 0.48rem 0.75rem;
+  }
+  .askai-voice-cancel {
+    padding: 0.22rem 0.72rem;
+    font-size: 0.75rem;
+  }
+  .tipoli-page-mic {
+    width: 42px;
+    height: 42px;
+  }
 }
 
 .askai-foot {

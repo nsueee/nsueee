@@ -1248,9 +1248,11 @@ function initTipoli(): void {
     attachSwipeClose(header);
   }
 
+  let voiceHandle: ReturnType<typeof attachVoiceInput> | null = null;
   clearBtn?.addEventListener('click', () => {
     chatGeneration += 1;
     cancelActiveRequest();
+    voiceHandle?.reset();
     chatSessionId = makeEphemeralSessionId();
     history = [];
     transcript = [];
@@ -1289,7 +1291,7 @@ function initTipoli(): void {
   const voiceStatusEl = document.getElementById('askAiVoiceStatus');
 
   if (micBtn && voiceLangBtn && voiceStatusEl) {
-    attachVoiceInput({
+    voiceHandle = attachVoiceInput({
       micBtn,
       langBtn: voiceLangBtn,
       statusEl: voiceStatusEl,

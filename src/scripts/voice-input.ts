@@ -74,6 +74,10 @@ export interface VoiceControllerOptions {
   isBusy: () => boolean;
 }
 
+export interface VoiceControllerHandle {
+  reset: () => void;
+}
+
 function readSavedLang(): VoiceLang {
   try {
     const val = window.localStorage.getItem(LANG_STORAGE_KEY);
@@ -106,6 +110,59 @@ function joinWords(words: TinyAsrWord[]): string {
     out += w.text;
   }
   return out.trim();
+}
+
+function createMicSvg(): SVGSVGElement {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '18');
+  svg.setAttribute('height', '18');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const rect = document.createElementNS(ns, 'rect');
+  rect.setAttribute('x', '9');
+  rect.setAttribute('y', '2');
+  rect.setAttribute('width', '6');
+  rect.setAttribute('height', '11');
+  rect.setAttribute('rx', '3');
+
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', 'M5 10a7 7 0 0 0 14 0');
+
+  const line = document.createElementNS(ns, 'line');
+  line.setAttribute('x1', '12');
+  line.setAttribute('y1', '17');
+  line.setAttribute('x2', '12');
+  line.setAttribute('y2', '22');
+
+  svg.append(rect, path, line);
+  return svg;
+}
+
+function createStopSvg(): SVGSVGElement {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', '16');
+  svg.setAttribute('height', '16');
+  svg.setAttribute('fill', 'currentColor');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const rect = document.createElementNS(ns, 'rect');
+  rect.setAttribute('x', '6');
+  rect.setAttribute('y', '6');
+  rect.setAttribute('width', '12');
+  rect.setAttribute('height', '12');
+  rect.setAttribute('rx', '2.5');
+
+  svg.appendChild(rect);
+  return svg;
 }
 
 async function gunzipArrayBuffer(buf: ArrayBuffer): Promise<ArrayBuffer> {
@@ -175,7 +232,10 @@ async function fetchWithCache(url: string, onBytes?: (loaded: number, total: num
 
   if (cache) {
     try {
-      await cache.put(url, new Response(merged.slice().buffer, { headers: { 'Content-Type': 'application/octet-stream' } }));
+      await cache.put(
+        url,
+        new Response(merged.slice().buffer, { headers: { 'Content-Type': 'application/octet-stream' } })
+      );
     } catch {
       // ignore cache quota failures
     }
@@ -206,7 +266,7 @@ function downsampleTo16k(input: Float32Array, fromRate: number): Float32Array {
   return out;
 }
 
-export function attachVoiceInput(opts: VoiceControllerOptions): void {
+export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerHandle {
   const { micBtn, langBtn, statusEl, input, onTranscriptChange, onFinalTranscript, isBusy } = opts;
 
   const isSupported =
@@ -218,7 +278,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): void {
   if (!isSupported) {
     micBtn.hidden = true;
     langBtn.hidden = true;
-    return;
+    return { reset: () => {} };
   }
 
   let lang: VoiceLang = readSavedLang();
@@ -229,6 +289,8 @@ export function attachVoiceInput(opts: VoiceControllerOptions): void {
 
   let recording = false;
   let starting = false;
+  let acceptingEvents = false;
+  let stopping = false;
   let audioCtx: AudioContext | null = null;
   let mediaStream: MediaStream | null = null;
   let sourceNode: MediaStreamAudioSourceNode | null = null;
@@ -240,8 +302,24 @@ export function attachVoiceInput(opts: VoiceControllerOptions): void {
   let openWords: TinyAsrWord[] = [];
   let tailWords: TinyAsrWord[] = [];
   let pendingResolvers: Map<string, () => void> = new Map();
+  let statusTimer: number | null = null;
 
-  function setStatus(text: string, tone: 'info' | 'recording' | 'error' = 'info'): void {
+  function clearStatusTimer(): void {
+    if (statusTimer !== null) {
+      window.clearTimeout(statusTimer);
+      statusTimer = null;
+    }
+  }
+
+  function clearTranscriptBuffers(): void {
+    prefixText = '';
+    committedWords = [];
+    openWords = [];
+    tailWords = [];
+  }
+
+  function setStatus(text: string, tone: 'info' | 'recording' | 'error' = 'info', showCancel = false): void {
+    clearStatusTimer();
     if (!text) {
       statusEl.hidden = true;
       statusEl.textContent = '';
@@ -249,36 +327,66 @@ export function attachVoiceInput(opts: VoiceControllerOptions): void {
       return;
     }
     statusEl.hidden = false;
-    statusEl.textContent = text;
     statusEl.dataset.tone = tone;
+    statusEl.textContent = '';
+
+    const textWrap = document.createElement('span');
+    textWrap.className = 'askai-voice-status-text';
+    if (tone === 'recording') {
+      const dot = document.createElement('span');
+      dot.className = 'askai-voice-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      textWrap.appendChild(dot);
+    }
+    textWrap.appendChild(document.createTextNode(text));
+    statusEl.appendChild(textWrap);
+
+    if (showCancel) {
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'askai-voice-cancel';
+      cancelBtn.textContent = 'Cancel';
+      cancelBtn.setAttribute('aria-label', 'Cancel voice recording');
+      cancelBtn.addEventListener('click', () => {
+        void cancelRecording();
+      });
+      statusEl.appendChild(cancelBtn);
+    }
   }
 
   function syncLangButton(): void {
     langBtn.textContent = lang === 'bn' ? 'BN' : 'EN';
+    langBtn.disabled = recording || starting || stopping;
     langBtn.setAttribute(
       'aria-label',
       lang === 'bn'
-        ? 'Voice language: Bangla & Banglish. Click to switch to English.'
-        : 'Voice language: English. Click to switch to Bangla & Banglish.'
+        ? 'Voice language: Bangla & Banglish. Tap to switch to English.'
+        : 'Voice language: English. Tap to switch to Bangla & Banglish.'
     );
     langBtn.title = lang === 'bn' ? 'Voice: Bangla / Banglish (switch to EN)' : 'Voice: English (switch to BN)';
   }
 
   function syncMicButton(): void {
     micBtn.classList.toggle('is-recording', recording);
-    micBtn.classList.toggle('is-loading', starting);
+    micBtn.classList.toggle('is-loading', starting || stopping);
     micBtn.setAttribute('aria-pressed', recording ? 'true' : 'false');
     micBtn.setAttribute(
       'aria-label',
       recording
-        ? 'Stop voice recording'
+        ? 'Stop and send voice message'
         : starting
           ? 'Preparing offline voice model'
-          : `Speak in ${lang === 'bn' ? 'Bangla or Banglish' : 'English'}`
+          : stopping
+            ? 'Finishing voice transcription'
+            : `Speak in ${lang === 'bn' ? 'Bangla or Banglish' : 'English'}`
     );
     micBtn.title = recording
-      ? 'Stop recording'
+      ? 'Tap to stop & send'
       : `Voice input (${lang === 'bn' ? 'Bangla / Banglish' : 'English'})`;
+
+    // Swap icon between Mic and Stop square for crystal-clear UX
+    micBtn.textContent = '';
+    micBtn.appendChild(recording ? createStopSvg() : createMicSvg());
   }
 
   function formatSpokenText(raw: string): string {
@@ -324,6 +432,8 @@ export function attachVoiceInput(opts: VoiceControllerOptions): void {
         } else if (m.type === 'stopped') {
           resolveKey('stopped');
         } else if (m.type === 'events' && Array.isArray(m.ev)) {
+          // Guard against stale/late events arriving after a message was already sent or cancelled!
+          if (!acceptingEvents) return;
           for (const e of m.ev) {
             if (e.type === 'commit') {
               committedWords.push(...e.words);
@@ -379,7 +489,9 @@ export function attachVoiceInput(opts: VoiceControllerOptions): void {
     const p = (async () => {
       await ensureWorker();
       const loadedPerPart = new Array<number>(spec.parts.length).fill(0);
-      const totalPerPart = new Array<number>(spec.parts.length).fill(spec.approxMb * 1024 * 1024 / spec.parts.length);
+      const totalPerPart = new Array<number>(spec.parts.length).fill(
+        (spec.approxMb * 1024 * 1024) / spec.parts.length
+      );
 
       const reportProgress = () => {
         const got = loadedPerPart.reduce((a, b) => a + b, 0);
@@ -453,21 +565,48 @@ export function attachVoiceInput(opts: VoiceControllerOptions): void {
     pcmCarry = new Float32Array(0);
   }
 
-  async function stopRecording(autoSubmit = true): Promise<void> {
+  async function cancelRecording(): Promise<void> {
     if (!recording && !starting) return;
     recording = false;
     starting = false;
+    stopping = false;
+    acceptingEvents = false;
+    releaseAudio();
+    clearTranscriptBuffers();
+    input.value = '';
+    onTranscriptChange();
     syncMicButton();
+    syncLangButton();
+    setStatus('', 'info');
 
-    // Flush any remaining audio samples so the user's final word is never clipped
-    if (worker && pcmCarry.length > 0) {
+    if (worker) {
+      worker.postMessage({ type: 'stop' });
+    }
+  }
+
+  async function stopRecording(autoSubmit = true): Promise<void> {
+    if (!recording && !starting) return;
+    if (stopping) return;
+
+    const wasRecording = recording;
+    recording = false;
+    starting = false;
+    stopping = true;
+    syncMicButton();
+    syncLangButton();
+
+    if (wasRecording && worker && pcmCarry.length > 0) {
       const tailChunk = pcmCarry;
       pcmCarry = new Float32Array(0);
       worker.postMessage({ type: 'audio', x: tailChunk }, [tailChunk.buffer]);
     }
     releaseAudio();
 
-    if (worker) {
+    if (wasRecording) {
+      setStatus('Finishing transcript…', 'info');
+    }
+
+    if (worker && wasRecording) {
       await new Promise<void>((resolve) => {
         const timer = window.setTimeout(resolve, 2500);
         pendingResolvers.set('stopped', () => {
@@ -478,37 +617,51 @@ export function attachVoiceInput(opts: VoiceControllerOptions): void {
       });
     }
 
+    // Lock out any late worker events from this finished session!
+    acceptingEvents = false;
+    stopping = false;
+
     const finalText = formatSpokenText(input.value.trim());
-    input.value = finalText.slice(0, input.maxLength > 0 ? input.maxLength : 500);
-    onTranscriptChange();
+    clearTranscriptBuffers();
+
+    syncMicButton();
+    syncLangButton();
 
     if (finalText) {
       if (autoSubmit && onFinalTranscript) {
+        // Clear input immediately BEFORE and AFTER submitting so no old text can ever linger
+        input.value = '';
+        onTranscriptChange();
         setStatus('', 'info');
         onFinalTranscript(finalText);
       } else {
+        input.value = finalText.slice(0, input.maxLength > 0 ? input.maxLength : 500);
+        onTranscriptChange();
         setStatus('', 'info');
         input.focus();
       }
     } else {
-      setStatus('No speech detected. Try speaking a bit closer to the mic.', 'info');
-      window.setTimeout(() => {
-        if (!recording && !starting && statusEl.dataset.tone !== 'error') {
+      input.value = '';
+      onTranscriptChange();
+      setStatus('No speech detected. Tap the mic and speak a bit closer.', 'info');
+      statusTimer = window.setTimeout(() => {
+        if (!recording && !starting && !stopping && statusEl.dataset.tone !== 'error') {
           setStatus('', 'info');
         }
       }, 2800);
-      input.focus();
     }
   }
 
   async function startRecording(): Promise<void> {
-    if (recording || starting || isBusy()) return;
+    if (recording || starting || stopping || isBusy()) return;
     starting = true;
+    acceptingEvents = false;
+    clearTranscriptBuffers();
     syncMicButton();
+    syncLangButton();
 
     try {
       const spec = MODELS[lang];
-      // Request mic permission early alongside model download
       const streamPromise = navigator.mediaDevices.getUserMedia({
         audio: {
           channelCount: 1,
@@ -525,6 +678,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): void {
       }
 
       mediaStream = stream;
+      // Only keep prefix text if the user actually typed something new (never reuse already-sent voice text)
       prefixText = input.value.trim();
       committedWords = [];
       openWords = [];
@@ -546,6 +700,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): void {
       sourceNode = audioCtx.createMediaStreamSource(stream);
       processorNode = audioCtx.createScriptProcessor(4096, 1, 1);
 
+      acceptingEvents = true;
       processorNode.onaudioprocess = (e) => {
         if (!recording || !worker) return;
         const ch = e.inputBuffer.getChannelData(0);
@@ -570,17 +725,23 @@ export function attachVoiceInput(opts: VoiceControllerOptions): void {
       starting = false;
       recording = true;
       syncMicButton();
+      syncLangButton();
       setStatus(
         lang === 'bn'
-          ? 'Listening (Bangla / Banglish)… tap mic to stop'
-          : 'Listening (English)… tap mic to stop',
-        'recording'
+          ? 'Listening (Bangla / Banglish)…'
+          : 'Listening (English)…',
+        'recording',
+        true
       );
     } catch (err) {
       releaseAudio();
       starting = false;
       recording = false;
+      stopping = false;
+      acceptingEvents = false;
+      clearTranscriptBuffers();
       syncMicButton();
+      syncLangButton();
       const name = err instanceof Error ? err.name : '';
       if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
         setStatus('Microphone permission denied. Allow mic access in your browser to speak.', 'error');
@@ -591,9 +752,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): void {
   }
 
   langBtn.addEventListener('click', () => {
-    if (recording) {
-      void stopRecording(false);
-    }
+    if (recording || starting || stopping) return;
     lang = lang === 'en' ? 'bn' : 'en';
     saveLang(lang);
     syncLangButton();
@@ -602,17 +761,19 @@ export function attachVoiceInput(opts: VoiceControllerOptions): void {
       lang === 'bn' ? 'Voice set to Bangla / Banglish (offline)' : 'Voice set to English (offline)',
       'info'
     );
-    window.setTimeout(() => {
-      if (!recording && !starting && statusEl.dataset.tone === 'info') {
+    statusTimer = window.setTimeout(() => {
+      if (!recording && !starting && !stopping && statusEl.dataset.tone === 'info') {
         setStatus('', 'info');
       }
     }, 1800);
   });
 
   micBtn.addEventListener('click', () => {
-    if (recording || starting) {
-      void stopRecording();
-    } else {
+    if (recording) {
+      void stopRecording(true);
+    } else if (starting) {
+      void cancelRecording();
+    } else if (!stopping) {
       void startRecording();
     }
   });
@@ -621,9 +782,27 @@ export function attachVoiceInput(opts: VoiceControllerOptions): void {
   input.form?.addEventListener('submit', () => {
     if (recording) {
       void stopRecording(false);
+    } else {
+      acceptingEvents = false;
+      clearTranscriptBuffers();
     }
   });
 
   syncLangButton();
   syncMicButton();
+
+  return {
+    reset: () => {
+      if (recording || starting) {
+        void cancelRecording();
+      } else {
+        acceptingEvents = false;
+        stopping = false;
+        clearTranscriptBuffers();
+        setStatus('', 'info');
+        syncMicButton();
+        syncLangButton();
+      }
+    }
+  };
 }
