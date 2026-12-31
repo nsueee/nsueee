@@ -1024,6 +1024,45 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-tell-me-what-course-should-i-pick-in-0cacfb",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Welcome to NSU! For your first semester, please refer to the official NSUEEE Course Map at https://nsueee.com/courses to see the recommended",
+      "variants": [
+        "Tell me what course should i pick in first eee semester im extremely fresher"
+      ],
+      "keywords": [
+        "course",
+        "pick",
+        "first",
+        "semester",
+        "extremely",
+        "fresher"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Welcome to NSU! For your first semester, please refer to the official NSUEEE Course Map at https://nsueee.com/courses to see the recommended 12-semester sequence.\n\n- You should generally focus on foundational courses like PHY 107 (Physics I), MAT 120 (Differential and Integral Calculus), and ENG 102 (English Composition).\n- Since exact course availability can vary, please confirm your specific registration list with your assigned academic advisor on the SAC 9th floor.\n- Always check the official registration status for your section on your RDS portal at https://rds3.northsouth.edu/.",
+        "statementBn": "Welcome to NSU! For your first semester, please refer to the official NSUEEE Course Map at https://nsueee.com/courses to see the recommended 12-semester sequence.\n\n- You should generally focus on foundational courses like PHY 107 (Physics I), MAT 120 (Differential and Integral Calculus), and ENG 102 (English Composition).\n- Since exact course availability can vary, please confirm your specific registration list with your assigned academic advisor on the SAC 9th floor.\n- Always check the official registration status for your section on your RDS portal at https://rds3.northsouth.edu/.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
