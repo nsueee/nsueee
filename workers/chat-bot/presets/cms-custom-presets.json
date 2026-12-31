@@ -296,6 +296,41 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-what-s-the-current-batch-089597",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Current latest batch Spring 27 or you can say 271",
+      "variants": [
+        "What's the current batch"
+      ],
+      "keywords": [
+        "current",
+        "batch"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Current latest batch Spring 27 or you can say 271",
+        "statementBn": "Current latest batch Spring 27 or you can say 271",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
