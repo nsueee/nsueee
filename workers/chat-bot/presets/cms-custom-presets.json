@@ -331,6 +331,41 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-batch-253-cbc553",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "For batch 253, the tuition fee is 6,500 BDT per credit. Please confirm your final bill by checking the financial information on your student",
+      "variants": [
+        "Batch 253"
+      ],
+      "keywords": [
+        "batch",
+        "253"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "For batch 253, the tuition fee is 6,500 BDT per credit. Please confirm your final bill by checking the financial information on your student portal at https://rds3.northsouth.edu/. If you have any further questions regarding your billing, please contact the Accounts Office or the ECE Department at ece@northsouth.edu.",
+        "statementBn": "For batch 253, the tuition fee is 6,500 BDT per credit. Please confirm your final bill by checking the financial information on your student portal at https://rds3.northsouth.edu/. If you have any further questions regarding your billing, please contact the Accounts Office or the ECE Department at ece@northsouth.edu.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
