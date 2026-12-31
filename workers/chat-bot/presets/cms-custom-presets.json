@@ -1275,6 +1275,41 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-you-are-avoiding-the-topic-dd4568",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "I apologize for the previous inappropriate response. Sorry bhai",
+      "variants": [
+        "You are avoiding the topic"
+      ],
+      "keywords": [
+        "avoiding",
+        "topic"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "I apologize for the previous inappropriate response. Sorry bhai",
+        "statementBn": "I apologize for the previous inappropriate response. Sorry bhai",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
