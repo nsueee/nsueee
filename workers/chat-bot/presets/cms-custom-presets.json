@@ -1607,6 +1607,40 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-what-is-rds-121be2",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Official NSU portals: RDS (rds3.northsouth.edu) - RDS: Registration and Data System — NSU official student portal for course registration, a",
+      "variants": [
+        "What is RDS?"
+      ],
+      "keywords": [
+        "rds"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Official NSU portals: RDS (rds3.northsouth.edu)\n\n- RDS: Registration and Data System — NSU official student portal for course registration, advising, grades, attendance",
+        "statementBn": "Official NSU portals: RDS (rds3.northsouth.edu)\n\n- RDS: Registration and Data System — NSU official student portal for course registration, advising, grades, attendance",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
