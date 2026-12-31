@@ -619,6 +619,40 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-who-am-i-talking-to-a515f7",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "You are talking to TIPOLI, a student helper for BS-EEE students at North South University.",
+      "variants": [
+        "Who am I talking to"
+      ],
+      "keywords": [
+        "talking"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "You are talking to TIPOLI, a student helper for BS-EEE students at North South University.",
+        "statementBn": "You are talking to TIPOLI, a student helper for BS-EEE students at North South University.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
