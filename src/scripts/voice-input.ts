@@ -362,6 +362,8 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
   let onlineFinalText = '';
   let onlineFallBackBlocked = false; // Always try Google online SpeechRecognition first when online
   let onlineWatchdog: number | null = null;
+  let onlineFallbackNote = '';
+  let onlineStage = 'init';
 
   function clearOnlineWatchdog(): void {
     if (onlineWatchdog !== null) {
@@ -767,7 +769,11 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       worker?.postMessage({ type: 'audio', x: copy }, [copy.buffer]);
     }
     setStatus(
-      lang === 'bn' ? 'Listening (Bangla / Banglish)…' : 'Listening (English)…',
+      onlineFallbackNote
+        ? `${lang === 'bn' ? 'Listening (BN)' : 'Listening (EN)'} · ${onlineFallbackNote}`
+        : lang === 'bn'
+          ? 'Listening (Bangla / Banglish)…'
+          : 'Listening (English)…',
       'recording',
       true,
       undefined,
@@ -852,6 +858,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     }
     onlineActive = false;
     onlineFinalText = '';
+    onlineFallbackNote = '';
     releaseAudio();
     clearTranscriptBuffers();
     input.value = '';
@@ -880,7 +887,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       } catch {
         // ignore
       }
-      const finalText = formatSpokenText((input.value || onlineFinalText).trim());
+      const finalText = formatSpokenText((onlineFinalText || input.value).trim());
       onlineFinalText = '';
       clearTranscriptBuffers();
       syncMicButton();
@@ -898,12 +905,18 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       } else {
         input.value = '';
         onTranscriptChange();
-        setStatus('No speech detected. Tap the mic and speak a bit closer.', 'info');
-        statusTimer = window.setTimeout(() => {
-          if (!recording && !starting && !stopping && statusEl.dataset.tone !== 'error') {
-            setStatus('', 'info');
-          }
-        }, 2800);
+        // Keep any specific error message already shown on screen instead of wiping it out!
+        if (statusEl.dataset.tone !== 'error') {
+          setStatus(
+            onlineFallbackNote || `No speech heard (${onlineStage}). Tap mic and speak closer.`,
+            'info'
+          );
+          statusTimer = window.setTimeout(() => {
+            if (!recording && !starting && !stopping && statusEl.dataset.tone !== 'error') {
+              setStatus('', 'info');
+            }
+          }, 4500);
+        }
       }
       return;
     }
@@ -983,23 +996,21 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       const isMobileUa = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       activeLang = mode === 'en' ? 'en' : 'bn';
       rec.lang = mode === 'en' ? 'en-US' : 'bn-BD';
-      // Android Chrome's SpeechRecognition silently hangs when continuous = true
+      // Android Chrome's SpeechRecognition works reliably only with continuous = false
       rec.continuous = !isMobileUa;
       rec.interimResults = true;
       rec.maxAlternatives = 1;
 
       prefixText = input.value.trim();
       onlineFinalText = '';
+      onlineFallbackNote = '';
+      onlineStage = 'starting';
       hasSpoken = false;
       lastSpeechAt = performance.now();
       onlineRec = rec;
       onlineActive = true;
       recording = true;
       starting = false;
-      // Hide on-screen mobile keyboard so the chat stays visible while speaking
-      if (isMobileUa) input.blur();
-      syncMicButton();
-      syncLangButton();
 
       const label =
         mode === 'en'
@@ -1007,12 +1018,12 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           : mode === 'bn'
             ? 'Listening (Bangla / Banglish)…'
             : 'Listening (Auto BN / EN)…';
-      setStatus(label, 'recording', true, undefined, 'Online');
 
-      // Watchdog: if online engine silently hangs with zero events for 10s, show clear reason and fall back
+      // Watchdog: if online engine silently hangs with zero result for 8s, show exact stage & switch to Offline
       clearOnlineWatchdog();
       onlineWatchdog = window.setTimeout(() => {
         if (onlineActive && !hasSpoken && isTinyAsrSupported) {
+          const reason = `Google timeout at: ${onlineStage}`;
           try {
             rec.onend = null;
             rec.onerror = null;
@@ -1025,18 +1036,44 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           onlineActive = false;
           recording = false;
           clearSilenceTimer();
-          setStatus('Online voice got no response from browser — using Offline.', 'info');
-          void startTinyAsrRecording();
+          void startTinyAsrRecording(reason);
         }
-      }, 10000);
+      }, 8000);
+
+      // Attach lifecycle diagnostics so we know the exact stage Google Chrome reaches
+      const rAny = rec as unknown as {
+        onstart: (() => void) | null;
+        onaudiostart: (() => void) | null;
+        onspeechstart: (() => void) | null;
+      };
+      rAny.onstart = () => {
+        if (!onlineActive) return;
+        onlineStage = 'onstart';
+      };
+      rAny.onaudiostart = () => {
+        if (!onlineActive) return;
+        onlineStage = 'mic-open';
+        setStatus(label, 'recording', true, undefined, 'Online');
+      };
+      rAny.onspeechstart = () => {
+        if (!onlineActive) return;
+        onlineStage = 'hearing-speech';
+      };
 
       rec.onresult = (ev: BrowserSpeechEvent) => {
         if (!onlineActive) return;
+        onlineStage = 'onresult';
         let combined = '';
-        for (let i = 0; i < ev.results.length; i++) {
-          const res = ev.results[i];
-          if (res && res[0] && typeof res[0].transcript === 'string') {
-            combined += (combined ? ' ' : '') + res[0].transcript.trim();
+        if (!rec.continuous && ev.results.length > 0) {
+          // Single-utterance mobile mode: take the latest cumulative result to avoid duplicates
+          const last = ev.results[ev.results.length - 1];
+          combined = last && last[0] && typeof last[0].transcript === 'string' ? last[0].transcript.trim() : '';
+        } else {
+          for (let i = 0; i < ev.results.length; i++) {
+            const res = ev.results[i];
+            if (res && res[0] && typeof res[0].transcript === 'string') {
+              combined += (combined ? ' ' : '') + res[0].transcript.trim();
+            }
           }
         }
         if (combined) {
@@ -1055,7 +1092,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
         if (!onlineActive) return;
         clearOnlineWatchdog();
         const errCode = ev.error || 'unknown';
-        // Silently fall back to offline TinyASR if browser blocks/fails online speech
+        // Fall back to offline TinyASR if browser blocks/fails online speech — AND keep the exact reason visible!
         if (
           errCode === 'network' ||
           errCode === 'service-not-allowed' ||
@@ -1063,17 +1100,17 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           errCode === 'audio-capture' ||
           (!hasSpoken && errCode === 'aborted')
         ) {
+          const reason = `Google error: ${errCode}`;
           onlineRec = null;
           onlineActive = false;
           recording = false;
           clearSilenceTimer();
           if (isTinyAsrSupported) {
-            setStatus(`Online voice unavailable (${errCode}) — using Offline.`, 'info');
-            void startTinyAsrRecording();
+            void startTinyAsrRecording(reason);
           } else {
             syncMicButton();
             syncLangButton();
-            setStatus(`Online voice error: ${errCode}`, 'error');
+            setStatus(reason, 'error');
           }
           return;
         }
@@ -1084,13 +1121,13 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           clearSilenceTimer();
           syncMicButton();
           syncLangButton();
-          setStatus('Microphone permission denied. Allow mic access in your browser to speak.', 'error');
+          setStatus('Microphone permission denied. Allow mic access in your browser.', 'error');
           return;
         }
         if (errCode === 'no-speech') {
-          setStatus('No speech heard by Google voice yet — speak closer or try Offline.', 'info');
+          onlineFallbackNote = `Google heard no speech (stage: ${onlineStage})`;
         } else {
-          setStatus(`Google voice error: ${errCode}`, 'error');
+          onlineFallbackNote = `Google error: ${errCode}`;
         }
       };
 
@@ -1101,7 +1138,13 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
         }
       };
 
+      // Call rec.start() synchronously FIRST inside the click gesture before DOM changes!
       rec.start();
+
+      if (isMobileUa) input.blur();
+      syncMicButton();
+      syncLangButton();
+      setStatus(label, 'recording', true, undefined, 'Online');
 
       silenceTimer = window.setInterval(() => {
         if (!onlineActive || !hasSpoken) return;
@@ -1111,15 +1154,17 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       }, 250);
 
       return true;
-    } catch {
+    } catch (err) {
       onlineRec = null;
       onlineActive = false;
       recording = false;
+      onlineFallbackNote = `Google start failed: ${err instanceof Error ? err.name : 'error'}`;
       return false;
     }
   }
 
-  async function startTinyAsrRecording(): Promise<void> {
+  async function startTinyAsrRecording(fallbackNote = ''): Promise<void> {
+    if (fallbackNote) onlineFallbackNote = fallbackNote;
     if (!isTinyAsrSupported) {
       setStatus('Offline voice is not supported in this browser.', 'error');
       return;
@@ -1192,7 +1237,13 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
 
       if (mode === 'auto') {
         detectingLang = true;
-        setStatus('Listening (Auto EN / BN)…', 'recording', true, undefined, 'Offline');
+        setStatus(
+          onlineFallbackNote ? `Listening (Auto) · ${onlineFallbackNote}` : 'Listening (Auto EN / BN)…',
+          'recording',
+          true,
+          undefined,
+          'Offline'
+        );
       } else {
         detectingLang = false;
         await startAsrSession(mode, []);
