@@ -1,0 +1,629 @@
+/**
+ * On-device speech-to-text for TIPOLI powered by Telegram TinyASR (WebAssembly).
+ * Supports ONLY English (`en`) and Bangla / spoken Banglish (`bn`).
+ * All models are served from 'self' in chunked .gz parts (< 25 MiB each)
+ * and cached permanently in the browser's CacheStorage after the first download.
+ */
+
+import { normalizeVoiceTranscript } from '../utils/bn-to-banglish';
+
+export type VoiceLang = 'en' | 'bn';
+
+interface TinyAsrWord {
+  text: string;
+  join?: boolean;
+  start?: number;
+}
+
+type TinyAsrEvent =
+  | { type: 'commit'; words: TinyAsrWord[] }
+  | { type: 'replace'; words: TinyAsrWord[] }
+  | { type: 'partial'; open: TinyAsrWord[]; tail: TinyAsrWord[] };
+
+interface WorkerMessage {
+  type: 'ready' | 'loaded' | 'started' | 'events' | 'stopped' | 'error';
+  file?: string;
+  lang?: string;
+  ev?: TinyAsrEvent[];
+  text?: string;
+}
+
+interface ModelSpec {
+  id: string;
+  lang: VoiceLang;
+  label: string;
+  approxMb: number;
+  parts: string[];
+}
+
+const BASE = '/vendor/tinyasr';
+const CACHE_NAME = 'nsueee-tinyasr-v1';
+const LANG_STORAGE_KEY = 'tipoli_voice_lang_v1';
+const TARGET_SAMPLE_RATE = 16000;
+
+const MODELS: Record<VoiceLang, ModelSpec> = {
+  en: {
+    id: 'en-ru-uk.tzf',
+    lang: 'en',
+    label: 'English',
+    approxMb: 32,
+    parts: [
+      `${BASE}/models/en-ru-uk.tzf.gz.part0`,
+      `${BASE}/models/en-ru-uk.tzf.gz.part1`
+    ]
+  },
+  bn: {
+    id: 'bn.tzf',
+    lang: 'bn',
+    label: 'Bangla',
+    approxMb: 34,
+    parts: [
+      `${BASE}/models/bn.tzf.gz.part0`,
+      `${BASE}/models/bn.tzf.gz.part1`
+    ]
+  }
+};
+
+export interface VoiceControllerOptions {
+  micBtn: HTMLButtonElement;
+  langBtn: HTMLButtonElement;
+  statusEl: HTMLElement;
+  input: HTMLTextAreaElement;
+  onTranscriptChange: () => void;
+  onFinalTranscript?: (text: string) => void;
+  isBusy: () => boolean;
+}
+
+function readSavedLang(): VoiceLang {
+  try {
+    const val = window.localStorage.getItem(LANG_STORAGE_KEY);
+    return val === 'bn' ? 'bn' : 'en';
+  } catch {
+    return 'en';
+  }
+}
+
+function saveLang(lang: VoiceLang): void {
+  try {
+    window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+  } catch {
+    // ignore storage restrictions
+  }
+}
+
+function joinWords(words: TinyAsrWord[]): string {
+  let out = '';
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (!w || typeof w.text !== 'string') continue;
+    if (w.text === '\n' || w.text === '\n\n') {
+      out += ' ';
+      continue;
+    }
+    if (out.length > 0 && !out.endsWith(' ') && !w.join) {
+      out += ' ';
+    }
+    out += w.text;
+  }
+  return out.trim();
+}
+
+async function gunzipArrayBuffer(buf: ArrayBuffer): Promise<ArrayBuffer> {
+  if (typeof DecompressionStream === 'undefined') {
+    throw new Error('Your browser does not support built-in gzip decompression.');
+  }
+  const ds = new DecompressionStream('gzip');
+  const stream = new Blob([buf]).stream().pipeThrough(ds);
+  return await new Response(stream).arrayBuffer();
+}
+
+async function fetchWithCache(url: string, onBytes?: (loaded: number, total: number) => void): Promise<ArrayBuffer> {
+  let cache: Cache | null = null;
+  if (typeof caches !== 'undefined') {
+    try {
+      cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(url);
+      if (cached && cached.ok) {
+        const buf = await cached.arrayBuffer();
+        onBytes?.(buf.byteLength, buf.byteLength);
+        return buf;
+      }
+    } catch {
+      cache = null;
+    }
+  }
+
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`Could not download ${url} (${res.status})`);
+  }
+
+  const totalHeader = Number(res.headers.get('content-length') || 0);
+  if (!res.body || !onBytes) {
+    const clone = res.clone();
+    const buf = await res.arrayBuffer();
+    onBytes?.(buf.byteLength, totalHeader || buf.byteLength);
+    if (cache) {
+      try {
+        await cache.put(url, clone);
+      } catch {
+        // quota exceeded or private browsing
+      }
+    }
+    return buf;
+  }
+
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value) {
+      chunks.push(value);
+      got += value.byteLength;
+      onBytes(got, totalHeader || got);
+    }
+  }
+
+  const merged = new Uint8Array(got);
+  let offset = 0;
+  for (const ch of chunks) {
+    merged.set(ch, offset);
+    offset += ch.byteLength;
+  }
+
+  if (cache) {
+    try {
+      await cache.put(url, new Response(merged.slice().buffer, { headers: { 'Content-Type': 'application/octet-stream' } }));
+    } catch {
+      // ignore cache quota failures
+    }
+  }
+
+  return merged.buffer;
+}
+
+function downsampleTo16k(input: Float32Array, fromRate: number): Float32Array {
+  if (fromRate === TARGET_SAMPLE_RATE) return input;
+  const ratio = fromRate / TARGET_SAMPLE_RATE;
+  const outLen = Math.max(1, Math.round(input.length / ratio));
+  const out = new Float32Array(outLen);
+  let offsetResult = 0;
+  let offsetBuffer = 0;
+  while (offsetResult < out.length) {
+    const nextOffsetBuffer = Math.round((offsetResult + 1) * ratio);
+    let accum = 0;
+    let count = 0;
+    for (let i = offsetBuffer; i < nextOffsetBuffer && i < input.length; i++) {
+      accum += input[i];
+      count++;
+    }
+    out[offsetResult] = count > 0 ? accum / count : 0;
+    offsetResult++;
+    offsetBuffer = nextOffsetBuffer;
+  }
+  return out;
+}
+
+export function attachVoiceInput(opts: VoiceControllerOptions): void {
+  const { micBtn, langBtn, statusEl, input, onTranscriptChange, onFinalTranscript, isBusy } = opts;
+
+  const isSupported =
+    typeof Worker !== 'undefined' &&
+    typeof WebAssembly !== 'undefined' &&
+    typeof navigator.mediaDevices?.getUserMedia === 'function' &&
+    typeof AudioContext !== 'undefined';
+
+  if (!isSupported) {
+    micBtn.hidden = true;
+    langBtn.hidden = true;
+    return;
+  }
+
+  let lang: VoiceLang = readSavedLang();
+  let worker: Worker | null = null;
+  let workerReady: Promise<void> | null = null;
+  const loadedModels = new Set<string>();
+  const modelLoads = new Map<string, Promise<void>>();
+
+  let recording = false;
+  let starting = false;
+  let audioCtx: AudioContext | null = null;
+  let mediaStream: MediaStream | null = null;
+  let sourceNode: MediaStreamAudioSourceNode | null = null;
+  let processorNode: ScriptProcessorNode | null = null;
+  let pcmCarry: Float32Array = new Float32Array(0);
+
+  let prefixText = '';
+  let committedWords: TinyAsrWord[] = [];
+  let openWords: TinyAsrWord[] = [];
+  let tailWords: TinyAsrWord[] = [];
+  let pendingResolvers: Map<string, () => void> = new Map();
+
+  function setStatus(text: string, tone: 'info' | 'recording' | 'error' = 'info'): void {
+    if (!text) {
+      statusEl.hidden = true;
+      statusEl.textContent = '';
+      statusEl.removeAttribute('data-tone');
+      return;
+    }
+    statusEl.hidden = false;
+    statusEl.textContent = text;
+    statusEl.dataset.tone = tone;
+  }
+
+  function syncLangButton(): void {
+    langBtn.textContent = lang === 'bn' ? 'BN' : 'EN';
+    langBtn.setAttribute(
+      'aria-label',
+      lang === 'bn'
+        ? 'Voice language: Bangla & Banglish. Click to switch to English.'
+        : 'Voice language: English. Click to switch to Bangla & Banglish.'
+    );
+    langBtn.title = lang === 'bn' ? 'Voice: Bangla / Banglish (switch to EN)' : 'Voice: English (switch to BN)';
+  }
+
+  function syncMicButton(): void {
+    micBtn.classList.toggle('is-recording', recording);
+    micBtn.classList.toggle('is-loading', starting);
+    micBtn.setAttribute('aria-pressed', recording ? 'true' : 'false');
+    micBtn.setAttribute(
+      'aria-label',
+      recording
+        ? 'Stop voice recording'
+        : starting
+          ? 'Preparing offline voice model'
+          : `Speak in ${lang === 'bn' ? 'Bangla or Banglish' : 'English'}`
+    );
+    micBtn.title = recording
+      ? 'Stop recording'
+      : `Voice input (${lang === 'bn' ? 'Bangla / Banglish' : 'English'})`;
+  }
+
+  function formatSpokenText(raw: string): string {
+    return normalizeVoiceTranscript(raw, lang);
+  }
+
+  function updateInputFromTranscript(): void {
+    const rawLive = joinWords([...committedWords, ...openWords, ...tailWords]);
+    const live = formatSpokenText(rawLive);
+    const combined = prefixText ? (live ? `${prefixText} ${live}` : prefixText) : live;
+    input.value = combined.slice(0, input.maxLength > 0 ? input.maxLength : 500);
+    onTranscriptChange();
+  }
+
+  function resolveKey(key: string): void {
+    const r = pendingResolvers.get(key);
+    if (r) {
+      pendingResolvers.delete(key);
+      r();
+    }
+  }
+
+  function ensureWorker(): Promise<void> {
+    if (workerReady) return workerReady;
+    workerReady = new Promise<void>((resolve, reject) => {
+      try {
+        worker = new Worker(`${BASE}/tinyasr-worker.js`);
+      } catch (err) {
+        workerReady = null;
+        reject(err);
+        return;
+      }
+
+      worker.onmessage = (ev: MessageEvent<WorkerMessage>) => {
+        const m = ev.data;
+        if (m.type === 'ready') {
+          resolve();
+        } else if (m.type === 'loaded' && m.file) {
+          loadedModels.add(m.file);
+          resolveKey(`load:${m.file}`);
+        } else if (m.type === 'started') {
+          resolveKey('started');
+        } else if (m.type === 'stopped') {
+          resolveKey('stopped');
+        } else if (m.type === 'events' && Array.isArray(m.ev)) {
+          for (const e of m.ev) {
+            if (e.type === 'commit') {
+              committedWords.push(...e.words);
+              openWords = [];
+              tailWords = [];
+            } else if (e.type === 'replace') {
+              committedWords = [...e.words];
+              openWords = [];
+              tailWords = [];
+            } else if (e.type === 'partial') {
+              openWords = e.open || [];
+              tailWords = e.tail || [];
+            }
+          }
+          updateInputFromTranscript();
+        } else if (m.type === 'error') {
+          setStatus(`Voice error: ${m.text || 'unknown error'}`, 'error');
+          resolveKey('started');
+          resolveKey('stopped');
+        }
+      };
+
+      worker.onerror = (e) => {
+        const msg = e.message || 'Voice worker failed to load.';
+        setStatus(msg, 'error');
+        workerReady = null;
+        reject(new Error(msg));
+      };
+
+      (async () => {
+        try {
+          setStatus('Loading voice engine…', 'info');
+          const [wasmBuf, vadGz] = await Promise.all([
+            fetchWithCache(`${BASE}/tinyasr.wasm`),
+            fetchWithCache(`${BASE}/models/silero_vad.onnx.gz`)
+          ]);
+          const vadBuf = await gunzipArrayBuffer(vadGz);
+          worker?.postMessage({ type: 'init', wasm: wasmBuf, vad: vadBuf }, [vadBuf]);
+        } catch (err) {
+          workerReady = null;
+          reject(err);
+        }
+      })();
+    });
+    return workerReady;
+  }
+
+  async function ensureModel(spec: ModelSpec): Promise<void> {
+    if (loadedModels.has(spec.id)) return;
+    const existing = modelLoads.get(spec.id);
+    if (existing) return existing;
+
+    const p = (async () => {
+      await ensureWorker();
+      const loadedPerPart = new Array<number>(spec.parts.length).fill(0);
+      const totalPerPart = new Array<number>(spec.parts.length).fill(spec.approxMb * 1024 * 1024 / spec.parts.length);
+
+      const reportProgress = () => {
+        const got = loadedPerPart.reduce((a, b) => a + b, 0);
+        const tot = totalPerPart.reduce((a, b) => a + b, 0);
+        const pct = Math.min(99, Math.round((got / Math.max(1, tot)) * 100));
+        setStatus(`Downloading ${spec.label} voice model… ${pct}% (saved offline)`, 'info');
+      };
+
+      reportProgress();
+      const partBufs = await Promise.all(
+        spec.parts.map((url, idx) =>
+          fetchWithCache(url, (loaded, total) => {
+            loadedPerPart[idx] = loaded;
+            if (total > 0) totalPerPart[idx] = total;
+            reportProgress();
+          })
+        )
+      );
+
+      setStatus(`Preparing ${spec.label} model…`, 'info');
+      const totalLen = partBufs.reduce((sum, b) => sum + b.byteLength, 0);
+      const joined = new Uint8Array(totalLen);
+      let off = 0;
+      for (const b of partBufs) {
+        joined.set(new Uint8Array(b), off);
+        off += b.byteLength;
+      }
+
+      const modelBuf = await gunzipArrayBuffer(joined.buffer);
+      await new Promise<void>((resolve) => {
+        pendingResolvers.set(`load:${spec.id}`, resolve);
+        worker?.postMessage({ type: 'model', file: spec.id, buf: modelBuf }, [modelBuf]);
+      });
+    })();
+
+    modelLoads.set(spec.id, p);
+    try {
+      await p;
+    } catch (err) {
+      modelLoads.delete(spec.id);
+      throw err;
+    }
+  }
+
+  function releaseAudio(): void {
+    if (processorNode) {
+      processorNode.onaudioprocess = null;
+      try {
+        processorNode.disconnect();
+      } catch {
+        // ignore
+      }
+      processorNode = null;
+    }
+    if (sourceNode) {
+      try {
+        sourceNode.disconnect();
+      } catch {
+        // ignore
+      }
+      sourceNode = null;
+    }
+    if (mediaStream) {
+      mediaStream.getTracks().forEach((t) => t.stop());
+      mediaStream = null;
+    }
+    if (audioCtx) {
+      void audioCtx.close().catch(() => {});
+      audioCtx = null;
+    }
+    pcmCarry = new Float32Array(0);
+  }
+
+  async function stopRecording(autoSubmit = true): Promise<void> {
+    if (!recording && !starting) return;
+    recording = false;
+    starting = false;
+    syncMicButton();
+
+    // Flush any remaining audio samples so the user's final word is never clipped
+    if (worker && pcmCarry.length > 0) {
+      const tailChunk = pcmCarry;
+      pcmCarry = new Float32Array(0);
+      worker.postMessage({ type: 'audio', x: tailChunk }, [tailChunk.buffer]);
+    }
+    releaseAudio();
+
+    if (worker) {
+      await new Promise<void>((resolve) => {
+        const timer = window.setTimeout(resolve, 2500);
+        pendingResolvers.set('stopped', () => {
+          window.clearTimeout(timer);
+          resolve();
+        });
+        worker?.postMessage({ type: 'stop' });
+      });
+    }
+
+    const finalText = formatSpokenText(input.value.trim());
+    input.value = finalText.slice(0, input.maxLength > 0 ? input.maxLength : 500);
+    onTranscriptChange();
+
+    if (finalText) {
+      if (autoSubmit && onFinalTranscript) {
+        setStatus('', 'info');
+        onFinalTranscript(finalText);
+      } else {
+        setStatus('', 'info');
+        input.focus();
+      }
+    } else {
+      setStatus('No speech detected. Try speaking a bit closer to the mic.', 'info');
+      window.setTimeout(() => {
+        if (!recording && !starting && statusEl.dataset.tone !== 'error') {
+          setStatus('', 'info');
+        }
+      }, 2800);
+      input.focus();
+    }
+  }
+
+  async function startRecording(): Promise<void> {
+    if (recording || starting || isBusy()) return;
+    starting = true;
+    syncMicButton();
+
+    try {
+      const spec = MODELS[lang];
+      // Request mic permission early alongside model download
+      const streamPromise = navigator.mediaDevices.getUserMedia({
+        audio: {
+          channelCount: 1,
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true
+        }
+      });
+
+      const [stream] = await Promise.all([streamPromise, ensureModel(spec)]);
+      if (!starting) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+
+      mediaStream = stream;
+      prefixText = input.value.trim();
+      committedWords = [];
+      openWords = [];
+      tailWords = [];
+
+      await new Promise<void>((resolve) => {
+        const timer = window.setTimeout(resolve, 4000);
+        pendingResolvers.set('started', () => {
+          window.clearTimeout(timer);
+          resolve();
+        });
+        worker?.postMessage({ type: 'start', file: spec.id, lang: spec.lang });
+      });
+
+      audioCtx = new AudioContext();
+      if (audioCtx.state === 'suspended') {
+        await audioCtx.resume();
+      }
+      sourceNode = audioCtx.createMediaStreamSource(stream);
+      processorNode = audioCtx.createScriptProcessor(4096, 1, 1);
+
+      processorNode.onaudioprocess = (e) => {
+        if (!recording || !worker) return;
+        const ch = e.inputBuffer.getChannelData(0);
+        const resampled = downsampleTo16k(ch, audioCtx?.sampleRate || 48000);
+        const merged = new Float32Array(pcmCarry.length + resampled.length);
+        merged.set(pcmCarry, 0);
+        merged.set(resampled, pcmCarry.length);
+
+        const CHUNK = 1600; // 100 ms @ 16 kHz
+        let pos = 0;
+        while (pos + CHUNK <= merged.length) {
+          const slice = merged.slice(pos, pos + CHUNK);
+          worker.postMessage({ type: 'audio', x: slice }, [slice.buffer]);
+          pos += CHUNK;
+        }
+        pcmCarry = merged.slice(pos);
+      };
+
+      sourceNode.connect(processorNode);
+      processorNode.connect(audioCtx.destination);
+
+      starting = false;
+      recording = true;
+      syncMicButton();
+      setStatus(
+        lang === 'bn'
+          ? 'Listening (Bangla / Banglish)… tap mic to stop'
+          : 'Listening (English)… tap mic to stop',
+        'recording'
+      );
+    } catch (err) {
+      releaseAudio();
+      starting = false;
+      recording = false;
+      syncMicButton();
+      const name = err instanceof Error ? err.name : '';
+      if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+        setStatus('Microphone permission denied. Allow mic access in your browser to speak.', 'error');
+      } else {
+        setStatus(err instanceof Error ? err.message : 'Could not start voice input.', 'error');
+      }
+    }
+  }
+
+  langBtn.addEventListener('click', () => {
+    if (recording) {
+      void stopRecording(false);
+    }
+    lang = lang === 'en' ? 'bn' : 'en';
+    saveLang(lang);
+    syncLangButton();
+    syncMicButton();
+    setStatus(
+      lang === 'bn' ? 'Voice set to Bangla / Banglish (offline)' : 'Voice set to English (offline)',
+      'info'
+    );
+    window.setTimeout(() => {
+      if (!recording && !starting && statusEl.dataset.tone === 'info') {
+        setStatus('', 'info');
+      }
+    }, 1800);
+  });
+
+  micBtn.addEventListener('click', () => {
+    if (recording || starting) {
+      void stopRecording();
+    } else {
+      void startRecording();
+    }
+  });
+
+  // Stop recording cleanly if the form is submitted manually
+  input.form?.addEventListener('submit', () => {
+    if (recording) {
+      void stopRecording(false);
+    }
+  });
+
+  syncLangButton();
+  syncMicButton();
+}

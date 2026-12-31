@@ -114,6 +114,7 @@ const starterCategories = [
     </div>
 
     <div class="askai-composer-wrap">
+      <div id="askAiVoiceStatus" class="askai-voice-status" role="status" aria-live="polite" hidden></div>
       <form id="askAiForm" class="askai-form" novalidate>
         <label for="askAiInput" class="visually-hidden">Message TIPOLI</label>
         <textarea
@@ -128,6 +129,27 @@ const starterCategories = [
           data-gramm_editor="false"
           data-enable-grammarly="false"
         ></textarea>
+        <button
+          id="askAiVoiceLang"
+          class="askai-voice-lang"
+          type="button"
+          aria-label="Voice language: English. Click to switch to Bangla &amp; Banglish."
+          title="Voice: English (switch to BN)"
+        >EN</button>
+        <button
+          id="askAiMic"
+          class="askai-mic"
+          type="button"
+          aria-label="Speak in English"
+          aria-pressed="false"
+          title="Voice input"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="11" rx="3" />
+            <path d="M5 10a7 7 0 0 0 14 0" />
+            <line x1="12" y1="17" x2="12" y2="22" />
+          </svg>
+        </button>
         <button id="askAiSend" class="askai-send" type="submit" aria-label="Send message" title="Send" disabled>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 19V5" />

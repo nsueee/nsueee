@@ -1,3 +1,5 @@
+import { attachVoiceInput } from './voice-input';
+
 interface HistoryTurn {
   role: 'user' | 'model';
   text: string;
@@ -1281,6 +1283,24 @@ function initTipoli(): void {
       void sendQuestion(q);
     });
   });
+
+  const micBtn = document.getElementById('askAiMic') as HTMLButtonElement | null;
+  const voiceLangBtn = document.getElementById('askAiVoiceLang') as HTMLButtonElement | null;
+  const voiceStatusEl = document.getElementById('askAiVoiceStatus');
+
+  if (micBtn && voiceLangBtn && voiceStatusEl) {
+    attachVoiceInput({
+      micBtn,
+      langBtn: voiceLangBtn,
+      statusEl: voiceStatusEl,
+      input,
+      onTranscriptChange: syncComposerState,
+      onFinalTranscript: (text) => {
+        void sendQuestion(text);
+      },
+      isBusy: () => busy
+    });
+  }
 
   if (isPageMode) {
     restoreHandoffState();

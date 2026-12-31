@@ -1,0 +1,3223 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-31",
+  "description": "Single source of truth for TIPOLI voice-to-Banglish mappings. Merged with curated NSU BS-EEE deep-research vocabulary (conflict-filtered & NFC-normalized).",
+  "phrases": [
+    [
+      "অফিস অফ স্টুডেন্ট অ্যাফেয়ার্স",
+      "office of student affairs"
+    ],
+    [
+      "প্রভিশনাল সার্টিফিকেট কবে পাবো",
+      "provisional certificate kobe pabo"
+    ],
+    [
+      "এক্সটার্নাল ক্রেডিট ট্রান্সফার",
+      "external credit transfer"
+    ],
+    [
+      "ম্যাক্সিমাম পাওয়ার ট্রান্সফার",
+      "maximum power transfer"
+    ],
+    [
+      "ইন্টার্নাল ক্রেডিট ট্রান্সফার",
+      "internal credit transfer"
+    ],
+    [
+      "প্রভিশনাল সার্টিফিকেটের জন্য",
+      "provisional certificate er jonno"
+    ],
+    [
+      "ইন্ডাস্ট্রিয়াল ম্যানেজমেন্ট",
+      "industrial management"
+    ],
+    [
+      "টু থাউজেন্ড টুয়েন্টি সিক্স",
+      "2026"
+    ],
+    [
+      "টু থাউজেন্ড টুয়েন্টি সেভেন",
+      "2027"
+    ],
+    [
+      "ইলেকট্রিক্যাল সার্কিট ওয়ান",
+      "electrical circuits 1"
+    ],
+    [
+      "সুইচগিয়ার অ্যান্ড প্রটেকশন",
+      "switchgear and protection"
+    ],
+    [
+      "আনঅফিশিয়াল ট্রান্সক্রিপ্ট",
+      "unofficial transcript"
+    ],
+    [
+      "ডুপ্লিকেট মেইন সার্টিফিকেট",
+      "duplicate main certificate"
+    ],
+    [
+      "ক্যাপস্টোন ডিজাইন প্রজেক্ট",
+      "capstone design project"
+    ],
+    [
+      "আর্টিফিশিয়াল ইন্টেলিজেন্স",
+      "artificial intelligence"
+    ],
+    [
+      "সিগন্যালস অ্যান্ড সিস্টেমস",
+      "signals and systems"
+    ],
+    [
+      "কন্ট্রোলার অফ এক্সামিনেশন",
+      "controller of examinations"
+    ],
+    [
+      "টুয়েন্টি টুয়েন্টি সিক্স",
+      "2026"
+    ],
+    [
+      "টুয়েন্টি টুয়েন্টি সেভেন",
+      "2027"
+    ],
+    [
+      "অপারেশনাল অ্যামপ্লিফায়ার",
+      "operational amplifier"
+    ],
+    [
+      "ডিজিটাল সিগন্যাল প্রসেসিং",
+      "digital signal processing"
+    ],
+    [
+      "হাই ভোল্টেজ ইঞ্জিনিয়ারিং",
+      "high voltage engineering"
+    ],
+    [
+      "ফাইন্যান্সিয়াল এইড অফিস",
+      "financial aid office"
+    ],
+    [
+      "অফিশিয়াল ট্রান্সক্রিপ্ট",
+      "official transcript"
+    ],
+    [
+      "স্টুডেন্টশিপ সার্টিফিকেট",
+      "studentship certificate"
+    ],
+    [
+      "ট্রিপল ই ওয়ান ফোর ওয়ান",
+      "EEE 141"
+    ],
+    [
+      "ইলেকট্রিক্যাল সার্কিট টু",
+      "electrical circuits 2"
+    ],
+    [
+      "সিগন্যাল অ্যান্ড সিস্টেম",
+      "signals and systems"
+    ],
+    [
+      "ইলেকট্রোম্যাগনেটিক ফিল্ড",
+      "electromagnetic field"
+    ],
+    [
+      "ফ্যাকাল্টি ইভ্যালুয়েশন",
+      "faculty evaluation"
+    ],
+    [
+      "সিনিয়র ডিজাইন প্রজেক্ট",
+      "senior design project"
+    ],
+    [
+      "ফাইবার অপটিক কমিউনিকেশন",
+      "fiber optic communication"
+    ],
+    [
+      "সিগন্যাল টু নয়েজ রেশিও",
+      "SNR"
+    ],
+    [
+      "স্টেপ ডাউন ট্রান্সফরমার",
+      "step down transformer"
+    ],
+    [
+      "নর্থ সাউথ ইউনিভার্সিটি",
+      "north south university"
+    ],
+    [
+      "অপারেশনাল এমপ্লিফায়ার",
+      "operational amplifier"
+    ],
+    [
+      "কন্ট্রোল ইঞ্জিনিয়ারিং",
+      "control engineering"
+    ],
+    [
+      "কার্শফের কারেন্ট সূত্র",
+      "kirchhoff current law"
+    ],
+    [
+      "কার্শফের ভোল্টেজ সূত্র",
+      "kirchhoff voltage law"
+    ],
+    [
+      "প্রভিশনাল সার্টিফিকেট",
+      "provisional certificate"
+    ],
+    [
+      "প্রভিজনাল সার্টিফিকেট",
+      "provisional certificate"
+    ],
+    [
+      "মাইগ্রেশন সার্টিফিকেট",
+      "migration certificate"
+    ],
+    [
+      "কনভোকেশন রেজিস্ট্রেশন",
+      "convocation registration"
+    ],
+    [
+      "ড্রিগ্রি অ্যানালাইসিস",
+      "degree analysis"
+    ],
+    [
+      "ফেজ ওয়ান অ্যাডভাইজিং",
+      "phase 1 advising"
+    ],
+    [
+      "ফ্যাকাল্টি ইভালুয়েশন",
+      "faculty evaluation"
+    ],
+    [
+      "ফ্যাকাল্টি কনসাল্টেশন",
+      "faculty consultation"
+    ],
+    [
+      "ইইই ওয়ান ফোরটি ওয়ান",
+      "EEE 141"
+    ],
+    [
+      "ইলেকট্রিক্যাল সার্কিট",
+      "electrical circuit"
+    ],
+    [
+      "সিগন্যাল এন্ড সিস্টেম",
+      "signals and systems"
+    ],
+    [
+      "ওয়্যারলেস কমিউনিকেশন",
+      "wireless communication"
+    ],
+    [
+      "স্যাটেলাইট কমিউনিকেশন",
+      "satellite communication"
+    ],
+    [
+      "সিগনাল টু নয়েজ রেশিও",
+      "SNR"
+    ],
+    [
+      "স্টেপ আপ ট্রান্সফরমার",
+      "step up transformer"
+    ],
+    [
+      "অ্যানালগ ইলেকট্রনিক্স",
+      "analog electronics"
+    ],
+    [
+      "থিভেনিন ইকুইভ্যালেন্ট",
+      "thevenin equivalent"
+    ],
+    [
+      "থেভেনিন ইকুইভ্যালেন্ট",
+      "thevenin equivalent"
+    ],
+    [
+      "ল্যাপ্লাস ট্রান্সফর্ম",
+      "laplace transform"
+    ],
+    [
+      "একাডেমিক ক্যালেন্ডার",
+      "academic calendar"
+    ],
+    [
+      "ইকুইভ্যালেন্স এক্সাম",
+      "equivalence exam"
+    ],
+    [
+      "আইইবি অ্যাক্রেডিটেশন",
+      "IEB accreditation"
+    ],
+    [
+      "আইইবি অ্যাক্রিডিটেশন",
+      "IEB accreditation"
+    ],
+    [
+      "টিউশন ফি ক্যালকুলেটর",
+      "tuition fee calculator"
+    ],
+    [
+      "প্রবেশন ক্লিয়ারেন্স",
+      "probation clearance"
+    ],
+    [
+      "লাইট রেড আন্ডারটেকিং",
+      "light red undertaking"
+    ],
+    [
+      "ফেজ থ্রি অ্যাডভাইজিং",
+      "phase 3 advising"
+    ],
+    [
+      "ফ্যাকাল্টি কনসালটেশন",
+      "faculty consultation"
+    ],
+    [
+      "সিনিয়র ডিজাইন ওয়ান",
+      "senior design 1"
+    ],
+    [
+      "জুনিয়র ডিজাইন কোর্স",
+      "junior design course"
+    ],
+    [
+      "ইইই ফোর নাইন নাইন বি",
+      "EEE 499B"
+    ],
+    [
+      "ইলেকট্রিক্যাল মেশিনস",
+      "electrical machines"
+    ],
+    [
+      "স্যটেলাইট কমিউনিকেশন",
+      "satellite communication"
+    ],
+    [
+      "ডিজিটাল ইলেকট্রনিক্স",
+      "digital electronics"
+    ],
+    [
+      "পাওয়ার ইলেকট্রনিক্স",
+      "power electronics"
+    ],
+    [
+      "সেমিকন্ডাক্টর ডিভাইস",
+      "semiconductor device"
+    ],
+    [
+      "ফুরিয়ার ট্রান্সফর্ম",
+      "fourier transform"
+    ],
+    [
+      "স্টুডেন্ট চ্যাপ্টার",
+      "student chapter"
+    ],
+    [
+      "এক্সটার্নাল ক্রেডিট",
+      "external credit"
+    ],
+    [
+      "ইকুইভ্যালেন্স কমিটি",
+      "equivalence committee"
+    ],
+    [
+      "ডিগ্রি অ্যানালাইসিস",
+      "degree analysis"
+    ],
+    [
+      "বাইট অ্যাক্রেডিটেশন",
+      "BAETE accreditation"
+    ],
+    [
+      "প্রবেশন আন্ডারটেকিং",
+      "probation undertaking"
+    ],
+    [
+      "ডিপ রেড আন্ডারটেকিং",
+      "deep red undertaking"
+    ],
+    [
+      "সিট অ্যাভেইলেবিলিটি",
+      "seat availability"
+    ],
+    [
+      "পার্কিং পাওয়া যায়",
+      "parking paowa jay"
+    ],
+    [
+      "ইন্টার্নশিপ রিপোর্ট",
+      "internship report"
+    ],
+    [
+      "ক্যাপস্টোন প্রজেক্ট",
+      "capstone project"
+    ],
+    [
+      "ইইই ওয়ান ফোর ওয়ান",
+      "EEE 141"
+    ],
+    [
+      "ইইই ফোর নাইন এইট আর",
+      "EEE 498R"
+    ],
+    [
+      "ইইই ফোর নাইন নাইন এ",
+      "EEE 499A"
+    ],
+    [
+      "ডিজিটাল লজিক ডিজাইন",
+      "digital logic design"
+    ],
+    [
+      "নর্টন ইকুইভ্যালেন্ট",
+      "norton equivalent"
+    ],
+    [
+      "লাপ্লাস ট্রান্সফর্ম",
+      "laplace transform"
+    ],
+    [
+      "কোন ফ্যাকাল্টি ভালো",
+      "kon faculty bhalo"
+    ],
+    [
+      "সেমিস্টার ড্রপ করলে",
+      "semester drop korle"
+    ],
+    [
+      "সেমিস্টার ড্রপ দিতে",
+      "semester drop dite"
+    ],
+    [
+      "ক্রেডিট ট্রান্সফার",
+      "credit transfer"
+    ],
+    [
+      "ওয়েভার রিনিউ করতে",
+      "waiver renew korte"
+    ],
+    [
+      "ইয়েলো আন্ডারটেকিং",
+      "yellow undertaking"
+    ],
+    [
+      "ফেজ ওয়ান এডভাইজিং",
+      "phase 1 advising"
+    ],
+    [
+      "ফেজ টু অ্যাডভাইজিং",
+      "phase 2 advising"
+    ],
+    [
+      "অনলাইন অ্যাডভাইজিং",
+      "online advising"
+    ],
+    [
+      "ক্যাম্পাস কন্ডাক্ট",
+      "campus conduct"
+    ],
+    [
+      "ওয়ান ফোর ওয়ান এল",
+      "141L"
+    ],
+    [
+      "ফোর নাইনটি নাইন বি",
+      "499B"
+    ],
+    [
+      "চারশো নিরানব্বই বি",
+      "499B"
+    ],
+    [
+      "এনালগ ইলেকট্রনিক্স",
+      "analog electronics"
+    ],
+    [
+      "কমিউনিকেশন সিস্টেম",
+      "communication system"
+    ],
+    [
+      "আরএফ ইঞ্জিনিয়ারিং",
+      "RF engineering"
+    ],
+    [
+      "নোডাল অ্যানালাইসিস",
+      "nodal analysis"
+    ],
+    [
+      "কোন ফ্যাকাল্টি ভাল",
+      "kon faculty bhalo"
+    ],
+    [
+      "রিটেক মারলে কি হবে",
+      "retake marle ki hobe"
+    ],
+    [
+      "ইসিই ডিপার্টমেন্ট",
+      "ECE department"
+    ],
+    [
+      "আরডিএস পাসওয়ার্ড",
+      "RDS password"
+    ],
+    [
+      "রেকমেন্ডেশন লেটার",
+      "recommendation letter"
+    ],
+    [
+      "আইইবি এক্রেডিটেশন",
+      "IEB accreditation"
+    ],
+    [
+      "ওয়েভার রিনিউয়াল",
+      "waiver renewal"
+    ],
+    [
+      "ওয়েভার ক্যান্সেল",
+      "waiver cancel"
+    ],
+    [
+      "ফেজ ওয়ান প্রবেশন",
+      "phase 1 probation"
+    ],
+    [
+      "ফেস ওয়ান প্রবেশন",
+      "phase 1 probation"
+    ],
+    [
+      "ফেজ থ্রি এডভাইজিং",
+      "phase 3 advising"
+    ],
+    [
+      "অ্যাডভাইজিং স্লিপ",
+      "advising slip"
+    ],
+    [
+      "ডিরেক্টেড রিসার্চ",
+      "directed research"
+    ],
+    [
+      "সিনিয়র ডিজাইন টু",
+      "senior design 2"
+    ],
+    [
+      "ওয়ান ফোরটি ওয়ান",
+      "141"
+    ],
+    [
+      "ফোর নাইনটি এইট আর",
+      "498R"
+    ],
+    [
+      "ফোর নাইনটি নাইন এ",
+      "499A"
+    ],
+    [
+      "চারশো আটানব্বই আর",
+      "498R"
+    ],
+    [
+      "চারশো নিরানব্বই এ",
+      "499A"
+    ],
+    [
+      "চারশ নিরানব্বই বি",
+      "499B"
+    ],
+    [
+      "নিউরাল নেটওয়ার্ক",
+      "neural network"
+    ],
+    [
+      "সিগন্যাল প্রসেসিং",
+      "signal processing"
+    ],
+    [
+      "পাওয়ার প্ল্যান্ট",
+      "power plant"
+    ],
+    [
+      "সুপারপজিশন থিওরেম",
+      "superposition theorem"
+    ],
+    [
+      "ড্রপ খাইলে কি হবে",
+      "drop khaile ki hobe"
+    ],
+    [
+      "ফার্স্ট সেমিস্টার",
+      "1st semester"
+    ],
+    [
+      "সেকেন্ড সেমিস্টার",
+      "2nd semester"
+    ],
+    [
+      "মিড টার্ম এক্সাম",
+      "midterm exam"
+    ],
+    [
+      "রেজিস্ট্রার অফিস",
+      "registrar office"
+    ],
+    [
+      "ডিগ্রি এনালাইসিস",
+      "degree analysis"
+    ],
+    [
+      "আইইবি মেম্বারশিপ",
+      "IEB membership"
+    ],
+    [
+      "টিউশন ফি ওয়েভার",
+      "tuition fee waiver"
+    ],
+    [
+      "প্রবেশন ক্লিয়ার",
+      "probation clear"
+    ],
+    [
+      "প্রবেশন থেকে বের",
+      "probation theke ber"
+    ],
+    [
+      "আন্ডারটেকিং ফর্ম",
+      "undertaking form"
+    ],
+    [
+      "প্রি অ্যাডভাইজিং",
+      "pre advising"
+    ],
+    [
+      "প্রি-অ্যাডভাইজিং",
+      "pre advising"
+    ],
+    [
+      "সেলফ অ্যাডভাইজিং",
+      "self advising"
+    ],
+    [
+      "কোর্স অ্যাড ড্রপ",
+      "course add drop"
+    ],
+    [
+      "কোর্স এক্সক্লুশন",
+      "course exclusion"
+    ],
+    [
+      "সেকশন চেঞ্জ করতে",
+      "section change korte"
+    ],
+    [
+      "সিট এভেইলেবিলিটি",
+      "seat availability"
+    ],
+    [
+      "লাইব্রেরি টাইমিং",
+      "library timing"
+    ],
+    [
+      "ল্যাব ম্যানুয়াল",
+      "lab manual"
+    ],
+    [
+      "ফোর নাইন নাইন বি",
+      "499B"
+    ],
+    [
+      "চারশ আটানব্বই আর",
+      "498R"
+    ],
+    [
+      "চারশ নিরানব্বই এ",
+      "499A"
+    ],
+    [
+      "কন্ট্রোল সিস্টেম",
+      "control system"
+    ],
+    [
+      "পাওয়ার ফ্যাক্টর",
+      "power factor"
+    ],
+    [
+      "সিনক্রোনাস মেশিন",
+      "synchronous machine"
+    ],
+    [
+      "কার্শফ কারেন্ট ল",
+      "kirchhoff current law"
+    ],
+    [
+      "কার্শফ ভোল্টেজ ল",
+      "kirchhoff voltage law"
+    ],
+    [
+      "কির্শফ কারেন্ট ল",
+      "kirchhoff current law"
+    ],
+    [
+      "কির্শফ ভোল্টেজ ল",
+      "kirchhoff voltage law"
+    ],
+    [
+      "মেশ অ্যানালাইসিস",
+      "mesh analysis"
+    ],
+    [
+      "ট্রান্সফার ফাংশন",
+      "transfer function"
+    ],
+    [
+      "কোর্স ড্রপ খাইলে",
+      "course drop khaile"
+    ],
+    [
+      "পাওয়া যাইব কিনা",
+      "paowa jabe kina"
+    ],
+    [
+      "পাওয়া যাবে কিনা",
+      "paowa jabe kina"
+    ],
+    [
+      "মিডটার্ম এক্সাম",
+      "midterm exam"
+    ],
+    [
+      "কোড অফ কন্ডাক্ট",
+      "code of conduct"
+    ],
+    [
+      "ক্যানভাস এলএমএস",
+      "canvas LMS"
+    ],
+    [
+      "ফেজ টু এডভাইজিং",
+      "phase 2 advising"
+    ],
+    [
+      "অনলাইন এডভাইজিং",
+      "online advising"
+    ],
+    [
+      "অ্যাডভাইজিং উইক",
+      "advising week"
+    ],
+    [
+      "মেজর চেঞ্জ করতে",
+      "major change korte"
+    ],
+    [
+      "সেকশন চেঞ্জ করা",
+      "section change kora"
+    ],
+    [
+      "সিট অ্যাভেইলেবল",
+      "seat available"
+    ],
+    [
+      "অফিস আওয়ার কখন",
+      "office hour kokhon"
+    ],
+    [
+      "অফিস আওয়ার কবে",
+      "office hour kobe"
+    ],
+    [
+      "লাইব্রেরি কার্ড",
+      "library card"
+    ],
+    [
+      "অ্যাক্সেস কার্ড",
+      "access card"
+    ],
+    [
+      "পার্কিং স্টিকার",
+      "parking sticker"
+    ],
+    [
+      "ওয়ান ফোর ওয়ান",
+      "141"
+    ],
+    [
+      "ফোর নাইন এইট আর",
+      "498R"
+    ],
+    [
+      "ফোর নাইন নাইন এ",
+      "499A"
+    ],
+    [
+      "ডাটা কমিউনিকেশন",
+      "data communication"
+    ],
+    [
+      "এমবেডেড সিস্টেম",
+      "embedded system"
+    ],
+    [
+      "পাওয়ার সিস্টেম",
+      "power system"
+    ],
+    [
+      "পাওয়ার সাপ্লাই",
+      "power supply"
+    ],
+    [
+      "জেড ট্রান্সফর্ম",
+      "z transform"
+    ],
+    [
+      "নোডাল এনালাইসিস",
+      "nodal analysis"
+    ],
+    [
+      "ব্লক ডায়াগ্রাম",
+      "block diagram"
+    ],
+    [
+      "ভিএলএসআই ডিজাইন",
+      "VLSI design"
+    ],
+    [
+      "জাম্পার ওয়্যার",
+      "jumper wire"
+    ],
+    [
+      "কোন স্যার বেস্ট",
+      "kon sir best"
+    ],
+    [
+      "কোর্স ড্রপ করলে",
+      "course drop korle"
+    ],
+    [
+      "কোর্স ড্রপ দিলে",
+      "course drop dile"
+    ],
+    [
+      "থার্ড সেমিস্টার",
+      "3rd semester"
+    ],
+    [
+      "ফোর্থ সেমিস্টার",
+      "4th semester"
+    ],
+    [
+      "লাস্ট সেমিস্টার",
+      "last semester"
+    ],
+    [
+      "সেমিস্টার ড্রপ",
+      "semester drop"
+    ],
+    [
+      "আরডিএস পোর্টাল",
+      "RDS portal"
+    ],
+    [
+      "ফেজ টু প্রবেশন",
+      "phase 2 probation"
+    ],
+    [
+      "ফেস টু প্রবেশন",
+      "phase 2 probation"
+    ],
+    [
+      "এডভাইজিং স্লিপ",
+      "advising slip"
+    ],
+    [
+      "সেকশন পরিবর্তন",
+      "section change"
+    ],
+    [
+      "পার্কিং পারমিট",
+      "parking permit"
+    ],
+    [
+      "সিনিয়র ডিজাইন",
+      "senior design"
+    ],
+    [
+      "সি প্লাস প্লাস",
+      "C++"
+    ],
+    [
+      "কম্পিউটার ভিশন",
+      "computer vision"
+    ],
+    [
+      "থিভেনিন থিওরেম",
+      "thevenin theorem"
+    ],
+    [
+      "থেভেনিন থিওরেম",
+      "thevenin theorem"
+    ],
+    [
+      "ফুরিয়ার সিরিজ",
+      "fourier series"
+    ],
+    [
+      "ভেরিলগ এইচডিএল",
+      "verilog HDL"
+    ],
+    [
+      "ফাংশন জেনারেটর",
+      "function generator"
+    ],
+    [
+      "আরএলসি সার্কিট",
+      "RLC circuit"
+    ],
+    [
+      "কোন স্যার ভালো",
+      "kon sir bhalo"
+    ],
+    [
+      "কোন ম্যাম ভালো",
+      "kon mam bhalo"
+    ],
+    [
+      "কোন সেকশন নিবো",
+      "kon section nibo"
+    ],
+    [
+      "কোন সেকশন নিমু",
+      "kon section nibo"
+    ],
+    [
+      "ওপেন ইলেক্টিভ",
+      "open elective"
+    ],
+    [
+      "ফাইনাল এক্সাম",
+      "final exam"
+    ],
+    [
+      "ল্যাব রিপোর্ট",
+      "lab report"
+    ],
+    [
+      "টিউশন ওয়েভার",
+      "tuition waiver"
+    ],
+    [
+      "ওয়েভার রিনিউ",
+      "waiver renew"
+    ],
+    [
+      "প্রি এডভাইজিং",
+      "pre advising"
+    ],
+    [
+      "প্রি-এডভাইজিং",
+      "pre advising"
+    ],
+    [
+      "সেলফ এডভাইজিং",
+      "self advising"
+    ],
+    [
+      "সেলফ-এডভাইজিং",
+      "self advising"
+    ],
+    [
+      "কোর্স এড ড্রপ",
+      "course add drop"
+    ],
+    [
+      "কোর্স আউটলাইন",
+      "course outline"
+    ],
+    [
+      "অটো ড্রপ হয়ে",
+      "auto drop hoye"
+    ],
+    [
+      "চেঞ্জ অফ মেজর",
+      "change of major"
+    ],
+    [
+      "সিট ফাঁকা আছে",
+      "seat khali ache"
+    ],
+    [
+      "অফিস আওয়ার্স",
+      "office hours"
+    ],
+    [
+      "মেক আপ এক্সাম",
+      "makeup exam"
+    ],
+    [
+      "গ্রেড রিপোর্ট",
+      "grade report"
+    ],
+    [
+      "মেশিন লার্নিং",
+      "machine learning"
+    ],
+    [
+      "ইমেজ প্রসেসিং",
+      "image processing"
+    ],
+    [
+      "ইন্ডাকশন মোটর",
+      "induction motor"
+    ],
+    [
+      "মেশ এনালাইসিস",
+      "mesh analysis"
+    ],
+    [
+      "আর এল সার্কিট",
+      "RL circuit"
+    ],
+    [
+      "আর সি সার্কিট",
+      "RC circuit"
+    ],
+    [
+      "কোন স্যার ভাল",
+      "kon sir bhalo"
+    ],
+    [
+      "কার কাছে যামু",
+      "kar kache jabo"
+    ],
+    [
+      "ফার্স্ট ইয়ার",
+      "1st year"
+    ],
+    [
+      "সেকেন্ড ইয়ার",
+      "2nd year"
+    ],
+    [
+      "পি এইচ ওয়াই",
+      "PHY"
+    ],
+    [
+      "প্রক্টর অফিস",
+      "proctor office"
+    ],
+    [
+      "সিমস পোর্টাল",
+      "SIMS portal"
+    ],
+    [
+      "আইইইই এনএসইউ",
+      "IEEE NSU"
+    ],
+    [
+      "এনএসইউ এসিএম",
+      "NSU ACM"
+    ],
+    [
+      "এডভাইজিং উইক",
+      "advising week"
+    ],
+    [
+      "সিট এভেইলেবল",
+      "seat available"
+    ],
+    [
+      "সিট এভাইলেবল",
+      "seat available"
+    ],
+    [
+      "সিট খালি আছে",
+      "seat khali ache"
+    ],
+    [
+      "সিট খালি নাই",
+      "seat khali nai"
+    ],
+    [
+      "অফিস আওয়ারস",
+      "office hours"
+    ],
+    [
+      "মেকআপ এক্সাম",
+      "makeup exam"
+    ],
+    [
+      "ল্যাব এক্সাম",
+      "lab exam"
+    ],
+    [
+      "ল্যাব ফাইনাল",
+      "lab final"
+    ],
+    [
+      "ডব্লিউ গ্রেড",
+      "W grade"
+    ],
+    [
+      "একশ একচল্লিশ",
+      "141"
+    ],
+    [
+      "ডিজিটাল লজিক",
+      "digital logic"
+    ],
+    [
+      "নর্টন থিওরেম",
+      "norton theorem"
+    ],
+    [
+      "ওপেন সার্কিট",
+      "open circuit"
+    ],
+    [
+      "শর্ট সার্কিট",
+      "short circuit"
+    ],
+    [
+      "জেনার ডায়োড",
+      "zener diode"
+    ],
+    [
+      "ক্যামনে করবো",
+      "kivabe korbo"
+    ],
+    [
+      "ক্যামনে করুম",
+      "kivabe korbo"
+    ],
+    [
+      "ক্যামনে পামু",
+      "kivabe pabo"
+    ],
+    [
+      "পাওয়া যাইবো",
+      "paowa jabe"
+    ],
+    [
+      "ডব্লিউ আই ই",
+      "WIE"
+    ],
+    [
+      "পার ক্রেডিট",
+      "per credit"
+    ],
+    [
+      "অফিস আওয়ার",
+      "office hour"
+    ],
+    [
+      "চয়েস গ্রুপ",
+      "choice group"
+    ],
+    [
+      "কত পারসেন্ট",
+      "koto percent"
+    ],
+    [
+      "সেকশন চেঞ্জ",
+      "section change"
+    ],
+    [
+      "মেকআপ ক্লাস",
+      "makeup class"
+    ],
+    [
+      "গ্রেড চেঞ্জ",
+      "grade change"
+    ],
+    [
+      "পরীক্ষার ফল",
+      "exam result"
+    ],
+    [
+      "আই ট্রিপল ই",
+      "IEEE"
+    ],
+    [
+      "ভি এল এস আই",
+      "VLSI"
+    ],
+    [
+      "শটকি ডায়োড",
+      "schottky diode"
+    ],
+    [
+      "সিঙ্গেল ফেজ",
+      "single phase"
+    ],
+    [
+      "ওহমের সূত্র",
+      "ohm law"
+    ],
+    [
+      "রিটেক খাইলে",
+      "retake khaile"
+    ],
+    [
+      "রিটেক মারমু",
+      "retake marbo"
+    ],
+    [
+      "রিটেক মারলে",
+      "retake marle"
+    ],
+    [
+      "পাওয়া যাইব",
+      "paowa jabe"
+    ],
+    [
+      "পাওয়া যাবে",
+      "paowa jabe"
+    ],
+    [
+      "পাওয়া যায়",
+      "paowa jay"
+    ],
+    [
+      "থার্ড ইয়ার",
+      "3rd year"
+    ],
+    [
+      "ফোর্থ ইয়ার",
+      "4th year"
+    ],
+    [
+      "সি জি পি এ",
+      "cgpa"
+    ],
+    [
+      "টিউশান ফির",
+      "tuition fee er"
+    ],
+    [
+      "টিউশান ফিস",
+      "tuition fee"
+    ],
+    [
+      "কোর্স ড্রপ",
+      "course drop"
+    ],
+    [
+      "মিড এক্সাম",
+      "mid exam"
+    ],
+    [
+      "নিতে পারবো",
+      "nite parbo"
+    ],
+    [
+      "দিতে পারবো",
+      "dite parbo"
+    ],
+    [
+      "অ্যাড ড্রপ",
+      "add drop"
+    ],
+    [
+      "অ্যাড-ড্রপ",
+      "add drop"
+    ],
+    [
+      "মেজর চেঞ্জ",
+      "major change"
+    ],
+    [
+      "আইডি কার্ড",
+      "ID card"
+    ],
+    [
+      "অপ অ্যাম্প",
+      "op-amp"
+    ],
+    [
+      "অপ-অ্যাম্প",
+      "op-amp"
+    ],
+    [
+      "ওপ অ্যাম্প",
+      "op-amp"
+    ],
+    [
+      "ওপ-অ্যাম্প",
+      "op-amp"
+    ],
+    [
+      "ফ্লিপ ফ্লপ",
+      "flip-flop"
+    ],
+    [
+      "সোলার পিভি",
+      "solar PV"
+    ],
+    [
+      "সাইন ওয়েভ",
+      "sine wave"
+    ],
+    [
+      "ওমের সূত্র",
+      "ohm law"
+    ],
+    [
+      "রিটেক নিলে",
+      "retake nile"
+    ],
+    [
+      "ড্রপ খাইছি",
+      "drop khaichi"
+    ],
+    [
+      "ড্রপ খাইলে",
+      "drop khaile"
+    ],
+    [
+      "ড্রপ মারলে",
+      "drop korle"
+    ],
+    [
+      "কেমনে করবো",
+      "kivabe korbo"
+    ],
+    [
+      "কেমনে করুম",
+      "kivabe korbo"
+    ],
+    [
+      "কেমনে পাবো",
+      "kivabe pabo"
+    ],
+    [
+      "করতে পারমু",
+      "korte parbo"
+    ],
+    [
+      "নিতে পারমু",
+      "nite parbo"
+    ],
+    [
+      "দেখতাছি না",
+      "dekhtesi na"
+    ],
+    [
+      "পাইতাছি না",
+      "paitesi na"
+    ],
+    [
+      "পারতাছি না",
+      "partesi na"
+    ],
+    [
+      "বুঝতাছি না",
+      "bujhtesi na"
+    ],
+    [
+      "বুঝতেছি না",
+      "bujhtesi na"
+    ],
+    [
+      "সমস্যা নাই",
+      "somossa nai"
+    ],
+    [
+      "লাগবে নাকি",
+      "lagbe naki"
+    ],
+    [
+      "এইচ আই এস",
+      "HIS"
+    ],
+    [
+      "পি এইচ আই",
+      "PHI"
+    ],
+    [
+      "পি বি এইচ",
+      "PBH"
+    ],
+    [
+      "টিউশন ফির",
+      "tuition fee er"
+    ],
+    [
+      "টিউশন ফিস",
+      "tuition fee"
+    ],
+    [
+      "টিউশান ফি",
+      "tuition fee"
+    ],
+    [
+      "কোর কোর্স",
+      "core course"
+    ],
+    [
+      "লাস্ট ডেট",
+      "last date"
+    ],
+    [
+      "ল্যাব রুম",
+      "lab room"
+    ],
+    [
+      "ফেজ ওয়ান",
+      "phase 1"
+    ],
+    [
+      "বি মাইনাস",
+      "B-"
+    ],
+    [
+      "সি মাইনাস",
+      "C-"
+    ],
+    [
+      "ডি মাইনাস",
+      "D-"
+    ],
+    [
+      "নিতে পারব",
+      "nite parbo"
+    ],
+    [
+      "দিতে পারব",
+      "dite parbo"
+    ],
+    [
+      "নর্থ সাউথ",
+      "north south"
+    ],
+    [
+      "ক্লাস রুম",
+      "class room"
+    ],
+    [
+      "ইইই ৪৯৮আর",
+      "EEE 498R"
+    ],
+    [
+      "ইইই ৪৯৯বি",
+      "EEE 499B"
+    ],
+    [
+      "বোডে প্লট",
+      "bode plot"
+    ],
+    [
+      "রুট লোকাস",
+      "root locus"
+    ],
+    [
+      "ড্রপ খামু",
+      "drop khabo"
+    ],
+    [
+      "ফেল খাইলে",
+      "fail khaile"
+    ],
+    [
+      "ফেল মারলে",
+      "fail marle"
+    ],
+    [
+      "দরকার নাই",
+      "dorkar nai"
+    ],
+    [
+      "আই ই ই ই",
+      "IEEE"
+    ],
+    [
+      "ট্রিপল ই",
+      "EEE"
+    ],
+    [
+      "সি এইচ ই",
+      "CHE"
+    ],
+    [
+      "বি ইউ এস",
+      "BUS"
+    ],
+    [
+      "এম আই এস",
+      "MIS"
+    ],
+    [
+      "এফ আই এন",
+      "FIN"
+    ],
+    [
+      "এম কে টি",
+      "MKT"
+    ],
+    [
+      "এম জি টি",
+      "MGT"
+    ],
+    [
+      "এম আই সি",
+      "MIC"
+    ],
+    [
+      "বি বি টি",
+      "BBT"
+    ],
+    [
+      "এন এস ইউ",
+      "NSU"
+    ],
+    [
+      "আর ডি এস",
+      "RDS"
+    ],
+    [
+      "ডি এম পি",
+      "DMP"
+    ],
+    [
+      "টিউশন ফি",
+      "tuition fee"
+    ],
+    [
+      "অফিস রুম",
+      "office room"
+    ],
+    [
+      "ফেজ থ্রি",
+      "phase 3"
+    ],
+    [
+      "এ মাইনাস",
+      "A-"
+    ],
+    [
+      "বি প্লাস",
+      "B+"
+    ],
+    [
+      "সি প্লাস",
+      "C+"
+    ],
+    [
+      "ডি প্লাস",
+      "D+"
+    ],
+    [
+      "পারবো না",
+      "parbo na"
+    ],
+    [
+      "করা যাবে",
+      "kora jabe"
+    ],
+    [
+      "কত শতাংশ",
+      "koto percent"
+    ],
+    [
+      "কবে থেকে",
+      "kobe theke"
+    ],
+    [
+      "কখন খোলা",
+      "kokhon khola"
+    ],
+    [
+      "কখন বন্ধ",
+      "kokhon bondho"
+    ],
+    [
+      "অটো ড্রপ",
+      "auto drop"
+    ],
+    [
+      "আই গ্রেড",
+      "I grade"
+    ],
+    [
+      "এফ গ্রেড",
+      "F grade"
+    ],
+    [
+      "ইইই ৪৯৯এ",
+      "EEE 499A"
+    ],
+    [
+      "আর এল সি",
+      "RLC"
+    ],
+    [
+      "কে ভি এল",
+      "KVL"
+    ],
+    [
+      "কে সি এল",
+      "KCL"
+    ],
+    [
+      "পি সি বি",
+      "PCB"
+    ],
+    [
+      "বি জে টি",
+      "BJT"
+    ],
+    [
+      "লজিক গেট",
+      "logic gate"
+    ],
+    [
+      "থ্রি ফেজ",
+      "three phase"
+    ],
+    [
+      "ফেল করলে",
+      "fail korle"
+    ],
+    [
+      "আছে নাকি",
+      "ache naki"
+    ],
+    [
+      "নাই নাকি",
+      "nai naki"
+    ],
+    [
+      "জি পি এ",
+      "gpa"
+    ],
+    [
+      "সি এস ই",
+      "CSE"
+    ],
+    [
+      "ই এন জি",
+      "ENG"
+    ],
+    [
+      "বি এ এন",
+      "BAN"
+    ],
+    [
+      "বি ই এন",
+      "BEN"
+    ],
+    [
+      "এল বি এ",
+      "LBA"
+    ],
+    [
+      "এম এ টি",
+      "MAT"
+    ],
+    [
+      "বি আই ও",
+      "BIO"
+    ],
+    [
+      "পি ও এল",
+      "POL"
+    ],
+    [
+      "এস ও সি",
+      "SOC"
+    ],
+    [
+      "বি বি এ",
+      "BBA"
+    ],
+    [
+      "এ সি টি",
+      "ACT"
+    ],
+    [
+      "এ আর সি",
+      "ARC"
+    ],
+    [
+      "এ সি এম",
+      "ACM"
+    ],
+    [
+      "আই ই বি",
+      "IEB"
+    ],
+    [
+      "পি ই এস",
+      "PES"
+    ],
+    [
+      "আই এ এস",
+      "IAS"
+    ],
+    [
+      "ফেজ দুই",
+      "phase 2"
+    ],
+    [
+      "ফেজ তিন",
+      "phase 3"
+    ],
+    [
+      "এ প্লাস",
+      "A+"
+    ],
+    [
+      "যাবে না",
+      "jabe na"
+    ],
+    [
+      "পারব না",
+      "parbo na"
+    ],
+    [
+      "করে দাও",
+      "kore dao"
+    ],
+    [
+      "করে দেও",
+      "kore dao"
+    ],
+    [
+      "আরও বলো",
+      "aro bolo"
+    ],
+    [
+      "আরো বলো",
+      "aro bolo"
+    ],
+    [
+      "এড ড্রপ",
+      "add drop"
+    ],
+    [
+      "এড-ড্রপ",
+      "add drop"
+    ],
+    [
+      "অপ এম্প",
+      "op-amp"
+    ],
+    [
+      "অপ-এম্প",
+      "op-amp"
+    ],
+    [
+      "কই পামু",
+      "kothay pabo"
+    ],
+    [
+      "কত পামু",
+      "koto pabo"
+    ],
+    [
+      "কত লাগব",
+      "koto lagbe"
+    ],
+    [
+      "কি করমু",
+      "ki korbo"
+    ],
+    [
+      "কি করুম",
+      "ki korbo"
+    ],
+    [
+      "ই টি ই",
+      "ETE"
+    ],
+    [
+      "ই সি ই",
+      "ECE"
+    ],
+    [
+      "সি ই ই",
+      "CEE"
+    ],
+    [
+      "ই সি ও",
+      "ECO"
+    ],
+    [
+      "ফেজ এক",
+      "phase 1"
+    ],
+    [
+      "ফেজ টু",
+      "phase 2"
+    ],
+    [
+      "হয় না",
+      "hoy na"
+    ],
+    [
+      "হবে না",
+      "hobe na"
+    ],
+    [
+      "ওহমস ল",
+      "ohm law"
+    ],
+    [
+      "ই ই ই",
+      "EEE"
+    ],
+    [
+      "ওমস ল",
+      "ohm law"
+    ],
+    [
+      "অ্যাড ড্রপের",
+      "add drop er"
+    ]
+  ],
+  "words": {
+    "ইইই": "EEE",
+    "ট্রিপলি": "EEE",
+    "তৃপলি": "EEE",
+    "সিএসই": "CSE",
+    "ইটিই": "ETE",
+    "ইসিই": "ECE",
+    "ইএনজি": "ENG",
+    "ইংলিশ": "english",
+    "ইংরেজি": "english",
+    "বাংলা": "bangla",
+    "ম্যাট": "MAT",
+    "এমএটি": "MAT",
+    "ম্যাথ": "math",
+    "পিএইচওয়াই": "PHY",
+    "ফিজিক্স": "physics",
+    "সিএইচই": "CHE",
+    "কেমিস্ট্রি": "chemistry",
+    "বায়ো": "BIO",
+    "বিআইও": "BIO",
+    "বায়োলজি": "biology",
+    "সিইই": "CEE",
+    "ইকোনমিক্স": "economics",
+    "বিবিএ": "BBA",
+    "ইসিও": "ECO",
+    "ফাই": "PHI",
+    "পিএইচআই": "PHI",
+    "এলবিএ": "LBA",
+    "এইচআইএস": "HIS",
+    "বিএএন": "BAN",
+    "বিইএন": "BEN",
+    "পিডিএফ": "pdf",
+    "এনএসইউ": "NSU",
+    "আরডিএস": "RDS",
+    "আইইইই": "IEEE",
+    "এসিএম": "ACM",
+    "আইইবি": "IEB",
+    "ডিএমপি": "DMP",
+    "পিইএস": "PES",
+    "ডব্লিউআইই": "WIE",
+    "আইএএস": "IAS",
+    "টিপলি": "TIPOLI",
+    "টিপোলি": "TIPOLI",
+    "ক্যানভাস": "canvas",
+    "রেজিস্ট্রার": "registrar",
+    "প্রক্টর": "proctor",
+    "কন্ট্রোলার": "controller",
+    "হেল্পডেস্ক": "helpdesk",
+    "প্রিরিকুইজিট": "prerequisite",
+    "প্রিরিকুইজিটস": "prerequisite",
+    "প্রি-রিকুইজিট": "prerequisite",
+    "কোরিকুইজিট": "corequisite",
+    "ক্রেডিট": "credit",
+    "ক্রেডিটস": "credits",
+    "টিউশন": "tuition",
+    "টিউশান": "tuition",
+    "ফি": "fee",
+    "ফিস": "fees",
+    "এডভাইজিং": "advising",
+    "অ্যাডভাইজিং": "advising",
+    "এডভাইজার": "advisor",
+    "অ্যাডভাইজার": "advisor",
+    "রেজিস্ট্রেশন": "registration",
+    "সেমিস্টার": "semester",
+    "রিটেক": "retake",
+    "প্রোবেশন": "probation",
+    "প্রবেশন": "probation",
+    "ওয়েভার": "waiver",
+    "ওয়েইভার": "waiver",
+    "স্কলারশিপ": "scholarship",
+    "সিজিপিএ": "cgpa",
+    "জিপিএ": "gpa",
+    "ক্যাপস্টোন": "capstone",
+    "ইলেক্টিভ": "elective",
+    "ইলেকটিভ": "elective",
+    "কোর": "core",
+    "ড্রপ": "drop",
+    "উইথড্র": "withdraw",
+    "ফাইনাল": "final",
+    "মিডটার্ম": "midterm",
+    "মিড": "mid",
+    "এক্সাম": "exam",
+    "পরীক্ষা": "exam",
+    "ল্যাব": "lab",
+    "ল্যাবস": "labs",
+    "রুম": "room",
+    "অফিস": "office",
+    "ফ্যাকাল্টি": "faculty",
+    "টিচার": "teacher",
+    "স্যার": "sir",
+    "ম্যাম": "mam",
+    "চেয়ারম্যান": "chair",
+    "চেয়ার": "chair",
+    "ডিন": "dean",
+    "কোঅর্ডিনেটর": "coordinator",
+    "স্প্রিং": "spring",
+    "সামার": "summer",
+    "ফল": "fall",
+    "ফেজ": "phase",
+    "ব্যাচ": "batch",
+    "কোর্স": "course",
+    "কোর্সেস": "courses",
+    "ক্লাস": "class",
+    "ক্যাম্পাস": "campus",
+    "ডিপার্টমেন্ট": "department",
+    "ইউনিভার্সিটি": "university",
+    "গ্রেড": "grade",
+    "গ্রেডিং": "grading",
+    "পাস": "pass",
+    "ফেইল": "fail",
+    "ফেল": "fail",
+    "ট্রান্সফার": "transfer",
+    "গ্র্যাজুয়েশন": "graduation",
+    "গ্রাজুয়েশন": "graduation",
+    "কনভোকেশন": "convocation",
+    "ইন্টার্নশিপ": "internship",
+    "ইন্টার্ন": "intern",
+    "লাইব্রেরি": "library",
+    "ক্লাব": "club",
+    "ইভেন্ট": "event",
+    "নোটিশ": "notice",
+    "ডেডলাইন": "deadline",
+    "শিডিউল": "schedule",
+    "সার্টিফিকেট": "certificate",
+    "ট্রান্সক্রিপ্ট": "transcript",
+    "হোল্ড": "hold",
+    "এডমিশন": "admission",
+    "অ্যাডমিশন": "admission",
+    "সিলেবাস": "syllabus",
+    "হিসাব": "hishab",
+    "বিএসই": "bse",
+    "বিএস": "bs",
+    "ক্যালকুলেটর": "calculator",
+    "ক্যালকুলেট": "calculator",
+    "পয়েন্ট": "point",
+    "মেম্বার": "member",
+    "লিংক": "link",
+    "নাম্বার": "number",
+    "নম্বর": "number",
+    "সম্পর্কে": "shomporke",
+    "রাখতে": "rakhte",
+    "পড়লে": "porle",
+    "পেলে": "pele",
+    "করার": "korar",
+    "যাব": "jabo",
+    "যাবো": "jabo",
+    "হব": "hobo",
+    "হবো": "hobo",
+    "পলিসি": "policy",
+    "রুলস": "rules",
+    "রুল": "rule",
+    "সেকশন": "section",
+    "সিজি": "cgpa",
+    "প্লাস": "+",
+    "মাইনাস": "-",
+    "টাকা": "taka",
+    "বেতন": "tuition",
+    "ছুটি": "holiday",
+    "নিয়ম": "rule",
+    "কানুন": "rules",
+    "সময়": "time",
+    "শুরু": "start",
+    "শেষ": "end",
+    "ভর্তি": "admission",
+    "হাজিরা": "attendance",
+    "নকল": "cheating",
+    "প্রক্সি": "proxy",
+    "ধূমপান": "smoking",
+    "বৃত্তি": "scholarship",
+    "যোগাযোগ": "contact",
+    "মেইল": "email",
+    "ইমেইল": "email",
+    "ফোন": "phone",
+    "রিসোর্স": "resource",
+    "নোটস": "notes",
+    "নোট": "note",
+    "রিপোর্ট": "report",
+    "রেজাল্ট": "result",
+    "পারসেন্ট": "percent",
+    "শতাংশ": "percent",
+    "ডিটেলস": "details",
+    "ডিটেইলস": "details",
+    "লিস্ট": "list",
+    "টোটাল": "total",
+    "সর্বোচ্চ": "max",
+    "সর্বনিম্ন": "min",
+    "ছাত্র": "student",
+    "ছাত্রদের": "student der",
+    "স্টুডেন্ট": "student",
+    "স্টুডেন্টদের": "student der",
+    "ডকুমেন্ট": "document",
+    "ডকুমেন্টস": "documents",
+    "রিফান্ড": "refund",
+    "ক্লিয়ারেন্স": "clearance",
+    "জরিমানা": "fine",
+    "পার্কিং": "parking",
+    "আইডি": "id",
+    "ইনিশিয়াল": "initial",
+    "সাবজেক্ট": "subject",
+    "অ্যাপ্লাই": "apply",
+    "জয়েন": "join",
+    "চেঞ্জ": "change",
+    "মেজর": "major",
+    "ট্রেল": "trail",
+    "অ্যাকাডেমিক": "academic",
+    "একাডেমিক": "academic",
+    "ক্যালেন্ডার": "calendar",
+    "সার্কিট": "circuit",
+    "সিগন্যাল": "signal",
+    "পাওয়ার": "power",
+    "ইলেকট্রনিক্স": "electronics",
+    "ফর্মুলা": "formula",
+    "সূত্র": "formula",
+    "একক": "unit",
+    "ইউনিট": "unit",
+    "ডিফারেন্স": "difference",
+    "পার্থক্য": "difference",
+    "অ্যাভারেজ": "average",
+    "গড়": "average",
+    "অনার্স": "honors",
+    "মেডেল": "medal",
+    "গোল্ড": "gold",
+    "কত": "koto",
+    "কতো": "koto",
+    "কবে": "kobe",
+    "কখন": "kokhon",
+    "কোথায়": "kothay",
+    "কিভাবে": "kivabe",
+    "কীভাবে": "kivabe",
+    "কেমনে": "kemne",
+    "কেন": "keno",
+    "কেমন": "kemon",
+    "কি": "ki",
+    "কী": "ki",
+    "কোন": "kon",
+    "কোনটা": "konta",
+    "কার": "kar",
+    "কে": "ke",
+    "কয়": "koy",
+    "কয়টা": "koyta",
+    "কয়বার": "koybar",
+    "কতবার": "kotobar",
+    "লাগবে": "lagbe",
+    "লাগে": "lage",
+    "দরকার": "dorkar",
+    "পারব": "parbo",
+    "পারবো": "parbo",
+    "পারবে": "parbe",
+    "পারিনা": "pari na",
+    "পারবোনা": "parbo na",
+    "যাবে": "jabe",
+    "যাবেনা": "jabe na",
+    "হবে": "hobe",
+    "হবেনা": "hobe na",
+    "হয়": "hoy",
+    "হয়েছে": "hoyeche",
+    "আছে": "ache",
+    "নাই": "nai",
+    "নেই": "nei",
+    "নয়": "noy",
+    "না": "na",
+    "এর": "er",
+    "তে": "te",
+    "কেউ": "keu",
+    "আমার": "amar",
+    "আমি": "ami",
+    "আমরা": "amra",
+    "আমাদের": "amader",
+    "আপনি": "apni",
+    "আপনার": "apnar",
+    "তোমার": "tomar",
+    "উনি": "uni",
+    "তিনি": "tini",
+    "ওনার": "onar",
+    "উনার": "unar",
+    "তার": "tar",
+    "বলো": "bolo",
+    "বলুন": "bolen",
+    "বল": "bolo",
+    "দাও": "dao",
+    "দিন": "din",
+    "দেন": "den",
+    "নাও": "nao",
+    "যাও": "jao",
+    "আর": "ar",
+    "এবং": "ebong",
+    "বা": "ba",
+    "অথবা": "othoba",
+    "থেকে": "theke",
+    "জন্য": "jonno",
+    "সাথে": "sathe",
+    "মধ্যে": "moddhe",
+    "পর্যন্ত": "porjonto",
+    "পরে": "pore",
+    "আগে": "age",
+    "এখন": "ekhon",
+    "নতুন": "notun",
+    "আগের": "ager",
+    "করব": "korbo",
+    "করবো": "korbo",
+    "করা": "kora",
+    "করে": "kore",
+    "করতে": "korte",
+    "করলে": "korle",
+    "করি": "kori",
+    "পাব": "pabo",
+    "পাবো": "pabo",
+    "পাওয়া": "pawa",
+    "দিতে": "dite",
+    "নিতে": "nite",
+    "নেওয়া": "newa",
+    "নিব": "nibo",
+    "নিবো": "nibo",
+    "দেব": "debo",
+    "দিবো": "dibo",
+    "দেয়": "dey",
+    "নেয়": "ney",
+    "যদি": "jodi",
+    "কিন্তু": "kintu",
+    "নাকি": "naki",
+    "শুধু": "shudhu",
+    "ছাড়া": "chara",
+    "বাদ": "bad",
+    "সমস্যা": "somossa",
+    "জানতে": "jante",
+    "চাই": "chai",
+    "ভাই": "bhai",
+    "আপু": "apu",
+    "একটা": "ekta",
+    "দুইটা": "duita",
+    "তিনটা": "tinta",
+    "এটা": "eta",
+    "ওটা": "ota",
+    "সেটা": "sheta",
+    "তারপর": "tarpor",
+    "এরপর": "erpor",
+    "ভালো": "bhalo",
+    "বেশি": "beshi",
+    "কম": "kom",
+    "হ্যাঁ": "ha",
+    "হ্যালো": "hello",
+    "হাই": "hi",
+    "সালাম": "salam",
+    "ধন্যবাদ": "thanks",
+    "খোলা": "khola",
+    "বন্ধ": "bondho",
+    "মিনিট": "minute",
+    "ঘণ্টা": "ghonta",
+    "সপ্তাহ": "shoptaho",
+    "মাস": "mash",
+    "বছর": "bochor",
+    "আজ": "aj",
+    "কাল": "kal",
+    "গত": "goto",
+    "থেভেনিন": "thevenin",
+    "থিভেনিন": "thevenin",
+    "থেভনিন": "thevenin",
+    "নর্টন": "norton",
+    "নরটন": "norton",
+    "কার্শফ": "kirchhoff",
+    "কিরশফ": "kirchhoff",
+    "কিরচফ": "kirchhoff",
+    "কারচফ": "kirchhoff",
+    "কারশফ": "kirchhoff",
+    "কির্শফ": "kirchhoff",
+    "ওহম": "ohm",
+    "ওম": "ohm",
+    "মসফেট": "MOSFET",
+    "মস্ফেট": "MOSFET",
+    "মসফিট": "MOSFET",
+    "বিজেটি": "BJT",
+    "জেফেট": "JFET",
+    "আইজিবিটি": "IGBT",
+    "ফেট": "FET",
+    "সিমস": "CMOS",
+    "সিমোস": "CMOS",
+    "ভিএলএসআই": "VLSI",
+    "অপঅ্যাম্প": "op-amp",
+    "ওপঅ্যাম্প": "op-amp",
+    "অপএম্প": "op-amp",
+    "ফুরিয়ার": "fourier",
+    "ফুরিয়ে": "fourier",
+    "ফোরিয়ার": "fourier",
+    "ল্যাপ্লাস": "laplace",
+    "লাপ্লাস": "laplace",
+    "ল্যাপলাস": "laplace",
+    "ফেজর": "phasor",
+    "ফেজার": "phasor",
+    "ফেইজর": "phasor",
+    "ইম্পিড্যান্স": "impedance",
+    "ইম্পিডেন্স": "impedance",
+    "ইমপিডেন্স": "impedance",
+    "অ্যাডমিট্যান্স": "admittance",
+    "এডমিট্যান্স": "admittance",
+    "রিঅ্যাক্ট্যান্স": "reactance",
+    "রিয়েক্ট্যান্স": "reactance",
+    "রিয়েকটেন্স": "reactance",
+    "রেজিস্ট্যান্স": "resistance",
+    "রেজিস্টেন্স": "resistance",
+    "ক্যাপাসিট্যান্স": "capacitance",
+    "ক্যাপাসিটেন্স": "capacitance",
+    "ইন্ডাক্ট্যান্স": "inductance",
+    "ইন্ডাকটেন্স": "inductance",
+    "ইন্ডাকট্যান্স": "inductance",
+    "আরএলসি": "RLC",
+    "কেভিএল": "KVL",
+    "কেসিএল": "KCL",
+    "ডায়োড": "diode",
+    "জেনার": "zener",
+    "জিনার": "zener",
+    "রেক্টিফায়ার": "rectifier",
+    "রেকটিফায়ার": "rectifier",
+    "ক্যাপাসিটর": "capacitor",
+    "ক্যাপাসিটার": "capacitor",
+    "ইন্ডাক্টর": "inductor",
+    "ইন্ডাকটর": "inductor",
+    "ইনডাক্টর": "inductor",
+    "রেজিস্টর": "resistor",
+    "রেজিস্টার": "resistor",
+    "রেসিস্টর": "resistor",
+    "ট্রানজিস্টর": "transistor",
+    "ট্রানজিস্টার": "transistor",
+    "অ্যামপ্লিফায়ার": "amplifier",
+    "এমপ্লিফায়ার": "amplifier",
+    "অসিলেটর": "oscillator",
+    "ট্রান্সফরমার": "transformer",
+    "ট্রান্সফর্মার": "transformer",
+    "জেনারেটর": "generator",
+    "অল্টারনেটর": "alternator",
+    "মোটর": "motor",
+    "ইনভার্টার": "inverter",
+    "কনভার্টার": "converter",
+    "সুইচগিয়ার": "switchgear",
+    "ব্রেকার": "breaker",
+    "রিলে": "relay",
+    "ট্রান্সমিশন": "transmission",
+    "ডিস্ট্রিবিউশন": "distribution",
+    "সাবস্টেশন": "substation",
+    "অসিলোস্কোপ": "oscilloscope",
+    "অসিলস্কোপ": "oscilloscope",
+    "অসিলোস্কপ": "oscilloscope",
+    "মাল্টিমিটার": "multimeter",
+    "ভোল্টমিটার": "voltmeter",
+    "অ্যামিটার": "ammeter",
+    "এমিটার": "ammeter",
+    "ওহমমিটার": "ohmmeter",
+    "ওয়াটমিটার": "wattmeter",
+    "ব্রেডবোর্ড": "breadboard",
+    "সোল্ডারিং": "soldering",
+    "আর্ডুইনো": "arduino",
+    "আরডুইনো": "arduino",
+    "ম্যাথল্যাব": "matlab",
+    "ম্যাটল্যাব": "matlab",
+    "সিমুলিঙ্ক": "simulink",
+    "সিমুলিংক": "simulink",
+    "ভেরিলগ": "verilog",
+    "ভিএইচডিএল": "VHDL",
+    "এফপিজিএ": "FPGA",
+    "প্রোটিয়াস": "proteus",
+    "মাল্টিসিম": "multisim",
+    "পিসিবি": "PCB",
+    "মাইক্রোকন্ট্রোলার": "microcontroller",
+    "মাইক্রোপ্রসেসর": "microprocessor",
+    "সেমিকন্ডাক্টর": "semiconductor",
+    "ইলেকট্রোম্যাগনেটিক্স": "electromagnetics",
+    "ইলেকট্রোম্যাগনেটিক": "electromagnetic",
+    "ইলেকট্রিক্যাল": "electrical",
+    "টেলিকম": "telecom",
+    "টেলিকমিউনিকেশন": "telecommunication",
+    "মডুলেশন": "modulation",
+    "ডিমডুলেশন": "demodulation",
+    "ফ্রিকোয়েন্সি": "frequency",
+    "ব্যান্ডউইথ": "bandwidth",
+    "অ্যাটেনুয়েশন": "attenuation",
+    "রেজোন্যান্স": "resonance",
+    "রেজোনেন্স": "resonance",
+    "হারমোনিক": "harmonic",
+    "হারমোনিক্স": "harmonics",
+    "ট্রানজিয়েন্ট": "transient",
+    "বায়াসিং": "biasing",
+    "ডোপিং": "doping",
+    "গেইন": "gain",
+    "থ্রেশহোল্ড": "threshold",
+    "স্যাচুরেশন": "saturation",
+    "ভোল্টেজ": "voltage",
+    "কারেন্ট": "current",
+    "এনার্জি": "energy",
+    "অ্যাম্পিয়ার": "ampere",
+    "ভোল্ট": "volt",
+    "ওয়াট": "watt",
+    "ফ্যারাড": "farad",
+    "হেনরি": "henry",
+    "হার্টজ": "hertz",
+    "ডেসিবেল": "decibel",
+    "ওয়েভফর্ম": "waveform",
+    "সাইনুসয়েডাল": "sinusoidal",
+    "স্যাম্পলিং": "sampling",
+    "নাইকুইস্ট": "nyquist",
+    "ফিল্টার": "filter",
+    "ফিল্টারিং": "filtering",
+    "নয়েজ": "noise",
+    "লুপ": "loop",
+    "নোড": "node",
+    "নোডাল": "nodal",
+    "মেশ": "mesh",
+    "গ্রাউন্ড": "ground",
+    "অ্যান্টেনা": "antenna",
+    "এন্টেনা": "antenna",
+    "ওয়েভগাইড": "waveguide",
+    "মাইক্রোওয়েভ": "microwave",
+    "স্যাটেলাইট": "satellite",
+    "রাডার": "radar",
+    "সেন্সর": "sensor",
+    "অ্যাকচুয়েটর": "actuator",
+    "রোবোটিক্স": "robotics",
+    "রোবটিক্স": "robotics",
+    "সিমুলেশন": "simulation",
+    "স্কিম্যাটিক": "schematic",
+    "ডিএসপি": "DSP",
+    "ডিএফটি": "DFT",
+    "এফএফটি": "FFT",
+    "পিডব্লিউএম": "PWM",
+    "পিআইডি": "PID",
+    "এডিসি": "ADC",
+    "ডিএসি": "DAC",
+    "পিএলএল": "PLL",
+    "এসএনআর": "SNR",
+    "এলইডি": "LED",
+    "এলসিডি": "LCD",
+    "আইওটি": "IoT",
+    "আরএফ": "RF",
+    "এইচডিএল": "HDL",
+    "ইউআর্ট": "UART",
+    "এসপিআই": "SPI",
+    "আইটুসি": "I2C",
+    "মাল্টিপ্লেক্সার": "multiplexer",
+    "ডিকোডার": "decoder",
+    "এনকোডার": "encoder",
+    "ল্যাচ": "latch",
+    "কাউন্টার": "counter",
+    "পাইথন": "python",
+    "গিটহাব": "github",
+    "লিনাক্স": "linux",
+    "আর্কিটেকচার": "architecture",
+    "ইন্টারফেসিং": "interfacing",
+    "থ্রিফেজ": "three-phase",
+    "কনভোলিউশন": "convolution",
+    "স্ট্যাবিলিটি": "stability",
+    "কোডিং": "coding",
+    "থিওরেম": "theorem",
+    "অ্যামপ্লিটিউড": "amplitude",
+    "এমপ্লিটিউড": "amplitude",
+    "প্রিরিকুজিট": "prerequisite",
+    "প্রিরিকোয়িজিট": "prerequisite",
+    "রিজিস্ট্রেশন": "registration",
+    "এনরোলমেন্ট": "enrollment",
+    "এসআইএমএস": "SIMS",
+    "এলএমএস": "LMS",
+    "সেপস": "SEPS",
+    "সিওই": "COE",
+    "ইউজিসি": "UGC",
+    "অ্যাবেট": "ABET",
+    "অ্যাক্রেডিটেশন": "accreditation",
+    "অ্যাক্রিডিটেশন": "accreditation",
+    "এক্রেডিটেশন": "accreditation",
+    "এক্রিডিটেশন": "accreditation",
+    "পেমেন্ট": "payment",
+    "ইনস্টলমেন্ট": "installment",
+    "আন্ডারটেকিং": "undertaking",
+    "এক্সক্লুডেড": "excluded",
+    "ডিসমিসাল": "dismissal",
+    "রিঅ্যাডমিশন": "readmission",
+    "রিএডমিশন": "readmission",
+    "ইকুইভ্যালেন্স": "equivalence",
+    "প্রভিশনাল": "provisional",
+    "প্রভিজনাল": "provisional",
+    "মাইগ্রেশন": "migration",
+    "ইন্টার্নশীপ": "internship",
+    "ইনস্ট্রাক্টর": "instructor",
+    "কনসালটেশন": "consultation",
+    "কনসাল্টেশন": "consultation",
+    "রিনিউ": "renew",
+    "রিনিউয়াল": "renewal",
+    "রিপিট": "repeat",
+    "স্লট": "slot",
+    "মাইনর": "minor",
+    "ট্রেইল": "trail",
+    "ডিগ্রি": "degree",
+    "ক্যান্টিন": "canteen",
+    "প্লাজা": "plaza",
+    "অডিটোরিয়াম": "auditorium",
+    "অ্যাটেনডেন্স": "attendance",
+    "অ্যাটেন্ডেন্স": "attendance",
+    "এটেনডেন্স": "attendance",
+    "এটেন্ডেন্স": "attendance",
+    "কুইজ": "quiz",
+    "ভাইভা": "viva",
+    "ডিফেন্স": "defense",
+    "প্রপোজাল": "proposal",
+    "পোস্টার": "poster",
+    "ম্যানুয়াল": "manual",
+    "অ্যাসাইনমেন্ট": "assignment",
+    "এসাইনমেন্ট": "assignment",
+    "প্রজেক্ট": "project",
+    "রিসার্চ": "research",
+    "থিসিস": "thesis",
+    "প্লেজারিজম": "plagiarism",
+    "সাসপেন্ড": "suspend",
+    "ব্লকড": "blocked",
+    "পোর্টাল": "portal",
+    "পাসওয়ার্ড": "password",
+    "রুটিন": "routine",
+    "ফর্ম": "form",
+    "কার্ড": "card",
+    "ফাইন": "fine",
+    "ডিউ": "due",
+    "ফ্লোর": "floor",
+    "লিফট": "lift",
+    "ইয়ার": "year",
+    "সিট": "seat",
+    "অ্যাভেইলেবল": "available",
+    "এভেইলেবল": "available",
+    "মার্কস": "marks",
+    "রিকোয়ারমেন্ট": "requirement",
+    "ভার্সিটি": "varsity",
+    "ইমপ্রুভ": "improve",
+    "ফিডব্যাক": "feedback",
+    "অ্যাপ্লিকেশন": "application",
+    "এপ্লিকেশন": "application",
+    "এক্সটার্নাল": "external",
+    "কন্ট্রোল": "control",
+    "আওয়ার": "hour",
+    "আইট্রিপলই": "IEEE",
+    "ভাল": "bhalo",
+    "কই": "kothay",
+    "পামু": "pabo",
+    "করুম": "korbo",
+    "করমু": "korbo",
+    "নিমু": "nibo",
+    "দিমু": "dibo",
+    "যামু": "jabo",
+    "যাইব": "jabe",
+    "যাইবো": "jabe",
+    "হমু": "hobo",
+    "হইব": "hobe",
+    "হইবো": "hobe",
+    "হইছে": "hoyeche",
+    "হইলে": "hole",
+    "হলে": "hole",
+    "খাইলে": "khaile",
+    "খাইছি": "khaichi",
+    "খামু": "khabo",
+    "মারলে": "marle",
+    "মারমু": "marbo",
+    "পারুম": "parbo",
+    "পারমু": "parbo",
+    "দেখুম": "dekhbo",
+    "দেখবো": "dekhbo",
+    "বলুম": "bolbo",
+    "বলবো": "bolbo",
+    "বুঝাও": "bujhao",
+    "দেখাও": "dekhao",
+    "জানাও": "janao",
+    "থাকুম": "thakbo",
+    "থাকবো": "thakbo",
+    "থাকলে": "thakle",
+    "থাকে": "thake",
+    "চাচ্ছি": "chachi",
+    "উচিত": "uchit",
+    "খারাপ": "kharap",
+    "সহজ": "sohoj",
+    "কঠিন": "kothin",
+    "খালি": "khali",
+    "ফাঁকা": "khali",
+    "জমা": "joma",
+    "বাকি": "baki",
+    "আপা": "apu",
+    "একটু": "ektu",
+    "আজকে": "aj",
+    "কালকে": "kal",
+    "পরশু": "porshu",
+    "লগে": "sathe",
+    "লাইগা": "jonno",
+    "থেইকা": "theke",
+    "কিনা": "kina",
+    "তাহলে": "tahole",
+    "তাইলে": "tahole",
+    "তুমি": "tumi",
+    "এইটা": "eta",
+    "সব": "sob",
+    "অনেক": "onek",
+    "পুরান": "puran",
+    "উপায়": "upay",
+    "তথ্য": "tottho",
+    "মিনিমাম": "minimum",
+    "ম্যাক্সিমাম": "maximum",
+    "ক্যান": "keno",
+    "কইরা": "kore",
+    "লাগতেছে": "lagche",
+    "লাগব": "lagbe",
+    "করতেছি": "korchi",
+    "পাইলে": "pele",
+    "খেলে": "khele",
+    "কতগুলা": "kotogula",
+    "কোনডা": "kon ta",
+    "আছেনি": "ache ki",
+    "নিলে": "nile",
+    "দিলে": "dile",
+    "পাইতে": "pete",
+    "পেতে": "pete",
+    "কাকে": "kake",
+    "বলেন": "bolen",
+    "ফার্স্ট": "1st",
+    "সেকেন্ড": "2nd",
+    "থার্ড": "3rd",
+    "ফোর্থ": "4th",
+    "ক্যামনে": "kivabe"
+  },
+  "englishFixes": [
+    [
+      "four ninety eight are",
+      "498R"
+    ],
+    [
+      "prohibition clearance",
+      "probation clearance"
+    ],
+    [
+      "four ninety eight r",
+      "498R"
+    ],
+    [
+      "four year transform",
+      "fourier transform"
+    ],
+    [
+      "four ninety nine a",
+      "499A"
+    ],
+    [
+      "four ninety nine b",
+      "499B"
+    ],
+    [
+      "for year transform",
+      "fourier transform"
+    ],
+    [
+      "face one probation",
+      "phase 1 probation"
+    ],
+    [
+      "phase to probation",
+      "phase 2 probation"
+    ],
+    [
+      "probation phase to",
+      "probation phase 2"
+    ],
+    [
+      "four nine eight r",
+      "498R"
+    ],
+    [
+      "face to probation",
+      "phase 2 probation"
+    ],
+    [
+      "phase to advising",
+      "phase 2 advising"
+    ],
+    [
+      "course ex clusion",
+      "course exclusion"
+    ],
+    [
+      "four nine nine a",
+      "499A"
+    ],
+    [
+      "four nine nine b",
+      "499B"
+    ],
+    [
+      "four year series",
+      "fourier series"
+    ],
+    [
+      "face to advising",
+      "phase 2 advising"
+    ],
+    [
+      "advertising slip",
+      "advising slip"
+    ],
+    [
+      "advertising week",
+      "advising week"
+    ],
+    [
+      "credit trans fer",
+      "credit transfer"
+    ],
+    [
+      "for year series",
+      "fourier series"
+    ],
+    [
+      "a d v i s i n g",
+      "advising"
+    ],
+    [
+      "seat a valuable",
+      "seat available"
+    ],
+    [
+      "shit available",
+      "seat available"
+    ],
+    [
+      "section chains",
+      "section change"
+    ],
+    [
+      "free requisite",
+      "prerequisite"
+    ],
+    [
+      "weaver renewal",
+      "waiver renewal"
+    ],
+    [
+      "two four one l",
+      "241L"
+    ],
+    [
+      "pre requested",
+      "prerequisite"
+    ],
+    [
+      "pre requisite",
+      "prerequisite"
+    ],
+    [
+      "tuition wafer",
+      "tuition waiver"
+    ],
+    [
+      "wafer renewal",
+      "waiver renewal"
+    ],
+    [
+      "a creditation",
+      "accreditation"
+    ],
+    [
+      "a silly scope",
+      "oscilloscope"
+    ],
+    [
+      "oscillo scope",
+      "oscilloscope"
+    ],
+    [
+      "free advising",
+      "pre advising"
+    ],
+    [
+      "trance script",
+      "transcript"
+    ],
+    [
+      "see plus plus",
+      "C++"
+    ],
+    [
+      "one forty one",
+      "141"
+    ],
+    [
+      "two nine nine",
+      "299"
+    ],
+    [
+      "pre requisit",
+      "prerequisite"
+    ],
+    [
+      "co requisite",
+      "corequisite"
+    ],
+    [
+      "trans script",
+      "transcript"
+    ],
+    [
+      "trans former",
+      "transformer"
+    ],
+    [
+      "pro visional",
+      "provisional"
+    ],
+    [
+      "re admission",
+      "readmission"
+    ],
+    [
+      "con vocation",
+      "convocation"
+    ],
+    [
+      "auto dropped",
+      "auto drop"
+    ],
+    [
+      "in turn ship",
+      "internship"
+    ],
+    [
+      "jenner diode",
+      "zener diode"
+    ],
+    [
+      "off his hour",
+      "office hour"
+    ],
+    [
+      "seems portal",
+      "SIMS portal"
+    ],
+    [
+      "under taking",
+      "undertaking"
+    ],
+    [
+      "sim you link",
+      "simulink"
+    ],
+    [
+      "one four one",
+      "141"
+    ],
+    [
+      "eye triple e",
+      "IEEE"
+    ],
+    [
+      "phase three",
+      "phase 3"
+    ],
+    [
+      "pre request",
+      "prerequisite"
+    ],
+    [
+      "osilo scope",
+      "oscilloscope"
+    ],
+    [
+      "intern ship",
+      "internship"
+    ],
+    [
+      "bread board",
+      "breadboard"
+    ],
+    [
+      "multi meter",
+      "multimeter"
+    ],
+    [
+      "switch gear",
+      "switchgear"
+    ],
+    [
+      "c plus plus",
+      "C++"
+    ],
+    [
+      "two two one",
+      "221"
+    ],
+    [
+      "i triple ee",
+      "IEEE"
+    ],
+    [
+      "office our",
+      "office hour"
+    ],
+    [
+      "wave guide",
+      "waveguide"
+    ],
+    [
+      "are due no",
+      "arduino"
+    ],
+    [
+      "capa sitor",
+      "capacitor"
+    ],
+    [
+      "in pedance",
+      "impedance"
+    ],
+    [
+      "add vising",
+      "advising"
+    ],
+    [
+      "pro bation",
+      "probation"
+    ],
+    [
+      "phase tree",
+      "phase 3"
+    ],
+    [
+      "i triple e",
+      "IEEE"
+    ],
+    [
+      "tripple e",
+      "EEE"
+    ],
+    [
+      "see g p a",
+      "cgpa"
+    ],
+    [
+      "phase one",
+      "phase 1"
+    ],
+    [
+      "phase two",
+      "phase 2"
+    ],
+    [
+      "impedence",
+      "impedance"
+    ],
+    [
+      "ad vising",
+      "advising"
+    ],
+    [
+      "probasion",
+      "probation"
+    ],
+    [
+      "provation",
+      "probation"
+    ],
+    [
+      "cab stone",
+      "capstone"
+    ],
+    [
+      "cap stone",
+      "capstone"
+    ],
+    [
+      "berry log",
+      "verilog"
+    ],
+    [
+      "semi link",
+      "simulink"
+    ],
+    [
+      "simu link",
+      "simulink"
+    ],
+    [
+      "the venin",
+      "thevenin"
+    ],
+    [
+      "kirch off",
+      "kirchhoff"
+    ],
+    [
+      "kurch off",
+      "kirchhoff"
+    ],
+    [
+      "kir choff",
+      "kirchhoff"
+    ],
+    [
+      "north ton",
+      "norton"
+    ],
+    [
+      "phase too",
+      "phase 2"
+    ],
+    [
+      "phase won",
+      "phase 1"
+    ],
+    [
+      "triple ee",
+      "EEE"
+    ],
+    [
+      "b a e t e",
+      "BAETE"
+    ],
+    [
+      "triple e",
+      "EEE"
+    ],
+    [
+      "for 98 r",
+      "498R"
+    ],
+    [
+      "for 99 a",
+      "499A"
+    ],
+    [
+      "for 99 b",
+      "499B"
+    ],
+    [
+      "very log",
+      "verilog"
+    ],
+    [
+      "thevinin",
+      "thevenin"
+    ],
+    [
+      "kirchoff",
+      "kirchhoff"
+    ],
+    [
+      "kirk off",
+      "kirchhoff"
+    ],
+    [
+      "la place",
+      "laplace"
+    ],
+    [
+      "lap lace",
+      "laplace"
+    ],
+    [
+      "lap less",
+      "laplace"
+    ],
+    [
+      "law plus",
+      "laplace"
+    ],
+    [
+      "moss fed",
+      "MOSFET"
+    ],
+    [
+      "moss fet",
+      "MOSFET"
+    ],
+    [
+      "most fet",
+      "MOSFET"
+    ],
+    [
+      "can vass",
+      "canvas"
+    ],
+    [
+      "triple-e",
+      "EEE"
+    ],
+    [
+      "i e e e",
+      "IEEE"
+    ],
+    [
+      "tripoli",
+      "EEE"
+    ],
+    [
+      "c g p a",
+      "cgpa"
+    ],
+    [
+      "ardwino",
+      "arduino"
+    ],
+    [
+      "tevenin",
+      "thevenin"
+    ],
+    [
+      "nor ton",
+      "norton"
+    ],
+    [
+      "mos fet",
+      "MOSFET"
+    ],
+    [
+      "mos fit",
+      "MOSFET"
+    ],
+    [
+      "o p amp",
+      "op-amp"
+    ],
+    [
+      "off amp",
+      "op-amp"
+    ],
+    [
+      "die odd",
+      "diode"
+    ],
+    [
+      "dye ode",
+      "diode"
+    ],
+    [
+      "can was",
+      "canvas"
+    ],
+    [
+      "furrier",
+      "fourier"
+    ],
+    [
+      "mat lab",
+      "MATLAB"
+    ],
+    [
+      "re take",
+      "retake"
+    ],
+    [
+      "ad drop",
+      "add drop"
+    ],
+    [
+      "eye e b",
+      "IEB"
+    ],
+    [
+      "c m o s",
+      "CMOS"
+    ],
+    [
+      "f p g a",
+      "FPGA"
+    ],
+    [
+      "v l s i",
+      "VLSI"
+    ],
+    [
+      "s e p s",
+      "SEPS"
+    ],
+    [
+      "s i m s",
+      "SIMS"
+    ],
+    [
+      "s g p a",
+      "SGPA"
+    ],
+    [
+      "see s e",
+      "CSE"
+    ],
+    [
+      "and s u",
+      "NSU"
+    ],
+    [
+      "are d s",
+      "RDS"
+    ],
+    [
+      "our d s",
+      "RDS"
+    ],
+    [
+      "ti poli",
+      "TIPOLI"
+    ],
+    [
+      "op amp",
+      "op-amp"
+    ],
+    [
+      "up amp",
+      "op-amp"
+    ],
+    [
+      "phaser",
+      "phasor"
+    ],
+    [
+      "face 1",
+      "phase 1"
+    ],
+    [
+      "face 2",
+      "phase 2"
+    ],
+    [
+      "an s u",
+      "NSU"
+    ],
+    [
+      "en s u",
+      "NSU"
+    ],
+    [
+      "in s u",
+      "NSU"
+    ],
+    [
+      "i e b",
+      "IEB"
+    ],
+    [
+      "e e e",
+      "EEE"
+    ],
+    [
+      "c s e",
+      "CSE"
+    ],
+    [
+      "e t e",
+      "ETE"
+    ],
+    [
+      "e c e",
+      "ECE"
+    ],
+    [
+      "e n g",
+      "ENG"
+    ],
+    [
+      "n s u",
+      "NSU"
+    ],
+    [
+      "r d s",
+      "RDS"
+    ],
+    [
+      "a c m",
+      "ACM"
+    ],
+    [
+      "g p a",
+      "gpa"
+    ],
+    [
+      "facer",
+      "phasor"
+    ],
+    [
+      "fazer",
+      "phasor"
+    ],
+    [
+      "c gpa",
+      "CGPA"
+    ],
+    [
+      "cg pa",
+      "CGPA"
+    ],
+    [
+      "c o e",
+      "COE"
+    ],
+    [
+      "d s p",
+      "DSP"
+    ],
+    [
+      "f f t",
+      "FFT"
+    ],
+    [
+      "i o t",
+      "IoT"
+    ],
+    [
+      "k b l",
+      "KVL"
+    ],
+    [
+      "k c l",
+      "KCL"
+    ],
+    [
+      "k v l",
+      "KVL"
+    ],
+    [
+      "l m s",
+      "LMS"
+    ],
+    [
+      "p c b",
+      "PCB"
+    ],
+    [
+      "p i d",
+      "PID"
+    ],
+    [
+      "p j t",
+      "BJT"
+    ],
+    [
+      "p w m",
+      "PWM"
+    ],
+    [
+      "r l c",
+      "RLC"
+    ],
+    [
+      "b j t",
+      "BJT"
+    ],
+    [
+      "b z t",
+      "BJT"
+    ],
+    [
+      "waver",
+      "waiver"
+    ]
+  ]
+}
