@@ -1789,6 +1789,41 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-camon-achro-9d77f0",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Bhaloi achi apnar ki khobor",
+      "variants": [
+        "Camon Achro."
+      ],
+      "keywords": [
+        "camon",
+        "achro"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Bhaloi achi apnar ki khobor",
+        "statementBn": "Bhaloi achi apnar ki khobor",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
