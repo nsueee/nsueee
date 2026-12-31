@@ -1497,6 +1497,43 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-tui-kisui-paros-nah-93eaed",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Tor theke bhalo pari bokachoda",
+      "variants": [
+        "Tui kisui paros nah"
+      ],
+      "keywords": [
+        "tui",
+        "kisui",
+        "paros",
+        "nah"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Tor theke bhalo pari bokachoda",
+        "statementBn": "Tor theke bhalo pari bokachoda",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
