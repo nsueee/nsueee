@@ -548,11 +548,41 @@ function initTipoli(): void {
       row.appendChild(meta);
     }
 
-    if (options.followUps && options.followUps.length > 0) {
+    const bubbleTextEl = row.querySelector<HTMLElement>('.askai-bubble');
+    const copyableText = bubbleTextEl?.textContent?.trim() || '';
+    const mentionedCourses = copyableText ? extractMentionedCourses(copyableText) : [];
+
+    // Generate smart contextual follow-up chips when backend didn't send any
+    const effectiveFollowUps =
+      options.followUps && options.followUps.length > 0
+        ? options.followUps
+        : (() => {
+            if (!copyableText || options.retryPrompt) return [];
+            if (mentionedCourses.length > 0) {
+              const first = mentionedCourses[0].code;
+              return [`${first} prerequisite?`, `${first} lab ache?`, `What comes after ${first}?`];
+            }
+            const low = copyableText.toLowerCase();
+            if (/\b(tuition|fee|taka|bdt|credit)\b/.test(low)) {
+              return ['261 batch tuition koto?', 'Waiver rakhte koto CGPA lagbe?', 'Retake fee koto?'];
+            }
+            if (/\b(retake|grade|cgpa|probation)\b/.test(low)) {
+              return ['Can I retake a B+?', 'Probation rules?', 'What grade is 88?'];
+            }
+            if (/\b(advising|semester|phase|registration|deadline|final|midterm)\b/.test(low)) {
+              return ['When is Spring 2027 Phase-2 advising?', 'Course drop deadline?', 'Final exam schedule?'];
+            }
+            if (/\b(lab|room|equipment)\b/.test(low)) {
+              return ['Which lab rooms are used for EEE courses?', 'EEE 141L credits?', 'Lab report rules?'];
+            }
+            return ['EEE 141 prerequisite?', '261 batch tuition koto?', 'Can I retake a B+?'];
+          })();
+
+    if (effectiveFollowUps.length > 0) {
       const wrap = document.createElement('div');
       wrap.className = 'askai-chips';
       wrap.setAttribute('aria-label', 'Related questions');
-      for (const q of options.followUps.slice(0, 3)) {
+      for (const q of effectiveFollowUps.slice(0, 3)) {
         const clean = q.trim();
         if (!clean) continue;
         const btn = document.createElement('button');
@@ -595,13 +625,9 @@ function initTipoli(): void {
       row.appendChild(retryBtn);
     }
 
-    const bubbleTextEl = row.querySelector<HTMLElement>('.askai-bubble');
-    const copyableText = bubbleTextEl?.textContent?.trim() || '';
-
     // Instant tappable course cards inside TIPOLI replies (up to 3 mentioned courses)
-    if (copyableText) {
-      const mentioned = extractMentionedCourses(copyableText);
-      if (mentioned.length > 0) {
+    if (mentionedCourses.length > 0) {
+      const mentioned = mentionedCourses;
         const cardsWrap = document.createElement('div');
         cardsWrap.className = 'askai-course-cards';
         for (const c of mentioned) {
@@ -636,7 +662,6 @@ function initTipoli(): void {
         }
         row.appendChild(cardsWrap);
       }
-    }
     const appendCopyButton = (targetRow: HTMLElement): void => {
       if (!copyableText) return;
       const copyBtn = document.createElement('button');
