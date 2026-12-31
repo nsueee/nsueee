@@ -508,6 +508,46 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-who-is-svs-22e166",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "SVS is an ECE faculty known for taking EEE 111, EEE 221, and EEE 342.  Super chill and easygoing definitely a W pick if you want a low stres",
+      "variants": [
+        "Who is svs",
+        "svs ke",
+        "svs?",
+        "Who issvs?",
+        "Svs keda?",
+        "tell me about svs",
+        "details about svs?"
+      ],
+      "keywords": [
+        "svs"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "SVS is an ECE faculty known for taking EEE 111, EEE 221, and EEE 342. \nSuper chill and easygoing definitely a W pick if you want a low stress semester",
+        "statementBn": "SVS is an ECE faculty known for taking EEE 111, EEE 221, and EEE 342. \nSuper chill and easygoing definitely a W pick if you want a low stress semester",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
