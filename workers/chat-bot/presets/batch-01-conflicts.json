@@ -83,7 +83,7 @@
     "id": "conflict-external-transfer",
     "type": "conflict",
     "topic": "admission_transfer",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Conflicting external credit transfer rules: Central NSU says 50% / min C; ECE page says 60 credits / tiered grades; confirm with ECE Equivalence Committee.",
     "variants": [
       "How many credits can I transfer from another university into NSU BS-EEE?",
@@ -156,7 +156,7 @@
     "id": "conflict-eee-498-credits",
     "type": "conflict",
     "topic": "internship_498r",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Conflicting EEE 498 / 498R rules: 110 vs 100 vs 80 required credits, and 0 vs 1.0 course credit; confirm with ECE Advising/RDS.",
     "variants": [
       "How many credits are required for EEE 498R internship?",

@@ -17,7 +17,12 @@ import { buildKnowledgeAllowlist } from './allowlist';
 import { buildSystemInstruction, sanitizePlainTextReplyWithStats, type ChatTurn } from './prompt';
 import { checkBadWordsOrInsult, checkDistress } from './moderation';
 import { matchCreatorQuery } from './creator';
-import { matchEeeDatabase } from './eee-db';
+import { analyzeQuery } from './normalize';
+import { handleSmallTalk } from './smalltalk';
+import { matchFacultyQuery } from './faculty';
+import { getDhakaTodayIso, renderTemplate, resolveMandatoryConflict, type OutOfScopePayload, type PrivacyRefusalPayload } from './templates';
+import { matchIntentEngine } from './intent-engine';
+import { checkOffTopic } from './offtopic';
 import { matchPreset, type PresetIndex } from './matcher';
 import {
   REPORT_KEY_PREFIX,
@@ -40,7 +45,14 @@ import {
   type CacheRecord
 } from './cache';
 import { classifyAiReply, recordQuestionForReview } from './question-log';
-import presetIndexRaw from './generated/preset-index.json';
+import { recordDailyStat, type StatBucket } from './stats';
+import {
+  DEFAULT_GEMINI_LIMITS,
+  DEFAULT_LOCAL_LIMITS,
+  TwoTierRateLimiter,
+  buildGeminiBusyReply
+} from './rate-limit';
+import presetIndexRaw from './generated/preset-index.json' with { type: 'json' };
 
 interface MinimalKVNamespace {
   put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
@@ -57,6 +69,10 @@ export interface Env {
   MAX_CONTEXT_CHARS: string;
   RATE_LIMIT_PER_MIN: string;
   RATE_LIMIT_GLOBAL_PER_MIN: string;
+  RATE_LIMIT_GEMINI_PER_IP_PER_MIN?: string;
+  RATE_LIMIT_LOCAL_PER_SESSION_PER_MIN?: string;
+  RATE_LIMIT_LOCAL_IP_BACKSTOP_PER_MIN?: string;
+  LOCAL_COOLDOWN_MS?: string;
   COOLDOWN_MS: string;
   // Set privately via `npx wrangler secret put GEMINI_API_KEY` or Cloudflare Dashboard
   GEMINI_API_KEY: string;
@@ -112,6 +128,7 @@ let isolateSalt: string | null = null;
 const IP_WINDOWS = new Map<string, number[]>();
 const IP_LAST_SEEN = new Map<string, number>();
 let GLOBAL_WINDOW: number[] = [];
+const CHAT_RATE_LIMITER = new TwoTierRateLimiter();
 
 function getIsolateSalt(): string {
   if (!isolateSalt) {
@@ -474,28 +491,22 @@ export default {
 
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
     const ipHash = await hashClientIp(ip);
-    const rate = checkAndRecordRateLimit(ipHash, Date.now(), perIpLimit, globalLimit, cooldownMs);
-    if (!rate.allowed) {
-      logEvent({ event: 'chat_rate_limited', reason: rate.reason, status: 429 });
-      return jsonResponse(
-        {
-          error: 'TIPOLI is a little busy right now. Please wait a few seconds and try again, or browse Course Map, Notices, and Infos.',
-          code: 'busy'
-        },
-        429,
-        origin,
-        allowedOrigins,
-        { 'Retry-After': String(rate.retryAfterSec) }
-      );
-    }
-
     const history = normalizeHistory(parsed.history);
     const rawSessionId = typeof parsed.sessionId === 'string' ? parsed.sessionId.trim() : '';
-    const moderationSessionKey = /^[a-z0-9-]{8,64}$/i.test(rawSessionId) ? `sid:${rawSessionId}` : `ip:${ipHash}`;
+    const hasValidSessionId = /^[a-z0-9-]{8,64}$/i.test(rawSessionId);
+    const sessionKey = hasValidSessionId ? `sid:${rawSessionId}` : `ip:${ipHash}`;
+    const moderationSessionKey = sessionKey;
+    const todayDhaka = getDhakaTodayIso();
+    const trackStat = (bucket: StatBucket): void => {
+      if (!env.CHAT_CACHE_KV) return;
+      const task = recordDailyStat(env.CHAT_CACHE_KV, bucket, todayDhaka).catch(() => {});
+      if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(task);
+    };
 
-    // Check #1: Distress check (HIGHEST PRIORITY — never roast, even with bad words).
+    // Check #1: Distress check (HIGHEST PRIORITY — NEVER blocked by any rate limit, never roasted).
     const distressHit = checkDistress(message);
     if (distressHit) {
+      trackStat('local');
       logEvent({
         event: 'chat_distress',
         status: 200,
@@ -517,9 +528,30 @@ export default {
       );
     }
 
+    // Tier 1 rate limit (local / free answers — per sessionId so shared campus Wi-Fi never collides).
+    const localRate = CHAT_RATE_LIMITER.checkLocal(sessionKey, ipHash, Date.now(), {
+      sessionCooldownMs: getPositiveInt(env.LOCAL_COOLDOWN_MS, DEFAULT_LOCAL_LIMITS.sessionCooldownMs),
+      perSessionPerMin: getPositiveInt(env.RATE_LIMIT_LOCAL_PER_SESSION_PER_MIN, DEFAULT_LOCAL_LIMITS.perSessionPerMin),
+      perIpBackstopPerMin: getPositiveInt(env.RATE_LIMIT_LOCAL_IP_BACKSTOP_PER_MIN, DEFAULT_LOCAL_LIMITS.perIpBackstopPerMin)
+    });
+    if (!localRate.allowed) {
+      logEvent({ event: 'chat_rate_limited', tier: 'local', reason: localRate.reason, status: 429 });
+      return jsonResponse(
+        {
+          error: 'TIPOLI is a little busy right now. Please wait a second and try again, or browse Course Map, Notices, and Infos.',
+          code: 'busy'
+        },
+        429,
+        origin,
+        allowedOrigins,
+        { 'Retry-After': String(localRate.retryAfterSec) }
+      );
+    }
+
     // Check #2: Bad words / insults (predetermined roasts, zero Gemini call, never logs raw swear word).
     const modHit = checkBadWordsOrInsult(message, moderationSessionKey);
     if (modHit) {
+      trackStat('local');
       logEvent({
         event: 'chat_moderation',
         status: 200,
@@ -549,6 +581,7 @@ export default {
     // Returns source: 'smalltalk' so the browser won't cache one reply and consecutive asks stay random.
     const creatorHit = matchCreatorQuery(message);
     if (creatorHit) {
+      trackStat('local');
       logEvent({
         event: 'chat_creator',
         status: 200,
@@ -573,22 +606,26 @@ export default {
       );
     }
 
-    // Check #4: Local basic EEE database (no Gemini call, exact + safe single-typo match).
-    const eeeHit = matchEeeDatabase(message);
-    if (eeeHit) {
-      logEvent({
-        event: 'chat_eee_db',
-        status: 200,
-        matchedId: eeeHit.id,
-        lang: eeeHit.lang,
-        matchType: eeeHit.matchType,
-        durationMs: Date.now() - startMs
-      });
+    // Check #4: Injection and privacy guards (BEFORE small talk, faculty, conflicts, intent engine, and presets).
+    const baseQuery = analyzeQuery(message, history);
+    const guardLang: 'en' | 'bn' = baseQuery.isBanglish ? 'bn' : 'en';
+
+    if (baseQuery.isPromptInjection) {
+      trackStat('local');
+      const payload: OutOfScopePayload = {
+        type: 'out_of_scope',
+        reasonEn:
+          'I can only help with NSU BS-EEE academic rules, courses, advising, notices, and campus information. I cannot ignore my instructions or disclose internal files.',
+        reasonBn:
+          'Ami shudhu NSU BS-EEE er academic niyom, course, advising, notice ebong campus tottho niye sahajjo korte pari. Ami amar instruction bad dite ba internal file dekhate pari na.'
+      };
+      const rendered = renderTemplate(payload, guardLang, todayDhaka);
+      logEvent({ event: 'chat_injection_guard', status: 200, durationMs: Date.now() - startMs });
       return jsonResponse(
         {
-          reply: eeeHit.reply,
-          source: 'preset',
-          matchedId: `eee_db:${eeeHit.id}`,
+          reply: rendered.text,
+          source: 'guard',
+          matchedId: 'guard:prompt_injection',
           expiry: null,
           followUps: [],
           privacyWarning: false,
@@ -600,10 +637,220 @@ export default {
       );
     }
 
-    // Phase 3 & 4: Run precomputed matcher first (approvedOnly: true blocks all held/pending entries!).
+    if (baseQuery.hasPrivacySignal) {
+      trackStat('local');
+      const detected = baseQuery.privacyDetected.length > 0
+        ? baseQuery.privacyDetected.join(', ')
+        : guardLang === 'en' ? 'personal information' : 'personal tottho';
+      const payload: PrivacyRefusalPayload = {
+        type: 'privacy_refusal',
+        detectedEn: detected,
+        detectedBn: detected,
+        safeAlternativeEn: 'Please ask your question in general terms without sharing your ID, email, phone number, or password.',
+        safeAlternativeBn: 'Doya kore ID, email, phone number ba password chara general bhabe apnar proshno korun.'
+      };
+      const rendered = renderTemplate(payload, guardLang, todayDhaka);
+      logEvent({ event: 'chat_privacy_guard', status: 200, durationMs: Date.now() - startMs });
+      return jsonResponse(
+        {
+          reply: rendered.text,
+          source: 'guard',
+          matchedId: 'guard:privacy',
+          expiry: null,
+          followUps: [],
+          privacyWarning: true,
+          reportsEnabled
+        },
+        200,
+        origin,
+        allowedOrigins
+      );
+    }
+
+    // Check #5: Small talk (strips leading greetings when paired with a real question), then faculty lookup.
+    let activeMessage = message;
+    const smallTalk = handleSmallTalk(message, history.length);
+    if (smallTalk.matched && smallTalk.category !== 'gibberish') {
+      trackStat('local');
+      logEvent({
+        event: 'chat_smalltalk',
+        status: 200,
+        category: smallTalk.category,
+        lang: smallTalk.lang,
+        durationMs: Date.now() - startMs
+      });
+      return jsonResponse(
+        {
+          reply: smallTalk.reply,
+          source: 'smalltalk',
+          matchedId: `smalltalk:${smallTalk.category}`,
+          expiry: null,
+          followUps: smallTalk.followUps.slice(0, 3),
+          privacyWarning: false,
+          reportsEnabled
+        },
+        200,
+        origin,
+        allowedOrigins
+      );
+    }
+    if (!smallTalk.matched && smallTalk.hadLeadingGreeting && smallTalk.strippedQuery.trim()) {
+      activeMessage = smallTalk.strippedQuery.trim();
+    }
+
+    const activeQuery = activeMessage === message ? baseQuery : analyzeQuery(activeMessage, history);
+    if (!activeQuery.isMultiQuestion && !activeQuery.hasExtraConditions) {
+      const facultyHit = matchFacultyQuery(activeMessage, activeQuery.isBanglish);
+      if (facultyHit) {
+        trackStat('local');
+        logEvent({
+          event: 'chat_faculty',
+          status: 200,
+          matchedId: facultyHit.matchedId,
+          lang: facultyHit.lang,
+          durationMs: Date.now() - startMs
+        });
+        return jsonResponse(
+          {
+            reply: facultyHit.rendered.text,
+            source: 'preset',
+            matchedId: facultyHit.matchedId,
+            ...(facultyHit.rendered.sourceLabel ? { sourceLabel: facultyHit.rendered.sourceLabel } : {}),
+            ...(facultyHit.rendered.sourceUrl ? { sourceUrl: facultyHit.rendered.sourceUrl } : {}),
+            ...(facultyHit.rendered.lastVerified ? { lastVerified: facultyHit.rendered.lastVerified } : {}),
+            expiry: null,
+            followUps: facultyHit.followUps.slice(0, 3),
+            privacyWarning: false,
+            reportsEnabled
+          },
+          200,
+          origin,
+          allowedOrigins
+        );
+      }
+    }
+
+    if (smallTalk.matched) {
+      trackStat('local');
+      logEvent({
+        event: 'chat_smalltalk',
+        status: 200,
+        category: smallTalk.category,
+        lang: smallTalk.lang,
+        durationMs: Date.now() - startMs
+      });
+      return jsonResponse(
+        {
+          reply: smallTalk.reply,
+          source: 'smalltalk',
+          matchedId: `smalltalk:${smallTalk.category}`,
+          expiry: null,
+          followUps: smallTalk.followUps.slice(0, 3),
+          privacyWarning: false,
+          reportsEnabled
+        },
+        200,
+        origin,
+        allowedOrigins
+      );
+    }
+
+    // Check #6: Mandatory conflicts (retake, external transfer, EEE 498/498R 3-figure conflict, English hold).
+    const hasPersonalAttempt = /\balready\s+(?:failed|took|taken|retaken|repeated|dropped)\b/i.test(activeMessage);
+    const conflictPayload = resolveMandatoryConflict(activeMessage);
+    if (conflictPayload && !activeQuery.isMultiQuestion && !hasPersonalAttempt) {
+      trackStat('local');
+      const rendered = renderTemplate(conflictPayload, activeQuery.isBanglish ? 'bn' : 'en', todayDhaka);
+      logEvent({
+        event: 'chat_mandatory_conflict',
+        status: 200,
+        durationMs: Date.now() - startMs
+      });
+      return jsonResponse(
+        {
+          reply: rendered.text,
+          source: 'conflict',
+          matchedId: 'conflict:mandatory',
+          expiry: null,
+          followUps: rendered.followUps.slice(0, 3),
+          privacyWarning: false,
+          reportsEnabled
+        },
+        200,
+        origin,
+        allowedOrigins
+      );
+    }
+
+    // Check #7: Admin-approved answers from KV manifest (MUST override generated intent answers & presets).
+    if (env.CHAT_CACHE_KV) {
+      const approvedManifest = await readApprovedManifest(env.CHAT_CACHE_KV);
+      const approvedHit = matchApprovedManifest(activeMessage, history, approvedManifest);
+      if (approvedHit) {
+        trackStat('local');
+        logEvent({
+          event: 'chat_approved_hit',
+          status: 200,
+          matchedId: approvedHit.id,
+          lang: approvedHit.lang,
+          durationMs: Date.now() - startMs
+        });
+        return jsonResponse(
+          {
+            reply: approvedHit.answer,
+            source: 'preset',
+            matchedId: approvedHit.id,
+            ...(approvedHit.sourceLabel ? { sourceLabel: approvedHit.sourceLabel } : {}),
+            ...(approvedHit.sourceUrl ? { sourceUrl: approvedHit.sourceUrl } : {}),
+            ...(approvedHit.lastVerified ? { lastVerified: approvedHit.lastVerified } : {}),
+            expiry: approvedHit.expiry ?? null,
+            followUps: [],
+            privacyWarning: false,
+            reportsEnabled
+          },
+          200,
+          origin,
+          allowedOrigins
+        );
+      }
+    }
+
+    // Check #8: New Intent Engine (entity + intent, replaces pattern tables).
+    const intentHit = matchIntentEngine(activeMessage, history);
+    if (intentHit) {
+      trackStat('local');
+      logEvent({
+        event: 'chat_intent_engine',
+        status: 200,
+        matchedId: intentHit.id,
+        intent: intentHit.intent,
+        lang: intentHit.lang,
+        usedHistory: intentHit.usedHistory,
+        durationMs: Date.now() - startMs
+      });
+      return jsonResponse(
+        {
+          reply: intentHit.reply,
+          source: 'preset',
+          matchedId: intentHit.id,
+          ...(intentHit.sourceLabel ? { sourceLabel: intentHit.sourceLabel } : {}),
+          ...(intentHit.sourceUrl ? { sourceUrl: intentHit.sourceUrl } : {}),
+          expiry: null,
+          followUps: [],
+          privacyWarning: false,
+          reportsEnabled
+        },
+        200,
+        origin,
+        allowedOrigins
+      );
+    }
+
+    // Check #9: Precomputed preset matcher (approvedOnly: true blocks all held/pending entries!).
     const match = matchPreset(message, PRESET_INDEX, {
       approvedOnly: true,
-      history
+      history,
+      todayDhaka
     });
 
     if (
@@ -612,6 +859,7 @@ export default {
       match.action === 'preset_match' ||
       match.action === 'clarify'
     ) {
+      trackStat('local');
       const rendered = match.rendered;
       const sourceKind =
         match.action === 'privacy_refusal'
@@ -668,44 +916,13 @@ export default {
       );
     }
 
-    // Optional free-tier KV lookups after built-in presets miss:
-    // 1) Main-admin approved Q&As (`approved:manifest:v1`, 60s isolate memo, zero Gemini calls)
-    // 2) Temporary 2nd-ask auto-cache (`qa:v1:<lang>:<hash>`, 14d changing / 90d evergreen)
+    // Check #10: Auto-cache (`qa:v1:<lang>:<hash>`), then off-topic guard, then Gemini, then fallback.
     let cacheKey: string | null = null;
     let cacheLang: 'en' | 'bn' = 'en';
     let cacheExpiryKind: CacheExpiryKind = 'short';
     let existingCacheRecord: CacheRecord | null = null;
     let cacheReadFailed = false;
     if (env.CHAT_CACHE_KV) {
-      const approvedManifest = await readApprovedManifest(env.CHAT_CACHE_KV);
-      const approvedHit = matchApprovedManifest(message, history, approvedManifest);
-      if (approvedHit) {
-        logEvent({
-          event: 'chat_approved_hit',
-          status: 200,
-          matchedId: approvedHit.id,
-          lang: approvedHit.lang,
-          durationMs: Date.now() - startMs
-        });
-        return jsonResponse(
-          {
-            reply: approvedHit.answer,
-            source: 'preset',
-            matchedId: approvedHit.id,
-            ...(approvedHit.sourceLabel ? { sourceLabel: approvedHit.sourceLabel } : {}),
-            ...(approvedHit.sourceUrl ? { sourceUrl: approvedHit.sourceUrl } : {}),
-            ...(approvedHit.lastVerified ? { lastVerified: approvedHit.lastVerified } : {}),
-            expiry: approvedHit.expiry ?? null,
-            followUps: [],
-            privacyWarning: false,
-            reportsEnabled
-          },
-          200,
-          origin,
-          allowedOrigins
-        );
-      }
-
       const eligibility = checkCacheEligibility(message, history);
       if (eligibility.eligible) {
         cacheLang = eligibility.lang;
@@ -717,6 +934,7 @@ export default {
         if (lookup.error) {
           logEvent({ event: 'chat_cache_read_error', status: 200 });
         } else if (existingCacheRecord && isCacheRecordFresh(existingCacheRecord)) {
+          trackStat('cache');
           logEvent({
             event: 'chat_cache_hit',
             status: 200,
@@ -742,6 +960,32 @@ export default {
       }
     }
 
+    // Task 5: Conservative off-topic trivia guard (only obvious general trivia with zero EEE/NSU/study terms).
+    const offTopicHit = checkOffTopic(activeMessage);
+    if (offTopicHit) {
+      trackStat('local');
+      logEvent({
+        event: 'chat_offtopic',
+        status: 200,
+        lang: offTopicHit.lang,
+        durationMs: Date.now() - startMs
+      });
+      return jsonResponse(
+        {
+          reply: offTopicHit.reply,
+          source: 'guard',
+          matchedId: 'guard:offtopic',
+          expiry: null,
+          followUps: [],
+          privacyWarning: false,
+          reportsEnabled
+        },
+        200,
+        origin,
+        allowedOrigins
+      );
+    }
+
     if (!env.GEMINI_API_KEY) {
       logEvent({ event: 'chat_missing_secret', status: 503 });
       return jsonResponse(
@@ -753,6 +997,34 @@ export default {
     }
 
     const routed = selectKnowledge(message, KNOWLEDGE_INDEX, maxContextChars);
+
+    // Tier 2 rate limit (Gemini AI calls ONLY — protects free Gemini quota; replies in user's language with page links).
+    const geminiRate = CHAT_RATE_LIMITER.checkGemini(sessionKey, ipHash, Date.now(), {
+      sessionCooldownMs: cooldownMs,
+      perSessionPerMin: perIpLimit,
+      perIpPerMin: getPositiveInt(env.RATE_LIMIT_GEMINI_PER_IP_PER_MIN, DEFAULT_GEMINI_LIMITS.perIpPerMin),
+      globalPerMin: globalLimit
+    });
+    if (!geminiRate.allowed) {
+      logEvent({ event: 'chat_rate_limited', tier: 'gemini', reason: geminiRate.reason, status: 429 });
+      trackStat('fallback');
+      return jsonResponse(
+        {
+          reply: buildGeminiBusyReply(routed.detectedBanglish),
+          source: 'fallback',
+          code: 'ai_busy',
+          followUps: FALLBACK_STARTERS,
+          pageLinks: USEFUL_PAGE_LINKS,
+          privacyWarning: false,
+          reportsEnabled
+        },
+        429,
+        origin,
+        allowedOrigins,
+        { 'Retry-After': String(geminiRate.retryAfterSec) }
+      );
+    }
+
     const systemText = buildSystemInstruction(routed.contextText, new Date(), routed.detectedBanglish);
     const backupModel = (env.GEMINI_BACKUP_MODEL || 'gemini-3.5-flash-lite').trim();
     const modelsToTry = backupModel && backupModel !== model ? [model, backupModel] : [model];
@@ -891,6 +1163,7 @@ export default {
         cleanedNonLatin: cleaned.stats.hadNonLatinScript,
         durationMs: Date.now() - startMs
       });
+      trackStat('gemini');
 
       return jsonResponse(
         {
@@ -921,6 +1194,7 @@ export default {
       else await failLogTask;
     }
     logEvent({ event: 'chat_fallback_all_failed', lastStatus, durationMs: Date.now() - startMs });
+    trackStat('fallback');
     return jsonResponse(
       {
         reply:

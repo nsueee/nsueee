@@ -16,17 +16,17 @@
       "fallthrough": true
     }
   ],
-  // Phase 5 optional free-tier KV binding for explicitly reported questions (30-day auto-delete).
-  // After approval to deploy, create it with `npx wrangler kv namespace create REPORT_KV`,
-  // paste the real namespace id below, and set `REPORT_ADMIN_TOKEN` via `npx wrangler secret put REPORT_ADMIN_TOKEN`.
-  // "kv_namespaces": [
-  //   { "binding": "REPORT_KV", "id": "<REAL_NAMESPACE_ID>" }
-  // ],
-  // Free-tier KV auto-cache for repeated safe Gemini answers (2nd-ask promotion, 14-day auto-expiry).
+  // Free-tier KV namespaces:
+  // - CHAT_CACHE_KV: auto-cache (qa:v1:*), approved manifest, review queue (qlog:v1:*), daily stats (stats:v1:*)
+  // - REPORT_KV: explicitly reported / thumbs-down feedback (30-day auto-delete, enables UI buttons)
   "kv_namespaces": [
     {
       "binding": "CHAT_CACHE_KV",
       "id": "53ac757f56344c7ca729da48f75eb798"
+    },
+    {
+      "binding": "REPORT_KV",
+      "id": "0791b1193f2341b8b7208d3cc65f898f"
     }
   ],
   "vars": {
@@ -37,7 +37,11 @@
     "MAX_INPUT_CHARS": "500",
     "MAX_CONTEXT_CHARS": "20000",
     "RATE_LIMIT_PER_MIN": "6",
+    "RATE_LIMIT_GEMINI_PER_IP_PER_MIN": "10",
     "RATE_LIMIT_GLOBAL_PER_MIN": "12",
+    "RATE_LIMIT_LOCAL_PER_SESSION_PER_MIN": "30",
+    "RATE_LIMIT_LOCAL_IP_BACKSTOP_PER_MIN": "120",
+    "LOCAL_COOLDOWN_MS": "750",
     "COOLDOWN_MS": "2500"
   }
 }

@@ -80,7 +80,7 @@
     "id": "proc-internal-transfer-ece",
     "type": "fact",
     "topic": "admission_transfer",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Switching within ECE (CSE/ETE -> BS-EEE): submit 'Change of Major within ECE department' form anytime; ECE page states no minimum, so confirm with ECE if central 27 cr/3.00 CGPA applies.",
     "variants": [
       "How do I switch from CSE or ETE to BS-EEE?",
@@ -144,7 +144,7 @@
     "id": "proc-internal-transfer-other-dept",
     "type": "procedure",
     "topic": "admission_transfer",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Changing major from a non-ECE NSU dept into BS-EEE: >=27 credits AND >=3.00 CGPA, Head request, dept recommendation, ARC, Registrar.",
     "variants": [
       "How do I change major to BS-EEE from another NSU department?",
@@ -218,7 +218,7 @@
     "id": "proc-external-transfer-steps",
     "type": "procedure",
     "topic": "admission_transfer",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "External credit transfer process: >=2.00 prior GPA for admission, submit form + transcripts + syllabi to ECE office by end of week 3; not in NSU CGPA.",
     "variants": [
       "How do I apply for external credit transfer at NSU ECE?",
@@ -293,7 +293,7 @@
     "id": "proc-degree-analysis-110",
     "type": "procedure",
     "topic": "graduation",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "At 110+ completed credits: advising is mandatory; fill Degree Analysis Template-BSEEE (130 Credits) and verify with ECE Program Officer.",
     "variants": [
       "What should I do after completing 110 credits in BS-EEE?",
@@ -434,7 +434,7 @@
     "id": "proc-id-digit-6",
     "type": "fact",
     "topic": "graduation",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "HELD PENDING PROOF — Students whose ID has '6' as the 3rd digit from the right (*** **** 6) must contact the Registrar's Office to update pending documents.",
     "variants": [
       "What if my student ID has 6 as the 3rd digit from the right?",

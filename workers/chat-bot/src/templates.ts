@@ -687,12 +687,13 @@ export function resolveMandatoryConflict(query: string): ConflictPayload | null 
     return CONFLICT_PAYLOADS.external_transfer;
   }
 
-  // 3. EEE 498 / 498R internship credit requirement or credit value (EN + Banglish)
-  // Do NOT hijack pure CGPA/GPA queries ("498R minimum cgpa requirement")!
+  // 3. EEE 498 / 498R internship credit requirement or info (EN + Banglish)
+  // Do NOT hijack pure CGPA/GPA queries ("498R minimum cgpa requirement") or concurrent/form queries!
   const mentions498 = /\b(498r?|intern(?:ship|shp)?|intership|co op|coop)\b/i.test(q);
   const mentionsCgpaOnly = /\b(cgpa|gpa)\b/i.test(q) && !/\b(credits?|koy\s*credit|koto\s*credit|0 credit|1 credit|non credit)\b/i.test(q);
-  const mentionsCreditOrElig = /\b(credits?|koy\s*credit|koto\s*credit|koy\s+cr|koto\s+cr|eligib\w*|minimum|min|lagbe|0 credit|1 credit|non credit|how many)\b/i.test(q);
-  if (mentions498 && mentionsCreditOrElig && !mentionsCgpaOnly) {
+  const mentionsOther498Topic = /\b(concurrent|alongside|same\s+time|chola\s*kalin|theory\s+course|forms?|templates?|templats?)\b/i.test(q);
+  const mentionsCreditOrElig = /\b(credits?|koy\s*credit|koto\s*credit|koy\s+cr|koto\s+cr|eligib\w*|minimum|min|lagbe|0 credit|1 credit|non credit|how many|info|about)\b/i.test(q);
+  if (mentions498 && mentionsCreditOrElig && !mentionsCgpaOnly && !mentionsOther498Topic) {
     return CONFLICT_PAYLOADS.eee_498_credits;
   }
 

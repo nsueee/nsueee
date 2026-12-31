@@ -5175,7 +5175,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/proctoroffice/",
     "lastVerified": "2026-12-31",
-    "expiry": null,
+    "expiry": "2027-06-30",
     "followUps": [
       "How many days do I have to appeal an NSU disciplinary decision?",
       "Where is the Proctor Office at NSU?"
@@ -5428,7 +5428,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/proctoroffice/",
     "lastVerified": "2026-12-31",
-    "expiry": null,
+    "expiry": "2027-06-30",
     "followUps": [
       "What are all 4 steps of the NSU complaint and appeal process?"
     ],
@@ -5442,8 +5442,8 @@
       "type": "fact",
       "statementEn": "Step 4 (Appeal): Not happy with the decision? Apply in writing to the Disciplinary Committee Chairperson within 10 days. That decision is final.",
       "statementBn": "Step 4 (Appeal): Siddhanto pochondo na hole 10 diner moddhe Disciplinary Committee Chairperson er kache likhito appeal korun. Shei siddhantoi chudanto.",
-      "caveatEn": "Listed penalties are maximums from the 2021 Code of Conduct copy. NSU evaluates each case individually and may assign a lesser penalty.",
-      "caveatBn": "Ei shasti gulo 2021 saler Code of Conduct onujayi maximum shasti. NSU protiti ghotona alada bhabe bichar kore kom shastio dite pare.",
+      "caveatEn": "Listed penalties are maximums from the 2021 Code of Conduct copy. NSU evaluates each case individually and may assign a lesser penalty. (as of 2026-12-31)",
+      "caveatBn": "Ei shasti gulo 2021 saler Code of Conduct onujayi maximum shasti. NSU protiti ghotona alada bhabe bichar kore kom shastio dite pare. (as of 2026-12-31)",
       "source": {
         "label": "NSU Code of Conduct for Students (2021 copy, user-supplied summary) / Proctor Office",
         "url": "https://www.northsouth.edu/proctoroffice/",

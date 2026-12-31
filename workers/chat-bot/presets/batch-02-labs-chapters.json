@@ -65,7 +65,7 @@
     "id": "lab-instructor-offices",
     "type": "fact",
     "topic": "labs",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Full-time ECE Lab Instructors / Senior Lab Instructors sit on SAC 10th Floor (SAC 1052, 1052E, 1052F, 1052G, 1052H).",
     "variants": [
       "Where are the ECE Lab Instructor offices?",
@@ -129,7 +129,7 @@
     "id": "club-ieee-sb-overview",
     "type": "fact",
     "topic": "chapters",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "IEEE NSU Student Branch (est. 2007 under ECE) covers 3 chapters (PES, IAS, RAS) and WIE affinity group.",
     "variants": [
       "What is IEEE NSU Student Branch?",
@@ -191,7 +191,7 @@
     "id": "club-ieee-pes-join",
     "type": "fact",
     "topic": "chapters",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "To join IEEE NSU PES SBC: become an IEEE member first, then add PES for US$1/year (includes free local NSU PES SBC membership and perks).",
     "variants": [
       "How do I join IEEE NSU PES SBC?",
@@ -250,7 +250,7 @@
     "id": "club-acm-join",
     "type": "procedure",
     "topic": "chapters",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "NSU ACM SC 4-step join flow: explore teams, choose interests, apply via dash.nsuacmsc.org (1 primary team + optional SIGs), meet community.",
     "variants": [
       "How do I join the NSU ACM Student Chapter?",

@@ -3,7 +3,7 @@
     "id": "course-eng-102",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "ENG 102 (Introduction to Composition): 3 credits, Semester 1, prereq None.",
     "variants": [
       "What is the prerequisite for ENG 102?",
@@ -65,7 +65,7 @@
     "id": "course-eng-103",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "ENG 103 (Intermediate Composition): 3 credits, Semester 2, prereq ENG 102.",
     "variants": [
       "What is the prerequisite for ENG 103?",
@@ -124,7 +124,7 @@
     "id": "course-eng-111",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "ENG 111 (Public Speaking): 3 credits, Semester 3, prereq ENG 103.",
     "variants": [
       "What is the prerequisite for ENG 111?",
@@ -247,7 +247,7 @@
     "id": "course-phi-104",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "PHI 104 (Introduction to Ethics): 3 credits, Semester 4, prereq None.",
     "variants": [
       "What is the prerequisite for PHI 104?",
@@ -431,7 +431,7 @@
     "id": "course-his-102",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "HIS 102 (Introduction to World Civilization): 3 credits, Semester 6, prereq UNVERIFIED (listed in BS-EEE program requirements table; ECE BS-EEE course listing has LBA 102 instead) (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for HIS 102?",
@@ -490,7 +490,7 @@
     "id": "course-his-103",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "HIS 103 (Emergence of Bangladesh): 3 credits, no lab, Sem 7, choiceGroup HIS_101_OR_HIS_103 (PDF/web discrepancy vs LBA 101 — verify on RDS).",
     "variants": [
       "How many credits is HIS 103 in BS-EEE?",
@@ -550,7 +550,7 @@
     "id": "course-ben-205",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "BEN 205 / BAN 205 (Bengali Language & Literature): 3 credits, no lab, Sem 5, prereq ENG 103 (code discrepancy BEN 205 vs BAN 205).",
     "variants": [
       "What is the prerequisite for BEN 205 (BAN 205)?",
@@ -616,7 +616,7 @@
     "id": "course-eco-101-104",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "ECO 101 (Microeconomics) OR ECO 104 (Macroeconomics): pick one 3-credit course in Sem 9 (no lab, no prerequisite).",
     "variants": [
       "Do I need to take both ECO 101 and ECO 104 in BS-EEE?",
@@ -675,7 +675,7 @@
     "id": "course-bio-103",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "BIO 103 (Biology I): 3 credits lecture ONLY in Sem 9 (prereq None); BIO 103L lab is NOT required for ECE students.",
     "variants": [
       "Do BS-EEE students have to take BIO 103L lab?",
@@ -736,7 +736,7 @@
     "id": "course-mat-116",
     "type": "conflict",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "MAT 116 (Pre-Calculus) credit conflict: BS-EEE 130-cr table lists 0 cr, while courses/mat-116/ and Fall 2025 sheet list 3.0 cr; financial aid covers it.",
     "variants": [
       "Is MAT 116 a 0-credit or 3-credit course in BS-EEE?",
@@ -816,7 +816,7 @@
     "id": "course-mat-120",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "MAT 120 (Calculus-I): 3 credits, Semester 2, prereq MAT 116.",
     "variants": [
       "What is the prerequisite for MAT 120?",
@@ -874,7 +874,7 @@
     "id": "course-mat-125",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "MAT 125 (Linear Algebra): 3 credits, Semester 2, prereq MAT 116 (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for MAT 125?",
@@ -934,7 +934,7 @@
     "id": "course-mat-130",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "MAT 130 (Calculus II): 3 credits, Semester 3, prereq MAT 120.",
     "variants": [
       "What is the prerequisite for MAT 130?",
@@ -992,7 +992,7 @@
     "id": "course-mat-250",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "MAT 250 (Calculus III): 3 credits, Semester 4, prereq MAT 130.",
     "variants": [
       "What is the prerequisite for MAT 250?",
@@ -1050,7 +1050,7 @@
     "id": "course-mat-350",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "MAT 350 (Engineering Mathematics): 3 credits, Semester 5, prereq MAT 250.",
     "variants": [
       "What is the prerequisite for MAT 350?",
@@ -1108,7 +1108,7 @@
     "id": "course-mat-361",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "MAT 361 (Probability and Statistics): 3 credits, Semester 6, prereq MAT 250.",
     "variants": [
       "What is the prerequisite for MAT 361?",
@@ -1166,7 +1166,7 @@
     "id": "course-phy-107",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "PHY 107 / PHY 107L (Physics I): 3 credits lecture + 1 credit lab, Semester 3, prereq MAT 120 (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for PHY 107 and PHY 107L?",
@@ -1228,7 +1228,7 @@
     "id": "course-phy-108",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "PHY 108 / PHY 108L (Physics II): 3 credits lecture + 1 credit lab, Semester 4, prereq MAT 130 and PHY 107 (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for PHY 108 and PHY 108L?",
@@ -1289,7 +1289,7 @@
     "id": "course-che-101",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "CHE 101 / CHE 101L (Chemistry I): 3 credits lecture + 1 credit lab, Semester 7, prereq None.",
     "variants": [
       "What is the prerequisite for CHE 101 and CHE 101L?",
@@ -1347,7 +1347,7 @@
     "id": "course-eee-452",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 452 (Engineering Economics): 3 credits, Semester 10, prereq None.",
     "variants": [
       "What is the prerequisite for EEE 452?",
@@ -1403,7 +1403,7 @@
     "id": "course-eee-154",
     "type": "conflict",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 154 vs CEE 110 conflict: curriculum cross-lists CEE 110 (EEE 154) as 1 cr, but 2025 sheets list EEE 154 (1 cr) and CEE 110 CAD (3 cr) separately.",
     "variants": [
       "Should BS-EEE students take EEE 154 or CEE 110 for Engineering Drawing?",
@@ -1474,7 +1474,7 @@
     "id": "course-cse-115",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "CSE 115 / CSE 115L (Programming Language I): 3 credits lecture + 1 credit lab, Semester 3, prereq MAT 116 (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for CSE 115 and CSE 115L?",
@@ -1536,7 +1536,7 @@
     "id": "course-cse-225",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "CSE 225 (Data Structures & Algorithms, 3 cr, prereq CSE 215 per cse-225/): NOT BS-EEE core; referenced prereq for elective EEE 432 (UNVERIFIED in courses.json).",
     "variants": [
       "Is CSE 225 compulsory for NSU BS-EEE students?",
@@ -1598,7 +1598,7 @@
     "id": "course-cse-332",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "CSE 332 / EEE 336 (Computer Organization & Architecture, 3 cr, prereq CSE 231 per cse-332/): NOT BS-EEE core; referenced prereq for EEE 432 (UNVERIFIED in courses.json).",
     "variants": [
       "Is CSE 332 (EEE 336) compulsory for BS-EEE?",
@@ -1660,7 +1660,7 @@
     "id": "course-eee-141",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 141 / EEE 141L (Electrical Circuits I): 3 credits lecture + 1 credit lab, Semester 1, prereq None (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for EEE 141 and EEE 141L?",
@@ -1722,7 +1722,7 @@
     "id": "course-eee-241",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 241 / EEE 241L (Electrical Circuits II): 3 credits lecture + 1 credit lab, Semester 2, prereq EEE 141 (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for EEE 241 and EEE 241L?",
@@ -1784,7 +1784,7 @@
     "id": "course-eee-111",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 111 / EEE 111L (Analog Electronics-I): 3 credits lecture + 1 credit lab, Semester 4, prereq EEE 141 (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for EEE 111 and EEE 111L?",
@@ -1847,7 +1847,7 @@
     "id": "course-eee-211",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 211 / EEE 211L (Digital Logic Design): 3 credits lecture + 0 credits lab, Semester 5, prereq EEE 111 (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for EEE 211 and EEE 211L?",
@@ -1908,7 +1908,7 @@
     "id": "course-eee-311",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 311 / EEE 311L (Analog Electronics II): 3 credits lecture + 1 credit lab, Semester 5, prereq EEE 111 (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for EEE 311 and EEE 311L?",
@@ -1969,7 +1969,7 @@
     "id": "course-eee-221",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 221 (Signals and Systems): 3 credits, Semester 7, prereq MAT 350 and CSE 115 (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for EEE 221?",
@@ -2026,7 +2026,7 @@
     "id": "course-eee-361",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 361 (Electromagnetic Fields & Waves): 3 credits, Semester 7, prereq PHY 108 and MAT 350.",
     "variants": [
       "What is the prerequisite for EEE 361?",
@@ -2082,7 +2082,7 @@
     "id": "course-eee-342",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 342 / EEE 342L (Control Engineering): 3 credits lecture + 1 credit lab, Semester 8, prereq EEE 221 and MAT 125 (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for EEE 342 and EEE 342L?",
@@ -2142,7 +2142,7 @@
     "id": "course-eee-363",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 363 / EEE 363L (Electrical Machines): 3 credits lecture + 1 credit lab, Semester 8, prereq EEE 241 and EEE 111 (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for EEE 363 and EEE 363L?",
@@ -2202,7 +2202,7 @@
     "id": "course-eee-312",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 312 / EEE 312L (Power Electronics): 3 credits lecture + 0 credits lab, Semester 9, prereq EEE 311 (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for EEE 312 and EEE 312L?",
@@ -2262,7 +2262,7 @@
     "id": "course-eee-362",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 362 / EEE 362L (Power Systems): 3 credits lecture + 0 credits lab, Semester 9, prereq EEE 363 (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for EEE 362 and EEE 362L?",
@@ -2322,7 +2322,7 @@
     "id": "course-eee-321",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 321 / EEE 321L (Introduction to Communications Systems): 3 credits lecture + 0 credits lab, Semester 10, prereq EEE 221 and MAT 361.",
     "variants": [
       "What is the prerequisite for EEE 321 and EEE 321L?",
@@ -2382,7 +2382,7 @@
     "id": "course-eee-299",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 299 (Junior Design Project I): 1 credit, Sem 6, prereq 60 completed credits, lab status UNVERIFIED (verify on RDS).",
     "variants": [
       "What is the prerequisite for EEE 299?",
@@ -2441,7 +2441,7 @@
     "id": "course-eee-499b",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 499B (Senior Design II): 1.5 credits, lab yes, Sem 12, prereq EEE 499A (aliases CSE 499B, ETE 499B).",
     "variants": [
       "What is the prerequisite for EEE 499B?",
@@ -2501,7 +2501,7 @@
     "id": "course-eee-410",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 410 (Semiconductor Devices and Technology): 3 credits, Solid State Electronics Trail (semester varies by offering), prereq EEE 111.",
     "variants": [
       "What is the prerequisite for EEE 410?",
@@ -2556,7 +2556,7 @@
     "id": "course-eee-411",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 411 (Introduction to VLSI Design): 3 credits, Solid State Electronics Trail (semester varies by offering), prereq EEE 410.",
     "variants": [
       "What is the prerequisite for EEE 411?",
@@ -2612,7 +2612,7 @@
     "id": "course-eee-422",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 422 (Principles of Digital Communications): 3 credits, Communications Engineering Trail (semester varies by offering), prereq None.",
     "variants": [
       "What is the prerequisite for EEE 422?",
@@ -2668,7 +2668,7 @@
     "id": "course-eee-424",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 424 (Mobile and Wireless Communication System): 3 cr, Communications trail, prereq EEE 422, lab UNVERIFIED, offering frequency UNVERIFIED.",
     "variants": [
       "What is the prerequisite for EEE 424?",
@@ -2727,7 +2727,7 @@
     "id": "course-eee-426",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 426 (Fiber Optic Communication System): 4 credits, Communications Engineering Trail (semester varies by offering), prereq None.",
     "variants": [
       "What is the prerequisite for EEE 426?",
@@ -2784,7 +2784,7 @@
     "id": "course-eee-432",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 432 (Artificial Intelligence): 3 credits, Robotics and Intelligence System Trail (semester varies by offering), prereq CSE 225 and CSE 332.",
     "variants": [
       "What is the prerequisite for EEE 432?",
@@ -2842,7 +2842,7 @@
     "id": "course-eee-468",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 468 (Computer Vision): 3 credits, Robotics and Intelligence System Trail (semester varies by offering), prereq EEE 432 (PDF/web discrepancy — verify on RDS).",
     "variants": [
       "What is the prerequisite for EEE 468?",
@@ -2900,7 +2900,7 @@
     "id": "course-eee-471",
     "type": "fact",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 471 (Digital Signal Processing): 3 credits, Telecommunication System Trail (semester varies by offering), prereq None.",
     "variants": [
       "What is the prerequisite for EEE 471?",
@@ -2956,7 +2956,7 @@
     "id": "course-elective-trails",
     "type": "list",
     "topic": "courses_curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "BS-EEE electives: 3 Major Electives (9 cr across 5 trails: min 2 from one trail + 1 from another) plus 1 Open Elective (3 cr, Sem 12).",
     "variants": [
       "How many Major Electives and Open Electives are required in BS-EEE?",
@@ -3128,7 +3128,7 @@
     "id": "lab-ece-research-labs",
     "type": "list",
     "topic": "labs",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "ECE research labs listed online: NSUHCI-DIAL, TnR Lab, NSU Optics Lab, Mahzabeen Lab, plus Information Systems & ML Lab (est. 2005).",
     "variants": [
       "Which research labs does the NSU ECE department have?",
@@ -3207,7 +3207,7 @@
     "id": "lab-ai-robotics-house-225",
     "type": "fact",
     "topic": "labs",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "AI & Robotics Labs are listed at House #225: NSU Intelligent Robotics Lab (PABX Ext. 6791) and Machine Intelligence Lab (PABX Ext. 6792).",
     "variants": [
       "Where are the NSU Intelligent Robotics Lab and Machine Intelligence Lab?",
@@ -3269,7 +3269,7 @@
     "id": "lab-open-access-hours-na",
     "type": "not_available",
     "topic": "labs",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "General walk-in / open-access operating hours for ECE laboratories outside scheduled classes are NOT published online.",
     "variants": [
       "What are the open-access or walk-in hours for ECE labs?",
@@ -3335,7 +3335,7 @@
     "id": "lab-safety-manual-na",
     "type": "not_available",
     "topic": "labs",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "No public ECE lab safety manual, dress code (shoes/lab coat), electrical safety protocol, or food/drink policy is published online.",
     "variants": [
       "Is there an official NSU ECE lab safety manual online?",
@@ -3400,7 +3400,7 @@
     "id": "lab-report-rules-na",
     "type": "not_available",
     "topic": "labs",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "No department-wide ECE policy specifies weekly lab report templates, cover pages, late penalties, or missed-lab makeup rules.",
     "variants": [
       "Is there a uniform weekly lab report format for all EEE labs?",
@@ -3464,7 +3464,7 @@
     "id": "lab-hardware-3h10m-slots",
     "type": "list",
     "topic": "labs",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "2025 offered-courses sheets schedule 3h10m weekly EEE hardware labs in 3 blocks (08:00-11:10, 11:20-02:30, 02:40-05:50) across S, M, T, W, R, A.",
     "variants": [
       "How long is an EEE hardware lab session at NSU?",
@@ -3543,7 +3543,7 @@
     "id": "lab-programming-design-slots",
     "type": "fact",
     "topic": "labs",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "In 2025 sheets, CSE 115L ran two 90-min sessions/week (ST or MW); EEE 154, 299, 499A/B ran single 90-min weekly slots.",
     "variants": [
       "How long are CSE 115L lab sessions each week?",
@@ -3607,7 +3607,7 @@
     "id": "lab-rooms-sac-power-circuits",
     "type": "list",
     "topic": "labs",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "2025 SAC hardware lab rooms (vary by semester — check RDS): SAC 501 (312L/362L/363L), 504 (111L/311L), 506 (241L), 508 (111L/141L), 801 (211L).",
     "variants": [
       "Which SAC rooms are used for EEE hardware labs?",
@@ -3689,7 +3689,7 @@
     "id": "lab-rooms-lib-computing-design",
     "type": "list",
     "topic": "labs",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "2025 LIB lab rooms (vary by semester — check RDS): LIB 602/603 (CSE 115L), LIB 606 (EEE 154/CEE 110), LIB 607 (EEE 342L), LIB 608 (EEE 154/299/499A/B).",
     "variants": [
       "Which LIB rooms are used for CSE 115L, EEE 154, EEE 342L, and EEE 299?",
@@ -3768,7 +3768,7 @@
     "id": "lab-rooms-sac-509-510-dmp",
     "type": "fact",
     "topic": "labs",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "SAC 509 and SAC 510 are DMP rooms used for PHY 107L (Physics I Lab, required for BS-EEE) — NOT ECE hardware labs (check RDS each semester).",
     "variants": [
       "Are SAC 509 and SAC 510 ECE hardware labs?",
@@ -3832,7 +3832,7 @@
     "id": "lab-rooms-eee-321l-na",
     "type": "not_available",
     "topic": "labs",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "EEE 321L room number was truncated in publicly indexed 2025 offered-courses text and is NOT available here — check RDS.",
     "variants": [
       "Which room is used for EEE 321L Communications Lab?",
@@ -3895,7 +3895,7 @@
     "id": "conflict-lab-credits-211-312-362",
     "type": "conflict",
     "topic": "labs",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Lab credit discrepancy: EEE 211L, 312L, and 362L are 0 credits on bs-eee/ vs 1.0 credit on 2025 offered-courses sheet (EEE 321L is 0 credits on both).",
     "variants": [
       "Are EEE 211L, EEE 312L, and EEE 362L 0 credits or 1 credit?",

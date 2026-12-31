@@ -112,8 +112,21 @@ for (const f of files) {
 
 const isBatch04Approved = (f) => /^batch-04-.*\.json$/.test(f);
 const isCmsCustomFile = (f) => f === 'cms-custom-presets.json';
+const ROUND5_HELD_IDS = new Set([
+  'fee-installment-drop-unverified',
+  'waiver-competitive-prog-unverified',
+  'contact-ece-labs-email-unverified',
+  'fee-late-payment-unverified',
+  'lab-ece-teaching-overview',
+  'course-lba-101',
+  'course-lba-102',
+  'course-phi-101'
+]);
+
 let batch04ApprovedCount = 0;
 let cmsCustomApprovedCount = 0;
+let activeCount = 0;
+let heldPendingCount = 0;
 
 for (const { file, item } of entries) {
   const ctx = `${file}:${item.id}`;
@@ -125,12 +138,14 @@ for (const { file, item } of entries) {
   assert.ok(!BANNED_IDS.has(item.id), `${ctx}: banned entry id present`);
   assert.ok(!/caution[-_ ]?money/i.test(item.id), `${ctx}: caution money procedure entry must remain skipped`);
 
-  if (APPROVED_IDS.has(item.id) || isBatch04Approved(file) || isCmsCustomFile(file)) {
+  if (ROUND5_HELD_IDS.has(item.id)) {
+    assert.equal(item.status, 'pending_approval', `${ctx}: Round 5 held entry must remain pending_approval`);
+    heldPendingCount++;
+  } else {
     assert.equal(item.status, 'active', `${ctx}: approved entry must be active`);
+    activeCount++;
     if (isBatch04Approved(file)) batch04ApprovedCount++;
     if (isCmsCustomFile(file)) cmsCustomApprovedCount++;
-  } else {
-    assert.equal(item.status, 'pending_approval', `${ctx}: unapproved entry must remain pending_approval`);
   }
   assert.ok(VALID_TYPES.has(item.type), `${ctx}: invalid type ${item.type}`);
   assert.equal(item.payload?.type, item.type, `${ctx}: payload.type mismatch`);
@@ -256,5 +271,5 @@ assert.ok(/completed in or before Fall 2026/i.test(byId.get('proc-convocation-28
 
 console.log(`PASS: ${entries.length} entries validated across ${files.length} files.`);
 console.log(`Verification counts: live_verified=${verCounts.live_verified}, user_verified_exception=${verCounts.user_verified_exception}, held=${verCounts.held}`);
-console.log(`Approved active=${APPROVED_IDS.size + batch04ApprovedCount + cmsCustomApprovedCount} (original ${APPROVED_IDS.size} + batch-04 ${batch04ApprovedCount} + cms-custom ${cmsCustomApprovedCount}), remaining pending_approval=${entries.length - APPROVED_IDS.size - batch04ApprovedCount - cmsCustomApprovedCount}; 0 duplicate IDs/variants; 0 banned entries/sources.`);
+console.log(`Approved active=${activeCount} (batch-04 ${batch04ApprovedCount} + cms-custom ${cmsCustomApprovedCount}), remaining pending_approval=${heldPendingCount}; 0 duplicate IDs/variants; 0 banned entries/sources.`);
 console.log(`Expiring within 14 days of ${TODAY}: ${expiringSoon.map((e) => `${e.id} (${e.expiry}, ${e.diffDays}d)`).join(', ') || 'none'}`);

@@ -41,7 +41,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "What is the per-credit tuition fee for batch 261+?",
       "What are the fixed semester fees?"
@@ -118,7 +118,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "What is the sibling waiver percentage at NSU?",
       "What are the WoFF quota waiver rules?"
@@ -161,7 +161,7 @@
     "id": "waiver-siblings",
     "type": "fact",
     "topic": "fees_waivers",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Siblings Facility gives a 25% tuition waiver for each sibling studying together at NSU (formal application and eligibility required).",
     "variants": [
       "What is the sibling waiver percentage at NSU?",
@@ -196,7 +196,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "What other waiver categories does NSU offer?",
       "How do I contact the Financial Aid Office?"
@@ -209,7 +209,9 @@
         "label": "NSU Financial Aid Office",
         "url": "https://www.northsouth.edu/resources/fao.html",
         "lastVerified": "2026-12-30"
-      }
+      },
+      "caveatEn": "As of 2026-12-30 — confirm current details on RDS or official notices.",
+      "caveatBn": "As of 2026-12-30 — bortoman tottho RDS ba official notice e confirm korun."
     },
     "verification": {
       "status": "held",
@@ -221,7 +223,7 @@
     "id": "waiver-woff-rules",
     "type": "fact",
     "topic": "fees_waivers",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "WoFF quota: min CGPA >= 2.75 (UG) / >= 3.00 (grad), 27 cr across 2 consecutive semesters, Ministry verification, first-come first-served.",
     "variants": [
       "What CGPA do Freedom Fighter quota (WoFF) students need at NSU?",
@@ -256,7 +258,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "How do I contact the Financial Aid Office?",
       "What other waiver categories does NSU offer?"
@@ -269,7 +271,9 @@
         "label": "NSU Financial Aid Office",
         "url": "https://www.northsouth.edu/resources/fao.html",
         "lastVerified": "2026-12-30"
-      }
+      },
+      "caveatEn": "As of 2026-12-30 — confirm current details on RDS or official notices.",
+      "caveatBn": "As of 2026-12-30 — bortoman tottho RDS ba official notice e confirm korun."
     },
     "verification": {
       "status": "held",
@@ -281,7 +285,7 @@
     "id": "waiver-admission-merit",
     "type": "fact",
     "topic": "fees_waivers",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Top-10 in NSU Admission Test get 100% tuition waiver; merit eligibility also covers SSC/HSC (5.00 + >= 4.80 excl. 4th) or 7 A's O-Level + 3 A's A-Level.",
     "variants": [
       "How do incoming students get a 100% admission merit waiver at NSU?",
@@ -320,7 +324,7 @@
     ],
     "sourceUrl": "https://admissions.northsouth.edu/",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "What CGPA is required to keep a 100% merit waiver?",
       "What are the one-time admission fees at NSU?"
@@ -333,7 +337,9 @@
         "label": "NSU Admissions Portal",
         "url": "https://admissions.northsouth.edu/",
         "lastVerified": "2026-12-30"
-      }
+      },
+      "caveatEn": "As of 2026-12-30 — confirm current details on RDS or official notices.",
+      "caveatBn": "As of 2026-12-30 — bortoman tottho RDS ba official notice e confirm korun."
     },
     "verification": {
       "status": "held",
@@ -345,7 +351,7 @@
     "id": "waiver-alumni-ms",
     "type": "fact",
     "topic": "fees_waivers",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "NSU UG graduates (including BS-EEE alumni) with CGPA >= 3.80 get a 50% tuition waiver in any NSU graduate program (including MS-EEE).",
     "variants": [
       "Is there an NSU alumni waiver for MS-EEE?",
@@ -380,7 +386,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/newassets/images/Grad%20Office/updated-tuition-fees-brochure-2026-compressed.pdf",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "What other waiver categories does NSU offer?",
       "How do I contact the Financial Aid Office?"
@@ -393,7 +399,9 @@
         "label": "NSU Graduate Tuition Fees Brochure 2026",
         "url": "https://www.northsouth.edu/newassets/images/Grad%20Office/updated-tuition-fees-brochure-2026-compressed.pdf",
         "lastVerified": "2026-12-30"
-      }
+      },
+      "caveatEn": "As of 2026-12-30 — confirm current details on RDS or official notices.",
+      "caveatBn": "As of 2026-12-30 — bortoman tottho RDS ba official notice e confirm korun."
     },
     "verification": {
       "status": "held",
@@ -405,7 +413,7 @@
     "id": "grad-cert-transcript-fees",
     "type": "list",
     "topic": "graduation",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "C of E fees via RDS: Provisional Degree Certificate 2,000 BDT, Official Transcript 300 BDT, Unofficial Transcript & listed certificates 100 BDT each.",
     "variants": [
       "How much is a Provisional Degree Certificate at NSU?",
@@ -479,7 +487,7 @@
     "id": "grad-main-cert-collection",
     "type": "list",
     "topic": "graduation",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Main certificate collection at C of E (10 AM-4 PM, break 1-2 PM): SSC/HSC copies (attested or w/ originals), NSU ID copy, Provisional copy; third party uses COE Form-9.",
     "variants": [
       "What documents do I need to collect my main degree certificate?",

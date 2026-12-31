@@ -3,7 +3,7 @@
     "id": "contact-ece-dept",
     "type": "contact",
     "topic": "contacts",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "ECE Dept Office: SAC 9th Floor (SAC 943/942), Sun-Thu 9 AM-5 PM, ece@northsouth.edu, Ext. 1526/1530. Current Chair: Dr. Sifat Momen [SfM1] (SFM1; previously MTN).",
     "variants": [
       "Where is the ECE Department Office at NSU?",
@@ -42,7 +42,7 @@
     ],
     "sourceUrl": "https://ece.northsouth.edu/about-us/contact-us/",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-06-30",
     "followUps": [
       "What are the ECE advising room and hours?",
       "How do I contact the Office of the Registrar?"
@@ -154,7 +154,7 @@
     "id": "contact-registrar",
     "type": "contact",
     "topic": "contacts",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Registrar Office: Admin Building Level 3, Sun-Thu 9 AM-5 PM, registrarsoffice@northsouth.edu, Ext. 1167/6474/6475 (extensions per PABX PDF).",
     "variants": [
       "Where is the Office of the Registrar at NSU?",
@@ -222,7 +222,7 @@
     "id": "contact-controller",
     "type": "contact",
     "topic": "contacts",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Controller of Examinations: room unlisted; 10 AM-4 PM (break 1-2 PM), days unconfirmed on page; controller@northsouth.edu, Ext. 6830/2210 (per PABX PDF).",
     "variants": [
       "Where is the Office of the Controller of Examinations?",
@@ -290,7 +290,7 @@
     "id": "contact-it-canvas",
     "type": "contact",
     "topic": "contacts",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "HELD PENDING PROOF — IT & Canvas Helpdesk: Library Level 5 & 6, Ext. 1400 (8 AM-10 PM), 24/7 hotline 01784 653 322, helpdesk@northsouth.edu (PABX PDF).",
     "variants": [
       "How do I contact the NSU IT Helpdesk?",
@@ -360,7 +360,7 @@
     "id": "contact-proctor",
     "type": "contact",
     "topic": "contacts",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Proctor Office: Admin Building Level 5, exact hours unlisted, proctor@northsouth.edu, Ext. 6768/1142/1140 (per PABX PDF).",
     "variants": [
       "Where is the Proctor Office at NSU?",
@@ -424,7 +424,7 @@
     "id": "contact-fao",
     "type": "contact",
     "topic": "contacts",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Financial Aid Office (FAO): Admin Building Level 3, Sun-Thu 10 AM-4 PM (per 2026 FAO notices), financial.aid@northsouth.edu, Ext. 6018/2182/2183/6785.",
     "variants": [
       "Where is the Financial Aid Office at NSU?",

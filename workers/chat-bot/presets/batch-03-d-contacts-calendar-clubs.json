@@ -3,7 +3,7 @@
     "id": "cal-trimester-vs-bisemester",
     "type": "fact",
     "topic": "advising_calendar",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "BS-EEE follows NSU's 4-month Trimester calendar (Spring, Summer, Fall), not the Bi-Semester calendar used by BPharm/MPharm and LLB/LLM.",
     "variants": [
       "Does BS-EEE follow the Trimester or Bi-Semester calendar at NSU?",
@@ -72,7 +72,7 @@
     "id": "cal-28th-conv-summer26-dept",
     "type": "fact",
     "topic": "graduation",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "28th Convocation dept SIMS deadline for candidates who completed in or before Summer 2026: 7 January 2027 (expires 8 Jan 2027).",
     "variants": [
       "What is the 7 January 2027 deadline for the 28th Convocation?",
@@ -146,7 +146,7 @@
     "id": "contact-nsu-main-address-pabx",
     "type": "contact",
     "topic": "contacts",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "NSU main campus address: Plot # 15, Block # B, Bashundhara R/A, Dhaka-1229; PABX +880-2-55668200, Fax +880-2-55668202.",
     "variants": [
       "What is the official address of North South University?",
@@ -291,7 +291,7 @@
     "id": "contact-cpc-na",
     "type": "not_available",
     "topic": "contacts",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "NSU Career & Placement Center (CPC) room number, office hours, and email are not published in verified official pages.",
     "variants": [
       "Where is the NSU Career and Placement Center (CPC)?",
@@ -357,7 +357,7 @@
     "id": "club-ieee-sb-contact",
     "type": "contact",
     "topic": "chapters",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "IEEE NSU Student Branch public emails: info@ieeensusb.org, contact@ieeensusb.org, sb-nsu@ieee.org (personal officer contacts excluded).",
     "variants": [
       "What is the official email for IEEE NSU Student Branch?",
@@ -430,7 +430,7 @@
     "id": "club-ieee-join-status",
     "type": "fact",
     "topic": "chapters",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "As of 30 Dec 2026, ieeensusb.org/join/ (updated 23 Mar 2026) says 'Recruitment Soon'; Spring 2027 dates and general fee not published.",
     "variants": [
       "Is IEEE NSU Student Branch recruiting right now?",
@@ -499,7 +499,7 @@
     "id": "club-ieee-events-2027-na",
     "type": "not_available",
     "topic": "chapters",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "No 2027 events posted on ieeensusb.org/events/ as of 30 December 2026 (latest verified events are from Aug-Nov 2026).",
     "variants": [
       "What IEEE NSU Student Branch events are coming up in 2027?",
@@ -566,7 +566,7 @@
     "id": "club-ieee-wie-contact",
     "type": "contact",
     "topic": "chapters",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "IEEE NSU SB WIE AG: public email ieeewie.nsu@gmail.com, Facebook https://www.facebook.com/ieeewiensu (join steps/fee not published).",
     "variants": [
       "How do I contact IEEE NSU WIE AG?",
@@ -639,7 +639,7 @@
     "id": "club-ieee-ias-contact",
     "type": "contact",
     "topic": "chapters",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "IEEE NSU IAS SBC: Facebook https://www.facebook.com/ieeensuiassbc; chapter-specific email, fee, and online join steps not printed.",
     "variants": [
       "How do I contact IEEE NSU IAS SBC?",
@@ -711,7 +711,7 @@
     "id": "club-ieee-pes-advisor-conflict",
     "type": "conflict",
     "topic": "chapters",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Conflicting PES SBC faculty advisor: ECE page lists Saif Ahmed (2024-Present); ieeensusb.org/panels/ lists Saif Ahmed & Mohammad Shafayet Hossain.",
     "variants": [
       "Who is the faculty advisor for IEEE NSU PES SBC?",
@@ -787,7 +787,7 @@
     "id": "club-ieee-wie-advisor-conflict",
     "type": "conflict",
     "topic": "chapters",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Conflicting WIE AG faculty advisor: ECE page says Fariah Mahjabeen (2024-Present), panels lists Reshoon Sayera & Dr. Fariah Mahzabeen, profile says ended Aug 2026.",
     "variants": [
       "Who is the faculty advisor for IEEE NSU WIE AG?",
@@ -869,7 +869,7 @@
     "id": "club-ieee-ias-advisor-conflict",
     "type": "conflict",
     "topic": "chapters",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Conflicting IAS SBC faculty advisor: ECE page lists Dr. Nadia Anam (2023-2024); ieeensusb.org/ieee-nsu-ias-sbc/ & panels/ list Dr. Riasat Khan.",
     "variants": [
       "Who is the faculty advisor for IEEE NSU IAS SBC?",
@@ -950,7 +950,7 @@
     "id": "club-acm-contact",
     "type": "contact",
     "topic": "chapters",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "NSU ACM SC contact: acm.sc@northsouth.edu (24-48 business hours response), HQ on SAC 10th Floor (room number unlisted).",
     "variants": [
       "What is the official email for NSU ACM Student Chapter?",
@@ -1025,7 +1025,7 @@
     "id": "club-acm-events-2027-na",
     "type": "not_available",
     "topic": "chapters",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "No 2027 events posted on nsusc.acm.org/activities/ as of 30 December 2026 (latest verified events are from Mar-Dec 2026).",
     "variants": [
       "What NSU ACM Student Chapter events are coming up in 2027?",

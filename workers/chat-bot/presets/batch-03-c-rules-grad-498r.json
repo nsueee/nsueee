@@ -3,7 +3,7 @@
     "id": "grad-academic-requirements",
     "type": "fact",
     "topic": "graduation",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "BS-EEE graduation requires 130 approved credits within 6 years, overall CGPA >= 2.00, and EEE Major Core CGPA >= 2.00.",
     "variants": [
       "What are the academic requirements to graduate from BS-EEE at NSU?",
@@ -71,7 +71,7 @@
     "id": "grad-degree-app-profile-match",
     "type": "fact",
     "topic": "graduation",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "28th Convocation Step 2: check RDS profile so photo, Name, Date of Birth, and Parents' Name match SSC Certificate (or Passport for O/A-Level).",
     "variants": [
       "What document should my RDS profile match when applying for graduation?",
@@ -140,7 +140,7 @@
     "id": "grad-degree-app-waivers-rds",
     "type": "fact",
     "topic": "graduation",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "28th Convocation Step 4: if admission waivers in MAT 112, MAT 116, or ENG 102 are missing in RDS, contact the Registrar's Office.",
     "variants": [
       "What if my MAT 112 or MAT 116 waiver is not showing in RDS for graduation?",
@@ -207,7 +207,7 @@
     "id": "grad-degree-app-ix-grades",
     "type": "fact",
     "topic": "graduation",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "28th Convocation Step 5: resolve any \"I\" (Incomplete) or \"X\" (Extension) grade with the Registrar's Office or respective departments.",
     "variants": [
       "What if I have an I or X grade when applying for graduation?",
@@ -274,7 +274,7 @@
     "id": "grad-fee-clearance-conflict",
     "type": "conflict",
     "topic": "graduation",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Conflicting/unclear graduation fee & clearance rules: 2018 PDF cites 5,000 BDT + physical slips; 24 Dec 2026 notice omits fee and slip steps.",
     "variants": [
       "How much is the NSU graduation application fee?",
@@ -358,7 +358,7 @@
     "id": "curr-498r-pre-enrollment",
     "type": "procedure",
     "topic": "internship_498r",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "498R pre-enrollment: secure internship in the prior semester, get NOC.001 + letterhead offer letter, register 498R, submit INF.001 + advising slip.",
     "variants": [
       "What are the steps to enroll in EEE 498R internship?",
@@ -447,7 +447,7 @@
     "id": "curr-498r-min-cgpa-na",
     "type": "not_available",
     "topic": "internship_498r",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "No minimum CGPA requirement is stated for 498R on ece.northsouth.edu/internship/ or directed-research-498r/.",
     "variants": [
       "What is the minimum CGPA required for EEE 498R internship?",
@@ -516,7 +516,7 @@
     "id": "curr-498r-forms-templates",
     "type": "list",
     "topic": "internship_498r",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Official 498R downloads on ECE Forms & Templates: Internship application, Guideline, Direct Research application, and Final Report template.",
     "variants": [
       "Where can I download the 498R internship application form and report template?",
@@ -597,7 +597,7 @@
     "id": "curr-499a-min-cgpa-na",
     "type": "not_available",
     "topic": "capstone_499",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "No specific minimum CGPA beyond good academic standing is stated for EEE 499A on ece.northsouth.edu/courses/eee-499/.",
     "variants": [
       "What is the minimum CGPA needed to take EEE 499A?",
@@ -663,7 +663,7 @@
     "id": "curr-499b-eligibility-conflict",
     "type": "conflict",
     "topic": "capstone_499",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Outdated 2015 Senior Design II page omits credits and formal 499A prerequisite, while Fall 2025 offered list confirms EEE 499B is 1.5 credits.",
     "variants": [
       "What are the credits and eligibility rules for EEE 499B?",
@@ -745,7 +745,7 @@
     "id": "curr-499-report-template",
     "type": "fact",
     "topic": "capstone_499",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Official CSE/EEE/ETE 499 Capstone Final Report Template is hosted on ece.northsouth.edu/resources/forms_templates/.",
     "variants": [
       "Where can I download the EEE 499 Capstone Final Report Template?",
@@ -888,7 +888,7 @@
     "id": "pol-incomplete-deadline-na",
     "type": "not_available",
     "topic": "grades_retake",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "General \"I\" (Incomplete) grade clearance deadline is not in our verified local notes; do NOT generalize the 498R 1-month rule.",
     "variants": [
       "What is the general deadline to clear an I (Incomplete) grade at NSU?",
@@ -1033,7 +1033,7 @@
     "id": "conflict-capstone-499a-prereqs",
     "type": "conflict",
     "topic": "capstone_499",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Conflicting EEE 499A prerequisite lists: eee-499/ names EEE 452, 321, 312/ETE 312, 362, 342 + 100 cr; cse-499/ lists 100 cr + broad core/GED groups.",
     "variants": [
       "Do the EEE 499 and CSE 499 webpages list different prerequisites for EEE 499A?",
@@ -1109,7 +1109,7 @@
     "id": "conflict-his-ban-rules",
     "type": "conflict",
     "topic": "curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Discrepancy on HIS/BAN courses: ECE FAQ says batch 163+ uses HIS 103 & BAN 205; legacy bs-eee/ accordions keep LBA 101/102 and site courses.json keeps choice groups.",
     "variants": [
       "Why do different NSU pages disagree on HIS 101, HIS 103, ENG 115, BAN 205, and LBA 101?",

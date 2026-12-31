@@ -46,7 +46,7 @@
     ],
     "sourceUrl": "https://admissions.northsouth.edu/tuition",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "What are the fixed semester fees?",
       "Does the 8,000 BDT rate apply to pre-261 batches?"
@@ -111,7 +111,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "Does a 100% tuition waiver cover fixed semester fees?",
       "What is the approximate 4-year total cost for BS-EEE?"
@@ -150,7 +150,7 @@
     "id": "fee-total-130-261",
     "type": "calculation",
     "topic": "fees_waivers",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Approximate 4-year BS-EEE cost (ID #261+): 1,166,000 BDT (1,040,000 tuition + 126,000 fixed fees already included; excludes 36k admission-time fees).",
     "variants": [
       "What is the total cost of BS-EEE at NSU?",
@@ -188,7 +188,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "What are the one-time admission fees?",
       "What financial aid waivers are available?"
@@ -225,7 +225,7 @@
     "id": "fee-pre261-unverified",
     "type": "fact",
     "topic": "fees_waivers",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Up to batch 253 (last batch at this rate), tuition is 6,500 BDT/credit; after batch 253 (ID #261+) it is 8,000 BDT/credit (verified by maintainer, 30 Dec 2026).",
     "variants": [
       "Does the 8,000 BDT tuition rate apply to older batches before 261?",
@@ -270,7 +270,7 @@
     ],
     "sourceUrl": "https://admissions.northsouth.edu/tuition",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "What is the tuition fee for batch 261+?",
       "What are the accepted tuition payment methods?"
@@ -332,7 +332,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "When does a course drop show W on the transcript?",
       "How do I contact the Office of the Registrar?"
@@ -371,7 +371,7 @@
     "id": "fee-payment-modes",
     "type": "fact",
     "topic": "fees_waivers",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Accepted tuition payment modes: cash, account transfer, pay order, bank draft, debit/credit card (no personal cheques); full bank list linked separately.",
     "variants": [
       "How can I pay NSU tuition fees?",
@@ -410,7 +410,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "What are the fixed semester fees?",
       "What is the tuition refund policy?"
@@ -423,7 +423,9 @@
         "label": "NSU Tuition & Fees (Spring 2026)",
         "url": "https://www.northsouth.edu/tuition-fees/",
         "lastVerified": "2026-12-30"
-      }
+      },
+      "caveatEn": "As of 2026-12-30 — confirm current details on RDS or official notices.",
+      "caveatBn": "As of 2026-12-30 — bortoman tottho RDS ba official notice e confirm korun."
     },
     "verification": {
       "status": "held",
@@ -474,7 +476,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "How do I apply for financial aid as a continuing student?",
       "How do I contact the Financial Aid Office?"

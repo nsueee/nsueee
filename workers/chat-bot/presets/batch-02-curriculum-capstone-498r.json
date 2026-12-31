@@ -3,7 +3,7 @@
     "id": "curr-eng-105-not-required",
     "type": "fact",
     "topic": "curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Current 130-credit BS-EEE requires ENG 102 (unless waived), ENG 103, ENG 111, and BAN 205 (12 cr Languages); ENG 105 is not required.",
     "variants": [
       "Does BS-EEE require ENG 105?",
@@ -67,7 +67,7 @@
     "id": "conflict-english-hold",
     "type": "conflict",
     "topic": "curriculum",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Conflicting English hold clause: Central NSU says ENG 105 by 4th term; ECE Policies says English requirement by 5th semester; confirm with ECE Advising.",
     "variants": [
       "By which semester must I finish English courses before a registration hold?",
@@ -136,7 +136,7 @@
     "id": "curr-498r-concurrent-rule",
     "type": "fact",
     "topic": "internship_498r",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "No other courses allowed during the 498R internship semester unless NOC is granted by BOTH host company and ECE Department.",
     "variants": [
       "Can I take other courses during my 498R internship semester?",
@@ -200,7 +200,7 @@
     "id": "curr-498r-hours-ineligible",
     "type": "list",
     "topic": "internship_498r",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "498R hours: min 320 hours over 8-12 weeks (40 consecutive days does NOT count); excludes self/family/student org/non-eng/politics/>20% remote.",
     "variants": [
       "How many work hours and weeks are required for 498R internship?",
@@ -279,7 +279,7 @@
     "id": "curr-498r-assessment",
     "type": "list",
     "topic": "internship_498r",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "498R grading: weekly email reports 20%, 4-week meetings 10% (missing = fail), manager eval INT.EVAL.001 30%, final report + LOAF.001 30%, exit viva EV.001 10%.",
     "variants": [
       "How is the EEE 498R internship grade evaluated?",
@@ -360,7 +360,7 @@
     "id": "curr-498r-directed-research",
     "type": "procedure",
     "topic": "internship_498r",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Directed Research (498R) alternative: 1-on-1 ECE faculty supervision, study plan, DR001.pdf form, agreed deliverables (min credits/CGPA unlisted).",
     "variants": [
       "Can I do Directed Research (498R) instead of an industry internship?",

@@ -186,21 +186,38 @@ check('no roast or distress reply contains any bad word', () => {
   }
 });
 
-// 9. Exact backend order check in index.ts: Distress -> Bad words -> Creator -> Presets -> KV -> Gemini
-check('index.ts enforces exact order: distress -> moderation -> creator -> presets -> KV -> Gemini', () => {
+// 9. Exact backend order check in index.ts (Round 2/3 Task 1 order):
+// Distress -> Bad words -> Creator -> Guards -> Small talk -> Faculty -> Conflicts -> KV manifest -> Intent engine -> Presets -> Auto-cache -> Gemini
+check('index.ts enforces exact Round 2/3 pipeline order', () => {
   const src = fs.readFileSync(new URL('../src/index.ts', import.meta.url), 'utf8');
   const pDistress = src.indexOf('checkDistress(message)');
   const pMod = src.indexOf('checkBadWordsOrInsult(message,');
   const pCreator = src.indexOf('matchCreatorQuery(message)');
+  const pGuard = src.indexOf('baseQuery.isPromptInjection');
+  const pSmallTalk = src.indexOf('handleSmallTalk(message,');
+  const pFaculty = src.indexOf('matchFacultyQuery(activeMessage,');
+  const pConflict = src.indexOf('resolveMandatoryConflict(activeMessage)');
+  const pManifest = src.indexOf('readApprovedManifest(');
+  const pIntent = src.indexOf('matchIntentEngine(activeMessage,');
   const pPreset = src.indexOf('matchPreset(message,');
-  const pKv = src.indexOf('readApprovedManifest(');
+  const pCache = src.indexOf('readCacheRecord(');
   const pGemini = src.indexOf('generativelanguage.googleapis.com');
-  assert.ok(pDistress > 0 && pMod > 0 && pCreator > 0 && pPreset > 0 && pKv > 0 && pGemini > 0);
+  assert.ok(
+    pDistress > 0 && pMod > 0 && pCreator > 0 && pGuard > 0 &&
+    pSmallTalk > 0 && pFaculty > 0 && pConflict > 0 &&
+    pManifest > 0 && pIntent > 0 && pPreset > 0 && pCache > 0 && pGemini > 0
+  );
   assert.ok(pDistress < pMod, 'distress must run BEFORE bad words');
   assert.ok(pMod < pCreator, 'bad words must run BEFORE creator');
-  assert.ok(pCreator < pPreset, 'creator must run BEFORE presets/privacy');
-  assert.ok(pPreset < pKv, 'presets must run BEFORE KV cache');
-  assert.ok(pKv < pGemini, 'KV cache must run BEFORE Gemini');
+  assert.ok(pCreator < pGuard, 'creator must run BEFORE guards');
+  assert.ok(pGuard < pSmallTalk, 'guards must run BEFORE small talk');
+  assert.ok(pSmallTalk < pFaculty, 'small talk must run BEFORE faculty');
+  assert.ok(pFaculty < pConflict, 'faculty must run BEFORE mandatory conflicts');
+  assert.ok(pConflict < pManifest, 'mandatory conflicts must run BEFORE KV approved manifest');
+  assert.ok(pManifest < pIntent, 'KV approved manifest must run BEFORE intent engine');
+  assert.ok(pIntent < pPreset, 'intent engine must run BEFORE preset matcher');
+  assert.ok(pPreset < pCache, 'preset matcher must run BEFORE auto-cache');
+  assert.ok(pCache < pGemini, 'auto-cache must run BEFORE Gemini');
 });
 
 console.log(`ALL MODERATION TESTS PASSED (${passed}/${passed}).`);

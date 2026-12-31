@@ -8,6 +8,7 @@ import {
   BOT_INSULT_PHRASES,
   DISTRESS_REPLY,
   DISTRESS_TRIGGERS,
+  DISTRESS_TRIGGERS_BN_SCRIPT,
   ENGLISH_BAD_WORDS,
   LDNOOBW_ENGLISH_REVIEWED,
   RESEND_CLEAN_SUFFIX,
@@ -353,10 +354,38 @@ function pickNonRepeatingRoast(
 // Check #1: ALWAYS runs first. Never roast a distress message, even if it contains swear words.
 export function checkDistress(rawMessage: string): ModerationResult | null {
   if (!rawMessage || typeof rawMessage !== 'string') return null;
+
+  // 1. Check Bangla Unicode script triggers directly
+  const strippedRaw = stripInvisible(rawMessage);
+  for (const phrase of DISTRESS_TRIGGERS_BN_SCRIPT) {
+    if (strippedRaw.includes(phrase)) {
+      return {
+        matched: true,
+        category: 'distress',
+        lang: 'bn',
+        level: 0,
+        reply: DISTRESS_REPLY,
+        hadQuestion: false
+      };
+    }
+  }
+
   const plainTokens = normalizePhraseText(rawMessage).split(' ').filter(Boolean);
   if (plainTokens.length === 0) return null;
-  // Also normalize "selfharm" -> "self harm" and "chaina" -> "chai na"
-  const normString = plainTokens.join(' ').replace(/\bselfharm\b/g, 'self harm').replace(/\bchaina\b/g, 'chai na');
+
+  // Normalize common Banglish/English contractions & spelling variants for distress phrases
+  const normString = plainTokens
+    .join(' ')
+    .replace(/\bselfharm\b/g, 'self harm')
+    .replace(/\bchaina\b/g, 'chai na')
+    .replace(/\bchayna\b/g, 'chai na')
+    .replace(/\bichcha\b/g, 'iccha')
+    .replace(/\bichche\b/g, 'iccha')
+    .replace(/\bicche\b/g, 'iccha')
+    .replace(/\bbachtay\b/g, 'bachte')
+    .replace(/\bbacchte\b/g, 'bachte')
+    .replace(/\bsesh\b/g, 'shesh')
+    .replace(/\bdont\b/g, 'dont');
   const checkTokens = normString.split(' ').filter(Boolean);
   if (hasPhraseMatch(plainTokens, DISTRESS_PHRASES) || hasPhraseMatch(checkTokens, DISTRESS_PHRASES)) {
     return {

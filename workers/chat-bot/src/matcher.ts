@@ -1210,8 +1210,9 @@ export function matchPreset(
     });
   }
 
-  // Decision 1: High-confidence single preset match with clear margin.
-  if (top && topScore >= minScore && margin >= minMargin) {
+  // Decision 1: High-confidence single preset match with clear margin, or unique exact match (score === 1.0).
+  const isUniqueExactMatch = Boolean(top && topScore === 1 && secondScore < 1);
+  if (top && topScore >= minScore && (margin >= minMargin || isUniqueExactMatch)) {
     let rendered: RenderedAnswer;
     try {
       rendered = renderTemplate(top.doc.payload, lang, todayDhaka);

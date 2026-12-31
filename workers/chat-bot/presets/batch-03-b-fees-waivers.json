@@ -3,7 +3,7 @@
     "id": "waiver-renewal-general-50-75",
     "type": "fact",
     "topic": "fees_waivers",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "UG 50% / 75% waivers require CGPA >= 3.00; general tuition waivers discontinue automatically below 3.00 (general eligibility to apply is CGPA >= 2.75).",
     "variants": [
       "What CGPA do I need to keep a 50% or 75% tuition waiver at NSU?",
@@ -49,7 +49,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "How many credits per year must waiver recipients register for?",
       "What is the semester waiver renewal fee?"
@@ -58,8 +58,8 @@
       "type": "fact",
       "statementEn": "Undergraduate 50% and 75% waiver recipients must maintain a minimum CGPA of 3.00. For general tuition waiver recipients, the waiver is discontinued automatically if CGPA drops below 3.00.",
       "statementBn": "Undergraduate 50% ebong 75% waiver dhore rakhte minimum CGPA 3.00 lagbe. General tuition waiver er khetre CGPA 3.00 er niche neme gele waiver automatic bondho hoye jay.",
-      "caveatEn": "General eligibility to apply for continuing-student financial aid is CGPA >= 2.75 (separate from the 3.00 renewal floor). WoFF quota has different rules (>= 2.75 UG).",
-      "caveatBn": "Continuing student der financial aid e apply korar general eligibility holo CGPA >= 2.75 (eta 3.00 renewal requirement theke alada). WoFF quota er niyom bhinno (>= 2.75 UG).",
+      "caveatEn": "General eligibility to apply for continuing-student financial aid is CGPA >= 2.75 (separate from the 3.00 renewal floor). WoFF quota has different rules (>= 2.75 UG). (as of 2026-12-30)",
+      "caveatBn": "Continuing student der financial aid e apply korar general eligibility holo CGPA >= 2.75 (eta 3.00 renewal requirement theke alada). WoFF quota er niyom bhinno (>= 2.75 UG). (as of 2026-12-30)",
       "source": {
         "label": "NSU Financial Aid Office",
         "url": "https://www.northsouth.edu/resources/fao.html",
@@ -76,7 +76,7 @@
     "id": "waiver-renewal-annual-credits",
     "type": "list",
     "topic": "fees_waivers",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "General waiver credit load: UG >= 24 credits across 3 consecutive semesters; graduate >= 18 credits across 3 consecutive semesters (WoFF differs: 27 cr / 2 sem).",
     "variants": [
       "How many credits per year must a general NSU waiver holder take?",
@@ -119,7 +119,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "What are the WoFF quota waiver rules?",
       "What is the maximum duration of a BS-EEE tuition waiver?"
@@ -156,7 +156,7 @@
     "id": "waiver-renewal-fee-500",
     "type": "fact",
     "topic": "fees_waivers",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "NSU charges a 500 BDT waiver renewal fee every semester to renew the tuition waiver facility.",
     "variants": [
       "How much is the NSU tuition waiver renewal fee each semester?",
@@ -199,7 +199,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "Where do I buy the financial aid application form and how much is it?",
       "What CGPA do I need to keep a 50% or 75% tuition waiver?"
@@ -208,8 +208,8 @@
       "type": "fact",
       "statementEn": "Tuition waiver recipients must pay a 500 BDT renewal fee every semester to renew the waiver facility.",
       "statementBn": "Waiver facility renew korar jonno tuition waiver prapto student der proti semester e 500 BDT renewal fee dite hoy.",
-      "caveatEn": "This 500 BDT renewal fee is separate from the 1,000 BDT financial aid application form fee (paid at Prime Bank Bashundhara Branch when applying).",
-      "caveatBn": "Ei 500 BDT renewal fee alada — apply korar somoy Prime Bank Bashundhara Branch e deya 1,000 BDT application form fee er sathe eta eksathe noy.",
+      "caveatEn": "This 500 BDT renewal fee is separate from the 1,000 BDT financial aid application form fee (paid at Prime Bank Bashundhara Branch when applying). (as of 2026-12-30)",
+      "caveatBn": "Ei 500 BDT renewal fee alada — apply korar somoy Prime Bank Bashundhara Branch e deya 1,000 BDT application form fee er sathe eta eksathe noy. (as of 2026-12-30)",
       "source": {
         "label": "NSU Financial Aid Office",
         "url": "https://www.northsouth.edu/resources/fao.html",
@@ -226,7 +226,7 @@
     "id": "waiver-time-bar-12sem",
     "type": "fact",
     "topic": "fees_waivers",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Tuition waivers for standard undergraduate programs including BS-EEE last a maximum of 4 years (12 semesters) and stop once degree credits are fulfilled.",
     "variants": [
       "How many semesters can I keep a tuition waiver in BS-EEE?",
@@ -268,7 +268,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "How many credits per year must waiver recipients register for?",
       "What CGPA do I need to keep a 50% or 75% tuition waiver?"
@@ -277,8 +277,8 @@
       "type": "fact",
       "statementEn": "For standard undergraduate programs including BS-EEE, NSU tuition waivers are valid for a maximum of 4 years (12 semesters) and discontinue once approved degree credit requirements are fulfilled.",
       "statementBn": "BS-EEE shoho standard undergraduate program er jonno NSU tuition waiver maximum 4 bochor (12 semester) porjonto thake ebong approved degree credit complete hoye gele bondho hoye jay.",
-      "caveatEn": "Do not confuse this with the 6-year overall academic degree completion limit; tuition waivers have the shorter 4-year (12-semester) cap.",
-      "caveatBn": "Etake 6 bochor er academic degree completion limit er sathe gulaben na; tuition waiver er cap kom — 4 bochor (12 semester).",
+      "caveatEn": "Do not confuse this with the 6-year overall academic degree completion limit; tuition waivers have the shorter 4-year (12-semester) cap. (as of 2026-12-30)",
+      "caveatBn": "Etake 6 bochor er academic degree completion limit er sathe gulaben na; tuition waiver er cap kom — 4 bochor (12 semester). (as of 2026-12-30)",
       "source": {
         "label": "NSU Financial Aid Office",
         "url": "https://www.northsouth.edu/resources/fao.html",
@@ -295,7 +295,7 @@
     "id": "waiver-covered-prereqs",
     "type": "fact",
     "topic": "fees_waivers",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Prerequisite courses ENG 102, MAT 112, and MAT 116 are covered by NSU financial aid; retakes and extra courses beyond degree credits are excluded.",
     "variants": [
       "Does NSU financial aid cover ENG 102, MAT 112, and MAT 116?",
@@ -340,7 +340,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/resources/fao.html",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "Do tuition waivers cover retaken courses?",
       "Does a 100% tuition waiver cover fixed semester fees?"
@@ -349,8 +349,8 @@
       "type": "fact",
       "statementEn": "Yes — prerequisite courses ENG 102, MAT 112, and MAT 116 ARE covered by NSU financial aid and tuition waivers.",
       "statementBn": "Hyan — prerequisite course ENG 102, MAT 112 ebong MAT 116 NSU financial aid ebong tuition waiver er aotay cover hoy.",
-      "caveatEn": "However, waivers do NOT cover retaken courses or extra courses beyond your approved degree credits.",
-      "caveatBn": "Tobe retake course othoba approved degree credit er baire neya extra course waiver cover kore na.",
+      "caveatEn": "However, waivers do NOT cover retaken courses or extra courses beyond your approved degree credits. (as of 2026-12-30)",
+      "caveatBn": "Tobe retake course othoba approved degree credit er baire neya extra course waiver cover kore na. (as of 2026-12-30)",
       "source": {
         "label": "NSU Financial Aid Office",
         "url": "https://www.northsouth.edu/resources/fao.html",
@@ -505,7 +505,7 @@
     "id": "waiver-admission-partial-cutoffs-na",
     "type": "not_available",
     "topic": "fees_waivers",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Exact rank or score cutoffs for 75%, 50%, or 25% undergraduate admission waivers are not published on official public pages.",
     "variants": [
       "What admission test rank or score is needed for a 75% waiver at NSU?",
@@ -555,7 +555,7 @@
     ],
     "sourceUrl": "https://admissions.northsouth.edu/",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "How do incoming students get a 100% admission merit waiver at NSU?",
       "Where are Spring 2027 admission test waiver verification details?"
@@ -654,7 +654,7 @@
     "id": "fee-retake-full-tuition",
     "type": "fact",
     "topic": "fees_waivers",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "No separate or discounted retake fee — retaking a course requires paying full standard per-credit tuition (8,000 BDT/cr for ID #261+) plus semester fees; waivers do not cover retakes.",
     "variants": [
       "Is there a discounted or separate fee for retaking a course at NSU?",
@@ -698,7 +698,7 @@
     ],
     "sourceUrl": "https://admissions.northsouth.edu/tuition",
     "lastVerified": "2026-12-30",
-    "expiry": null,
+    "expiry": "2027-04-30",
     "followUps": [
       "What is the per-credit tuition fee for BS-EEE batch 261+?",
       "What are the fixed semester fees at NSU?"
@@ -707,8 +707,8 @@
       "type": "fact",
       "statementEn": "There is no separate or discounted retake fee at NSU. When retaking a course, students must register again and pay full standard per-credit tuition (6,500 BDT/credit up to batch 253, where 253 is the last batch at 6,500 BDT; 8,000 BDT/credit after batch 253 / Student ID #261+ effective Spring 2026) plus applicable semester fees.",
       "statementBn": "NSU te retake er jonno kono alada ba discounted fee nei. Course retake korle abar register kore full standard per-credit tuition (batch 253 porjonto 6,500 BDT/credit, 253 holo shesh batch; 253 er por / Student ID #261+ er jonno 8,000 BDT/credit) ebong applicable semester fee dite hoy.",
-      "caveatEn": "Financial aid and tuition waivers do NOT cover retaken courses (even 100% waiver recipients must pay full tuition for a retake, per NSU Financial Aid Office policy). Verify your final bill on RDS.",
-      "caveatBn": "Financial aid ba tuition waiver kono retake course cover kore na (100% waiver thakleo retake e full tuition dite hoy, NSU Financial Aid Office policy onujayi). Final bill RDS e check korun.",
+      "caveatEn": "Financial aid and tuition waivers do NOT cover retaken courses (even 100% waiver recipients must pay full tuition for a retake, per NSU Financial Aid Office policy). Verify your final bill on RDS. (as of 2026-12-30)",
+      "caveatBn": "Financial aid ba tuition waiver kono retake course cover kore na (100% waiver thakleo retake e full tuition dite hoy, NSU Financial Aid Office policy onujayi). Final bill RDS e check korun. (as of 2026-12-30)",
       "source": {
         "label": "NSU Admissions Tuition (ID #261+ effective Spring 2026)",
         "url": "https://admissions.northsouth.edu/tuition",
@@ -725,7 +725,7 @@
     "id": "waiver-spring27-uat-verification",
     "type": "list",
     "topic": "fees_waivers",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Spring 2027 UAT waiver results (29 Nov 2026): selected candidates must bring original + copied transcripts/certificates, Acceptance Letter, and Deposit Slip to FAO.",
     "variants": [
       "What documents are needed for Spring 2027 admission waiver verification?",

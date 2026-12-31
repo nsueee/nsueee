@@ -64,7 +64,7 @@
     "id": "pol-retake-waiver-excluded",
     "type": "fact",
     "topic": "grades_retake",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Financial aid and tuition waivers do not cover retaken courses or extra courses beyond approved degree credits.",
     "variants": [
       "Does a tuition waiver cover retaken courses?",
@@ -308,7 +308,7 @@
     "id": "pol-course-exclusion-major-change",
     "type": "fact",
     "topic": "admission_transfer",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "After changing department/program, students may exclude non-required courses, but NOT to avoid probation, change depts, or gain aid.",
     "variants": [
       "Can I exclude old courses after changing my major?",
@@ -365,7 +365,7 @@
     "id": "pol-academic-honesty",
     "type": "fact",
     "topic": "academic_standing",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "Cheating or unauthorized assistance may cause a reduced grade, F grade, or referral to the VC office Disciplinary Committee.",
     "variants": [
       "What is the penalty for cheating or plagiarism at NSU?",
@@ -425,7 +425,7 @@
     "id": "cal-class-day-codes",
     "type": "fact",
     "topic": "advising_calendar",
-    "status": "pending_approval",
+    "status": "active",
     "shortSummary": "NSU class day codes: ST = Sunday-Tuesday, MW = Monday-Wednesday, RA = Thursday-Saturday.",
     "variants": [
       "What do ST, MW, and RA mean in NSU class schedules?",

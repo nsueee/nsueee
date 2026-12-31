@@ -1,0 +1,1339 @@
+// Round 2 Intent Engine: entity + intent resolution replacing exact-pattern tables.
+// Zero Gemini calls, strict coverage rule (a missed answer is better than a wrong one).
+// Reads:
+// - data/tipoli_eee_database.json (answer_en / answer_bn only — NO patterns arrays)
+// - ../../../src/data/courses.json (live source of truth for BS-EEE courses)
+// - ../../../src/data/grading-policy.json (verified NSU grading scale & policy FAQs)
+
+import eeeDbRaw from '../data/tipoli_eee_database.json' with { type: 'json' };
+import coursesRaw from '../../../src/data/courses.json' with { type: 'json' };
+import labsRaw from '../../../src/data/labs.json' with { type: 'json' };
+import gradingPolicyRaw from '../../../src/data/grading-policy.json' with { type: 'json' };
+import presetIndexRaw from './generated/preset-index.json' with { type: 'json' };
+import {
+  analyzeQuery,
+  normalizeTextForMatch,
+  type ChatHistoryTurn
+} from './normalize.ts';
+import { getDhakaTodayIso, renderTemplate, type AnswerPayload } from './templates.ts';
+
+export type IntentType =
+  | 'define'
+  | 'formula'
+  | 'unit'
+  | 'use'
+  | 'difference'
+  | 'why'
+  | 'course_info'
+  | 'course_credits'
+  | 'course_prereq'
+  | 'course_lab'
+  | 'semester_courses'
+  | 'total_degree_credits'
+  | 'probation'
+  | 'drop'
+  | 'waiver'
+  | 'capstone_timing'
+  | 'office_contact'
+  | 'deadline'
+  | 'grading_policy'
+  | 'eee_overview';
+
+export interface IntentMatchResult {
+  matched: true;
+  id: string;
+  intent: IntentType;
+  entities: string[];
+  lang: 'en' | 'bn';
+  reply: string;
+  usedHistory: boolean;
+  sourceLabel?: string;
+  sourceUrl?: string;
+}
+
+interface EeeEntry {
+  id: string;
+  answer_en: string;
+  answer_bn: string;
+}
+
+interface CourseRecord {
+  code: string;
+  title: string;
+  credits: number;
+  lab: string;
+  semester: number | null;
+  category: string;
+  prerequisites: string[][];
+  prerequisiteRule: string;
+  corequisites: string[];
+  creditsRequired: number | null;
+  trail: string | null;
+  choiceGroup: string | null;
+  pdfWebDiscrepancy?: string;
+  aliases?: string[];
+}
+
+interface GradingPolicyData {
+  sourceTitle: string;
+  lastUpdated: string;
+  defaultDegreeCredits: number;
+  probationThreshold: number;
+  scale: Array<{ range: string; grade: string; points: number }>;
+  policies: Array<{ id: string; question: string; answer: string }>;
+  notes: string[];
+}
+
+const EEE_ENTRIES = (eeeDbRaw as { entries: EeeEntry[] }).entries;
+const EEE_BY_ID = new Map<string, EeeEntry>();
+for (const e of EEE_ENTRIES) {
+  EEE_BY_ID.set(e.id, e);
+}
+
+const COURSES = coursesRaw as CourseRecord[];
+const COURSE_BY_CODE = new Map<string, CourseRecord>();
+for (const c of COURSES) {
+  COURSE_BY_CODE.set(canonicalCode(c.code), c);
+}
+
+interface LabRecord {
+  id: string;
+  name: string;
+  category: string;
+  summary: string;
+  highlights: string[];
+  sections?: Array<{ label: string; items: string[] }>;
+}
+const LABS = labsRaw as LabRecord[];
+
+const GRADING_POLICY = gradingPolicyRaw as GradingPolicyData;
+
+interface MinimalPresetDoc {
+  id: string;
+  status: string;
+  verificationStatus: string;
+  expiry: string | null;
+  sourceUrl: string;
+  payload: AnswerPayload;
+}
+const PRESET_BY_ID = new Map<string, MinimalPresetDoc>();
+for (const doc of (presetIndexRaw as unknown as { docs: MinimalPresetDoc[] }).docs || []) {
+  PRESET_BY_ID.set(doc.id, doc);
+}
+
+// Task B: Courses where held/pending presets explicitly flag cross-source conflicts.
+// Never state a single flat figure without a confirmation warning.
+const HELD_CONFLICT_WARNINGS: Readonly<Record<string, { en: string; bn: string }>> = {
+  EEE211L: {
+    en: 'Note: Official pages conflict on lab credits for EEE 211L (0 cr on bs-eee/ vs other listings). Please confirm on RDS or with ECE Advising (ece@northsouth.edu).',
+    bn: 'Note: EEE 211L er lab credit niye official page gulote alada tottho ache (bs-eee/ te 0 cr dekhano). RDS ba ECE Advising (ece@northsouth.edu) e confirm kore nin.'
+  },
+  EEE312L: {
+    en: 'Note: Official pages conflict on lab credits for EEE 312L (0 cr on bs-eee/ vs other listings). Please confirm on RDS or with ECE Advising (ece@northsouth.edu).',
+    bn: 'Note: EEE 312L er lab credit niye official page gulote alada tottho ache (bs-eee/ te 0 cr dekhano). RDS ba ECE Advising (ece@northsouth.edu) e confirm kore nin.'
+  },
+  EEE362L: {
+    en: 'Note: Official pages conflict on lab credits for EEE 362L (0 cr on bs-eee/ vs other listings). Please confirm on RDS or with ECE Advising (ece@northsouth.edu).',
+    bn: 'Note: EEE 362L er lab credit niye official page gulote alada tottho ache (bs-eee/ te 0 cr dekhano). RDS ba ECE Advising (ece@northsouth.edu) e confirm kore nin.'
+  },
+  EEE499A: {
+    en: 'Note: Official pages show differing prerequisites and sequence credits (3 cr vs 4 cr) for EEE 499A (Senior Design I). Always confirm your eligibility on RDS or with ECE Advising (ece@northsouth.edu).',
+    bn: 'Note: EEE 499A (Senior Design I) er prerequisite ar total credit (3 cr vs 4 cr) niye official page gulote alada tottho ache. RDS ba ECE Advising (ece@northsouth.edu) e confirm kore nin.'
+  },
+  EEE499B: {
+    en: 'Note: Official pages show differing sequence credits for EEE 499B (Senior Design II). Please confirm on RDS or with ECE Advising (ece@northsouth.edu).',
+    bn: 'Note: EEE 499B (Senior Design II) er sequence credit niye official page gulote alada tottho ache. RDS ba ECE Advising (ece@northsouth.edu) e confirm kore nin.'
+  },
+  HIS102: {
+    en: 'Note: HIS 102 details have a PDF/web discrepancy across NSU documents. Please confirm with ECE Advising (ece@northsouth.edu).',
+    bn: 'Note: HIS 102 er tottho official PDF ar website e alada ache. ECE Advising (ece@northsouth.edu) e confirm kore nin.'
+  },
+  HIS103: {
+    en: 'Note: HIS 103 details have a PDF/web discrepancy across NSU documents. Please confirm with ECE Advising (ece@northsouth.edu).',
+    bn: 'Note: HIS 103 er tottho official PDF ar website e alada ache. ECE Advising (ece@northsouth.edu) e confirm kore nin.'
+  },
+  BEN205: {
+    en: 'Note: BEN 205 details have a PDF/web discrepancy across NSU documents. Please confirm with ECE Advising (ece@northsouth.edu).',
+    bn: 'Note: BEN 205 er tottho official PDF ar website e alada ache. ECE Advising (ece@northsouth.edu) e confirm kore nin.'
+  },
+  MAT116: {
+    en: 'Note: MAT 116 credit value conflicts between the PDF/Tab 3 (0 cr) and web Tab 5 (3 cr). Please confirm with ECE Advising (ece@northsouth.edu).',
+    bn: 'Note: MAT 116 er credit PDF/Tab 3 (0 cr) ar web Tab 5 (3 cr) e alada ache. ECE Advising (ece@northsouth.edu) e confirm kore nin.'
+  },
+  EEE154: {
+    en: 'Note: EEE 154 / CEE 110 cross-listing differs between NSU pages. Please confirm with ECE Advising (ece@northsouth.edu).',
+    bn: 'Note: EEE 154 / CEE 110 cross-listing niye NSU page gulote alada tottho ache. ECE Advising (ece@northsouth.edu) e confirm kore nin.'
+  }
+};
+
+function canonicalCode(code: string): string {
+  const c = code.toUpperCase().replace(/[^A-Z0-9]+/g, '');
+  if (c === '499A' || c === '499B' || c === '498R' || c === '498') return `EEE${c}`;
+  return c;
+}
+
+function renderApprovedPresetById(presetId: string, lang: 'en' | 'bn', intent: IntentType, fallbackLabel: string): IntentMatchResult {
+  const today = getDhakaTodayIso();
+  const doc = PRESET_BY_ID.get(presetId);
+  const isPastEvent =
+    doc?.payload &&
+    'dateWindow' in doc.payload &&
+    Boolean(doc.payload.dateWindow?.endDate && doc.payload.dateWindow.endDate < today);
+  const isAllowed =
+    doc &&
+    doc.status === 'active' &&
+    (!doc.expiry || doc.expiry >= today) &&
+    (doc.verificationStatus !== 'held' || doc.payload.type === 'conflict' || isPastEvent);
+  if (isAllowed && doc) {
+    const rendered = renderTemplate(doc.payload, lang, today);
+    return {
+      matched: true,
+      id: `preset:${doc.id}`,
+      intent,
+      entities: [presetId],
+      lang,
+      reply: rendered.text,
+      usedHistory: false,
+      sourceLabel: rendered.sourceLabel,
+      sourceUrl: rendered.sourceUrl || doc.sourceUrl
+    };
+  }
+  return {
+    matched: true,
+    id: `not_confirmed:${presetId}`,
+    intent,
+    entities: [presetId],
+    lang,
+    reply: lang === 'bn'
+      ? `${fallbackLabel} niye amader kache ekhono confirmed official tottho nei. Doya kore ECE Advising (ece@northsouth.edu, SAC 9th Floor) e jogajog korun ba RDS check korun.`
+      : `We do not have a confirmed official answer for ${fallbackLabel} yet. Please check RDS or contact ECE Advising (ece@northsouth.edu, SAC 9th Floor).`,
+    usedHistory: false,
+    sourceLabel: 'NSU Official Contact',
+    sourceUrl: 'https://ece.northsouth.edu/'
+  };
+}
+
+// Compute verified total degree credits from courses.json (Semesters 1-12, counting each choiceGroup once).
+function computeTotalCredits(): { counted: number; published: number } {
+  let total = 0;
+  const seenGroups = new Set<string>();
+  for (const c of COURSES) {
+    if (c.semester === null || c.semester === undefined) continue;
+    if (c.choiceGroup) {
+      if (seenGroups.has(c.choiceGroup)) continue;
+      seenGroups.add(c.choiceGroup);
+    }
+    total += Number(c.credits) || 0;
+  }
+  return {
+    counted: total,
+    published: GRADING_POLICY.defaultDegreeCredits || 130
+  };
+}
+
+// Damerau-Levenshtein-like edit distance capped at maxDist. Never called on course codes.
+function editDistanceWithin(a: string, b: string, maxDist: number): number {
+  const m = a.length;
+  const n = b.length;
+  if (Math.abs(m - n) > maxDist) return maxDist + 1;
+  if (a === b) return 0;
+
+  let prev = new Array<number>(n + 1);
+  let curr = new Array<number>(n + 1);
+  for (let j = 0; j <= n; j++) prev[j] = j;
+
+  for (let i = 1; i <= m; i++) {
+    curr[0] = i;
+    let rowMin = curr[0];
+    for (let j = 1; j <= n; j++) {
+      const cost = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+      const val = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+      curr[j] = val;
+      if (val < rowMin) rowMin = val;
+    }
+    if (rowMin > maxDist) return maxDist + 1;
+    const tmp = prev;
+    prev = curr;
+    curr = tmp;
+  }
+  return prev[n];
+}
+
+function allowedTypos(word: string): number {
+  if (/\d/.test(word)) return 0;
+  if (word.length >= 9) return 2;
+  if (word.length >= 5) return 1;
+  return 0;
+}
+
+// --- Entity Dictionary (Concepts -> aliases + available answer entry IDs) ---
+interface ConceptDef {
+  id: string;
+  aliases: string[];
+  whatId?: string;
+  formulaId?: string;
+  unitId?: string;
+  whyId?: string;
+  useId?: string;
+}
+
+const CONCEPTS: ConceptDef[] = [
+  { id: 'eee', aliases: ['eee', 'triple e', 'bseee', 'bs eee', 'electrical engineering', 'electrical and electronic engineering'], whatId: 'eee_what', formulaId: 'eee_formula', whyId: 'eee_why', useId: 'eee_work' },
+  { id: 'ohm', aliases: ['ohm', 'ohms', 'ohm law', 'ohms law', 'om'], whatId: 'ohm_what', formulaId: 'ohm_formula' },
+  { id: 'kirchhoff', aliases: ['kirchhoff', 'kirchhoffs', 'kirchhoff law', 'kirchhoffs law', 'kirchoff', 'kcl and kvl', 'kvl and kcl'], whatId: 'diff_kcl_kvl', formulaId: 'formulas_dc' },
+  { id: 'voltage', aliases: ['voltage', 'volt', 'volts', 'potential difference', 'emf'], whatId: 'voltage_what', formulaId: 'voltage_formula', unitId: 'unit_voltage' },
+  { id: 'current', aliases: ['current', 'amp', 'amps', 'ampere', 'amperes', 'amperage'], whatId: 'current_what', formulaId: 'current_formula', unitId: 'unit_current' },
+  { id: 'resistance', aliases: ['resistance', 'resistor', 'resistors'], whatId: 'resistance_what', formulaId: 'resistance_formula', unitId: 'unit_resistance' },
+  { id: 'power', aliases: ['power', 'electric power', 'watt', 'watts', 'wattage'], whatId: 'power_what', formulaId: 'power_formula', unitId: 'unit_power' },
+  { id: 'kcl', aliases: ['kcl', 'kirchhoff current law', 'kirchhoffs current law'], whatId: 'kcl_what', formulaId: 'kcl_formula' },
+  { id: 'kvl', aliases: ['kvl', 'kirchhoff voltage law', 'kirchhoffs voltage law'], whatId: 'kvl_what', formulaId: 'kvl_formula' },
+  { id: 'capacitor', aliases: ['capacitor', 'capacitors', 'capacitance', 'cap'], whatId: 'capacitor_what', formulaId: 'capacitor_formula', unitId: 'unit_capacitance' },
+  { id: 'inductor', aliases: ['inductor', 'inductors', 'inductance', 'coil'], whatId: 'inductor_what', formulaId: 'inductor_formula', unitId: 'unit_inductance' },
+  { id: 'time_constant', aliases: ['time constant', 'rc time constant', 'rl time constant'], whatId: 'time_constant_what', formulaId: 'time_constant_formula' },
+  { id: 'ac', aliases: ['ac', 'ac circuit', 'ac circuits', 'alternating current'], whatId: 'ac_dc_what', formulaId: 'formulas_ac', whyId: 'why_ac_transmission' },
+  { id: 'dc', aliases: ['dc', 'dc circuit', 'dc circuits', 'direct current'], whatId: 'ac_dc_what', formulaId: 'formulas_dc' },
+  { id: 'rms', aliases: ['rms', 'root mean square'], whatId: 'rms_what', formulaId: 'rms_formula' },
+  { id: 'peak', aliases: ['peak', 'peak voltage', 'peak value'], whatId: 'diff_rms_peak' },
+  { id: 'frequency', aliases: ['frequency', 'freq', 'hertz', 'hz'], whatId: 'frequency_what', formulaId: 'frequency_formula', unitId: 'unit_frequency' },
+  { id: 'impedance', aliases: ['impedance'], whatId: 'impedance_what', formulaId: 'impedance_formula', unitId: 'unit_impedance' },
+  { id: 'reactance', aliases: ['reactance'], unitId: 'unit_reactance' },
+  { id: 'resonance', aliases: ['resonance', 'resonant'], whatId: 'resonance_what', formulaId: 'resonance_formula' },
+  { id: 'power_factor', aliases: ['power factor', 'pf'], whatId: 'power_factor_what', formulaId: 'power_factor_formula', whyId: 'why_power_factor_correction' },
+  { id: 'three_phase', aliases: ['three phase', '3 phase'], whatId: 'three_phase_what', formulaId: 'three_phase_formula', whyId: 'why_three_phase' },
+  { id: 'thevenin', aliases: ['thevenin', 'thevenins', 'thevenin theorem'], whatId: 'thevenin_what', formulaId: 'thevenin_formula' },
+  { id: 'norton', aliases: ['norton', 'nortons', 'norton theorem'], whatId: 'norton_what', formulaId: 'norton_formula' },
+  { id: 'superposition', aliases: ['superposition', 'superposition theorem'], whatId: 'superposition_what' },
+  { id: 'max_power', aliases: ['maximum power transfer', 'max power transfer'], whatId: 'max_power_what', formulaId: 'max_power_formula' },
+  { id: 'series', aliases: ['series', 'series circuit'], whatId: 'series_parallel_what', formulaId: 'series_parallel_formula' },
+  { id: 'parallel', aliases: ['parallel', 'parallel circuit'], whatId: 'series_parallel_what', formulaId: 'series_parallel_formula' },
+  { id: 'voltage_divider', aliases: ['voltage divider'], whatId: 'voltage_divider_what', formulaId: 'voltage_divider_formula' },
+  { id: 'current_divider', aliases: ['current divider'], whatId: 'current_divider_what', formulaId: 'current_divider_formula' },
+  { id: 'diode', aliases: ['diode', 'diodes', 'pn junction', 'normal diode'], whatId: 'diode_what', formulaId: 'diode_formula' },
+  { id: 'zener', aliases: ['zener', 'zener diode'], whatId: 'zener_what' },
+  { id: 'led', aliases: ['led', 'leds', 'light emitting diode'], whatId: 'led_what', formulaId: 'led_formula' },
+  { id: 'rectifier', aliases: ['rectifier', 'rectifiers'], whatId: 'rectifier_what', formulaId: 'rectifier_formula' },
+  { id: 'semiconductor', aliases: ['semiconductor', 'semiconductors'], whatId: 'semiconductor_what' },
+  { id: 'silicon', aliases: ['silicon', 'si'], whyId: 'why_silicon_over_germanium' },
+  { id: 'germanium', aliases: ['germanium', 'ge'], whyId: 'why_silicon_over_germanium' },
+  { id: 'transistor', aliases: ['transistor', 'transistors'], whatId: 'transistor_what' },
+  { id: 'bjt', aliases: ['bjt', 'bjts', 'bipolar junction transistor'], whatId: 'bjt_what', formulaId: 'bjt_formula' },
+  { id: 'mosfet', aliases: ['mosfet', 'mosfets'], whatId: 'mosfet_what', formulaId: 'mosfet_formula' },
+  { id: 'jfet', aliases: ['jfet', 'jfets'], whatId: 'jfet_what', formulaId: 'jfet_formula' },
+  { id: 'nmos', aliases: ['nmos'], whatId: 'diff_nmos_pmos' },
+  { id: 'pmos', aliases: ['pmos'], whatId: 'diff_nmos_pmos' },
+  { id: 'cmos', aliases: ['cmos'], whatId: 'cmos_what' },
+  { id: 'opamp', aliases: ['opamp', 'op amp', 'operational amplifier'], whatId: 'opamp_what', formulaId: 'opamp_formula' },
+  { id: 'amplifier', aliases: ['amplifier', 'amplifiers', 'amp'], whatId: 'amplifier_what', formulaId: 'amplifier_formula' },
+  { id: 'oscillator', aliases: ['oscillator'], whatId: 'oscillator_what' },
+  { id: 'filter', aliases: ['filter', 'filters'], whatId: 'filter_what', formulaId: 'filter_formula' },
+  { id: 'transformer', aliases: ['transformer', 'transformers'], whatId: 'transformer_what', formulaId: 'transformer_formula', whyId: 'why_transformer_ac_only' },
+  { id: 'motor', aliases: ['motor', 'motors'], whatId: 'motor_what', formulaId: 'motor_formula' },
+  { id: 'generator', aliases: ['generator', 'generators'], whatId: 'generator_what', formulaId: 'generator_formula' },
+  { id: 'faraday', aliases: ['faraday', 'faradays law', 'faraday law'], whatId: 'faraday_what', formulaId: 'faraday_formula' },
+  { id: 'logic_gate', aliases: ['logic gate', 'logic gates', 'digital', 'digital logic', 'digital circuit', 'digital circuits'], whatId: 'logic_gate_what', formulaId: 'formulas_digital' },
+  { id: 'electronics', aliases: ['electronics', 'electronic', 'basic electronics'], formulaId: 'formulas_electronics' },
+  { id: 'demorgan', aliases: ['demorgan', 'de morgan', 'demorgans'], whatId: 'demorgan_what', formulaId: 'demorgan_formula' },
+  { id: 'microcontroller', aliases: ['microcontroller', 'mcu'], whatId: 'microcontroller_what' },
+  { id: 'microprocessor', aliases: ['microprocessor', 'mpu'], whatId: 'diff_microcontroller_microprocessor' },
+  { id: 'arduino', aliases: ['arduino'], whatId: 'arduino_what' },
+  { id: 'esp32', aliases: ['esp32'], whatId: 'esp32_what' },
+  { id: 'stm32', aliases: ['stm32'], whatId: 'stm32_what' },
+  { id: 'raspberry_pi', aliases: ['raspberry pi', 'rpi'], whatId: 'raspberry_pi_what' },
+  { id: 'pcb', aliases: ['pcb', 'printed circuit board'], whatId: 'pcb_what' },
+  { id: 'nyquist', aliases: ['nyquist', 'nyquist theorem', 'sampling theorem', 'aliasing'], whatId: 'nyquist_what', formulaId: 'nyquist_formula', whyId: 'why_nyquist_rate' },
+  { id: 'laplace', aliases: ['laplace', 'laplace transform'], whatId: 'laplace_what', formulaId: 'laplace_formula' },
+  { id: 'fourier', aliases: ['fourier', 'fourier transform', 'fft'], whatId: 'fourier_what', formulaId: 'fourier_formula' },
+  { id: 'charge', aliases: ['charge', 'electric charge', 'coulomb'], whatId: 'charge_what', formulaId: 'charge_formula', unitId: 'unit_charge' },
+  { id: 'energy', aliases: ['energy', 'electrical energy', 'joule'], whatId: 'energy_what', formulaId: 'energy_formula', unitId: 'unit_energy' },
+  { id: 'conductance', aliases: ['conductance'], whatId: 'conductance_what', formulaId: 'conductance_formula', unitId: 'unit_conductance' },
+  { id: 'conductor', aliases: ['conductor', 'conductors'], whatId: 'conductor_what' },
+  { id: 'insulator', aliases: ['insulator', 'insulators'], whatId: 'insulator_what' },
+  { id: 'ground', aliases: ['ground', 'grounding', 'earthing', 'earth'], whatId: 'ground_what', whyId: 'why_grounding' },
+  { id: 'open_circuit', aliases: ['open circuit'], whatId: 'open_circuit_what' },
+  { id: 'short_circuit', aliases: ['short circuit'], whatId: 'short_circuit_what' },
+  { id: 'fuse', aliases: ['fuse'], whatId: 'fuse_what' },
+  { id: 'circuit_breaker', aliases: ['circuit breaker', 'breaker', 'mcb'], whatId: 'circuit_breaker_what' },
+  { id: 'relay', aliases: ['relay'], whatId: 'relay_what' },
+  { id: 'pwm', aliases: ['pwm', 'pulse width modulation'], whatId: 'pwm_what', formulaId: 'pwm_formula' },
+  { id: 'duty_cycle', aliases: ['duty cycle'], whatId: 'duty_cycle_what', formulaId: 'duty_cycle_formula' },
+  { id: 'pid', aliases: ['pid', 'pid controller'], whatId: 'pid_what', formulaId: 'pid_formula' },
+  { id: 'uart', aliases: ['uart'], whatId: 'uart_what' },
+  { id: 'i2c', aliases: ['i2c'], whatId: 'i2c_what' },
+  { id: 'spi', aliases: ['spi'], whatId: 'spi_what' },
+  { id: 'adc', aliases: ['adc'], whatId: 'adc_what', formulaId: 'adc_formula' },
+  { id: 'dac', aliases: ['dac'], whatId: 'dac_what' },
+  { id: 'flip_flop', aliases: ['flip flop', 'flipflop'], whatId: 'flip_flop_what' },
+  { id: 'latch', aliases: ['latch'], whatId: 'diff_3' },
+  { id: '555_timer', aliases: ['555', '555 timer'], whatId: '555_timer_what', formulaId: '555_timer_formula' },
+  { id: 'pullup', aliases: ['pullup', 'pull up', 'pulldown', 'pull down', 'pull up resistor'], whyId: 'why_pullup_resistor' },
+  { id: 'bypass', aliases: ['bypass capacitor', 'decoupling capacitor', 'decoupling'], whyId: 'why_bypass_capacitor' },
+  { id: 'high_voltage', aliases: ['high voltage transmission', 'high voltage'], whyId: 'why_high_voltage_transmission' },
+  { id: 'analog', aliases: ['analog', 'analogue'] },
+  { id: 'digital', aliases: ['digital'] },
+  { id: 'npn', aliases: ['npn'] },
+  { id: 'pnp', aliases: ['pnp'] },
+  { id: 'am', aliases: ['am'] },
+  { id: 'fm', aliases: ['fm'] },
+  { id: 'p_type', aliases: ['p type', 'ptype'] },
+  { id: 'n_type', aliases: ['n type', 'ntype'] },
+  { id: 'forward_bias', aliases: ['forward bias'] },
+  { id: 'reverse_bias', aliases: ['reverse bias'] },
+  { id: 'synchronous_motor', aliases: ['synchronous motor'] },
+  { id: 'induction_motor', aliases: ['induction motor'] },
+  { id: 'open_loop', aliases: ['open loop'] },
+  { id: 'closed_loop', aliases: ['closed loop'] },
+  { id: 'inverting_opamp', aliases: ['inverting', 'inverting op amp', 'inverting opamp'] },
+  { id: 'noninverting_opamp', aliases: ['non inverting', 'noninverting', 'non inverting op amp'] },
+  { id: 'active_power', aliases: ['active power', 'real power'] },
+  { id: 'reactive_power', aliases: ['reactive power'] },
+  { id: 'step_up', aliases: ['step up', 'step up transformer'] },
+  { id: 'step_down', aliases: ['step down', 'step down transformer'] },
+  { id: 'half_wave', aliases: ['half wave', 'half wave rectifier'] },
+  { id: 'full_wave', aliases: ['full wave', 'full wave rectifier'] },
+  { id: 'cse', aliases: ['cse', 'computer science'] },
+  { id: 'electrical', aliases: ['electrical'] },
+  { id: 'electronic', aliases: ['electronic'] },
+  { id: 'multimeter', aliases: ['multimeter'], whatId: 'multimeter_what' },
+  { id: 'oscilloscope', aliases: ['oscilloscope', 'scope'], whatId: 'oscilloscope_what' },
+  { id: 'breadboard', aliases: ['breadboard'], whatId: 'breadboard_what' },
+  { id: 'smps', aliases: ['smps'], whatId: 'smps_what' },
+  { id: 'inverter', aliases: ['inverter'], whatId: 'inverter_what' },
+  { id: 'solar_cell', aliases: ['solar cell', 'solar panel'], whatId: 'solar_cell_what' },
+  { id: 'vlsi', aliases: ['vlsi'], whatId: 'vlsi_what' },
+  { id: 'iot', aliases: ['iot'], whatId: 'iot_what' },
+  { id: 'robotics', aliases: ['robotics', 'robot'], whatId: 'robotics_what' },
+  { id: 'matlab', aliases: ['matlab'], whatId: 'matlab_what' },
+  { id: 'proteus', aliases: ['proteus'], whatId: 'proteus_what' },
+  { id: 'multisim', aliases: ['multisim'], whatId: 'multisim_what' },
+  { id: 'easyeda', aliases: ['easyeda'], whatId: 'easyeda_what' },
+  { id: 'sensor', aliases: ['sensor', 'sensors'], whatId: 'sensor_what' },
+  { id: 'actuator', aliases: ['actuator', 'actuators'], whatId: 'actuator_what' },
+  { id: 'servo_motor', aliases: ['servo', 'servo motor'], whatId: 'servo_motor_what' },
+  { id: 'stepper_motor', aliases: ['stepper', 'stepper motor'], whatId: 'stepper_motor_what' },
+  { id: 'dc_motor', aliases: ['dc motor'], whatId: 'dc_motor_what', formulaId: 'dc_motor_formula' },
+  { id: 'battery', aliases: ['battery'], whatId: 'battery_what', formulaId: 'battery_formula' },
+  { id: 'power_grid', aliases: ['power grid', 'grid'], whatId: 'power_grid_what' },
+  { id: 'substation', aliases: ['substation'], whatId: 'substation_what' },
+  { id: 'magnetic_flux', aliases: ['magnetic flux'], unitId: 'unit_magnetic_flux' },
+  { id: 'magnetic_flux_density', aliases: ['magnetic flux density'], unitId: 'unit_magnetic_flux_density' },
+  { id: 'electric_field', aliases: ['electric field'], whatId: 'electric_field_what', formulaId: 'electric_field_formula', unitId: 'unit_electric_field' },
+  { id: 'magnetic_field', aliases: ['magnetic field'], whatId: 'magnetic_field_what', formulaId: 'magnetic_field_formula' },
+  { id: 'apparent_power', aliases: ['apparent power'], unitId: 'unit_apparent_power' },
+  { id: 'transfer_function', aliases: ['transfer function'], whatId: 'transfer_function_what', formulaId: 'transfer_function_formula' },
+  { id: 'control_system', aliases: ['control system', 'control systems'], whatId: 'control_system_what', formulaId: 'control_system_formula' },
+  { id: 'signal', aliases: ['signal', 'signals'], whatId: 'signal_what' },
+  { id: 'z_transform', aliases: ['z transform'], whatId: 'z_transform_what', formulaId: 'z_transform_formula' },
+  { id: 'modulation', aliases: ['modulation'], whatId: 'modulation_what' },
+  { id: 'antenna', aliases: ['antenna', 'antennas'], whatId: 'antenna_what', formulaId: 'antenna_formula' },
+  { id: 'decibel', aliases: ['decibel', 'db'], whatId: 'decibel_what', formulaId: 'decibel_formula' },
+  { id: 'bandwidth', aliases: ['bandwidth'], whatId: 'bandwidth_what', formulaId: 'bandwidth_formula' },
+  { id: 'phasor', aliases: ['phasor'], whatId: 'phasor_what' },
+  { id: 'karnaugh_map', aliases: ['kmap', 'k map', 'karnaugh map'], whatId: 'karnaugh_map_what' },
+  { id: 'binary', aliases: ['binary'], whatId: 'binary_what' },
+  { id: 'color_code', aliases: ['color code', 'resistor color code'], whatId: 'color_code_what' },
+  { id: 'coulombs_law', aliases: ['coulomb law', 'coulombs law'], whatId: 'coulombs_law_what', formulaId: 'coulombs_law_formula' },
+  { id: 'gauss_law', aliases: ['gauss law', 'gausss law'], whatId: 'gausss_law_what', formulaId: 'gausss_law_formula' },
+  { id: 'ampere_law', aliases: ['ampere law', 'amperes law'], whatId: 'amperes_law_what', formulaId: 'amperes_law_formula' },
+  { id: 'lenz_law', aliases: ['lenz law', 'lenzs law'], whatId: 'lenzs_law_what' },
+  { id: 'lorentz_force', aliases: ['lorentz force'], whatId: 'lorentz_force_what', formulaId: 'lorentz_force_formula' },
+  { id: 'maxwell', aliases: ['maxwell', 'maxwells equations', 'maxwell equations'], whatId: 'maxwells_equations_what', formulaId: 'maxwells_equations_formula' },
+  { id: 'nodal', aliases: ['nodal', 'nodal analysis'], whatId: 'nodal_analysis_what' },
+  { id: 'mesh', aliases: ['mesh', 'mesh analysis'], whatId: 'mesh_analysis_what' },
+  { id: 'clipper', aliases: ['clipper'], whatId: 'clipper_what' },
+  { id: 'clamper', aliases: ['clamper'], whatId: 'clamper_what' },
+  { id: 'biasing', aliases: ['biasing'], whatId: 'biasing_what' },
+  { id: 'thyristor', aliases: ['thyristor', 'scr'], whatId: 'thyristor_what' },
+  { id: 'converter', aliases: ['converter', 'buck', 'boost'], whatId: 'converter_what', formulaId: 'converter_formula' },
+  { id: 'voltage_regulator', aliases: ['voltage regulator', 'regulator'], whatId: 'voltage_regulator_what' },
+  { id: 'comparator', aliases: ['comparator'], whatId: 'comparator_what' }
+];
+
+const CONCEPT_BY_ID = new Map<string, ConceptDef>();
+const SINGLE_ALIAS_INDEX = new Map<string, string>(); // alias -> conceptId
+const MULTI_ALIAS_LIST: Array<{ tokens: string[]; conceptId: string }> = [];
+
+for (const c of CONCEPTS) {
+  CONCEPT_BY_ID.set(c.id, c);
+  for (const a of c.aliases) {
+    const toks = a.toLowerCase().split(/\s+/).filter(Boolean);
+    if (toks.length === 1) {
+      if (!SINGLE_ALIAS_INDEX.has(toks[0])) SINGLE_ALIAS_INDEX.set(toks[0], c.id);
+    } else if (toks.length > 1) {
+      MULTI_ALIAS_LIST.push({ tokens: toks, conceptId: c.id });
+    }
+  }
+}
+MULTI_ALIAS_LIST.sort((a, b) => b.tokens.length - a.tokens.length);
+
+// Pairs -> comparison entry ID in tipoli_eee_database.json (order-independent)
+const PAIR_DIFF_MAP = new Map<string, string>();
+function registerPair(a: string, b: string, entryId: string): void {
+  const key = [a, b].sort().join('|');
+  PAIR_DIFF_MAP.set(key, entryId);
+}
+registerPair('bjt', 'mosfet', 'diff_0');
+registerPair('analog', 'digital', 'diff_1');
+registerPair('analog', 'logic_gate', 'diff_1');
+registerPair('microcontroller', 'microprocessor', 'diff_2');
+registerPair('flip_flop', 'latch', 'diff_3');
+registerPair('am', 'fm', 'diff_4');
+registerPair('npn', 'pnp', 'diff_5');
+registerPair('thevenin', 'norton', 'diff_8');
+registerPair('generator', 'motor', 'diff_9');
+registerPair('conductor', 'insulator', 'diff_10');
+registerPair('diode', 'zener', 'diff_11');
+registerPair('step_down', 'step_up', 'diff_12');
+registerPair('full_wave', 'half_wave', 'diff_13');
+registerPair('cse', 'eee', 'eee_vs_cse');
+registerPair('electrical', 'electronic', 'electrical_vs_electronic');
+registerPair('kcl', 'kvl', 'diff_kcl_kvl');
+registerPair('capacitor', 'inductor', 'diff_capacitor_inductor');
+registerPair('germanium', 'silicon', 'diff_silicon_germanium');
+registerPair('ac', 'dc', 'diff_ac_dc');
+registerPair('parallel', 'series', 'diff_series_parallel');
+registerPair('current', 'voltage', 'diff_voltage_current');
+registerPair('impedance', 'resistance', 'diff_resistor_impedance');
+registerPair('active_power', 'reactive_power', 'diff_active_reactive_power');
+registerPair('n_type', 'p_type', 'diff_p_n_type');
+registerPair('forward_bias', 'reverse_bias', 'diff_forward_reverse_bias');
+registerPair('bjt', 'jfet', 'diff_bjt_jfet');
+registerPair('nmos', 'pmos', 'diff_nmos_pmos');
+registerPair('open_circuit', 'short_circuit', 'diff_open_short_circuit');
+registerPair('peak', 'rms', 'diff_rms_peak');
+registerPair('induction_motor', 'synchronous_motor', 'diff_synchronous_induction_motor');
+registerPair('circuit_breaker', 'fuse', 'diff_fuse_circuit_breaker');
+registerPair('adc', 'dac', 'diff_adc_dac');
+registerPair('closed_loop', 'open_loop', 'diff_open_closed_loop');
+registerPair('inverting_opamp', 'noninverting_opamp', 'diff_inverting_noninverting_opamp');
+
+// --- Coverage Rule: Forbidden / Leftover words that MUST force pass-through ---
+const BLOCK_WORDS: ReadonlySet<string> = new Set([
+  'calculate', 'calc', 'compute', 'solve', 'find', 'derive', 'prove', 'sketch', 'draw', 'design',
+  'write', 'likhe', 'likho', 'report', 'assignment', 'homework', 'essay', 'code', 'program',
+  'explode', 'exploded', 'burn', 'burned', 'burnt', 'fried', 'broken', 'smoke', 'smoked', 'nosto',
+  'harder', 'easier', 'better', 'worse', 'tougher', 'recommend', 'suggest', 'should', 'best',
+  'compare',
+  'my', 'amar', 'mine', 'our', 'amader',
+  'parallel', // only allowed when paired with series or as its own concept
+  'across', 'through', 'resistors', 'ohm', // carefully handled below
+  'today', 'tomorrow', 'yesterday', 'ajke', 'kalke', 'email', 'password'
+]);
+
+const HARD_PASS_RE =
+  /\b(calculate|calc|compute|solve|derive|prove|write\s+(?:a|my|the)|likhe\s+dao|report\s+ta|lab\s+report|assignment|explode|exploded|burnt?|smok(?:e|ed|ing)|fried|harder|easier|tougher|my\s+circuit|amar\s+circuit|my\s+capacitor|amar\s+capacitor)\b/i;
+
+// Function/filler words ignored when checking coverage
+const STOP_WORDS: ReadonlySet<string> = new Set([
+  'a', 'an', 'the', 'is', 'are', 'was', 'were', 'be', 'been', 'being',
+  'do', 'does', 'did', 'can', 'could', 'will', 'would', 'shall', 'should',
+  'may', 'might', 'must', 'have', 'has', 'had', 'to', 'of', 'in', 'on',
+  'at', 'by', 'for', 'from', 'with', 'about', 'into', 'over', 'after', 'before', 'than',
+  'it', 'its', 'this', 'that', 'these', 'those', 'i', 'me', 'we', 'you', 'your',
+  'and', 'or', 'but', 'if', 'as', 'so', 'all', 'some', 'any', 'very', 'much', 'many',
+  'more', 'most', 'used', 'stand', 'stands', 'mean', 'means', 'meaning', 'define',
+  'definition', 'explain', 'tell', 'give', 'show', 'know', 'need', 'want', 'please',
+  'easy', 'simple', 'simply', 'job', 'rc', 'rl', 'r', 'vs', 'versus',
+  'what', 'when', 'where', 'which', 'who', 'why', 'how',
+  'ki', 'koy', 'alada', 'er', 'e', 'te', 'ke', 'ar', 'ebong', 'ba', 'ta', 'ti', 'to', 'na', 'ni',
+  'asole', 'bolte', 'ektu', 'bolo', 'bolen', 'dao', 'den', 'bujhao', 'bujhay', 'koto', 'kobe',
+  'kokhon', 'kothay', 'kivabe', 'keno', 'ache', 'nai', 'nei', 'hoy', 'hobe', 'kora',
+  'korte', 'kore', 'niye', 'lagbe', 'tage', 'dite', 'nite', 'pawa', 'pawar', 'theke',
+  'bachte', 'moddhe', 'jonno', 'shomporke', 'somporke', 'dutai', 'duita', 'duiti',
+  'duto', 'ei', 'oi', 'eta', 'oita', 'tar', 'er', 'amake', 'tumi', 'apni', 'bhai',
+  'vai', 'bro', 'apu', 'sir', 'important', 'basic', 'all', 'list', 'full', 'form',
+  'short', 'brief', 'formula', 'formulas', 'equation', 'equations', 'sutro', 'unit',
+  'units', 'ekok', 'difference', 'different', 'tofat', 'parthokko', 'use', 'uses',
+  'used', 'work', 'works', 'kaj', 'course', 'courses', 'class', 'credit', 'credits',
+  'cr', 'prereq', 'prerequisite', 'prerequisites', 'lab', 'labs', 'semester', 'sem',
+  'take', 'before', 'total', 'nsu', 'at', 'in', 'department', 'dept', 'office',
+  'policy', 'rule', 'rules', 'niyom', 'grading', 'grade', 'grades', 'cgpa', 'gpa',
+  'probation', 'drop', 'waiver', 'scholarship', 'capstone', 'tuition', 'fee', 'fees',
+  'payment', 'pay', 'dewar', 'last', 'date', 'deadline', 'timing', 'start', 'when',
+  '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th',
+  'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth',
+  'tenth', 'eleventh', 'twelfth', 'ditio', 'tritio', 'protom', 'prothom', 'circuit', 'circuits'
+]);
+
+function extractOrdinalSemester(norm: string): number | null {
+  const m = norm.match(/\b(\d{1,2})(?:st|nd|rd|th)\s+sem(?:ester)?\b/);
+  if (m) {
+    const n = Number(m[1]);
+    return n >= 1 && n <= 12 ? n : null;
+  }
+  const m2 = norm.match(/\bsem(?:ester)?\s+(\d{1,2})\b/);
+  if (m2) {
+    const n = Number(m2[1]);
+    return n >= 1 && n <= 12 ? n : null;
+  }
+  const words: Record<string, number> = {
+    first: 1, prothom: 1, second: 2, third: 3, fourth: 4, fifth: 5,
+    sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, eleventh: 11, twelfth: 12
+  };
+  for (const [w, n] of Object.entries(words)) {
+    if (new RegExp(`\\b${w}\\s+sem(?:ester)?\\b`).test(norm)) return n;
+  }
+  return null;
+}
+
+function matchConceptsInTokens(tokens: string[]): { conceptIds: string[]; consumed: Set<number> } {
+  const consumed = new Set<number>();
+  const conceptIds: string[] = [];
+  const pushUnique = (id: string) => {
+    if (!conceptIds.includes(id)) conceptIds.push(id);
+  };
+
+  // 1. Multi-word aliases longest-first
+  for (const item of MULTI_ALIAS_LIST) {
+    const len = item.tokens.length;
+    for (let i = 0; i <= tokens.length - len; i++) {
+      let skip = false;
+      for (let k = 0; k < len; k++) {
+        if (consumed.has(i + k)) { skip = true; break; }
+      }
+      if (skip) continue;
+      let ok = true;
+      for (let k = 0; k < len; k++) {
+        if (tokens[i + k] !== item.tokens[k]) { ok = false; break; }
+      }
+      if (ok) {
+        pushUnique(item.conceptId);
+        for (let k = 0; k < len; k++) consumed.add(i + k);
+      }
+    }
+  }
+
+  // 2. Single-word exact aliases
+  for (let i = 0; i < tokens.length; i++) {
+    if (consumed.has(i)) continue;
+    const tok = tokens[i];
+    const hit = SINGLE_ALIAS_INDEX.get(tok);
+    if (hit) {
+      pushUnique(hit);
+      consumed.add(i);
+    }
+  }
+
+  // 3. Typo-tolerant single-word aliases (1 typo for 5+ chars, 2 for 9+ chars, never digits/codes)
+  for (let i = 0; i < tokens.length; i++) {
+    if (consumed.has(i)) continue;
+    const tok = tokens[i];
+    const maxD = allowedTypos(tok);
+    if (maxD === 0 || STOP_WORDS.has(tok) || BLOCK_WORDS.has(tok)) continue;
+
+    let bestId: string | null = null;
+    let bestDist = maxD + 1;
+    let ambiguous = false;
+    for (const [alias, cId] of SINGLE_ALIAS_INDEX.entries()) {
+      if (alias.length < 4 || /\d/.test(alias)) continue;
+      const d = editDistanceWithin(tok, alias, maxD);
+      if (d <= maxD) {
+        if (d < bestDist) {
+          bestDist = d;
+          bestId = cId;
+          ambiguous = false;
+        } else if (d === bestDist && bestId !== cId) {
+          ambiguous = true;
+        }
+      }
+    }
+    if (bestId && !ambiguous) {
+      pushUnique(bestId);
+      consumed.add(i);
+    }
+  }
+
+  return { conceptIds, consumed };
+}
+
+function detectIntentFromText(norm: string, tokens: string[]): IntentType | null {
+  const has = (re: RegExp) => re.test(norm);
+
+  // Course / NSU intents first
+  if (has(/\b(probation)\b/)) return 'probation';
+  if (has(/\b(grading\s+policy|grading\s+scale|grade\s+scale|gpa\s+scale)\b/) || (has(/\bgrading\b/) && has(/\b(policy|rule|scale|ki)\b/))) return 'grading_policy';
+  if (has(/\b(waiver|scholarship)\b/)) return 'waiver';
+  if (has(/\b(capstone|499a|499b|fyp)\b/) && has(/\b(when|kokhon|kobe|time|timing|take|nite|start|shuru|credit|eligible)\b/)) return 'capstone_timing';
+  if (has(/\b(drop)\b/) && has(/\b(course|class|how|kivabe|deadline|date|when|kobe|w|policy|rule)\b/)) return 'drop';
+  if (has(/\b(office|location|room|contact|address)\b/) && has(/\b(eee|ece|department|dept|kothay|where)\b/)) return 'office_contact';
+  if (has(/\b(tuition|payment|pay)\b/) && has(/\b(last\s+date|deadline|due|kobe|when|dewar)\b/)) return 'deadline';
+  if (has(/\b(credits?|cr)\b/) && has(/\b(bs\s*eee|bseee|total|degree|graduation|graduate)\b/) && has(/\b(nsu|how\s+many|koto|total|degree)\b/)) return 'total_degree_credits';
+  if (extractOrdinalSemester(norm) !== null && has(/\b(course|courses|take|should|nite|subject|subjects|which|kon|ki)\b/)) return 'semester_courses';
+
+  // EEE concept intents
+  if (has(/\b(difference|different|tofat|parthokko|distinguish|vs|versus)\b/)) return 'difference';
+  if (has(/\b(formula|formulas|equation|equations|sutro)\b/)) return 'formula';
+  if (has(/\b(unit|units|ekok|si\s+unit)\b/)) return 'unit';
+  if (has(/\b(use|uses|used\s+for|application|applications|purpose|job|diye\s+ki)\b/)) return 'use';
+  if (has(/\b(why|keno)\b/)) return 'why';
+  if (has(/\b(lab|labs)\b/)) return 'course_lab';
+  if (has(/\b(prereq|prerequisite|prerequisites)\b/)) return 'course_prereq';
+  if (has(/\b(credit|credits|cr)\b/)) return 'course_credits';
+  if (has(/\b(what\s+is|what\s+are|what\s+does|stands?\s+for|full\s+form|meaning|mean|define|definition|explain|bujhao|bujhay|tell\s+me\s+about)\b/) || tokens.includes('ki')) return 'define';
+
+  return null;
+}
+
+function formatDiscrepancyNote(course: CourseRecord, fields: Array<'credits' | 'prereq' | 'lab' | 'all'>, lang: 'en' | 'bn'): string {
+  const cKey = canonicalCode(course.code);
+  const heldWarn = HELD_CONFLICT_WARNINGS[cKey];
+  if (heldWarn) {
+    return `\n${lang === 'bn' ? heldWarn.bn : heldWarn.en}`;
+  }
+  const disc = course.pdfWebDiscrepancy;
+  if (!disc) return '';
+  const discLower = disc.toLowerCase();
+  const matchesField =
+    fields.includes('all') ||
+    (fields.includes('credits') && /\bcredit|cr\b/.test(discLower)) ||
+    (fields.includes('prereq') && /\bprereq|prerequisite/.test(discLower)) ||
+    (fields.includes('lab') && /\blab\b/.test(discLower));
+  if (!matchesField) return '';
+  return lang === 'bn'
+    ? `\nNote: Official PDF ar website e ${course.code} er tottho ektu alada ache — doya kore department (ECE) er sathe confirm kore nin.`
+    : `\nNote: Official PDF and website differ slightly for ${course.code} — please confirm with the department (ECE).`;
+}
+
+function formatPrereqList(course: CourseRecord): string {
+  if (course.prerequisites && course.prerequisites.length > 0) {
+    return course.prerequisites
+      .map((group) => group.length > 1 ? `(${group.join(' or ')})` : group[0])
+      .join(' and ');
+  }
+  return course.prerequisiteRule && course.prerequisiteRule !== 'None' ? course.prerequisiteRule : 'none listed';
+}
+
+function renderCourseAnswer(course: CourseRecord, intent: IntentType, lang: 'en' | 'bn'): string {
+  const title = course.title;
+  const sem = course.semester ? `Semester ${course.semester}` : 'Elective / Unscheduled';
+  const prereqStr = formatPrereqList(course);
+  const coreqStr = course.corequisites.length > 0 ? course.corequisites.join(', ') : '';
+
+  if (intent === 'course_credits') {
+    const base = lang === 'bn'
+      ? `${course.code} (${title}) ${course.credits} credit er course.`
+      : `${course.code} (${title}) is ${course.credits} credit(s).`;
+    return base + formatDiscrepancyNote(course, ['credits'], lang);
+  }
+
+  if (intent === 'course_prereq') {
+    let base: string;
+    if (prereqStr === 'none listed') {
+      base = lang === 'bn'
+        ? `${course.code} (${title}) er kono prerequisite deya nei.`
+        : `${course.code} (${title}) has no listed prerequisite.`;
+    } else {
+      base = lang === 'bn'
+        ? `${course.code} (${title}) neyar age lagbe: ${prereqStr}.`
+        : `Before taking ${course.code} (${title}), you need: ${prereqStr}.`;
+    }
+    return base + formatDiscrepancyNote(course, ['prereq'], lang);
+  }
+
+  if (intent === 'course_lab') {
+    let base: string;
+    if (course.lab === 'yes') {
+      base = lang === 'bn'
+        ? `Hya, ${course.code} (${title}) ekta lab course.`
+        : `Yes, ${course.code} (${title}) is a lab course.`;
+    } else if (coreqStr) {
+      base = lang === 'bn'
+        ? `${course.code} (${title}) theory course, tobe sathe alada lab corequisite ache: ${coreqStr}.`
+        : `${course.code} (${title}) is a theory course, and it has a paired lab corequisite: ${coreqStr}.`;
+    } else {
+      base = lang === 'bn'
+        ? `Na, ${course.code} (${title}) er sathe kono alada lab course nei.`
+        : `No, ${course.code} (${title}) does not have a listed lab course.`;
+    }
+    return base + formatDiscrepancyNote(course, ['lab'], lang);
+  }
+
+  // Default course_info
+  const lines = [
+    `${course.code}: ${title}`,
+    `${course.credits} credit(s) | ${course.category} | ${sem}`,
+    `Prerequisite: ${prereqStr}`
+  ];
+  if (coreqStr) {
+    lines.push(lang === 'bn' ? `Corequisite (lab/sathe): ${coreqStr}` : `Corequisite: ${coreqStr}`);
+  }
+  return lines.join('\n') + formatDiscrepancyNote(course, ['all'], lang);
+}
+
+function getLastEntityFromHistory(history: ChatHistoryTurn[]): { kind: 'course'; code: string } | { kind: 'concept'; id: string } | null {
+  for (let i = history.length - 1; i >= 0; i--) {
+    const turn = history[i];
+    if (!turn || !turn.text) continue;
+    const hq = analyzeQuery(turn.text);
+    if (hq.courseCodes.length > 0) {
+      const code = canonicalCode(hq.courseCodes[0]);
+      if (COURSE_BY_CODE.has(code)) return { kind: 'course', code };
+    }
+    const { conceptIds } = matchConceptsInTokens(hq.tokens);
+    if (conceptIds.length > 0) {
+      return { kind: 'concept', id: conceptIds[0] };
+    }
+  }
+  return null;
+}
+
+function pickConceptEntryId(concept: ConceptDef, intent: IntentType): string | null {
+  if (intent === 'formula') return concept.formulaId ?? null;
+  if (intent === 'unit') return concept.unitId ?? null;
+  if (intent === 'why') return concept.whyId ?? null;
+  if (intent === 'use') return concept.useId ?? concept.whatId ?? null;
+  return concept.whatId ?? concept.whyId ?? concept.formulaId ?? null;
+}
+
+function getEntryReply(id: string, lang: 'en' | 'bn'): string | null {
+  const e = EEE_BY_ID.get(id);
+  if (!e) return null;
+  return lang === 'bn' ? e.answer_bn : e.answer_en;
+}
+
+function hasUncoveredMeaningfulWords(tokens: string[], consumed: Set<number>): boolean {
+  for (let i = 0; i < tokens.length; i++) {
+    if (consumed.has(i)) continue;
+    const tok = tokens[i];
+    if (tok.length <= 1) continue;
+    if (STOP_WORDS.has(tok)) continue;
+    if (BLOCK_WORDS.has(tok)) return true;
+    // Allow numbers only for semester ordinals (handled earlier)
+    if (/\d/.test(tok)) return true;
+    // Any remaining unknown meaningful word means we don't fully explain the question
+    return true;
+  }
+  return false;
+}
+
+function isBanglishQuery(raw: string, norm: string): boolean {
+  const q = analyzeQuery(raw);
+  if (q.isBanglish) return true;
+  // Also catch Banglish words whose normalized form became English (sutro, tofat, bujhay, etc.)
+  return /\b(asole|bujhay|bujhao|sutro|tofat|parthokko|ekok|kokhon|kobe|koto|kothay|kivabe|keno|ki|er|ar|dutai|duita|diye|lagbe|dewar|pawar|bachte|niyom|somporke|bhalo|ektu|bolo|bolen|dao|den)\b/i.test(raw) || /\b(koto|kobe|kothay|kivabe|ki)\b/i.test(norm);
+}
+
+export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] = []): IntentMatchResult | null {
+  const trimmed = (rawQuery || '').trim();
+  if (!trimmed) return null;
+
+  // Hard guard: never answer calculation/troubleshooting/report/comparison-opinion prompts locally
+  if (HARD_PASS_RE.test(trimmed)) return null;
+
+  const q = analyzeQuery(trimmed, history);
+  const norm = q.normalized;
+  if (!norm) return null;
+
+  // Never intercept prompt injection or privacy messages (also guarded upstream in index.ts)
+  if (q.isPromptInjection || q.hasPrivacySignal) return null;
+
+  // Never intercept multi-clause questions with '?' > 1
+  const qMarks = (trimmed.match(/\?/g) || []).length;
+  if (qMarks > 1) return null;
+
+  const lang: 'en' | 'bn' = isBanglishQuery(trimmed, norm) ? 'bn' : 'en';
+
+  // --- 1. Course-code questions (NEVER fuzz course codes!) ---
+  if (q.courseCodes.length === 1) {
+    const rawCode = q.courseCodes[0];
+    const cKey = canonicalCode(rawCode);
+    const course = COURSE_BY_CODE.get(cKey);
+    const isUnknownCode = !course;
+
+    // Never handle EEE 498 / 498R here (must always go through mandatory 3-figure conflict in index.ts!)
+    if (/^EEE498R?$|^498R$/i.test(cKey)) return null;
+
+    // Step 1 (Round 4): Always show the full two-source prerequisite conflict for EEE 499A!
+    if (cKey === 'EEE499A' && /\b(prereq|prerequisite|prerequisites|before|age|lage|lagbe|need|require|required|info|about|ki)\b/i.test(norm) && !/\b(credit|credits|cr|lab|labs)\b/i.test(norm)) {
+      return renderApprovedPresetById('conflict-capstone-499a-prereqs', lang, 'course_prereq', 'EEE 499A prerequisites');
+    }
+
+    if (isUnknownCode) {
+      // Only claim "course not found" when it looks like a real course query (credits/prereq/lab/info)
+      const isCourseAsk = /\b(credit|credits|cr|prereq|prerequisite|lab|course|info|what|ki|koto|ache)\b/i.test(norm);
+      if (isCourseAsk) {
+        return {
+          matched: true,
+          id: `course_not_found:${cKey}`,
+          intent: 'course_info',
+          entities: [rawCode],
+          lang,
+          reply: lang === 'bn'
+            ? `${rawCode} course ta amader NSU BS-EEE course list e nei. Doya kore course code ta abar check korun ba Course Map (/courses/) dekhun.`
+            : `${rawCode} was not found in our NSU BS-EEE course list. Please double-check the course code or browse the Course Map (/courses/).`,
+          usedHistory: false,
+          sourceLabel: 'NSUEEE Course Map (courses.json)',
+          sourceUrl: 'https://nsueee.com/courses/'
+        };
+      }
+      return null;
+    }
+
+    // Check if the query asks for a course prerequisite/credit/lab
+    let cIntent: IntentType = 'course_info';
+    if (/\b(credit|credits|cr)\b/i.test(norm)) cIntent = 'course_credits';
+    else if (/\b(prereq|prerequisite|prerequisites|before|age|lage|lagbe)\b/i.test(norm)) cIntent = 'course_prereq';
+    else if (/\b(lab|labs)\b/i.test(norm)) cIntent = 'course_lab';
+
+    // Strict coverage: ensure no tricky extra question (e.g. "harder", "faculty", "schedule", "room")
+    const codeTokens = new Set(rawCode.toLowerCase().split(/\s+/));
+    const consumed = new Set<number>();
+    q.tokens.forEach((tok, idx) => {
+      if (codeTokens.has(tok) || canonicalCode(tok) === cKey) consumed.add(idx);
+    });
+    if (hasUncoveredMeaningfulWords(q.tokens, consumed)) return null;
+
+    return {
+      matched: true,
+      id: `course:${cKey}:${cIntent}`,
+      intent: cIntent,
+      entities: [course.code],
+      lang,
+      reply: renderCourseAnswer(course, cIntent, lang),
+      usedHistory: false,
+      sourceLabel: 'NSUEEE Course Map (courses.json)',
+      sourceUrl: 'https://nsueee.com/courses/'
+    };
+  }
+
+  // If 2+ course codes (e.g., "is EEE 141 harder than EEE 111"), pass on!
+  if (q.courseCodes.length >= 2) return null;
+
+  // --- 1b. Round 4 Step 3: Electives, Trails, Labs, Advising, Past Exams, Tuition per credit ---
+  // Electives count (from courses.json)
+  if (/\b(electives?|open\s+elect)\b/i.test(norm) && /\b(how\s+many|koyta|koto|count|need|lagbe|total|slots?|require|required)\b/i.test(norm)) {
+    const slots = COURSES.filter((c) => c.category === 'EEE Major Elective Slot' || c.category === 'Open Elective');
+    const totalCr = slots.reduce((s, c) => s + (Number(c.credits) || 0), 0);
+    const listText = slots.map((c) => `- ${c.code}: ${c.title} (${c.credits} cr, Sem ${c.semester})`).join('\n');
+    return {
+      matched: true,
+      id: 'nsu:electives_count',
+      intent: 'semester_courses',
+      entities: ['electives'],
+      lang,
+      reply: lang === 'bn'
+        ? `NSU BS-EEE te ${slots.length} ti elective slot ache (mot ${totalCr} credit — 3 ti EEE Major Elective + 1 ti Open Elective):\n${listText}\nMajor elective gulo 5 ti trail theke newa jay.`
+        : `NSU BS-EEE requires ${slots.length} elective slots (${totalCr} credits total — 3 EEE Major Electives + 1 Open Elective):\n${listText}\nMajor electives are chosen from the 5 EEE trails.`,
+      usedHistory: false,
+      sourceLabel: 'NSUEEE Course Map (courses.json)',
+      sourceUrl: 'https://nsueee.com/electives/'
+    };
+  }
+
+  // Trails (from courses.json)
+  if (/\b(trail|trails|vlsi|solid\s+state|power\s+system|robotics\s+and\s+intelligence|telecommunication\s+system)\b/i.test(norm) && !/\b(499|498)\b/i.test(norm)) {
+    const trailMatchers: Array<[RegExp, string]> = [
+      [/\b(vlsi|solid\s+state)\b/i, 'Solid State Electronics Trail'],
+      [/\b(power\s+system)\b/i, 'Power System Engineering Trail'],
+      [/\b(telecommunication|telecom)\b/i, 'Telecommunication System Trail'],
+      [/\b(communications?)\b/i, 'Communications Engineering Trail'],
+      [/\b(robotics|intelligence|ai\s+trail)\b/i, 'Robotics and Intelligence System Trail']
+    ];
+    let targetTrail: string | null = null;
+    for (const [re, name] of trailMatchers) {
+      if (re.test(norm)) { targetTrail = name; break; }
+    }
+    if (targetTrail) {
+      const list = COURSES.filter((c) => c.trail === targetTrail);
+      if (list.length > 0) {
+        const lines = list.map((c) => `- ${c.code}: ${c.title} (${c.credits} cr)`);
+        return {
+          matched: true,
+          id: `nsu:trail:${targetTrail.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`,
+          intent: 'semester_courses',
+          entities: [targetTrail],
+          lang,
+          reply: lang === 'bn'
+            ? `${targetTrail} er course list (${list.length} ti):\n${lines.join('\n')}`
+            : `${targetTrail} courses (${list.length}):\n${lines.join('\n')}`,
+          usedHistory: false,
+          sourceLabel: 'NSUEEE Course Map (courses.json)',
+          sourceUrl: 'https://nsueee.com/electives/'
+        };
+      }
+    }
+  }
+
+  // Lab equipment / details (from labs.json)
+  if (/\b(equipment|equipments|devices?|instruments?|tools?|ki\s+ki\s+ache|what\s+is\s+in|focus|about)\b/i.test(norm) && /\b(lab|laboratory)\b/i.test(norm)) {
+    const labKeywords: Array<[RegExp, string]> = [
+      [/\belectrical\s+circuits?\b/i, 'electrical-circuits'],
+      [/\belectronics?\b/i, 'electronics'],
+      [/\bmachines?\b/i, 'electrical-machines'],
+      [/\bpower\s+electronics?\b/i, 'power-electronics'],
+      [/\btransmission\b|\bdistribution\b/i, 'transmission-distribution'],
+      [/\bcontrol\b/i, 'control-systems'],
+      [/\bsignals?\b|\bcomms?\b|\bcommunication\b/i, 'signals-comms'],
+      [/\bfiber\b|\boptic\b/i, 'fiber-optic'],
+      [/\bvlsi\b|\bverilog\b/i, 'vlsi-verilog'],
+      [/\bdatabase\b/i, 'database-lab'],
+      [/\bsoftware\b/i, 'software-eng-lab'],
+      [/\bweb\b/i, 'web-lab'],
+      [/\bcomputer\b/i, 'computer-lab']
+    ];
+    for (const [re, labId] of labKeywords) {
+      if (re.test(norm)) {
+        const lab = LABS.find((l) => l.id === labId);
+        if (lab) {
+          const itemLines = (lab.sections || []).flatMap((s) => s.items || []).slice(0, 6).map((i) => `- ${i}`);
+          const hi = lab.highlights?.length ? `Highlights: ${lab.highlights.join(', ')}` : '';
+          return {
+            matched: true,
+            id: `nsu:lab:${lab.id}`,
+            intent: 'course_lab',
+            entities: [lab.id],
+            lang,
+            reply: [`${lab.name}: ${lab.summary}`, hi, ...itemLines].filter(Boolean).join('\n'),
+            usedHistory: false,
+            sourceLabel: 'NSUEEE Labs (labs.json)',
+            sourceUrl: 'https://nsueee.com/infos/'
+          };
+        }
+      }
+    }
+  }
+
+  // Advising dates: list ALL unexpired Spring 2027 advising phases together (never ask "did you mean")
+  if (/\b(advising)\b/i.test(norm) && /\b(spring|2027|date|dates|when|kobe|schedule|phase)\b/i.test(norm) && !/\b(phase\s*[23]|p[23])\b/i.test(norm)) {
+    const today = getDhakaTodayIso();
+    const phases = ['adv-spring27-phase2', 'adv-spring27-phase3']
+      .map((id) => PRESET_BY_ID.get(id))
+      .filter((d) => d && d.status === 'active' && (!d.expiry || d.expiry >= today));
+    if (phases.length > 0) {
+      const rendered = phases.map((d) => renderTemplate(d!.payload, lang, today).text);
+      return {
+        matched: true,
+        id: 'nsu:advising_spring27_all',
+        intent: 'deadline',
+        entities: ['advising-spring-2027'],
+        lang,
+        reply: rendered.join('\n\n'),
+        usedHistory: false,
+        sourceLabel: 'NSU Official Advising Notices',
+        sourceUrl: 'https://nsueee.com/notices/'
+      };
+    }
+  }
+
+  // Past Fall 2026 Final Exam: explicitly say it has ended (never present as upcoming)
+  if (/\b(fall\s*2026|fall\s*26)\b/i.test(norm) && /\b(final|exam|exams)\b/i.test(norm)) {
+    return renderApprovedPresetById('cal-fall26-finals-past', lang, 'deadline', 'Fall 2026 Final Exam schedule');
+  }
+
+  // Tuition per credit: show both verified batch rates (<=253 vs 261+)
+  if (/\b(tuition|per\s+credit)\b/i.test(norm) && /\b(per\s+credit|credit|koto|how\s+much|rate|cost|fee)\b/i.test(norm) && !/\b(last\s+date|deadline|due|kobe|when|dewar|bank|cheque|refund|waiver)\b/i.test(norm)) {
+    const today = getDhakaTodayIso();
+    const p261 = PRESET_BY_ID.get('fee-per-credit-261');
+    const pPre = PRESET_BY_ID.get('fee-pre261-unverified');
+    if (p261 && p261.status === 'active' && pPre && pPre.status === 'active') {
+      const tPre = renderTemplate(pPre.payload, lang, today).text;
+      const t261 = renderTemplate(p261.payload, lang, today).text;
+      return {
+        matched: true,
+        id: 'nsu:tuition_per_credit_both',
+        intent: 'deadline',
+        entities: ['tuition_per_credit'],
+        lang,
+        reply: `${tPre}\n\n${t261}`,
+        usedHistory: false,
+        sourceLabel: 'NSU Tuition & Fees (maintainer-verified batch cutoff)',
+        sourceUrl: 'https://www.northsouth.edu/tuition-fees/'
+      };
+    }
+    return renderApprovedPresetById('fee-per-credit-261', lang, 'deadline', 'per-credit tuition rate');
+  }
+
+  // --- 2. NSU policy / curriculum intents (verified active data only) ---
+  const intent = detectIntentFromText(norm, q.tokens);
+
+  if (intent === 'total_degree_credits') {
+    const { published } = computeTotalCredits();
+    return {
+      matched: true,
+      id: 'nsu:total_degree_credits',
+      intent,
+      entities: ['bs-eee'],
+      lang,
+      reply: lang === 'bn'
+        ? `NSU BS-EEE degree te published curriculum onujayi ${published} credit lagbe. Apnar baki credit ar exact requirement RDS ba ECE Advising e confirm korun.`
+        : `The published NSU BS-EEE curriculum requires ${published} credits. Please confirm your exact remaining credits and elective requirements on RDS or with ECE Advising.`,
+      usedHistory: false,
+      sourceLabel: 'NSUEEE Grading Policy & Course Map',
+      sourceUrl: 'https://nsueee.com/courses/'
+    };
+  }
+
+  if (intent === 'grading_policy') {
+    const scaleLines = GRADING_POLICY.scale
+      .map((s) => `${s.grade}: ${s.range} (${s.points.toFixed(1)})`)
+      .join('\n');
+    const header = lang === 'bn' ? 'NSU Grading Scale:' : 'NSU Grading Scale:';
+    const footer = lang === 'bn'
+      ? '\nNote: I (Incomplete) ebong W (Withdrawal) 0.0 point, GPA/CGPA te jog hoy na.'
+      : '\nNote: I (Incomplete) and W (Withdrawal) carry 0.0 points and are excluded from GPA/CGPA.';
+    return {
+      matched: true,
+      id: 'nsu:grading_policy',
+      intent,
+      entities: ['grading'],
+      lang,
+      reply: `${header}\n${scaleLines}${footer}`,
+      usedHistory: false,
+      sourceLabel: GRADING_POLICY.sourceTitle,
+      sourceUrl: 'https://www.northsouth.edu/academic/grading-policy.html'
+    };
+  }
+
+  if (intent === 'probation') {
+    const p = GRADING_POLICY.policies.find((x) => x.id === 'probation');
+    if (p) {
+      return {
+        matched: true,
+        id: 'nsu:probation',
+        intent,
+        entities: ['probation'],
+        lang,
+        reply: lang === 'bn'
+          ? `CGPA ${GRADING_POLICY.probationThreshold.toFixed(2)} er niche namle probation hoy. 2.00 e firte 3 term somoy paben; na parle 4th term e dismissal hote pare. (Graduate program: 2.75 er niche, EMBA 2.70.)`
+          : p.answer,
+        usedHistory: false,
+        sourceLabel: GRADING_POLICY.sourceTitle,
+        sourceUrl: 'https://www.northsouth.edu/academic/grading-policy.html'
+      };
+    }
+  }
+
+  if (intent === 'drop') {
+    const pDrop = GRADING_POLICY.policies.find((x) => x.id === 'drop');
+    const pW = GRADING_POLICY.policies.find((x) => x.id === 'w');
+    if (pDrop && pW) {
+      return {
+        matched: true,
+        id: 'nsu:drop',
+        intent,
+        entities: ['drop'],
+        lang,
+        reply: lang === 'bn'
+          ? `Course drop er niyom (verified policy):\n- W chara drop: week 3 sesh porjonto (transcript e kichu thakbe na).\n- W soho drop: week 3 sesh theke week 6 sesh porjonto (semester system e week 12). Tarpor drop kora jay na.\nRDS theke advising/drop window check korun.`
+          : `Course drop rules (verified policy):\n- Without W: ${pDrop.answer}\n- With W: ${pW.answer}\nCheck your exact term deadline on RDS.`,
+        usedHistory: false,
+        sourceLabel: GRADING_POLICY.sourceTitle,
+        sourceUrl: 'https://www.northsouth.edu/academic/grading-policy.html'
+      };
+    }
+  }
+
+  if (intent === 'semester_courses') {
+    const semNum = extractOrdinalSemester(norm);
+    if (semNum !== null) {
+      const list = COURSES.filter((c) => c.semester === semNum);
+      if (list.length > 0) {
+        const lines = list.map((c) => `- ${c.code}: ${c.title} (${c.credits} cr)`);
+        const credits = list.reduce((sum, c) => sum + (c.choiceGroup ? 0 : c.credits), 0);
+        const discCourses = list.filter((c) => c.pdfWebDiscrepancy).map((c) => c.code);
+        const discNote = discCourses.length > 0
+          ? (lang === 'bn'
+            ? `\nNote: ${discCourses.join(', ')} er tottho PDF ar website e alada ache — department e confirm kore nin.`
+            : `\nNote: Official PDF and website differ slightly for ${discCourses.join(', ')} — please confirm with the department.`)
+          : '';
+        return {
+          matched: true,
+          id: `nsu:semester:${semNum}`,
+          intent,
+          entities: [`semester-${semNum}`],
+          lang,
+          reply: lang === 'bn'
+            ? `NSU BS-EEE Semester ${semNum} er course list:\n${lines.join('\n')}${discNote}`
+            : `NSU BS-EEE Semester ${semNum} courses (excluding choice-group duplicates):\n${lines.join('\n')}${credits ? '' : ''}${discNote}`,
+          usedHistory: false,
+          sourceLabel: 'NSUEEE Course Map (courses.json)',
+          sourceUrl: 'https://nsueee.com/courses/'
+        };
+      }
+    }
+  }
+
+  if (intent === 'deadline') {
+    // Missing exact semester tuition payment deadline -> answer honestly with official contact!
+    return {
+      matched: true,
+      id: 'nsu:payment_deadline_missing',
+      intent,
+      entities: ['tuition_deadline'],
+      lang,
+      reply: lang === 'bn'
+        ? 'Ei semester er exact tuition payment last date amader verified data te nei. Doya kore RDS er Accounts/Billing section check korun ba Accounts Office / Registrar Office (registrar@northsouth.edu) e jogajog korun.'
+        : 'The exact tuition payment deadline for this semester is not in our verified data yet. Please check your RDS Billing/Accounts section or contact the Accounts / Registrar Office (registrar@northsouth.edu).',
+      usedHistory: false,
+      sourceLabel: 'NSU Official Notice Check',
+      sourceUrl: 'https://www.northsouth.edu/'
+    };
+  }
+
+  // Note: waiver, capstone_timing, office_contact are intentionally left for preset-matcher when it has richer approved presets,
+  // unless we want a clean fallback? Let's let matcher handle them first ONLY if they exist? Actually in index.ts order:
+  // Step 8 = Intent engine, Step 9 = Preset matcher! So if we return null here for waiver/capstone/office, Step 9 runs.
+
+  // Task C: Route waiver, capstone timing, and office intents directly to approved active preset by ID.
+  if (intent === 'waiver') {
+    return renderApprovedPresetById('waiver-categories-tiers', lang, intent, 'NSU tuition waivers');
+  }
+  if (intent === 'capstone_timing') {
+    return renderApprovedPresetById('conflict-capstone-499a-prereqs', lang, intent, 'EEE 499A/499B capstone prerequisites & timing');
+  }
+  if (intent === 'office_contact') {
+    return renderApprovedPresetById('contact-ece-advising', lang, intent, 'ECE department office location & hours');
+  }
+
+  // Never let other NSU intents fall through to generic EEE concept definitions!
+  if (
+    intent === 'probation' ||
+    intent === 'drop' ||
+    intent === 'grading_policy' ||
+    intent === 'total_degree_credits' ||
+    intent === 'semester_courses' ||
+    intent === 'deadline'
+  ) {
+    return null;
+  }
+
+  // --- 3. EEE Concept entities ---
+  const { conceptIds, consumed } = matchConceptsInTokens(q.tokens);
+
+  // Follow-up resolution: intent with NO entity -> look at history
+  if (conceptIds.length === 0 && intent && history.length > 0) {
+    const isFollowUpCue = /(?:^(?:or|ar|and|taile|tahole|then)\b|\b(?:er|tar|oitar|etar|its|it|that|this|what about|how about)\b)/i.test(rawQuery.trim());
+    if (isFollowUpCue) {
+      const last = getLastEntityFromHistory(history);
+      if (last && last.kind === 'course') {
+        const course = COURSE_BY_CODE.get(last.code)!;
+        let cIntent: IntentType | null = null;
+        if (/\b(lab|labs)\b/i.test(norm)) cIntent = 'course_lab';
+        else if (/\b(credit|credits|cr)\b/i.test(norm)) cIntent = 'course_credits';
+        else if (/\b(prereq|prerequisite|before|age)\b/i.test(norm)) cIntent = 'course_prereq';
+        else if (intent === 'define') cIntent = 'course_info';
+        if (cIntent) {
+          return {
+            matched: true,
+            id: `followup:course:${course.code}:${cIntent}`,
+            intent: cIntent,
+            entities: [course.code],
+            lang,
+            reply: renderCourseAnswer(course, cIntent, lang),
+            usedHistory: true,
+            sourceLabel: 'NSUEEE Course Map (courses.json)',
+            sourceUrl: 'https://nsueee.com/courses/'
+          };
+        }
+      } else if (last && last.kind === 'concept') {
+        const concept = CONCEPT_BY_ID.get(last.id);
+        if (concept) {
+          const entryId = pickConceptEntryId(concept, intent);
+          const reply = entryId ? getEntryReply(entryId, lang) : null;
+          if (entryId && reply) {
+            return {
+              matched: true,
+              id: `followup:eee:${entryId}`,
+              intent,
+              entities: [concept.id],
+              lang,
+              reply,
+              usedHistory: true
+            };
+          }
+        }
+      }
+    }
+  }
+
+  if (conceptIds.length === 0) return null;
+
+  // Coverage rule: check for uncovered meaningful words
+  if (hasUncoveredMeaningfulWords(q.tokens, consumed)) return null;
+
+  // --- 3a. Two concepts + difference intent ---
+  if (conceptIds.length === 2 && intent === 'difference') {
+    const key = [conceptIds[0], conceptIds[1]].sort().join('|');
+    const diffId = PAIR_DIFF_MAP.get(key);
+    if (!diffId) return null; // Pass on if no verified comparison entry exists
+    const reply = getEntryReply(diffId, lang);
+    if (!reply) return null;
+    return {
+      matched: true,
+      id: `eee:${diffId}`,
+      intent: 'difference',
+      entities: conceptIds,
+      lang,
+      reply,
+      usedHistory: false
+    };
+  }
+
+  // --- 3b. Two concepts with "why" intent sharing the same whyId (e.g. silicon vs germanium) ---
+  if (conceptIds.length === 2 && intent === 'why') {
+    const c1 = CONCEPT_BY_ID.get(conceptIds[0]);
+    const c2 = CONCEPT_BY_ID.get(conceptIds[1]);
+    if (c1 && c2 && c1.whyId && c1.whyId === c2.whyId) {
+      const reply = getEntryReply(c1.whyId, lang);
+      if (reply) {
+        return {
+          matched: true,
+          id: `eee:${c1.whyId}`,
+          intent: 'why',
+          entities: conceptIds,
+          lang,
+          reply,
+          usedHistory: false
+        };
+      }
+    }
+    return null;
+  }
+
+  // --- 3c. Two concepts joined by "and / ar / dutai" -> return both answers ---
+  if (conceptIds.length === 2 && /\b(and|ar|ebong|dutai|duita|duiti|both)\b/i.test(rawQuery)) {
+    const c1 = CONCEPT_BY_ID.get(conceptIds[0]);
+    const c2 = CONCEPT_BY_ID.get(conceptIds[1]);
+    if (!c1 || !c2) return null;
+    const useIntent: IntentType = intent === 'formula' ? 'formula' : intent === 'unit' ? 'unit' : 'define';
+    const id1 = pickConceptEntryId(c1, useIntent);
+    const id2 = pickConceptEntryId(c2, useIntent);
+    const r1 = id1 ? getEntryReply(id1, lang) : null;
+    const r2 = id2 ? getEntryReply(id2, lang) : null;
+    if (!r1 || !r2) return null;
+    return {
+      matched: true,
+      id: `eee:both:${id1}+${id2}`,
+      intent: useIntent,
+      entities: conceptIds,
+      lang,
+      reply: `${r1}\n\n${r2}`,
+      usedHistory: false
+    };
+  }
+
+  // --- 3c. Single concept ---
+  if (conceptIds.length === 1) {
+    const concept = CONCEPT_BY_ID.get(conceptIds[0]);
+    if (!concept) return null;
+    const resolvedIntent: IntentType = intent ?? 'define';
+
+    // Special case: "difference" with only 1 concept -> pass on
+    if (resolvedIntent === 'difference') return null;
+
+    const entryId = pickConceptEntryId(concept, resolvedIntent);
+    if (!entryId) return null;
+    const reply = getEntryReply(entryId, lang);
+    if (!reply) return null;
+    return {
+      matched: true,
+      id: `eee:${entryId}`,
+      intent: resolvedIntent,
+      entities: [concept.id],
+      lang,
+      reply,
+      usedHistory: false
+    };
+  }
+
+  return null;
+}

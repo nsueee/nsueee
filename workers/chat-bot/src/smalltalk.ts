@@ -243,6 +243,9 @@ const TOKEN_CANON_MAP: Readonly<Record<string, string>> = {
   tomar: 'tomar',
   tomake: 'tomake',
   paro: 'paro',
+  parba: 'paro',
+  parbi: 'paro',
+  parbe: 'paro',
   parben: 'parben',
   parbo: 'parbo',
   korte: 'korte',
@@ -504,9 +507,12 @@ const WHAT_CAN_YOU_DO_PHRASES: ReadonlySet<string> = new Set([
   'how can you help me', 'your features', 'features', 'capabilities', 'what topics',
   'what can i ask', 'what should i ask', 'what do you know',
   'ki ki korte parben', 'ki ki korte paro', 'ki ki paro', 'ki ki parben',
+  'ki korte paro', 'ki korte parben', 'ki paro', 'ki parben',
   'kivabe help korben', 'kivabe help koro', 'ki niye jiggesh korte pari',
   'ki ki jante parbo', 'ki ki jante pari', 'apnar kaj ki', 'tomar kaj ki',
-  'ki ki ache', 'ki help pabo', 'apni ki korte parben', 'tumi ki korte paro'
+  'ki ki ache', 'ki help pabo', 'apni ki korte parben', 'tumi ki korte paro',
+  'tumi ki ki paro', 'apni ki ki parben', 'ki ki kaj korte paro', 'ki ki help korte paro',
+  'ki help korte paro', 'ki help korte parben', 'tumi ki paro', 'apni ki parben'
 ]);
 
 const WHO_MADE_YOU_PHRASES: ReadonlySet<string> = new Set([

@@ -14,3 +14,4 @@ workers/chat-bot/knowledge/
 workers/chat-bot/tests/results-*.json
 workers/chat-bot/.dev.vars
 workers/chat-bot/.wrangler/
+TIPOLI_*.csv
