@@ -1379,6 +1379,51 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-i-mean-is-there-anything-at-eee-that-9673fc",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Yes—weather monitoring sits inside EEE under instrumentation, embedded systems, and remote sensing. You build automatic weather stations usi",
+      "variants": [
+        "I mean is there anything at eee that makes me learn about weather data any kind of machine or something like that"
+      ],
+      "keywords": [
+        "mean",
+        "there",
+        "anything",
+        "makes",
+        "learn",
+        "weather",
+        "data",
+        "any",
+        "kind",
+        "machine",
+        "something",
+        "like"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Yes—weather monitoring sits inside EEE under instrumentation, embedded systems, and remote sensing. You build automatic weather stations using sensors (temperature, humidity, pressure, wind, rainfall) wired to a microcontroller for signal conditioning, ADC sampling, and wireless data logging. At a larger scale, EEE covers Doppler weather radar, radiosondes, and satellite telemetry, all grounded in core courses like Sensors & Transducers, Embedded Systems, Communications, and DSP",
+        "statementBn": "Yes—weather monitoring sits inside EEE under instrumentation, embedded systems, and remote sensing. You build automatic weather stations using sensors (temperature, humidity, pressure, wind, rainfall) wired to a microcontroller for signal conditioning, ADC sampling, and wireless data logging. At a larger scale, EEE covers Doppler weather radar, radiosondes, and satellite telemetry, all grounded in core courses like Sensors & Transducers, Embedded Systems, Communications, and DSP",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
