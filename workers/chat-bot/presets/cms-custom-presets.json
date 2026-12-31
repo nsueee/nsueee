@@ -806,6 +806,43 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-can-you-give-me-an-issuell-previous--df9038",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "No man I cant check resources you may find",
+      "variants": [
+        "Can you give me an issuell previous year questions?"
+      ],
+      "keywords": [
+        "issuell",
+        "previous",
+        "year",
+        "questions"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "No man I cant check resources you may find",
+        "statementBn": "No man I cant check resources you may find",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
