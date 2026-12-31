@@ -45,6 +45,8 @@ const ALLOWED_LINK_HOSTS = [
   'mahathirjneloy.github.io',
   'northsouth.edu',
   'northsouth.instructure.com',
+  'iebbd.org',
+  'baetebangladesh.org',
   'ieeensusb.org',
   'nsusc.acm.org',
   'dash.nsuacmsc.org',
@@ -83,7 +85,7 @@ const DIFF_FOLLOWUP_CLIENT_RE =
   /^(?:(?:vs|versus|compare\s+with|difference\s+with|diff\s+with)\s+[a-z0-9-]+(?:\s+[a-z0-9-]+)?|[a-z0-9-]+(?:\s+[a-z0-9-]+)?\s+er\s+sathe\s+(?:parthokko|difference|diff|tofat|compare)(?:\s+(?:ki|koro))?)$/i;
 
 const SITUATIONAL_FOLLOWUP_CLIENT_RE =
-  /^(?:koto\s+semester|koy\s+semester|koto\s+term|koybar|kotobar|taka\s+ferot|refund|cgpa\s+kome|cgpa\s+te\s+effect|best\s+grade|average|parents\s+lagbe|guardian\s+lagbe|chair\s+er\s+kache|undertaking|how\s+to\s+get\s+out|ber\s+hobo\s+kivabe|kivabe\s+ber\s+hobo|how\s+to\s+apply|kivabe\s+apply\s+korbo|keep\s+waiver|waiver\s+rakhte|extra\s+credit|clear\s+korte|koto\s+din|deadline|last\s+date|kobe\s+last\s+date|after\s+deadline|deadline\s+par\s+hole|readmit|abar\s+bhorti|fresh\s+start|probation\s+count)(?:\s+(?:time\s+pabo|pabo|lagbe|lage|hobe|hoy|kobe|koto|naki|ache|korbo|kora\s+jay|dewa\s+jay|count\s+hoy))?$/i;
+  /^(?:koto\s+semester|koy\s+semester|koto\s+term|koybar|kotobar|taka\s+ferot|refund|cgpa\s+kome|cgpa\s+te\s+effect|best\s+grade|average|parents\s+lagbe|guardian\s+lagbe|chair\s+er\s+kache|undertaking|how\s+to\s+get\s+out|ber\s+hobo\s+kivabe|kivabe\s+ber\s+hobo|how\s+to\s+apply|kivabe\s+apply\s+korbo|keep\s+waiver|waiver\s+rakhte|extra\s+credit|clear\s+korte|koto\s+din|deadline|last\s+date|kobe\s+last\s+date|after\s+deadline|deadline\s+par\s+hole|readmit|abar\s+bhorti|fresh\s+start|probation\s+count|trails?|elective\s+trails?|kon\s+kon\s+trail|library\s+hours|library\s+timing|turnitin|plagiarism|ieb\s+membership|engr\s+title|amieb|mieb|fieb|documents?|ki\s+ki\s+document|ae\s+exam|grid\s+voltage|first\s+class|second\s+class|gold\s+medal|honors|cum\s+laude|summa)(?:\s+(?:time\s+pabo|pabo|lagbe|lage|hobe|hoy|kobe|koto|naki|ache|korbo|kora\s+jay|dewa\s+jay|count\s+hoy))?$/i;
 
 function isFollowUpForClientCache(raw: string): boolean {
   if (FOLLOW_UP_CLIENT_RE.test(raw.replace(COURSE_CODE_STRIP_RE, ' '))) return true;

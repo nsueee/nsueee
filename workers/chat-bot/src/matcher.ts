@@ -1041,16 +1041,19 @@ export function matchPreset(
     }
   }
 
-  // Gate 2.56: Subjective/advisory 2-course comparisons pass straight through to Gemini (never preset_match or clarify).
+  // Gate 2.56: Subjective/advisory 2-course comparisons, trail advice, volatile salaries, and personal CGPA calculations pass straight through to Gemini (never preset_match or clarify).
   if (
-    activeQuery.courseCodes.length >= 2 &&
-    /\b(?:harder|easier|tougher|better|best|worse|easier\s+to\s+get\s+a|kothin|sohoj|shohoj|kon\s+ta\s+bhalo|kon\s+ta\s+sohoj|kon\s+ta\s+kothin|which\s+teacher|faculty)\b/i.test(
+    (activeQuery.courseCodes.length >= 2 &&
+      /\b(?:harder|easier|tougher|better|best|worse|easier\s+to\s+get\s+a|kothin|sohoj|shohoj|kon\s+ta\s+bhalo|kon\s+ta\s+sohoj|kon\s+ta\s+kothin|which\s+teacher|faculty)\b/i.test(
+        activeRaw
+      )) ||
+    /\b(?:easiest\s+(?:trail|elective)|should\s+i\s+choose\b.*\btrail\b|calculate\s+my\s+cgpa|current\s+uga\s+salary|uga\s+salary|ga\s+salary)\b/i.test(
       activeRaw
     )
   ) {
     return finish({
       action: 'use_gemini',
-      reason: 'subjective_course_compare',
+      reason: 'subjective_or_personal_guardrail',
       score: 0,
       secondScore: 0,
       margin: 0,

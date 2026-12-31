@@ -70,6 +70,29 @@ export function buildKnowledgeAllowlist(docs: KnowledgeDoc[]): KnowledgeAllowlis
   // Creator's personal website (used in verified creator follow-up replies; never stripped).
   allowedUrls.add(canonicalKey('https://mahathirjneloy.github.io/'));
 
+  // Verified official institutional URLs, email, and library hours for evergreen master v2 presets.
+  const evergreenUrls = [
+    'https://www.northsouth.edu/about/nsu-facts.html',
+    'https://ece.northsouth.edu/ecensu-achieves-washington-accord-accreditation-for-b-s-eee-program/',
+    'https://ece.northsouth.edu/nsu-activities-and-services/',
+    'https://library.northsouth.edu/library-faqs/',
+    'https://opac.northsouth.edu/',
+    'https://www.iebbd.org/member/aboutMemberShipCriteria.jsp',
+    'https://www.baetebangladesh.org/'
+  ];
+  for (const rawUrl of evergreenUrls) {
+    allowedUrls.add(canonicalKey(rawUrl));
+    try {
+      const u = new URL(rawUrl);
+      if (u.protocol === 'https:') {
+        allowedUrls.add(`${u.protocol}//${u.hostname.toLowerCase()}/`);
+      }
+    } catch { /* ignore invalid */ }
+  }
+  allowedEmails.add('librarian@northsouth.edu');
+  allowedTimes.add(canonicalTimeKey('9', '00', 'PM'));
+  allowedTimes.add(canonicalTimeKey('10', '30', 'PM'));
+
   return { allowedUrls, allowedEmails, allowedTimes };
 }
 

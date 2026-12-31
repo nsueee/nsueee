@@ -2024,6 +2024,1171 @@
       "id": "diff_ram_rom",
       "answer_en": "RAM vs ROM:\n- RAM (Random Access Memory): Volatile (loses data when power is off), fast read/write, holds active variables/programs (SRAM uses flip-flops, DRAM uses capacitors).\n- ROM / Flash: Non-volatile (keeps data without power), stores firmware/bootloader.",
       "answer_bn": "RAM vs ROM:\n- RAM (Random Access Memory): Volatile (power off hole data haray), fast read/write, active variable/program rakhe (SRAM flip-flop, DRAM capacitor use kore).\n- ROM / Flash: Non-volatile (power charao data thake), firmware/bootloader store kore."
+    },
+    {
+      "id": "mesh_analysis_formula",
+      "answer_en": "Sum(R_mesh * I_mesh) - Sum(R_shared * I_adjacent) = Sum(V_sources); Supermesh needed when a current source is shared by two meshes.",
+      "answer_bn": "Sum(R_mesh * I_mesh) - Sum(R_shared * I_adjacent) = Sum(V_sources); dui mesh er majhe current source thakle supermesh lagbe."
+    },
+    {
+      "id": "unit_mesh_analysis",
+      "answer_en": "Ampere (A).",
+      "answer_bn": "Ampere (A)."
+    },
+    {
+      "id": "use_mesh_analysis",
+      "answer_en": "Solving planar circuits that have fewer meshes than nodes or mostly voltage sources.",
+      "answer_bn": "Je planar circuit e node er cheye mesh kom ba beshirbhag voltage source ache, sheta solve korte use hoy."
+    },
+    {
+      "id": "why_mesh_analysis",
+      "answer_en": "Reduces the number of simultaneous equations by using KVL around closed windows; works strictly for planar circuits.",
+      "answer_bn": "Closed window te KVL use kore equation er sonkha komay; eta shudhu planar circuit er jonno kaj kore."
+    },
+    {
+      "id": "nodal_analysis_formula",
+      "answer_en": "Sum((V_node - V_neighbor) / R) = Sum(I_entering); Supernode needed when a voltage source connects two non-reference nodes.",
+      "answer_bn": "Sum((V_node - V_neighbor) / R) = Sum(I_entering); dui non-reference node er majhe voltage source thakle supernode lagbe."
+    },
+    {
+      "id": "unit_nodal_analysis",
+      "answer_en": "Volt (V).",
+      "answer_bn": "Volt (V)."
+    },
+    {
+      "id": "use_nodal_analysis",
+      "answer_en": "Solving any circuit (planar or non-planar), especially circuits with current sources or fewer nodes than meshes; also the core algorithm behind SPICE simulators.",
+      "answer_bn": "Je kono circuit (planar ba non-planar) solve korte use hoy, bishesh kore current source thakle ba mesh er cheye node kom hole; SPICE simulator eo ei method use hoy."
+    },
+    {
+      "id": "why_nodal_analysis",
+      "answer_en": "Works for both planar and non-planar circuits and maps directly to matrix solvers used in circuit simulators.",
+      "answer_bn": "Planar ar non-planar duita tei kaj kore ar simulator er matrix solver e shorashori map kora jay."
+    },
+    {
+      "id": "star_delta_transform_what",
+      "answer_en": "An algebraic equivalence converting a three-terminal Star (Y/Wye) resistor or impedance network into a Delta (triangle) network and vice versa without changing external terminal behavior.",
+      "answer_bn": "Three-terminal Star (Y/Wye) network ke Delta (triangle) network e ba Delta ke Star e convert korar method, jate bairer terminal behavior eki thake."
+    },
+    {
+      "id": "star_delta_transform_formula",
+      "answer_en": "Delta->Star: R_1 = (R_b * R_c) / (R_a + R_b + R_c); Star->Delta: R_a = (R_1*R_2 + R_2*R_3 + R_3*R_1) / R_1. For equal R: R_Y = R_Delta / 3.",
+      "answer_bn": "Delta->Star: R_1 = (R_b * R_c) / (R_a + R_b + R_c); Star->Delta: R_a = (R_1*R_2 + R_2*R_3 + R_3*R_1) / R_1. Shoman R hole: R_Y = R_Delta / 3."
+    },
+    {
+      "id": "unit_star_delta_transform",
+      "answer_en": "Ohm (Ω).",
+      "answer_bn": "Ohm (Ω)."
+    },
+    {
+      "id": "use_star_delta_transform",
+      "answer_en": "Simplifying bridge circuits (e.g., Wheatstone bridge) that are neither pure series nor parallel, and analyzing 3-phase power systems.",
+      "answer_bn": "Wheatstone bridge er moto circuit ja pure series ba parallel na, shegulo simplify korte ebong 3-phase power system analysis e use hoy."
+    },
+    {
+      "id": "why_star_delta_transform",
+      "answer_en": "Eliminates non-series/non-parallel loops so equivalent resistance can be found directly.",
+      "answer_bn": "Non-series/non-parallel loop eliminate kore equivalent resistance shohoje ber kora jay."
+    },
+    {
+      "id": "passive_filters_what",
+      "answer_en": "Frequency-selective circuits built using only passive components (R, L, C) that pass desired frequencies and attenuate unwanted frequencies (LPF, HPF, BPF, Notch).",
+      "answer_bn": "Shudhu passive component (R, L, C) diye banano frequency-selective circuit (LPF, HPF, BPF, Notch), ja dorkari frequency pass kore ar baki frequency komiye dey."
+    },
+    {
+      "id": "passive_filters_formula",
+      "answer_en": "1st-order RC cutoff: f_c = 1 / (2 * pi * R * C); RL cutoff: f_c = R / (2 * pi * L); Roll-off: -20 dB/decade per pole.",
+      "answer_bn": "1st-order RC cutoff: f_c = 1 / (2 * pi * R * C); RL cutoff: f_c = R / (2 * pi * L); Roll-off: -20 dB/decade per pole."
+    },
+    {
+      "id": "unit_passive_filters",
+      "answer_en": "Cutoff frequency in Hertz (Hz); attenuation in dB.",
+      "answer_bn": "Cutoff frequency Hertz (Hz); attenuation dB te."
+    },
+    {
+      "id": "use_passive_filters",
+      "answer_en": "Anti-aliasing before ADCs, power-supply ripple filtering, audio crossovers, and 50 Hz hum rejection (notch).",
+      "answer_bn": "ADC er age anti-aliasing, power-supply ripple filter, audio crossover, ebong 50 Hz noise remove (notch) korte use hoy."
+    },
+    {
+      "id": "why_passive_filters",
+      "answer_en": "Capacitor reactance drops with frequency (passes high f) while inductor reactance rises with frequency (passes low f); passive filters need no power supply but cannot provide gain.",
+      "answer_bn": "High frequency te capacitor er reactance kome jay (high f pass kore) ar inductor er bare (low f pass kore); passive filter e alada power supply lage na, kintu gain dite pare na."
+    },
+    {
+      "id": "bode_plot_what",
+      "answer_en": "A pair of semi-logarithmic graphs showing a linear system's magnitude (in dB) and phase (in degrees) versus log frequency.",
+      "answer_bn": "Ek jora semi-log graph ja linear system er magnitude (dB) ebong phase (degree) log frequency er sapekkhe dekhay."
+    },
+    {
+      "id": "bode_plot_formula",
+      "answer_en": "Magnitude (dB) = 20 * log10(|H(jw)|); Each simple pole adds -20 dB/decade slope and -90 deg phase shift; each zero adds +20 dB/decade and +90 deg.",
+      "answer_bn": "Magnitude (dB) = 20 * log10(|H(jw)|); proti simple pole -20 dB/decade slope ar -90 deg phase dey; proti zero +20 dB/decade ar +90 deg dey."
+    },
+    {
+      "id": "unit_bode_plot",
+      "answer_en": "Magnitude in dB, Phase in degrees, Frequency in rad/s or Hz (log scale).",
+      "answer_bn": "Magnitude dB, Phase degree, Frequency rad/s ba Hz (log scale)."
+    },
+    {
+      "id": "use_bode_plot",
+      "answer_en": "Visualizing filter cutoff, amplifier bandwidth, and control-system stability margins (gain and phase margin).",
+      "answer_bn": "Filter cutoff, amplifier bandwidth, ar control system er stability margin (gain/phase margin) dekhte use hoy."
+    },
+    {
+      "id": "why_bode_plot",
+      "answer_en": "Logarithmic scales turn multiplied transfer-function factors into simple straight-line additions across wide frequency ranges.",
+      "answer_bn": "Log scale er karone transfer function er gunfol shohoj straight-line jogfole porinoto hoy."
+    },
+    {
+      "id": "two_port_networks_what",
+      "answer_en": "A black-box model describing a four-terminal linear network via two port voltages (V1, V2) and two port currents (I1, I2) using 2x2 parameter matrices (Z, Y, h, ABCD).",
+      "answer_bn": "Four-terminal linear network ke dui port voltage (V1, V2) ar dui port current (I1, I2) diye 2x2 matrix (Z, Y, h, ABCD) maddhome express korar black-box model."
+    },
+    {
+      "id": "two_port_networks_formula",
+      "answer_en": "Z (open-circuit): V = Z*I; Y (short-circuit): I = Y*V; h (hybrid, BJT models): V1 = h11*I1 + h12*V2, I2 = h21*I1 + h22*V2; ABCD (cascaded lines): [V1; I1] = [A B; C D] * [V2; -I2].",
+      "answer_bn": "Z: V = Z*I; Y: I = Y*V; h (BJT model): V1 = h11*I1 + h12*V2, I2 = h21*I1 + h22*V2; ABCD (cascade): [V1; I1] = [A B; C D] * [V2; -I2]."
+    },
+    {
+      "id": "unit_two_port_networks",
+      "answer_en": "Z in Ohms, Y in Siemens (S), ABCD mixed (A,D dimensionless; B Ohm; C S).",
+      "answer_bn": "Z Ohm, Y Siemens (S), ABCD mixed (A,D dimensionless; B Ohm; C S)."
+    },
+    {
+      "id": "use_two_port_networks",
+      "answer_en": "Modeling transistors (h-parameters), transmission lines (ABCD parameters), and RF circuits (S-parameters).",
+      "answer_bn": "Transistor (h-parameter), transmission line (ABCD), ar RF circuit (S-parameter) model korte use hoy."
+    },
+    {
+      "id": "why_two_port_networks",
+      "answer_en": "Lets engineers connect complex blocks in series (add Z), parallel (add Y), or cascade (multiply ABCD) without re-solving internal schematics.",
+      "answer_bn": "Bhitore abar solve na korei complex block gulo series (Z jog), parallel (Y jog), ba cascade (ABCD gun) kora jay."
+    },
+    {
+      "id": "rlc_damping_what",
+      "answer_en": "Describes how a 2nd-order RLC circuit or control system settles after a disturbance based on damping ratio zeta (overdamped, critically damped, underdamped).",
+      "answer_bn": "Disturbance er por 2nd-order RLC circuit ba control system kivabe settle kore ta damping ratio zeta diye bujhay (overdamped, critically damped, underdamped)."
+    },
+    {
+      "id": "rlc_damping_formula",
+      "answer_en": "Series RLC: alpha = R / (2*L), omega_0 = 1 / sqrt(L*C), zeta = alpha / omega_0. zeta > 1 overdamped; zeta = 1 critically damped; 0 < zeta < 1 underdamped (oscillates).",
+      "answer_bn": "Series RLC: alpha = R / (2*L), omega_0 = 1 / sqrt(L*C), zeta = alpha / omega_0. zeta > 1 overdamped; zeta = 1 critically damped; 0 < zeta < 1 underdamped (oscillate kore)."
+    },
+    {
+      "id": "unit_rlc_damping",
+      "answer_en": "Damping ratio zeta is dimensionless; omega_0 in rad/s.",
+      "answer_bn": "Damping ratio zeta dimensionless; omega_0 rad/s."
+    },
+    {
+      "id": "use_rlc_damping",
+      "answer_en": "Designing fast, non-ringing power supplies, pulse circuits, and robotic/control actuators.",
+      "answer_bn": "Fast, non-ringing power supply, pulse circuit, ar robotic actuator design korte use hoy."
+    },
+    {
+      "id": "why_rlc_damping",
+      "answer_en": "Critically damped returns to steady state fastest without overshoot; underdamped rings; overdamped responds sluggishly.",
+      "answer_bn": "Critically damped overshoot chara shobcheye druto settle hoy; underdamped oscillate kore; overdamped slow respond kore."
+    },
+    {
+      "id": "quality_factor_what",
+      "answer_en": "A dimensionless measure of how sharp or selective a resonant RLC circuit is, equal to 2*pi times peak energy stored divided by energy dissipated per cycle.",
+      "answer_bn": "Resonant RLC circuit koto sharp ba selective tar dimensionless map: proti cycle e peak stored energy ar energy loss er ratio (2*pi gun)."
+    },
+    {
+      "id": "quality_factor_formula",
+      "answer_en": "Q = f_0 / BW = omega_0 / (omega_2 - omega_1); Series RLC: Q = (omega_0 * L) / R = (1/R) * sqrt(L/C).",
+      "answer_bn": "Q = f_0 / BW = omega_0 / (omega_2 - omega_1); Series RLC: Q = (omega_0 * L) / R = (1/R) * sqrt(L/C)."
+    },
+    {
+      "id": "unit_quality_factor",
+      "answer_en": "Dimensionless.",
+      "answer_bn": "Dimensionless."
+    },
+    {
+      "id": "use_quality_factor",
+      "answer_en": "Radio tuning, bandpass filter selectivity, crystal oscillators, and RF resonators.",
+      "answer_bn": "Radio tuning, bandpass filter selectivity, crystal oscillator, ar RF resonator e use hoy."
+    },
+    {
+      "id": "why_quality_factor",
+      "answer_en": "Higher Q gives a narrower bandwidth and sharper frequency selectivity (lower resistive loss per cycle).",
+      "answer_bn": "Q beshi hole bandwidth kom hoy ar frequency selectivity onek sharp hoy."
+    },
+    {
+      "id": "semiconductor_doping_what",
+      "answer_en": "Adding controlled trace impurities to pure (intrinsic) silicon or germanium to increase conductivity by creating excess free electrons (N-type) or holes (P-type).",
+      "answer_bn": "Pure (intrinsic) silicon ba germanium e niyontrito impurity jog kore conductivity baranor poddhoti — N-type (free electron) ba P-type (hole) toiri kore."
+    },
+    {
+      "id": "semiconductor_doping_formula",
+      "answer_en": "Mass-action law (thermal equilibrium): n * p = n_i^2. N-type uses pentavalent donors (P, As, Sb); P-type uses trivalent acceptors (B, Al, Ga).",
+      "answer_bn": "Mass-action law: n * p = n_i^2. N-type e pentavalent donor (P, As, Sb); P-type e trivalent acceptor (B, Al, Ga) lage."
+    },
+    {
+      "id": "unit_semiconductor_doping",
+      "answer_en": "Carrier concentration in cm^-3 or m^-3.",
+      "answer_bn": "Carrier concentration cm^-3 ba m^-3."
+    },
+    {
+      "id": "use_semiconductor_doping",
+      "answer_en": "Fabricating all diodes, BJTs, MOSFETs, solar cells, LEDs, and integrated circuits.",
+      "answer_bn": "Diode, BJT, MOSFET, solar cell, LED ar IC bananor kaje use hoy."
+    },
+    {
+      "id": "why_semiconductor_doping",
+      "answer_en": "Pure silicon has very few free carriers at room temperature; doping precisely controls resistivity and creates PN junctions.",
+      "answer_bn": "Room temperature e pure silicon e free carrier khub kom thake; doping diye resistivity control kora ar PN junction banano jay."
+    },
+    {
+      "id": "bjt_operating_regions_what",
+      "answer_en": "The three primary DC modes of a BJT determined by the biasing of its Base-Emitter (BE) and Base-Collector (BC) junctions: Cutoff, Active, and Saturation.",
+      "answer_bn": "BE ebong BC junction er biasing onujayi BJT er 3ti DC mode: Cutoff, Active, ebong Saturation."
+    },
+    {
+      "id": "bjt_operating_regions_formula",
+      "answer_en": "Cutoff: BE rev, BC rev (I_C ≈ 0, open switch). Active: BE fwd, BC rev (I_C = beta*I_B, amplifier). Saturation: BE fwd, BC fwd (V_CE(sat) ≈ 0.2 V, closed switch).",
+      "answer_bn": "Cutoff: BE rev, BC rev (I_C ≈ 0, open switch). Active: BE fwd, BC rev (I_C = beta*I_B, amplifier). Saturation: BE fwd, BC fwd (V_CE(sat) ≈ 0.2 V, closed switch)."
+    },
+    {
+      "id": "unit_bjt_operating_regions",
+      "answer_en": "V_CE(sat) in Volts (V).",
+      "answer_bn": "V_CE(sat) Volt (V)."
+    },
+    {
+      "id": "use_bjt_operating_regions",
+      "answer_en": "Setting the Q-point in active mode for distortion-free amplification, or driving cutoff/saturation for digital switching.",
+      "answer_bn": "Amplifier er jonno active mode e Q-point set kora, ar digital switching er jonno cutoff/saturation use kora."
+    },
+    {
+      "id": "why_bjt_operating_regions",
+      "answer_en": "Operating in the wrong region either clips an analog signal or overheats a switching transistor.",
+      "answer_bn": "Bhul region e chalale analog signal clip hoy ba switching transistor gorom hoye jay."
+    },
+    {
+      "id": "bjt_amplifier_configs_what",
+      "answer_en": "Three single-transistor BJT amplifier topologies named after which terminal is AC-grounded (shared by input and output): Common Emitter (CE), Common Base (CB), and Common Collector (CC / Emitter Follower).",
+      "answer_bn": "Input ar output er majhe kon terminal AC-ground kora hoy tar upor bhitti kore BJT amplifier er 3ti topology: CE, CB, ebong CC (Emitter Follower)."
+    },
+    {
+      "id": "bjt_amplifier_configs_formula",
+      "answer_en": "CE: High voltage & current gain, 180-deg phase inversion. CC (Emitter Follower): Voltage gain ≈ 1, high R_in, low R_out (buffer). CB: Voltage gain > 1, current gain ≈ 1, low R_in, high bandwidth.",
+      "answer_bn": "CE: High voltage o current gain, 180-deg phase shift. CC (Emitter Follower): Voltage gain ≈ 1, high R_in, low R_out (buffer). CB: Voltage gain > 1, current gain ≈ 1, low R_in, high bandwidth."
+    },
+    {
+      "id": "unit_bjt_amplifier_configs",
+      "answer_en": "Voltage/current gain dimensionless; R_in, R_out in Ohms.",
+      "answer_bn": "Voltage/current gain dimensionless; R_in, R_out Ohm."
+    },
+    {
+      "id": "use_bjt_amplifier_configs",
+      "answer_en": "CE for general voltage amplification, CC for impedance matching/buffering loads, CB for high-frequency RF stages.",
+      "answer_bn": "Voltage amplification e CE, impedance matching/buffering e CC, ar high-frequency RF stage e CB use hoy."
+    },
+    {
+      "id": "why_bjt_amplifier_configs",
+      "answer_en": "Each topology trades off voltage gain, current gain, phase shift, and input/output impedance for specific circuit roles.",
+      "answer_bn": "Protita topology voltage gain, current gain, phase shift, ar impedance er alada tradeoff dey."
+    },
+    {
+      "id": "mosfet_operating_regions_what",
+      "answer_en": "The three conduction modes of an enhancement-mode MOSFET based on V_GS relative to threshold voltage V_th and V_DS relative to overdrive voltage (V_GS - V_th): Cutoff, Triode/Linear, and Saturation.",
+      "answer_bn": "V_GS ar V_th ebong V_DS ar (V_GS - V_th) er relation onujayi MOSFET er 3ti mode: Cutoff, Triode/Linear, ebong Saturation."
+    },
+    {
+      "id": "mosfet_operating_regions_formula",
+      "answer_en": "Cutoff: V_GS < V_th (I_D = 0). Triode/Ohmic: V_GS > V_th and V_DS < V_GS - V_th (acts as voltage-controlled resistor). Saturation: V_GS > V_th and V_DS >= V_GS - V_th (acts as current source/amplifier).",
+      "answer_bn": "Cutoff: V_GS < V_th (I_D = 0). Triode/Ohmic: V_GS > V_th, V_DS < V_GS - V_th (resistor er moto). Saturation: V_GS > V_th, V_DS >= V_GS - V_th (current source/amplifier)."
+    },
+    {
+      "id": "unit_mosfet_operating_regions",
+      "answer_en": "Volt (V), Ampere (A).",
+      "answer_bn": "Volt (V), Ampere (A)."
+    },
+    {
+      "id": "use_mosfet_operating_regions",
+      "answer_en": "Digital CMOS switches transition between Cutoff and Triode; analog MOSFET amplifiers operate in Saturation.",
+      "answer_bn": "Digital CMOS switch Cutoff ar Triode e chole; analog MOSFET amplifier Saturation e chole."
+    },
+    {
+      "id": "why_mosfet_operating_regions",
+      "answer_en": "Note the naming trap: MOSFET 'saturation' corresponds to BJT 'active' mode (constant current), while MOSFET 'triode' corresponds to BJT 'saturation' (closed switch).",
+      "answer_bn": "Naam-er ekta common trap: MOSFET 'saturation' ashole BJT 'active' mode er moto (constant current), ar MOSFET 'triode' holo BJT 'saturation' (closed switch) er moto."
+    },
+    {
+      "id": "slew_rate_gbwp_what",
+      "answer_en": "Slew rate is the maximum rate of change of an op-amp's output voltage; GBWP is the constant product of closed-loop voltage gain and -3 dB bandwidth.",
+      "answer_bn": "Slew rate holo op-amp output voltage koto druto change hote pare tar limit; GBWP holo closed-loop voltage gain ar -3 dB bandwidth er constant gunfol."
+    },
+    {
+      "id": "slew_rate_gbwp_formula",
+      "answer_en": "Slew Rate SR = max(|dV_out/dt|); Max distortion-free sine freq: f_max = SR / (2 * pi * V_peak); GBWP = A_cl * f_-3dB.",
+      "answer_bn": "SR = max(|dV_out/dt|); Max sine freq: f_max = SR / (2 * pi * V_peak); GBWP = A_cl * f_-3dB."
+    },
+    {
+      "id": "unit_slew_rate_gbwp",
+      "answer_en": "SR in V/us (Volts per microsecond); GBWP in Hz or MHz.",
+      "answer_bn": "SR: V/us (Volt per microsecond); GBWP: Hz ba MHz."
+    },
+    {
+      "id": "use_slew_rate_gbwp",
+      "answer_en": "Choosing the right op-amp for high-frequency or fast square-wave signals (e.g., why LM741 distorts fast signals).",
+      "answer_bn": "High-frequency ba fast square-wave signal er jonno thik op-amp select korte use hoy (jemon LM741 fast signal distort kore)."
+    },
+    {
+      "id": "why_slew_rate_gbwp",
+      "answer_en": "Internal compensation capacitors limit how fast output voltage can swing and force bandwidth to shrink as gain increases.",
+      "answer_bn": "Bhitorer compensation capacitor output swing er speed limit kore ebong gain barle bandwidth komiye dey."
+    },
+    {
+      "id": "unit_555_timer",
+      "answer_en": "Time in seconds (s), Frequency in Hz.",
+      "answer_bn": "Time second (s), Frequency Hz."
+    },
+    {
+      "id": "use_555_timer",
+      "answer_en": "Clock pulses, LED blinkers, PWM generators, switch debouncing, and buzzer tone circuits in EEE labs.",
+      "answer_bn": "Clock pulse, LED blinker, PWM generator, switch debouncing, ar buzzer tone circuit e use hoy."
+    },
+    {
+      "id": "why_555_timer",
+      "answer_en": "Uses an internal 3x5k Ohm voltage divider (1/3 Vcc and 2/3 Vcc thresholds), making timing almost independent of supply voltage.",
+      "answer_bn": "Internal 3x5k Ohm divider (1/3 Vcc ar 2/3 Vcc) thakay timing supply voltage er upor pray nirbhor kore na."
+    },
+    {
+      "id": "barkhausen_oscillator_what",
+      "answer_en": "An electronic oscillator converts DC power into a sustained periodic AC waveform using positive feedback when the Barkhausen stability criterion is satisfied.",
+      "answer_bn": "Electronic oscillator positive feedback ar Barkhausen criterion mene DC power ke sustained AC waveform e convert kore."
+    },
+    {
+      "id": "barkhausen_oscillator_formula",
+      "answer_en": "Barkhausen Criterion: Loop gain magnitude |A * beta| = 1 AND total loop phase shift = 0 deg (or 360 deg * n). Wien Bridge: f_0 = 1 / (2 * pi * R * C).",
+      "answer_bn": "Barkhausen Criterion: |A * beta| = 1 ebong total loop phase shift = 0 deg (ba 360 deg * n). Wien Bridge: f_0 = 1 / (2 * pi * R * C)."
+    },
+    {
+      "id": "unit_barkhausen_oscillator",
+      "answer_en": "Frequency in Hertz (Hz).",
+      "answer_bn": "Frequency Hertz (Hz)."
+    },
+    {
+      "id": "use_barkhausen_oscillator",
+      "answer_en": "MCU clock sources (quartz crystal oscillators), function generators, and RF local oscillators.",
+      "answer_bn": "MCU clock (crystal oscillator), function generator, ar RF local oscillator e use hoy."
+    },
+    {
+      "id": "why_barkhausen_oscillator",
+      "answer_en": "Start-up requires |A*beta| slightly > 1 so tiny thermal noise grows into a clean oscillation, then amplitude limiting stabilizes |A*beta| = 1.",
+      "answer_bn": "Start-up er jonno |A*beta| ektu > 1 lagbe jate noise theke oscillation shuru hoy, tarpor amplitude limiting diye |A*beta| = 1 e stabilize hoy."
+    },
+    {
+      "id": "schmitt_trigger_what",
+      "answer_en": "A comparator circuit with positive feedback that creates two distinct switching thresholds — an Upper Threshold Point (UTP) and Lower Threshold Point (LTP) — called hysteresis.",
+      "answer_bn": "Positive feedback wala comparator circuit ja duita alada threshold (UTP ar LTP) toiri kore — eke hysteresis bole."
+    },
+    {
+      "id": "schmitt_trigger_formula",
+      "answer_en": "Hysteresis width: V_H = V_UTP - V_LTP.",
+      "answer_bn": "Hysteresis width: V_H = V_UTP - V_LTP."
+    },
+    {
+      "id": "unit_schmitt_trigger",
+      "answer_en": "Volt (V).",
+      "answer_bn": "Volt (V)."
+    },
+    {
+      "id": "use_schmitt_trigger",
+      "answer_en": "Cleaning noisy analog sensor signals into crisp digital edges, switch debouncing, and relaxation oscillators.",
+      "answer_bn": "Noisy sensor signal ke clean digital edge banano, switch debouncing, ar relaxation oscillator e use hoy."
+    },
+    {
+      "id": "why_schmitt_trigger",
+      "answer_en": "Without hysteresis, noise around a single threshold causes rapid false output chatter.",
+      "answer_bn": "Hysteresis na thakle ekta single threshold er kache noise thakle output bar bar jitter kore."
+    },
+    {
+      "id": "linear_vs_smps_regulator_what",
+      "answer_en": "Circuits that hold a steady DC output voltage despite input voltage or load current variations. Linear/LDO regulators drop excess voltage as heat; SMPS regulators switch inductors/capacitors efficiently.",
+      "answer_bn": "Input ba load change holeo steady DC voltage rakhe emon circuit. Linear/LDO excess voltage heat hishebe chare; SMPS inductor/capacitor switch kore efficiently voltage regulate kore."
+    },
+    {
+      "id": "linear_vs_smps_regulator_formula",
+      "answer_en": "Linear power loss: P_loss = (V_in - V_out) * I_load; Linear efficiency ≈ V_out / V_in. LDO needs V_in >= V_out + V_dropout.",
+      "answer_bn": "Linear loss: P_loss = (V_in - V_out) * I_load; efficiency ≈ V_out / V_in. LDO er jonno V_in >= V_out + V_dropout lagbe."
+    },
+    {
+      "id": "unit_linear_vs_smps_regulator",
+      "answer_en": "Efficiency in %, Dropout in Volts (V).",
+      "answer_bn": "Efficiency %, Dropout Volt (V)."
+    },
+    {
+      "id": "use_linear_vs_smps_regulator",
+      "answer_en": "7805/AMS1117 for low-current noise-sensitive analog/MCU rails; SMPS (buck/boost) for battery-powered robots and high-current loads.",
+      "answer_bn": "Low-current/low-noise analog ba MCU rail e 7805/AMS1117; battery robot o high-current load e SMPS (buck/boost) use hoy."
+    },
+    {
+      "id": "why_linear_vs_smps_regulator",
+      "answer_en": "Linear regulators are quiet and cheap but waste huge heat when V_in >> V_out; SMPS reaches 85–95% efficiency with slight switching ripple.",
+      "answer_bn": "Linear shohoj o quiet kintu V_in >> V_out hole onek heat waste kore; SMPS 85-95% efficiency dey tobe samanno switching ripple thake."
+    },
+    {
+      "id": "buck_converter_what",
+      "answer_en": "A switched-mode DC-DC power converter that steps down a higher DC input voltage to a lower regulated DC output voltage with high efficiency.",
+      "answer_bn": "Switched-mode DC-DC converter ja beshi DC input voltage ke kom regulated DC output voltage e high efficiency te step-down kore."
+    },
+    {
+      "id": "buck_converter_formula",
+      "answer_en": "Ideal Continuous Conduction Mode (CCM): V_out = D * V_in (where D = duty cycle, 0 < D < 1); I_out ≈ I_in / D.",
+      "answer_bn": "Ideal CCM: V_out = D * V_in (D = duty cycle, 0 < D < 1); I_out ≈ I_in / D."
+    },
+    {
+      "id": "unit_buck_converter",
+      "answer_en": "Volt (V), Duty cycle D dimensionless (0–1).",
+      "answer_bn": "Volt (V), Duty cycle D dimensionless (0-1)."
+    },
+    {
+      "id": "use_buck_converter",
+      "answer_en": "Stepping down 12V/3S LiPo battery to 5V or 3.3V for ESP32/STM32, laptop VRMs, and phone chargers.",
+      "answer_bn": "12V/3S LiPo battery theke 5V ba 3.3V (ESP32/STM32), laptop VRM, ar phone charger e use hoy."
+    },
+    {
+      "id": "why_buck_converter",
+      "answer_en": "Uses a fast MOSFET switch, inductor, diode (or synchronous MOSFET), and capacitor to transfer energy rather than burning voltage as heat.",
+      "answer_bn": "Voltage ke heat hishebe puriye na fele fast MOSFET switch, inductor ar capacitor diye efficiently energy transfer kore."
+    },
+    {
+      "id": "boost_converter_what",
+      "answer_en": "A switched-mode DC-DC converter that steps up a lower DC input voltage to a higher regulated DC output voltage using inductor energy storage.",
+      "answer_bn": "Switched-mode DC-DC converter ja kom DC input voltage ke inductor er energy store kore beshi DC output voltage e step-up kore."
+    },
+    {
+      "id": "boost_converter_formula",
+      "answer_en": "Ideal CCM Boost: V_out = V_in / (1 - D). Inverting Buck-Boost: V_out = -V_in * D / (1 - D).",
+      "answer_bn": "Ideal CCM Boost: V_out = V_in / (1 - D). Inverting Buck-Boost: V_out = -V_in * D / (1 - D)."
+    },
+    {
+      "id": "unit_boost_converter",
+      "answer_en": "Volt (V).",
+      "answer_bn": "Volt (V)."
+    },
+    {
+      "id": "use_boost_converter",
+      "answer_en": "Boosting 3.7V Li-ion cell to 5V USB power banks, solar MPPT stages, and LED drivers.",
+      "answer_bn": "3.7V Li-ion battery theke 5V USB power bank, solar MPPT, ar LED driver e use hoy."
+    },
+    {
+      "id": "why_boost_converter",
+      "answer_en": "When the switch turns off, the inductor's collapsing magnetic field adds voltage in series with V_in to push current to a higher output voltage.",
+      "answer_bn": "Switch off hole inductor er magnetic field collapse kore V_in er sathe series e voltage jog hoy, tai beshi output voltage pawa jay."
+    },
+    {
+      "id": "inverter_formula",
+      "answer_en": "Single-phase full-bridge fundamental RMS output (square wave): V_1,rms = (4 * V_dc) / (pi * sqrt(2)) ≈ 0.90 * V_dc; SPWM varies pulse width sinusoidally to reduce THD.",
+      "answer_bn": "Single-phase full-bridge (square wave): V_1,rms = (4 * V_dc) / (pi * sqrt(2)) ≈ 0.90 * V_dc; SPWM pulse width sinusoidally change kore THD komay."
+    },
+    {
+      "id": "unit_inverter",
+      "answer_en": "Volt (V), Frequency in Hz, THD in %.",
+      "answer_bn": "Volt (V), Frequency Hz, THD %."
+    },
+    {
+      "id": "use_inverter",
+      "answer_en": "IPS/UPS backup systems, solar grid-tie inverters, EV motor drives, and VFDs.",
+      "answer_bn": "IPS/UPS backup, solar grid-tie inverter, EV motor drive, ar VFD te use hoy."
+    },
+    {
+      "id": "why_inverter",
+      "answer_en": "Homes and AC induction motors require alternating voltage (50 Hz in Bangladesh), whereas batteries and solar panels produce DC.",
+      "answer_bn": "Basha o AC motor e 50 Hz AC voltage lage, kintu battery ar solar panel DC produce kore."
+    },
+    {
+      "id": "scr_triac_igbt_what",
+      "answer_en": "High-power semiconductor switches: SCR (unidirectional latched thyristor), TRIAC (bidirectional AC thyristor), and IGBT (combines MOSFET insulated gate with BJT low high-current conduction loss).",
+      "answer_bn": "High-power switch: SCR (one-way thyristor), TRIAC (two-way AC thyristor), ar IGBT (MOSFET gate + BJT er low conduction loss)."
+    },
+    {
+      "id": "scr_triac_igbt_formula",
+      "answer_en": "SCR turns ON with gate pulse when V_AK > 0 and stays ON until anode current drops below holding current I_H.",
+      "answer_bn": "V_AK > 0 obosthay gate pulse dile SCR ON hoy, ebong anode current holding current I_H er niche na nama porjonto ON thake."
+    },
+    {
+      "id": "unit_scr_triac_igbt",
+      "answer_en": "Rated in Volts (V) and Amperes (A).",
+      "answer_bn": "Volt (V) ebong Ampere (A)."
+    },
+    {
+      "id": "use_scr_triac_igbt",
+      "answer_en": "TRIAC in AC fan/light dimmers; SCR in controlled rectifiers/HVDC; IGBT in EV traction drives, VFDs, and high-power inverters.",
+      "answer_bn": "AC fan/light dimmer e TRIAC; controlled rectifier/HVDC te SCR; EV, VFD ar high-power inverter e IGBT use hoy."
+    },
+    {
+      "id": "why_scr_triac_igbt",
+      "answer_en": "Standard BJTs/MOSFETs either require too much drive current or have too high R_DS(on) at 600V–3300V high-power levels.",
+      "answer_bn": "600V-3300V high power level e normal BJT/MOSFET e beshi drive current ba beshi R_DS(on) loss hoy."
+    },
+    {
+      "id": "twos_complement_what",
+      "answer_en": "The universal binary representation for signed integers in computers and microcontrollers, formed by inverting all bits (1's complement) and adding 1.",
+      "answer_bn": "Computer o MCU te signed integer binary te rakhar poddhoti: shob bit invert (1s complement) kore 1 jog korte hoy."
+    },
+    {
+      "id": "twos_complement_formula",
+      "answer_en": "N-bit 2's complement range: -(2^(N-1)) to +(2^(N-1) - 1) (e.g., 8-bit: -128 to +127). MSB = 1 means negative.",
+      "answer_bn": "N-bit range: -(2^(N-1)) to +(2^(N-1) - 1) (jemon 8-bit: -128 to +127). MSB = 1 mane negative."
+    },
+    {
+      "id": "unit_twos_complement",
+      "answer_en": "Bits / Bytes.",
+      "answer_bn": "Bits / Bytes."
+    },
+    {
+      "id": "use_twos_complement",
+      "answer_en": "Signed integer arithmetic inside CPUs, ALUs, DSPs, and ADC readings.",
+      "answer_bn": "CPU, ALU, DSP, ar ADC reading e signed integer arithmetic er jonno use hoy."
+    },
+    {
+      "id": "why_twos_complement",
+      "answer_en": "Provides a single representation for zero and allows subtraction (A - B) to use the exact same hardware adder circuit as addition (A + (-B)).",
+      "answer_bn": "Zero er jonno ekta matro representation thake ar subtraction (A - B) eki adder hardware diye kora jay."
+    },
+    {
+      "id": "karnaugh_map_formula",
+      "answer_en": "Group 1s (for SOP) or 0s (for POS) in powers of two (1, 2, 4, 8, 16); each doubling eliminates 1 variable. Don't-care (X) cells can be grouped as 1 or 0 if they enlarge a group.",
+      "answer_bn": "SOP er jonno 1 ar POS er jonno 0 ke 2 er power (1, 2, 4, 8, 16) e group korun; group double korle 1ta variable kome jay. Dont-care (X) group boro korte use kora jay."
+    },
+    {
+      "id": "unit_karnaugh_map",
+      "answer_en": "N/A (Boolean algebra).",
+      "answer_bn": "N/A (Boolean algebra)."
+    },
+    {
+      "id": "use_karnaugh_map",
+      "answer_en": "Minimizing logic gate count in combinational digital circuits up to 4–5 variables.",
+      "answer_bn": "4-5 variable porjonto combinational digital circuit e logic gate sonkha komate use hoy."
+    },
+    {
+      "id": "why_karnaugh_map",
+      "answer_en": "Fewer logic gates mean smaller chip area, lower power, and faster propagation delay.",
+      "answer_bn": "Gate kom hole chip area choto hoy, power kom lage ar speed bare."
+    },
+    {
+      "id": "adders_half_full_what",
+      "answer_en": "Combinational circuits for binary addition: a Half Adder adds 2 bits (A, B); a Full Adder adds 3 bits (A, B, and Carry-in C_in) so multi-bit adders can be cascaded.",
+      "answer_bn": "Binary addition er circuit: Half Adder 2 bit (A, B) jog kore; Full Adder 3 bit (A, B, C_in) jog kore jate multi-bit adder cascade kora jay."
+    },
+    {
+      "id": "adders_half_full_formula",
+      "answer_en": "Half Adder: Sum = A XOR B, Carry = A AND B. Full Adder: Sum = A XOR B XOR C_in, C_out = (A AND B) OR (C_in AND (A XOR B)).",
+      "answer_bn": "Half Adder: Sum = A XOR B, Carry = A AND B. Full Adder: Sum = A XOR B XOR C_in, C_out = (A AND B) OR (C_in AND (A XOR B))."
+    },
+    {
+      "id": "unit_adders_half_full",
+      "answer_en": "Bits.",
+      "answer_bn": "Bits."
+    },
+    {
+      "id": "use_adders_half_full",
+      "answer_en": "Core building blocks of ALUs, multipliers, address calculators, and DSPs.",
+      "answer_bn": "ALU, multiplier, address calculator, ar DSP er core building block."
+    },
+    {
+      "id": "why_adders_half_full",
+      "answer_en": "Half adders cannot accept a carry from a previous bit column, so multi-bit arithmetic requires chained Full Adders (or faster Carry-Lookahead Adders).",
+      "answer_bn": "Half adder ager carry nite pare na, tai multi-bit jog er jonno Full Adder (ba Carry-Lookahead Adder) lagbe."
+    },
+    {
+      "id": "decoder_encoder_what",
+      "answer_en": "A Decoder converts an n-bit binary code into up to 2^n unique active output lines; an Encoder performs the inverse (2^n inputs to n-bit binary code; a Priority Encoder resolves multiple simultaneous active inputs by highest priority).",
+      "answer_bn": "Decoder n-bit binary code ke 2^n ta output line e convert kore; Encoder tar ulto kaj kore (Priority Encoder eksathe multiple input thakle highest priority select kore)."
+    },
+    {
+      "id": "decoder_encoder_formula",
+      "answer_en": "n-to-2^n decoder (e.g., 3-to-8 like 74HC138); 2^n-to-n encoder.",
+      "answer_bn": "n-to-2^n decoder (jemon 3-to-8: 74HC138); 2^n-to-n encoder."
+    },
+    {
+      "id": "unit_decoder_encoder",
+      "answer_en": "N/A (digital I/O lines).",
+      "answer_bn": "N/A (digital I/O lines)."
+    },
+    {
+      "id": "use_decoder_encoder",
+      "answer_en": "Memory address decoding, driving 7-segment displays (BCD-to-7-segment), and hardware interrupt priority controllers.",
+      "answer_bn": "Memory address decoding, 7-segment display (BCD-to-7-segment), ar interrupt priority controller e use hoy."
+    },
+    {
+      "id": "why_decoder_encoder",
+      "answer_en": "Translates compact binary addresses into specific chip-select or display control signals.",
+      "answer_bn": "Compact binary address ke specific chip-select ba display signal e translate kore."
+    },
+    {
+      "id": "counter_shift_register_what",
+      "answer_en": "Sequential flip-flop circuits: Counters cycle through binary states on clock pulses (frequency division/counting); Shift Registers shift stored bits left or right on each clock edge.",
+      "answer_bn": "Sequential flip-flop circuit: Counter clock pulse e count/frequency divide kore; Shift Register proti clock edge e bit left ba right e shift kore."
+    },
+    {
+      "id": "counter_shift_register_formula",
+      "answer_en": "N flip-flops give max modulus 2^N (states 0 to 2^N - 1); Output freq = f_clk / 2^N (for binary ripple/mod-2^N counter).",
+      "answer_bn": "N ta flip-flop e max modulus 2^N (0 to 2^N - 1); Output freq = f_clk / 2^N."
+    },
+    {
+      "id": "unit_counter_shift_register",
+      "answer_en": "Bits / Clock cycles.",
+      "answer_bn": "Bits / Clock cycles."
+    },
+    {
+      "id": "use_counter_shift_register",
+      "answer_en": "Digital clocks, frequency dividers, timers, and serial-to-parallel I/O expansion (e.g., 74HC595 SIPO shift register with Arduino).",
+      "answer_bn": "Digital clock, frequency divider, timer, ar serial-to-parallel I/O expansion (jemon 74HC595) e use hoy."
+    },
+    {
+      "id": "why_counter_shift_register",
+      "answer_en": "Shift registers convert between serial communication wires and parallel hardware pins using very few MCU GPIOs.",
+      "answer_bn": "Khub kom MCU pin use kore serial ar parallel data convert korte shift register kaje lage."
+    },
+    {
+      "id": "mealy_moore_fsm_what",
+      "answer_en": "A synchronous sequential controller with a finite number of states, next-state logic, and output logic. Moore outputs depend only on current state; Mealy outputs depend on current state AND current inputs.",
+      "answer_bn": "Finite state wala synchronous controller: Moore er output shudhu current state er upor nirbhor kore; Mealy er output current state o input duitar upor nirbhor kore."
+    },
+    {
+      "id": "mealy_moore_fsm_formula",
+      "answer_en": "Moore: Output = f(State). Mealy: Output = f(State, Input).",
+      "answer_bn": "Moore: Output = f(State). Mealy: Output = f(State, Input)."
+    },
+    {
+      "id": "unit_mealy_moore_fsm",
+      "answer_en": "States / Clock cycles.",
+      "answer_bn": "States / Clock cycles."
+    },
+    {
+      "id": "use_mealy_moore_fsm",
+      "answer_en": "Traffic light controllers, vending machines, UART/SPI protocol controllers, and Verilog/FPGA hardware design.",
+      "answer_bn": "Traffic light controller, vending machine, UART/SPI controller, ar Verilog/FPGA design e use hoy."
+    },
+    {
+      "id": "why_mealy_moore_fsm",
+      "answer_en": "Provides a systematic, glitch-controlled blueprint for complex sequential digital hardware.",
+      "answer_bn": "Complex sequential digital hardware bananor systematic ar glitch-controlled blueprint dey."
+    },
+    {
+      "id": "setup_hold_time_what",
+      "answer_en": "Timing requirements of a flip-flop: Setup time (t_su) is how long data must stay stable BEFORE the clock edge; Hold time (t_h) is how long data must stay stable AFTER the clock edge.",
+      "answer_bn": "Flip-flop er timing rule: clock edge er AGE data joto somoy stable rakhte hoy sheta Setup time (t_su), ar PORE joto somoy stable rakhte hoy sheta Hold time (t_h)."
+    },
+    {
+      "id": "setup_hold_time_formula",
+      "answer_en": "Max clock period: T_min >= t_cq + t_comb,max + t_su - t_skew (so f_max = 1 / T_min). Hold check: t_cq + t_comb,min >= t_h + t_skew.",
+      "answer_bn": "T_min >= t_cq + t_comb,max + t_su - t_skew (f_max = 1 / T_min). Hold check: t_cq + t_comb,min >= t_h + t_skew."
+    },
+    {
+      "id": "unit_setup_hold_time",
+      "answer_en": "Nanoseconds (ns) or Picoseconds (ps).",
+      "answer_bn": "Nanosecond (ns) ba Picosecond (ps)."
+    },
+    {
+      "id": "use_setup_hold_time",
+      "answer_en": "VLSI/FPGA Static Timing Analysis (STA) and asynchronous button/clock-domain synchronizers.",
+      "answer_bn": "VLSI/FPGA Static Timing Analysis (STA) ar synchronizer design e use hoy."
+    },
+    {
+      "id": "why_setup_hold_time",
+      "answer_en": "Violating setup or hold time drives a flip-flop into metastability (unpredictable 0/1 voltage), causing random chip crashes; fixing setup slows clock, while hold violations cannot be fixed by slowing the clock.",
+      "answer_bn": "Setup ba hold violate korle metastability hoye random error ashe; clock slow korle setup thik hoy kintu hold violation clock slow kore thik hoy na."
+    },
+    {
+      "id": "lti_convolution_what",
+      "answer_en": "A system that is both Linear (obeys superposition) and Time-Invariant (time shift in input causes identical shift in output) is completely characterized by its impulse response h(t) or h[n].",
+      "answer_bn": "Je system Linear (superposition mane) ebong Time-Invariant (time shift e eki shift output dey), sheta impulse response h(t) ba h[n] diye puro describe kora jay."
+    },
+    {
+      "id": "lti_convolution_formula",
+      "answer_en": "Continuous: y(t) = integral(x(tau) * h(t - tau) dtau). Discrete: y[n] = sum(x[k] * h[n - k]). BIBO stable iff integral(|h(t)| dt) < infinity.",
+      "answer_bn": "Continuous: y(t) = integral(x(tau) * h(t - tau) dtau). Discrete: y[n] = sum(x[k] * h[n - k]). BIBO stable hole integral(|h(t)| dt) < infinity."
+    },
+    {
+      "id": "unit_lti_convolution",
+      "answer_en": "Time-domain signal units.",
+      "answer_bn": "Time-domain signal unit."
+    },
+    {
+      "id": "use_lti_convolution",
+      "answer_en": "Predicting output of any filter, communication channel, or circuit for an arbitrary input signal.",
+      "answer_bn": "Filter, channel, ba circuit er output je kono input er jonno ber korte use hoy."
+    },
+    {
+      "id": "why_lti_convolution",
+      "answer_en": "Convolution in time becomes simple multiplication in frequency (Y(f) = X(f) * H(f)).",
+      "answer_bn": "Time domain e convolution frequency domain e shohoj gunfol (Y(f) = X(f) * H(f)) hoye jay."
+    },
+    {
+      "id": "unit_z_transform",
+      "answer_en": "z is dimensionless complex variable.",
+      "answer_bn": "z ekta dimensionless complex variable."
+    },
+    {
+      "id": "use_z_transform",
+      "answer_en": "Designing FIR/IIR digital filters, digital PID controllers, and DSP difference-equation solvers.",
+      "answer_bn": "FIR/IIR digital filter, digital PID, ar DSP difference equation solve korte use hoy."
+    },
+    {
+      "id": "why_z_transform",
+      "answer_en": "Converts difference equations into algebra and makes stability checking geometric (unit circle test: all causal poles inside |z| < 1).",
+      "answer_bn": "Difference equation ke algebra te convert kore ar unit circle test (|z| < 1) diye stability check shohoj kore."
+    },
+    {
+      "id": "fir_iir_filters_what",
+      "answer_en": "Two classes of discrete-time digital filters: FIR uses only present/past inputs (non-recursive, finite h[n]); IIR uses feedback from past outputs as well (recursive, infinite h[n]).",
+      "answer_bn": "Dui dhoroner digital filter: FIR shudhu present/past input use kore (feedback nei, finite h[n]); IIR past output feedback o use kore (recursive, infinite h[n])."
+    },
+    {
+      "id": "fir_iir_filters_formula",
+      "answer_en": "FIR: y[n] = sum(b_k * x[n-k]). IIR: y[n] = sum(b_k * x[n-k]) - sum(a_m * y[n-m]).",
+      "answer_bn": "FIR: y[n] = sum(b_k * x[n-k]). IIR: y[n] = sum(b_k * x[n-k]) - sum(a_m * y[n-m])."
+    },
+    {
+      "id": "unit_fir_iir_filters",
+      "answer_en": "Filter order N (taps); normalized frequency rad/sample.",
+      "answer_bn": "Filter order N (taps); normalized frequency rad/sample."
+    },
+    {
+      "id": "use_fir_iir_filters",
+      "answer_en": "Audio equalization, ECG/biomedical noise removal, radar/telecom baseband filtering.",
+      "answer_bn": "Audio equalizer, ECG noise removal, radar/telecom baseband filtering e use hoy."
+    },
+    {
+      "id": "why_fir_iir_filters",
+      "answer_en": "FIR is always BIBO stable and easily achieves exact linear phase, while IIR achieves sharper cutoffs with far fewer multiplications/memory.",
+      "answer_bn": "FIR shob somoy stable ar linear phase dey; IIR onek kom order/memory te sharp cutoff dey."
+    },
+    {
+      "id": "routh_hurwitz_what",
+      "answer_en": "An algebraic method to determine whether a continuous-time LTI system has any unstable poles in the Right Half s-Plane (RHP) directly from its characteristic polynomial without factoring roots.",
+      "answer_bn": "Root factor na korei characteristic polynomial theke Right Half s-Plane (RHP) e kono unstable pole ache kina ta ber korar algebraic method."
+    },
+    {
+      "id": "routh_hurwitz_formula",
+      "answer_en": "System is stable iff all coefficients exist with the same sign AND there are zero sign changes in the first column of the Routh array (number of sign changes = number of RHP poles).",
+      "answer_bn": "Shob coefficient same sign e thakle ebong Routh array er 1st column e kono sign change na thakle system stable (sign change sonkha = RHP pole sonkha)."
+    },
+    {
+      "id": "unit_routh_hurwitz",
+      "answer_en": "N/A.",
+      "answer_bn": "N/A."
+    },
+    {
+      "id": "use_routh_hurwitz",
+      "answer_en": "Finding the stable range of controller gain K in Control Engineering.",
+      "answer_bn": "Control Engineering e controller gain K er stable range ber korte use hoy."
+    },
+    {
+      "id": "why_routh_hurwitz",
+      "answer_en": "Avoids solving high-order polynomials by hand while giving exact algebraic bounds on gain K.",
+      "answer_bn": "High-order polynomial solve na korei gain K er exact bound ber kora jay."
+    },
+    {
+      "id": "root_locus_what",
+      "answer_en": "A graphical plot in the complex s-plane tracing how a closed-loop system's poles move as a single parameter (usually controller gain K) varies from 0 to infinity.",
+      "answer_bn": "Complex s-plane e graph ja dekhay gain K (0 theke infinity) change korle closed-loop pole gulo kivabe move kore."
+    },
+    {
+      "id": "root_locus_formula",
+      "answer_en": "Characteristic equation: 1 + K*G(s)*H(s) = 0; Angle condition: angle(G(s)H(s)) = (2k+1)*180 deg; Branches start at open-loop poles (K=0) and end at open-loop zeros or infinity (K->inf).",
+      "answer_bn": "1 + K*G(s)*H(s) = 0; Angle condition: angle(G(s)H(s)) = (2k+1)*180 deg; branch open-loop pole theke shuru hoy ar zero/infinity te sesh hoy."
+    },
+    {
+      "id": "unit_root_locus",
+      "answer_en": "s-plane axes in rad/s.",
+      "answer_bn": "s-plane axis rad/s."
+    },
+    {
+      "id": "use_root_locus",
+      "answer_en": "Selecting gain K and lead/lag compensators to meet overshoot, settling time, and stability specs.",
+      "answer_bn": "Overshoot, settling time ar stability spec puron korte gain K o lead/lag compensator design e use hoy."
+    },
+    {
+      "id": "why_root_locus",
+      "answer_en": "Shows visually when increasing gain pushes poles across the jw-axis into instability.",
+      "answer_bn": "Gain barale kokhon pole jw-axis cross kore unstable hoy ta chokhe dekha jay."
+    },
+    {
+      "id": "gain_phase_margin_what",
+      "answer_en": "Frequency-domain measures of relative stability on a Bode/Nyquist plot indicating how much extra gain or phase lag a stable feedback system can tolerate before going unstable.",
+      "answer_bn": "Bode/Nyquist plot e relative stability er map: unstable howar age system koto extra gain ba phase lag sojjo korte parbe ta dekhay."
+    },
+    {
+      "id": "gain_phase_margin_formula",
+      "answer_en": "GM (dB) = -20*log10(|G(j*w_pc)|) at phase = -180 deg; PM = 180 deg + angle(G(j*w_gc)) at |G(j*w_gc)| = 0 dB. Both positive => stable (for minimum-phase systems).",
+      "answer_bn": "GM = -20*log10(|G(j*w_pc)|) at -180 deg; PM = 180 deg + angle(G(j*w_gc)) at 0 dB. Duita positive hole system stable."
+    },
+    {
+      "id": "unit_gain_phase_margin",
+      "answer_en": "GM in dB; PM in degrees.",
+      "answer_bn": "GM dB; PM degree."
+    },
+    {
+      "id": "use_gain_phase_margin",
+      "answer_en": "Ensuring robust stability in op-amp feedback loops, SMPS controllers, and industrial control systems (typical target PM: 45–60 deg).",
+      "answer_bn": "Op-amp feedback, SMPS controller, ar industrial control system e robust stability rakhte use hoy (typical PM: 45-60 deg)."
+    },
+    {
+      "id": "why_gain_phase_margin",
+      "answer_en": "Real hardware parameters drift with temperature and age; positive margins keep the system from oscillating.",
+      "answer_bn": "Temperature ar boyoshe hardware parameter change hoy; positive margin thakle system oscillate kore na."
+    },
+    {
+      "id": "unit_maxwells_equations",
+      "answer_en": "E in V/m, B in Tesla (T), H in A/m.",
+      "answer_bn": "E: V/m, B: Tesla (T), H: A/m."
+    },
+    {
+      "id": "use_maxwells_equations",
+      "answer_en": "Antennas, RF waveguides, transformers, motors, optical fibers, and high-speed PCB signal integrity.",
+      "answer_bn": "Antenna, RF waveguide, transformer, motor, optical fiber, ar high-speed PCB design e use hoy."
+    },
+    {
+      "id": "why_maxwells_equations",
+      "answer_en": "Maxwell's displacement current term (dD/dt) predicted self-propagating electromagnetic waves (radio, Wi-Fi, light).",
+      "answer_bn": "Displacement current term (dD/dt) radio, Wi-Fi ar alor moto electromagnetic wave explain o predict koreche."
+    },
+    {
+      "id": "transmission_line_vswr_what",
+      "answer_en": "When signal wavelength approaches line length, wires behave as distributed RLCG transmission lines with characteristic impedance Z_0; load mismatch reflects power back, creating standing waves measured by VSWR.",
+      "answer_bn": "High frequency te wire RLCG transmission line er moto behave kore (impedance Z_0); load match na korle power reflect hoye standing wave toiri kore, ja VSWR diye mapa hoy."
+    },
+    {
+      "id": "transmission_line_vswr_formula",
+      "answer_en": "Lossless Z_0 = sqrt(L/C); Reflection coeff Gamma = (Z_L - Z_0) / (Z_L + Z_0); VSWR = (1 + |Gamma|) / (1 - |Gamma|). Perfect match: Z_L = Z_0 => Gamma = 0, VSWR = 1.",
+      "answer_bn": "Z_0 = sqrt(L/C); Gamma = (Z_L - Z_0) / (Z_L + Z_0); VSWR = (1 + |Gamma|) / (1 - |Gamma|). Perfect match: Z_L = Z_0 hole Gamma = 0, VSWR = 1."
+    },
+    {
+      "id": "unit_transmission_line_vswr",
+      "answer_en": "Z_0 in Ohms (commonly 50 Ohm RF, 75 Ohm video); VSWR dimensionless (>=1).",
+      "answer_bn": "Z_0 Ohm (RF 50 Ohm, video 75 Ohm); VSWR dimensionless (>=1)."
+    },
+    {
+      "id": "use_transmission_line_vswr",
+      "answer_en": "RF coax cables, antennas, high-speed PCB differential pairs (USB/HDMI/Ethernet), and microwave engineering.",
+      "answer_bn": "RF coax cable, antenna, high-speed PCB trace (USB/HDMI/Ethernet), ar microwave engineering e use hoy."
+    },
+    {
+      "id": "why_transmission_line_vswr",
+      "answer_en": "High VSWR wastes transmitted power, distorts high-speed bits, and can overheat RF power amplifiers.",
+      "answer_bn": "VSWR beshi hole power waste hoy, signal distort hoy ar RF power amplifier gorom hoye nosto hote pare."
+    },
+    {
+      "id": "shannon_hartley_what",
+      "answer_en": "Sets the theoretical maximum error-free data rate (capacity C) transmissible over a noisy AWGN channel of bandwidth B and signal-to-noise ratio SNR.",
+      "answer_bn": "Bandwidth B ar SNR thakle noisy AWGN channel diye error-free highest koto data rate (capacity C) pathano jay ta ei theorem bole."
+    },
+    {
+      "id": "shannon_hartley_formula",
+      "answer_en": "C = B * log2(1 + S/N) (where S/N is linear power ratio, NOT dB).",
+      "answer_bn": "C = B * log2(1 + S/N) (ekhane S/N linear power ratio, dB na)."
+    },
+    {
+      "id": "unit_shannon_hartley",
+      "answer_en": "Bits per second (bps).",
+      "answer_bn": "Bits per second (bps)."
+    },
+    {
+      "id": "use_shannon_hartley",
+      "answer_en": "Benchmarking 4G/5G, Wi-Fi, satellite links, and fiber-optic systems.",
+      "answer_bn": "4G/5G, Wi-Fi, satellite link, ar fiber-optic system er capacity benchmark korte use hoy."
+    },
+    {
+      "id": "why_shannon_hartley",
+      "answer_en": "Proves you can trade bandwidth against SNR — higher SNR or wider bandwidth raises maximum reliable throughput.",
+      "answer_bn": "Bandwidth ar SNR er tradeoff dekhay — beshi SNR ba beshi bandwidth hole max speed bare."
+    },
+    {
+      "id": "digital_modulation_schemes_what",
+      "answer_en": "Techniques encoding digital bits onto an RF carrier by changing discrete amplitude (ASK), frequency (FSK), phase (PSK/QPSK), or both amplitude and phase (QAM); OFDM splits data across many orthogonal narrow subcarriers.",
+      "answer_bn": "Carrier er amplitude (ASK), frequency (FSK), phase (PSK/QPSK), ba duita (QAM) change kore digital bit pathanor method; OFDM data ke onek orthogonal subcarrier e bhag kore pathay."
+    },
+    {
+      "id": "digital_modulation_schemes_formula",
+      "answer_en": "M-ary symbol carries k = log2(M) bits (e.g., QPSK M=4 => 2 bits/symbol; 64-QAM => 6 bits/symbol).",
+      "answer_bn": "M-ary symbol e k = log2(M) bit thake (QPSK M=4 => 2 bit/symbol; 64-QAM => 6 bit/symbol)."
+    },
+    {
+      "id": "unit_digital_modulation_schemes",
+      "answer_en": "Spectral efficiency in bits/s/Hz.",
+      "answer_bn": "Spectral efficiency: bits/s/Hz."
+    },
+    {
+      "id": "use_digital_modulation_schemes",
+      "answer_en": "Wi-Fi, 4G LTE, 5G NR (OFDM + QAM), Bluetooth (GFSK), and satellite links (QPSK).",
+      "answer_bn": "Wi-Fi, 4G LTE, 5G NR (OFDM + QAM), Bluetooth (GFSK), ar satellite (QPSK) e use hoy."
+    },
+    {
+      "id": "why_digital_modulation_schemes",
+      "answer_en": "Higher-order QAM packs more bits per Hz when SNR is strong, while QPSK/FSK survive weaker noisy channels.",
+      "answer_bn": "Strong SNR e high-order QAM beshi bit pathay; noisy channel e QPSK/FSK bhalo kaj kore."
+    },
+    {
+      "id": "unit_dc_motor",
+      "answer_en": "E_b in Volts (V), Torque in N*m, Speed in RPM.",
+      "answer_bn": "E_b Volt (V), Torque N*m, Speed RPM."
+    },
+    {
+      "id": "use_dc_motor",
+      "answer_en": "Robotics wheels, EVs, traction, and servo actuators.",
+      "answer_bn": "Robot wheel, EV, traction, ar servo actuator e use hoy."
+    },
+    {
+      "id": "why_dc_motor",
+      "answer_en": "Back EMF makes a DC motor self-regulating — at startup (N=0, E_b=0), inrush current I_a = V/R_a is very high, which is why large DC motors need starters.",
+      "answer_bn": "Back EMF motor ke self-regulating kore; start e E_b=0 thakay current I_a = V/R_a khub beshi hoy, tai boro DC motor e starter lagbe."
+    },
+    {
+      "id": "transformer_losses_tests_what",
+      "answer_en": "Transformers have constant Core/Iron losses (hysteresis + eddy current, found via Open-Circuit test on LV side) and load-dependent Copper losses (I^2*R, found via Short-Circuit test on HV side).",
+      "answer_bn": "Transformer e constant Core/Iron loss (OC test LV side) ar load-dependent Copper loss (I^2*R, SC test HV side) thake."
+    },
+    {
+      "id": "transformer_losses_tests_formula",
+      "answer_en": "Efficiency = P_out / (P_out + P_core + P_cu). Maximum efficiency occurs when Copper Loss = Core Loss (P_cu = P_core).",
+      "answer_bn": "Efficiency = P_out / (P_out + P_core + P_cu). Max efficiency tokhon hoy jokhon Copper Loss = Core Loss (P_cu = P_core)."
+    },
+    {
+      "id": "unit_transformer_losses_tests",
+      "answer_en": "Losses in Watts (W); Efficiency in %.",
+      "answer_bn": "Loss Watt (W); Efficiency %."
+    },
+    {
+      "id": "use_transformer_losses_tests",
+      "answer_en": "Evaluating transformer performance without full-load heating; silicon steel laminations cut hysteresis and eddy-current losses.",
+      "answer_bn": "Full load na diyei transformer efficiency ber korte OC/SC test use hoy; silicon steel lamination core loss komay."
+    },
+    {
+      "id": "why_transformer_losses_tests",
+      "answer_en": "OC test at rated voltage/no load isolates core loss; SC test at rated current/low voltage isolates copper loss safely using tiny input power.",
+      "answer_bn": "OC test rated voltage/no-load e core loss ar SC test low voltage/rated current e copper loss kom power e mapte pare."
+    },
+    {
+      "id": "per_unit_system_what",
+      "answer_en": "Normalizing voltage, current, impedance, and power as dimensionless ratios of chosen base quantities across a power network.",
+      "answer_bn": "Power network er voltage, current, impedance o power ke base value diye bhag kore dimensionless ratio te anar poddhoti."
+    },
+    {
+      "id": "per_unit_system_formula",
+      "answer_en": "Value_pu = Actual_Value / Base_Value; Z_base = (V_base,LL)^2 / S_base,3ph; Z_pu,new = Z_pu,old * (S_new/S_old) * (V_old/V_new)^2.",
+      "answer_bn": "Value_pu = Actual / Base; Z_base = (V_base,LL)^2 / S_base,3ph; Z_pu,new = Z_pu,old * (S_new/S_old) * (V_old/V_new)^2."
+    },
+    {
+      "id": "unit_per_unit_system",
+      "answer_en": "p.u. (dimensionless).",
+      "answer_bn": "p.u. (dimensionless)."
+    },
+    {
+      "id": "use_per_unit_system",
+      "answer_en": "Load flow, fault/short-circuit analysis, and multi-voltage substation calculations.",
+      "answer_bn": "Load flow, fault analysis, ar multi-voltage substation calculation e use hoy."
+    },
+    {
+      "id": "why_per_unit_system",
+      "answer_en": "Eliminates ideal transformer turns ratios and sqrt(3) factors so multi-voltage grids reduce to one simple single-line circuit.",
+      "answer_bn": "Transformer turns ratio ar sqrt(3) bad giye multi-voltage grid ekta shohoj single-line circuit hoye jay."
+    },
+    {
+      "id": "power_protection_earthing_what",
+      "answer_en": "Protective devices disconnect faulty circuits: MCB/MCCB trip on overcurrent (thermal overload + magnetic short-circuit); RCCB trips on tiny earth-leakage current (typically 30 mA) to prevent fatal electric shock; Earthing bonds metallic frames to earth.",
+      "answer_bn": "MCB/MCCB overcurrent e trip kore; RCCB 30 mA earth-leakage e trip kore shock theke bachay; Earthing metal body ke matir sathe connect kore."
+    },
+    {
+      "id": "power_protection_earthing_formula",
+      "answer_en": "RCCB monitors |I_live - I_neutral|; if imbalance >= 30 mA (leakage to earth/person), it trips within milliseconds.",
+      "answer_bn": "RCCB |I_live - I_neutral| check kore; imbalance >= 30 mA hole millisecond er moddhe trip kore."
+    },
+    {
+      "id": "unit_power_protection_earthing",
+      "answer_en": "Current rating in Amperes (A); RCCB sensitivity in mA.",
+      "answer_bn": "Current rating Ampere (A); RCCB sensitivity mA."
+    },
+    {
+      "id": "use_power_protection_earthing",
+      "answer_en": "Home distribution boards, EEE labs, industrial panels, and substation safety.",
+      "answer_bn": "Basha distribution board, EEE lab, industrial panel, ar substation safety te use hoy."
+    },
+    {
+      "id": "why_power_protection_earthing",
+      "answer_en": "MCBs protect wires/equipment from fire, whereas RCCBs + earthing protect human life from electrocution.",
+      "answer_bn": "MCB tar o equipment ke agun theke bachay; RCCB + earthing manush ke electric shock theke bachay."
+    },
+    {
+      "id": "interrupts_dma_can_what",
+      "answer_en": "Key real-time MCU mechanisms: Interrupts (ISR) pause main code immediately on hardware events (replacing wasteful polling); DMA moves data between peripherals and RAM without CPU intervention; CAN is a rugged differential multi-node serial bus.",
+      "answer_bn": "ISR hardware event e main code thamiye immediate kaj kore; DMA CPU chara RAM o peripheral e data transfer kore; CAN holo rugged differential serial bus."
+    },
+    {
+      "id": "interrupts_dma_can_formula",
+      "answer_en": "Keep ISRs tiny and fast (set flag, exit); CAN uses differential pair (CAN_H, CAN_L) with 120 Ohm termination resistors at both ends.",
+      "answer_bn": "ISR choto o fast rakhun (flag set kore exit); CAN e CAN_H/CAN_L er dui prante 120 Ohm termination resistor lagbe."
+    },
+    {
+      "id": "unit_interrupts_dma_can",
+      "answer_en": "Latency in us; CAN baud up to 1 Mbps (classic).",
+      "answer_bn": "Latency us; CAN baud up to 1 Mbps (classic)."
+    },
+    {
+      "id": "use_interrupts_dma_can",
+      "answer_en": "Encoders/buttons (ISR), high-speed ADC/audio/display streams (DMA), automotive & robotics multi-controller links (CAN).",
+      "answer_bn": "Encoder/button (ISR), high-speed ADC/display (DMA), automotive o robotics multi-controller link (CAN) e use hoy."
+    },
+    {
+      "id": "why_interrupts_dma_can",
+      "answer_en": "Prevents missed real-time events and frees CPU cycles for PID control or signal processing.",
+      "answer_bn": "Real-time event miss hoy na ebong CPU free theke PID ba DSP er kaj korte pare."
+    },
+    {
+      "id": "h_bridge_flyback_decoupling_what",
+      "answer_en": "Three essential hardware building blocks: H-Bridge uses 4 switches to drive a DC motor forward/reverse/brake; Flyback diode across inductive coils clamps destructive V = L*di/dt voltage spikes; Decoupling capacitor (typically 100 nF ceramic right next to IC Vcc/GND) supplies instant switching current.",
+      "answer_bn": "H-Bridge 4 switch diye DC motor forward/reverse/brake chalay; Flyback diode V = L*di/dt spike atkaye dey; Decoupling capacitor (100 nF ceramic) IC pin er kache instant current dey."
+    },
+    {
+      "id": "h_bridge_flyback_decoupling_formula",
+      "answer_en": "Inductive kickback: V = L * (di/dt) (can reach hundreds of volts when current is cut abruptly).",
+      "answer_bn": "Inductive kickback: V = L * (di/dt) (current hotath bondho korle shoto volt spike hote pare)."
+    },
+    {
+      "id": "unit_h_bridge_flyback_decoupling",
+      "answer_en": "Decoupling typically 0.1 uF (100 nF) ceramic + 10–100 uF bulk.",
+      "answer_bn": "Decoupling: 0.1 uF (100 nF) ceramic + 10-100 uF bulk."
+    },
+    {
+      "id": "use_h_bridge_flyback_decoupling",
+      "answer_en": "Line-following robots, relay drivers, motor drivers (TB6612FNG, DRV8833, L298N), and every microcontroller PCB.",
+      "answer_bn": "LFR robot, relay driver, motor driver (TB6612FNG, DRV8833, L298N), ar shob MCU PCB te use hoy."
+    },
+    {
+      "id": "why_h_bridge_flyback_decoupling",
+      "answer_en": "Skipping flyback diodes or decoupling caps causes fried MOSFETs and mysterious random MCU resets.",
+      "answer_bn": "Flyback diode ba decoupling cap na dile MOSFET pure jay ebong MCU random reset hoy."
+    },
+    {
+      "id": "physical_constants_si_prefixes_what",
+      "answer_en": "Standard universal constants and engineering prefixes used across all EEE exams and labs (q, c, eps_0, mu_0, k_B, V_T, and p/n/u/m/k/M/G).",
+      "answer_bn": "EEE exam ar lab e babohrito standard physical constant ar SI prefix (q, c, eps_0, mu_0, k_B, V_T, ebong p/n/u/m/k/M/G)."
+    },
+    {
+      "id": "physical_constants_si_prefixes_formula",
+      "answer_en": "q = 1.602e-19 C; c = 3e8 m/s; eps_0 = 8.854e-12 F/m; mu_0 = 4*pi*1e-7 H/m; k_B = 1.38e-23 J/K; Thermal voltage V_T = k_B*T/q ≈ 25.85 mV (~26 mV at 300 K). Prefixes: p(10^-12), n(10^-9), u(10^-6), m(10^-3), k(10^3), M(10^6), G(10^9).",
+      "answer_bn": "q = 1.602e-19 C; c = 3e8 m/s; eps_0 = 8.854e-12 F/m; mu_0 = 4*pi*1e-7 H/m; k_B = 1.38e-23 J/K; Thermal voltage V_T = k_B*T/q ≈ 25.85 mV (~26 mV at 300 K). Prefixes: p(10^-12), n(10^-9), u(10^-6), m(10^-3), k(10^3), M(10^6), G(10^9)."
+    },
+    {
+      "id": "unit_physical_constants_si_prefixes",
+      "answer_en": "SI standard units.",
+      "answer_bn": "SI standard units."
+    },
+    {
+      "id": "use_physical_constants_si_prefixes",
+      "answer_en": "Semiconductor diode/transistor equations, electromagnetics, capacitor/inductor calculations, and unit conversions.",
+      "answer_bn": "Diode/transistor equation, electromagnetics, capacitor/inductor calculation, ar unit conversion e use hoy."
+    },
+    {
+      "id": "why_physical_constants_si_prefixes",
+      "answer_en": "Instant recall avoids order-of-magnitude errors in labs and exams.",
+      "answer_bn": "Mone thakle lab o exam e 10^3/10^-3 order-of-magnitude bhul hoy na."
+    },
+    {
+      "id": "diff_mesh_nodal",
+      "answer_en": "Mesh vs Nodal Analysis:\n- Law used: Mesh uses KVL around closed loops (finds loop currents); Nodal uses KCL at nodes (finds node voltages).\n- Applicability: Mesh works ONLY on planar circuits; Nodal works on both planar and non-planar circuits (used by SPICE).\n- When to pick: Pick Mesh if fewer loops or mostly voltage sources; pick Nodal if fewer nodes or mostly current sources.",
+      "answer_bn": "Mesh vs Nodal Analysis:\n- Law: Mesh KVL use kore (loop current ber kore); Nodal KCL use kore (node voltage ber kore).\n- Applicability: Mesh SHUDHU planar circuit e kaj kore; Nodal planar ar non-planar duita tei (SPICE eo) kaj kore.\n- Kokhon konta: Loop kom ba voltage source beshi hole Mesh; node kom ba current source beshi hole Nodal."
+    },
+    {
+      "id": "diff_star_delta",
+      "answer_en": "Star (Wye/Y) vs Delta (Triangle) 3-Phase Connection:\n- Neutral wire: Star has a neutral point (supports both 3-phase and single-phase loads, e.g., 400V/230V); Delta has no neutral (3-wire).\n- Relations (balanced): Star has V_L = sqrt(3)*V_ph and I_L = I_ph; Delta has V_L = V_ph and I_L = sqrt(3)*I_ph.\n- Use: Star for long-distance HV transmission (lower phase insulation) and local distribution; Delta for heavy 3-phase motors and transformers.",
+      "answer_bn": "Star (Wye/Y) vs Delta (Triangle):\n- Neutral: Star e neutral point thake (400V/230V support kore); Delta te neutral nei (3-wire).\n- Relation (balanced): Star e V_L = sqrt(3)*V_ph, I_L = I_ph; Delta te V_L = V_ph, I_L = sqrt(3)*I_ph.\n- Use: HV transmission ar local distribution e Star; boro 3-phase motor o transformer e Delta."
+    },
+    {
+      "id": "diff_lpf_hpf",
+      "answer_en": "Low-Pass Filter (LPF) vs High-Pass Filter (HPF):\n- LPF: Passes frequencies below cutoff f_c and attenuates high frequencies (RC: series R, shunt C); used for anti-aliasing and smoothing DC ripple.\n- HPF: Passes frequencies above f_c and blocks DC/low frequencies (RC: series C, shunt R); used for DC blocking and AC coupling.",
+      "answer_bn": "Low-Pass Filter (LPF) vs High-Pass Filter (HPF):\n- LPF: Cutoff f_c er nicher frequency pass kore ar high freq komay (RC: series R, shunt C); anti-aliasing ar DC ripple komate use hoy.\n- HPF: Cutoff f_c er uporer frequency pass kore ar DC block kore (RC: series C, shunt R); DC blocking ar AC coupling e use hoy."
+    },
+    {
+      "id": "diff_fir_iir",
+      "answer_en": "FIR vs IIR Digital Filters:\n- Structure: FIR has no feedback (non-recursive, finite h[n]); IIR uses output feedback (recursive, infinite h[n]).\n- Stability & Phase: FIR is ALWAYS stable and easily gives exact linear phase; IIR can become unstable if poles exit |z| < 1 and has nonlinear phase.\n- Efficiency: IIR achieves sharp cutoffs with much lower order/CPU cost than FIR.",
+      "answer_bn": "FIR vs IIR Digital Filter:\n- Structure: FIR e feedback nei (non-recursive, finite h[n]); IIR e output feedback ache (recursive, infinite h[n]).\n- Stability o Phase: FIR shob somoy stable ar linear phase dey; pole |z| < 1 er baire gele IIR unstable hoy ar nonlinear phase thake.\n- Efficiency: Kom order/CPU te IIR sharp cutoff dey."
+    },
+    {
+      "id": "diff_mealy_moore",
+      "answer_en": "Mealy vs Moore FSM:\n- Output dependency: Moore output depends ONLY on current state; Mealy output depends on current state AND current inputs.\n- Speed & Glitches: Mealy reacts immediately (often 1 cycle faster) and usually needs fewer states, but input glitches can pass to output; Moore is synchronous and glitch-free.",
+      "answer_bn": "Mealy vs Moore FSM:\n- Output: Moore shudhu current state er upor nirbhor kore; Mealy current state ar input duitar upor nirbhor kore.\n- Speed o Glitch: Mealy 1 cycle fast ar kom state lage, kintu input glitch output e ashte pare; Moore glitch-free."
+    },
+    {
+      "id": "diff_linear_smps",
+      "answer_en": "Linear Regulator (LDO/7805) vs SMPS (Buck/Boost):\n- Efficiency: Linear burns excess (V_in - V_out)*I as heat (low efficiency if big drop); SMPS switches fast for 85–95% efficiency.\n- Noise & Cost: Linear is tiny, cheap, and ultra-low noise (great for analog/RF); SMPS needs an inductor and has slight switching ripple.\n- Capability: Linear can only step down; SMPS can step down (buck), step up (boost), or invert.",
+      "answer_bn": "Linear Regulator (LDO/7805) vs SMPS (Buck/Boost):\n- Efficiency: Linear excess power heat hishebe chare; SMPS 85-95% efficiency dey.\n- Noise o Cost: Linear choto, shosta ar low-noise (analog/RF er jonno bhalo); SMPS e inductor lage ar samanno ripple thake.\n- Kaj: Linear shudhu step-down kore; SMPS step-down, step-up ba invert korte pare."
+    },
+    {
+      "id": "diff_bjt_ce_cb_cc",
+      "answer_en": "BJT CE vs CB vs CC Amplifiers:\n- Common Emitter (CE): High voltage gain, high current gain, 180-deg phase shift, moderate R_in/R_out (most common voltage amplifier).\n- Common Collector / Emitter Follower (CC): Voltage gain ≈ 1, high current gain, 0-deg shift, very high R_in, very low R_out (impedance buffer).\n- Common Base (CB): High voltage gain, current gain ≈ 1, 0-deg shift, very low R_in, best high-frequency response.",
+      "answer_bn": "BJT CE vs CB vs CC Amplifier:\n- CE: High voltage o current gain, 180-deg phase shift (common voltage amplifier).\n- CC (Emitter Follower): Voltage gain ≈ 1, high R_in, low R_out (impedance buffer).\n- CB: High voltage gain, current gain ≈ 1, low R_in, best high-frequency response."
+    },
+    {
+      "id": "diff_stepper_servo_bldc",
+      "answer_en": "Stepper vs Servo vs BLDC Motors:\n- Stepper: Moves in discrete open-loop steps (e.g., 1.8 deg); high holding torque at low speed; used in 3D printers/CNC.\n- Hobby/Industrial Servo: Closed-loop motor + feedback potentiometer/encoder; holds exact commanded angle/position; used in robotic arms and steering.\n- BLDC (Brushless DC): High speed, high efficiency, high power-to-weight, requires an ESC; used in drones and EVs.",
+      "answer_bn": "Stepper vs Servo vs BLDC Motor:\n- Stepper: Open-loop discrete step e ghore (1.8 deg); 3D printer/CNC te use hoy.\n- Servo: Closed-loop feedback (pot/encoder) thake; exact angle dhore rakhe (robotic arm).\n- BLDC: High speed o efficiency, ESC lage (drone/EV)."
+    },
+    {
+      "id": "diff_arduino_esp32_stm32_rpi",
+      "answer_en": "Arduino vs ESP32 vs STM32 vs Raspberry Pi:\n- Arduino (Uno/Nano, ATmega328P): 8-bit, 16 MHz, 5V, easiest for beginners & basic labs.\n- ESP32: Dual-core 32-bit, up to 240 MHz, 3.3V, built-in Wi-Fi & Bluetooth — top pick for IoT projects.\n- STM32: ARM Cortex-M 32-bit, 3.3V, precise timers/ADC/DMA/CAN — industry favorite for robotics & real-time control.\n- Raspberry Pi: Full Linux Single-Board Computer (MPU), handles cameras/CV/AI, higher power, not hard real-time.",
+      "answer_bn": "Arduino vs ESP32 vs STM32 vs Raspberry Pi:\n- Arduino (ATmega328P): 8-bit, 16 MHz, 5V — beginner o basic lab er jonno shohoj.\n- ESP32: Dual-core 32-bit, 240 MHz, 3.3V, built-in Wi-Fi/BT — IoT er jonno best.\n- STM32: ARM Cortex-M 32-bit, 3.3V, timer/DMA/CAN — robotics o real-time control e favorite.\n- Raspberry Pi: Linux SBC (MPU), camera/CV/AI er jonno, hard real-time na."
+    },
+    {
+      "id": "diff_mcb_mccb_rccb",
+      "answer_en": "MCB vs MCCB vs RCCB:\n- MCB (Miniature Circuit Breaker): Overcurrent & short-circuit protection up to ~100–125 A; fixed trip settings (homes/light commercial).\n- MCCB (Molded Case Circuit Breaker): Heavy-duty overcurrent/short-circuit protection up to ~1600–2500 A with adjustable trip settings (industrial panels).\n- RCCB (Residual Current Circuit Breaker): Trips on tiny earth leakage (typically 30 mA) to protect humans from electric shock; does NOT replace MCB for overload/short-circuit (use RCBO for both).",
+      "answer_bn": "MCB vs MCCB vs RCCB:\n- MCB: ~100-125 A porjonto overcurrent/short-circuit protection (basha/office).\n- MCCB: ~1600-2500 A porjonto adjustable heavy-duty protection (industry).\n- RCCB: 30 mA earth leakage e trip kore shock theke bachay; overload/short-circuit e alada MCB (ba ekshathe RCBO) lagbe."
+    },
+    {
+      "id": "diff_earthing_neutral",
+      "answer_en": "Earthing (Ground) vs Neutral:\n- Neutral: Normal current-carrying return path back to the transformer star point in an AC circuit.\n- Earthing (Protective Earth): Safety conductor bonded to appliance metal bodies and soil; carries ZERO current during normal operation and safely diverts fault current to trip protection during an insulation failure.",
+      "answer_bn": "Earthing (Ground) vs Neutral:\n- Neutral: Normal AC circuit e transformer star point e phire jawar current-carrying return path.\n- Earthing: Metal body ar matir sathe jukto safety wire; normal somoy current zero thake, fault hole current matite pathiye protection trip koray."
+    },
+    {
+      "id": "diff_oc_sc_transformer_test",
+      "answer_en": "Transformer Open-Circuit (OC) vs Short-Circuit (SC) Test:\n- OC Test: Performed on LV side (HV open) at RATED voltage and tiny no-load current; measures Core/Iron losses and magnetizing branch (R_0, X_m).\n- SC Test: Performed on HV side (LV shorted) at RATED current and low voltage (5–10% V_rated); measures Full-Load Copper losses and series impedance (R_eq, X_eq).",
+      "answer_bn": "Transformer OC vs SC Test:\n- OC Test: LV side e (HV open) rated voltage e kora hoy; Core/Iron loss ar R_0, X_m ber kore.\n- SC Test: HV side e (LV short) rated current ar low voltage (5-10%) e kora hoy; Copper loss ar R_eq, X_eq ber kore."
+    },
+    {
+      "id": "diff_igbt_mosfet",
+      "answer_en": "IGBT vs Power MOSFET:\n- Voltage & Power: MOSFET excels at lower voltage (<200–600V) and very high switching speed (100 kHz–MHz); IGBT excels at high voltage/high current (600V–3300V) with lower conduction loss.\n- Switching Speed: MOSFET switches much faster (no minority-carrier tail current); IGBT typically runs below 20–50 kHz (VFDs, EVs, industrial inverters).",
+      "answer_bn": "IGBT vs Power MOSFET:\n- Voltage o Power: Kom voltage (<200-600V) o fast switching e MOSFET bhalo; high voltage/current (600V-3300V) e IGBT er conduction loss kom.\n- Speed: MOSFET onek fast; IGBT sadharonoto 20-50 kHz er niche (VFD, EV, inverter) chole."
+    },
+    {
+      "id": "diff_fpga_asic_mcu",
+      "answer_en": "FPGA vs ASIC vs Microcontroller:\n- MCU: Executes software instructions sequentially on a fixed CPU; cheapest and fastest to code.\n- FPGA: Reconfigurable hardware fabric (Verilog/VHDL) with massive true parallelism; great for prototyping, DSP, and low-volume custom hardware.\n- ASIC: Permanently fabricated custom silicon chip; highest NRE upfront cost, but lowest unit cost, smallest size, and best speed/power at mass scale.",
+      "answer_bn": "FPGA vs ASIC vs Microcontroller:\n- MCU: Fixed CPU te sequentially code chole; shosta ar druto code kora jay.\n- FPGA: Reconfigurable hardware (Verilog/VHDL) parallel kaj kore; prototype o DSP er jonno bhalo.\n- ASIC: Permanent custom chip; shuru te cost beshi, kintu mass production e shobcheye choto, fast ar kom unit cost."
+    },
+    {
+      "id": "diff_intrinsic_extrinsic",
+      "answer_en": "Intrinsic vs Extrinsic Semiconductor:\n- Intrinsic: Pure semiconductor (Si/Ge) with zero doping; equal electrons and holes (n = p = n_i); low conductivity at room temperature.\n- Extrinsic: Doped with impurities to raise conductivity sharply — N-type (pentavalent donor, majority electrons) or P-type (trivalent acceptor, majority holes).",
+      "answer_bn": "Intrinsic vs Extrinsic Semiconductor:\n- Intrinsic: Pure Si/Ge, kono doping nei; electron o hole shoman (n = p = n_i), conductivity kom.\n- Extrinsic: Doping kora semiconductor — N-type (donor, majority electron) ba P-type (acceptor, majority hole), conductivity beshi."
+    },
+    {
+      "id": "diff_sync_async_counter",
+      "answer_en": "Asynchronous (Ripple) vs Synchronous Counter:\n- Clocking: Asynchronous clocks only the 1st flip-flop and ripples each output to the next clock; Synchronous connects ALL flip-flops to one shared clock.\n- Speed & Hardware: Asynchronous is simpler/cheaper but suffers cumulative propagation delay (glitches at high frequency); Synchronous is much faster and glitch-free.",
+      "answer_bn": "Asynchronous (Ripple) vs Synchronous Counter:\n- Clock: Asynchronous e shudhu 1st FF e main clock jay; Synchronous e shob FF eksathe ek clock e chole.\n- Speed: Asynchronous shohoj kintu propagation delay/glitch beshi; Synchronous fast ar glitch-free."
+    },
+    {
+      "id": "diff_fourier_laplace_z",
+      "answer_en": "Fourier vs Laplace vs Z-Transform:\n- Fourier (jw): Continuous-time steady-state frequency spectrum (s = jw); requires signal convergence.\n- Laplace (s = sigma + jw): Generalizes Fourier to include exponential decay/growth; solves continuous-time transients, differential equations, and s-plane stability.\n- Z-Transform (z): Discrete-time equivalent of Laplace; analyzes digital filters, difference equations, and unit-circle stability.",
+      "answer_bn": "Fourier vs Laplace vs Z-Transform:\n- Fourier (jw): Continuous steady-state frequency spectrum.\n- Laplace (s = sigma + jw): Continuous transient, differential equation ar s-plane stability.\n- Z-Transform (z): Discrete-time digital filter, difference equation ar unit-circle stability."
+    },
+    {
+      "id": "diff_core_copper_loss",
+      "answer_en": "Core (Iron) Loss vs Copper Loss:\n- Core Loss: Occurs in the magnetic core (hysteresis + eddy current); depends on voltage/frequency and stays nearly CONSTANT regardless of load; reduced by thin silicon-steel laminations.\n- Copper Loss: I^2*R heating in windings; varies with the SQUARE of load current; reduced by thicker low-resistance conductors.",
+      "answer_bn": "Core (Iron) Loss vs Copper Loss:\n- Core Loss: Magnetic core e hoy (hysteresis + eddy current), load change holeo pray CONSTANT thake; lamination diye komano hoy.\n- Copper Loss: Winding e I^2*R loss, load current er square onujayi bare; mota low-resistance tar diye komano hoy."
+    },
+    {
+      "id": "diff_single_three_phase",
+      "answer_en": "Single-Phase vs Three-Phase Power:\n- Single-Phase: 1 AC wave (Live + Neutral, ~230V in BD); pulsating power; used for lights, fans, and home outlets.\n- Three-Phase: 3 waves 120 deg apart (400V line-to-line in BD); delivers smooth constant power, self-starting torque for induction motors, and transmits more power with less copper.",
+      "answer_bn": "Single-Phase vs Three-Phase Power:\n- Single-Phase: 1ta AC wave (Live + Neutral, BD te ~230V); light, fan o bashar outlet e use hoy.\n- Three-Phase: 120 deg apart 3ta wave (BD te 400V line-to-line); smooth power, motor self-start, ar kom copper e beshi power transfer kore."
+    },
+    {
+      "id": "diff_analog_digital_mod",
+      "answer_en": "Analog vs Digital Modulation:\n- Analog (AM, FM, PM): Varies carrier continuously with an analog message; simpler receivers, but noise accumulates permanently.\n- Digital (ASK, FSK, PSK, QAM, OFDM): Maps discrete bits onto symbols; supports error-correction coding, encryption, compression, and high spectral efficiency (4G/5G/Wi-Fi).",
+      "answer_bn": "Analog vs Digital Modulation:\n- Analog (AM, FM, PM): Analog message er sathe carrier continuously change hoy; receiver shohoj kintu noise jome jay.\n- Digital (ASK, FSK, PSK, QAM, OFDM): Discrete bit symbol e pathay; error-correction, encryption ar high spectral efficiency (4G/5G/Wi-Fi) dey."
     }
   ]
 }

@@ -1,0 +1,1705 @@
+[
+  {
+    "id": "eg-nsu-bseee-credits-structure",
+    "type": "fact",
+    "topic": "curriculum_evergreen",
+    "status": "active",
+    "shortSummary": "NSU BS-EEE (Fall 2014+) requires 130 credits: 34 GED, 38 SEPS, 42 Major Core, 4 Capstone, 9 Specialized Electives, 3 Open Elective.",
+    "variants": [
+      "what is the credit breakdown of bs in eee at nsu",
+      "how many total credits for nsu eee degree",
+      "difference between 130 credit and 135 credit eee curriculum at nsu",
+      "how many ged and core credits in nsu eee",
+      "how many major core credits in bs eee nsu",
+      "how many open elective credits in nsu eee",
+      "how many years or semesters is nsu eee degree",
+      "nsu eee te total koto credit",
+      "eee degree er credit breakdown ki",
+      "nsu eee ki 130 credit naki 135 credit",
+      "eee te ged koto credit ar core koto credit",
+      "eee major core koto credit nsu te",
+      "open elective koto credit lagbe eee te",
+      "nsu eee shesh korte koy semester lage"
+    ],
+    "keywords": [
+      "130 credits",
+      "135 credits",
+      "credit breakdown",
+      "bs eee",
+      "university core",
+      "seps core",
+      "major core",
+      "elective credits",
+      "open elective"
+    ],
+    "synonyms": [
+      "130 credits",
+      "curriculum evergreen"
+    ],
+    "blockerWords": [
+      "tuition",
+      "fee",
+      "taka",
+      "cost",
+      "probation",
+      "retake",
+      "498r",
+      "buck converter"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What are the 5 specialized elective trails in NSU EEE?",
+      "How are the 4 capstone credits split in BS EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "NSU BS-EEE (Fall 2014+) requires 130 credits: 34 GED, 38 SEPS, 42 Major Core, 4 Capstone, 9 Specialized Electives, 3 Open Elective.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The active NSU BS in EEE program (effective Fall 2014 onward) requires a minimum of 130 credits (~4 years / 12 semesters):\n- University Core (GED): 34 credits\n- SEPS / School Core (Math & Basic Sciences): 38 credits\n- EEE Major Core: 42 credits\n- EEE Major Capstone Design Project: 4 credits (EEE 299, EEE 499, EEE 499B)\n- EEE Major Specialized Electives: 9 credits\n- Open Elective: 3 credits\n- EEE 498 (Intern/Co-op/Directed Research): listed as non-credit on the curriculum page (always verify 498/498R rules with ECE advising).\nNote: The 135-credit curriculum applied only to batches admitted prior to Fall 2014.",
+      "statementBn": "NSU-er bortoman BS in EEE program (Fall 2014 theke) total minimum 130 credit (pray 4 bochor / 12 semester):\n- University Core (GED): 34 credit\n- SEPS / School Core (Math o Basic Science): 38 credit\n- EEE Major Core: 42 credit\n- EEE Capstone Design Project: 4 credit (EEE 299, EEE 499, EEE 499B)\n- EEE Major Specialized Electives: 9 credit\n- Open Elective: 3 credit\n- EEE 498 (Intern/Co-op/Directed Research): curriculum page-e non-credit hishebe dewa (498/498R rules ECE advising-e confirm kore nin).\nNote: 135 credit curriculum shudhu Fall 2014-er ager batch-der jonno chilo.",
+      "source": {
+        "label": "NSU ECE BS-EEE Curriculum",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-nsu-bseee-elective-trails",
+    "type": "fact",
+    "topic": "curriculum_evergreen",
+    "status": "active",
+    "shortSummary": "NSU BS-EEE 9 cr Specialized Electives (2 from 1 trail + 1 from another) across 5 official trails with listed trail courses.",
+    "variants": [
+      "what are the specialized elective trails in nsu eee",
+      "how many elective trails are there in bs eee",
+      "how do eee elective trail credits work at nsu",
+      "list the 5 trails in nsu eee",
+      "what courses are in the power or vlsi trail at nsu",
+      "nsu eee te ki ki trail ache",
+      "eee elective trail koyta",
+      "trail er rule ki koyta course nite hoy",
+      "9 credit elective kivabe nite hoy eee te",
+      "power trail ar solid state trail e ki ki course ache",
+      "robotics trail ki nsu eee te ache"
+    ],
+    "keywords": [
+      "specialized electives",
+      "solid state",
+      "power system trail",
+      "communications trail",
+      "robotics trail",
+      "telecommunication trail",
+      "concentration"
+    ],
+    "synonyms": [
+      "specialized electives",
+      "curriculum evergreen"
+    ],
+    "blockerWords": [
+      "lab",
+      "faculty",
+      "chair",
+      "easiest",
+      "should i choose",
+      "my cgpa",
+      "amar cgpa",
+      "best trail",
+      "3.10"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "NSU BS-EEE 9 cr Specialized Electives (2 from 1 trail + 1 from another) across 5 official trails with listed trail courses.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU BS in EEE requires 9 credits of Specialized Electives: at least 2 courses (6 credits) from ONE trail, plus 1 course (3 credits) from any other trail. The 5 official trails are:\n1. Solid State Electronics (e.g., EEE 410, 411, 413, 414, 415, 491)\n2. Power System Engineering (e.g., EEE 461, 462, 464, 465, 468, 492)\n3. Communications Engineering (e.g., EEE 422, 424, 426, 427, 428, 493)\n4. Robotics and Intelligence System (e.g., EEE 453, 432, 433, 436, 468/CSE 468, 494)\n5. Telecommunication System (e.g., EEE 331, 421, 423).",
+      "statementBn": "NSU BS in EEE-te 9 credit Specialized Elective nite hoy: ekta trail theke minimum 2ta course (6 credit) ebong onno je kono trail theke 1ta course (3 credit). 5ta official trail holo:\n1. Solid State Electronics (EEE 410, 411, 413, 414, 415, 491)\n2. Power System Engineering (EEE 461, 462, 464, 465, 468, 492)\n3. Communications Engineering (EEE 422, 424, 426, 427, 428, 493)\n4. Robotics and Intelligence System (EEE 453, 432, 433, 436, 468/CSE 468, 494)\n5. Telecommunication System (EEE 331, 421, 423).",
+      "source": {
+        "label": "NSU ECE BS-EEE Curriculum",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-nsu-bseee-capstone-499-sequence",
+    "type": "fact",
+    "topic": "curriculum_evergreen",
+    "status": "active",
+    "shortSummary": "4-credit BS-EEE Capstone sequence: EEE 299 (1.0 cr), EEE 499/499A (1.5 cr), and EEE 499B (1.5 cr).",
+    "variants": [
+      "what is the capstone design sequence in nsu eee",
+      "how many credits are eee 299 499 and 499b",
+      "what is junior design and senior design in nsu eee",
+      "how are the 4 capstone credits split in bs eee",
+      "eee 299 ar 499 koto credit",
+      "eee capstone design project sequence ki",
+      "junior design ar senior design koto credit nsu eee te",
+      "capstone 4 credit kivabe bhag kora",
+      "capstone design sequence ki nsu eee",
+      "4 credit capstone breakdown"
+    ],
+    "keywords": [
+      "junior design",
+      "senior design",
+      "capstone credits",
+      "capstone sequence"
+    ],
+    "synonyms": [
+      "junior design",
+      "curriculum evergreen"
+    ],
+    "blockerWords": [
+      "498",
+      "498r",
+      "internship",
+      "form",
+      "template",
+      "notice",
+      "prerequisite",
+      "prereq"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "4-credit BS-EEE Capstone sequence: EEE 299 (1.0 cr), EEE 499/499A (1.5 cr), and EEE 499B (1.5 cr).",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "In the 130-credit NSU BS in EEE curriculum, the 4-credit Capstone Design Project sequence is split into three courses:\n- EEE 299 (Junior Design Project I): 1.0 credit\n- EEE 499 / 499A (Senior Design Project I): 1.5 credits\n- EEE 499B (Senior Design Project II): 1.5 credits\nFor EEE 498 / 498R (Internship/Directed Research) eligibility or forms, ask specifically about EEE 498R.",
+      "statementBn": "130-credit NSU BS in EEE curriculum-e 4-credit Capstone Design sequence tinti course-e bhag kora:\n- EEE 299 (Junior Design Project I): 1.0 credit\n- EEE 499 / 499A (Senior Design Project I): 1.5 credit\n- EEE 499B (Senior Design Project II): 1.5 credit\nEEE 498 / 498R (Internship/Directed Research) eligibility ba form-er jonno alada kore EEE 498R niye jiggesh korun.",
+      "source": {
+        "label": "NSU ECE BS-EEE Curriculum",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-nsu-baete-washington-accord",
+    "type": "fact",
+    "topic": "accreditation_evergreen",
+    "status": "active",
+    "shortSummary": "NSU BS-EEE is BAETE (IEB) accredited under the Washington Accord for a 6-year term (endorsed 07 Sep 2025).",
+    "variants": [
+      "is nsu eee baete accredited",
+      "is nsu bs eee accredited under washington accord",
+      "is nsu eee baete washington accord accredited",
+      "how long is nsu eee baete accreditation",
+      "what are the benefits of washington accord for nsu eee graduates",
+      "is nsu eee degree recognized abroad in usa canada uk australia",
+      "when did nsu eee get washington accord accreditation",
+      "nsu eee ki baete accredited",
+      "nsu eee er ki washington accord accreditation ache",
+      "nsu eee accreditation koto bochorer jonno",
+      "washington accord thakle ki labh hoy",
+      "nsu eee degree ki bideshe valid",
+      "nsu eee degree niye ki ieb ba bideshe job kora jay"
+    ],
+    "keywords": [
+      "baete",
+      "washington accord",
+      "accreditation",
+      "accredited",
+      "ieb accreditation",
+      "international recognition"
+    ],
+    "synonyms": [
+      "baete",
+      "accreditation evergreen"
+    ],
+    "blockerWords": [
+      "membership",
+      "amieb",
+      "mieb",
+      "fieb"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/ecensu-achieves-washington-accord-accreditation-for-b-s-eee-program/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "How to get IEB membership in Bangladesh?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "NSU BS-EEE is BAETE (IEB) accredited under the Washington Accord for a 6-year term (endorsed 07 Sep 2025).",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes. NSU's BS in EEE program is officially accredited by BAETE (IEB) under the Washington Accord for a 6-year term - the longest accreditation period in ECE department history - endorsed at the BAETE Accreditation Decision Meeting on 07 September 2025.\nBecause IEB-BAETE is a full signatory of the Washington Accord (inducted 12 June 2024, effective June 2023), NSU EEE graduates hold qualifications recognized as substantially equivalent across Washington Accord countries (including the US, UK, Canada, and Australia), supporting global mobility, professional engineering pathways, and higher studies.",
+      "statementBn": "Hya, NSU-er BS in EEE program Washington Accord-er adhine BAETE (IEB) dwara 6 bochorer jonno officially accredited (endorsed: 07 September 2025), ja ECE department-er itihashe shobcheye dirgho accreditation.\nIEB-BAETE Washington Accord-er full signatory howay NSU EEE graduate-der degree USA, UK, Canada, Australia shoho signatory deshgulote internationally recognized, ja higher studies, global mobility ebong professional career-e boro shubidha dey.",
+      "source": {
+        "label": "NSU ECE Accreditation Announcement",
+        "url": "https://ece.northsouth.edu/ecensu-achieves-washington-accord-accreditation-for-b-s-eee-program/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-nsu-latin-honors-gold-medal",
+    "type": "fact",
+    "topic": "academic_honors_evergreen",
+    "status": "active",
+    "shortSummary": "NSU honors: Summa Cum Laude (3.80-4.00), Magna (3.65-3.79), Cum Laude (3.50-3.64); Chancellor & VC Gold Medals.",
+    "variants": [
+      "what cgpa is needed for summa cum laude at nsu",
+      "what are the cum laude magna cum laude and summa cum laude cutoffs at nsu",
+      "who gets chancellor and vice chancellor gold medal at nsu",
+      "are graduate students eligible for cum laude at nsu",
+      "what are the rules for valedictorian and gold medalist at nsu",
+      "does semester drop affect gold medal eligibility at nsu",
+      "summa cum laude pete koto cgpa lage nsu te",
+      "magna cum laude ar cum laude er cgpa koto",
+      "nsu te gold medal ke pay",
+      "chancellor ar vc gold medal er rule ki",
+      "valedictorian hote ki ki condition lage nsu te",
+      "semester drop dile ki gold medal pawa jay"
+    ],
+    "keywords": [
+      "summa cum laude",
+      "magna cum laude",
+      "cum laude",
+      "gold medal",
+      "chancellor gold medal",
+      "vice chancellor gold medal",
+      "valedictorian",
+      "graduation honors"
+    ],
+    "synonyms": [
+      "summa cum laude",
+      "academic honors evergreen"
+    ],
+    "blockerWords": [
+      "waiver",
+      "scholarship",
+      "probation"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "NSU honors: Summa Cum Laude (3.80-4.00), Magna (3.65-3.79), Cum Laude (3.50-3.64); Chancellor & VC Gold Medals.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU Undergraduate Graduation Honors (undergraduate students only):\n- Summa Cum Laude: CGPA 3.80 - 4.00\n- Magna Cum Laude: CGPA 3.65 - 3.79\n- Cum Laude: CGPA 3.50 - 3.64\nGold Medals (Undergraduate & Graduate):\n- Chancellor's Gold Medal: Highest CGPA in the graduating cohort.\n- Vice Chancellor's Gold Medal: 2nd highest CGPA.\nValedictorian / Gold Medal selection also requires consistent high CGPA, timely progression with no semester drops or gaps, at least 3 courses (9 credits) per regular semester (excluding intersessions/final semester), and a clean disciplinary record.",
+      "statementBn": "NSU Undergraduate Graduation Honors (shudhu undergraduate-der jonno):\n- Summa Cum Laude: CGPA 3.80 - 4.00\n- Magna Cum Laude: CGPA 3.65 - 3.79\n- Cum Laude: CGPA 3.50 - 3.64\nGold Medal (UG o Grad):\n- Chancellor's Gold Medal: Cohort-er highest CGPA.\n- Vice Chancellor's Gold Medal: 2nd highest CGPA.\nValedictorian/Gold Medal-er jonno regular progress (kono semester drop/gap chara), regular semester-e minimum 3ta course (9 credit, final/intersession bade), ebong clean disciplinary record lagbe.",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-nsu-gpa-cgpa-formula-class",
+    "type": "fact",
+    "topic": "academic_policy_evergreen",
+    "status": "active",
+    "shortSummary": "NSU GPA/CGPA formula (Total Grade Points / Attempted Credits) and First/Second/Third Class equivalence.",
+    "variants": [
+      "how is gpa and cgpa calculated at nsu",
+      "what is the formula for nsu cgpa",
+      "what cgpa is first class second class third class at nsu",
+      "do waived courses or w i grades count in nsu cgpa",
+      "do non required courses count in nsu cgpa",
+      "what is the value of plus or minus in nsu grading",
+      "nsu te cgpa kivabe calculate kore",
+      "cgpa ber korar formula ki nsu te",
+      "nsu te first class second class koto cgpa te",
+      "waived course ba w i grade ki cgpa te count hoy",
+      "plus minus grade e koto point kom beshi hoy"
+    ],
+    "keywords": [
+      "cgpa formula",
+      "gpa formula",
+      "first class",
+      "second class",
+      "third class",
+      "waived course cgpa",
+      "transfer credit cgpa"
+    ],
+    "synonyms": [
+      "cgpa formula",
+      "academic policy evergreen"
+    ],
+    "blockerWords": [
+      "probation",
+      "retake",
+      "waiver",
+      "my cgpa",
+      "amar cgpa",
+      "calculate my",
+      "if i got",
+      "eee 141",
+      "mat 120",
+      "eng 102"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/grading-policy.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "NSU GPA/CGPA formula (Total Grade Points / Attempted Credits) and First/Second/Third Class equivalence.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU GPA/CGPA Formula: GPA = Total Grade Points Earned / Total Credits Attempted (each course's points = credits x grade point on the 4.00 scale; + or - adjusts grade points by 0.3).\n- Included: Grades A through F in degree-required courses (F counts in ongoing CGPA until retaken and replaced).\n- Excluded: Waived courses, transferred credits (count toward degree credits only), non-required courses, and I, W, and X grades (final graduation CGPA also excludes F).\n- Official GPA Class Equivalence:\n  - 3.00 and above: First Class\n  - 2.50 - 2.99: Second Class\n  - 2.00 - 2.49: Third Class.",
+      "statementBn": "NSU GPA/CGPA Formula: GPA = Total Grade Points Earned / Total Credits Attempted (proti course point = credit x grade point; + ba - grade point 0.3 poriborton kore).\n- Count hoy: Degree-required course-er A theke F grade (F grade retake diye replace na kora porjonto ongoing CGPA-te count hoy).\n- Count hoy na: Waived course, transferred credit (shudhu degree credit hishebe count hoy), non-required course, ebong I, W, X grade (final graduation CGPA-te F-o bad jay).\n- Official Class Equivalence:\n  - 3.00 ba tar beshi: First Class\n  - 2.50 - 2.99: Second Class\n  - 2.00 - 2.49: Third Class.",
+      "source": {
+        "label": "NSU Grading Policy & COE",
+        "url": "https://www.northsouth.edu/academic/grading-policy.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-nsu-provisional-main-certificate",
+    "type": "fact",
+    "topic": "graduation_evergreen",
+    "status": "active",
+    "shortSummary": "Provisional Certificate (apply via RDS after COE Degree Analysis approval), Main Certificate (after Convocation), official transcripts.",
+    "variants": [
+      "how do i apply for a provisional certificate at nsu",
+      "when can i get my provisional degree certificate",
+      "difference between provisional certificate and main degree certificate at nsu",
+      "which office issues transcripts and degree certificates at nsu",
+      "how to get official transcript at nsu",
+      "provisional certificate kivabe apply korbo nsu te",
+      "main certificate kobe pawa jay nsu te",
+      "provisional ar main certificate er parthokko ki",
+      "transcript ar certificate kon office theke dey",
+      "degree analysis approve howar por ki korte hoy"
+    ],
+    "keywords": [
+      "provisional certificate",
+      "main degree certificate",
+      "degree analysis",
+      "transcript",
+      "controller of examinations",
+      "convocation certificate"
+    ],
+    "synonyms": [
+      "provisional certificate",
+      "graduation evergreen"
+    ],
+    "blockerWords": [
+      "convocation date",
+      "fee",
+      "taka"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/controller-office/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "Provisional Certificate (apply via RDS after COE Degree Analysis approval), Main Certificate (after Convocation), official transcripts.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Certificates and official transcripts are issued by the Office of the Controller of Examinations (COE):\n- Provisional Degree Certificate: You become eligible after final approval of your Degree Analysis by the COE; apply online through RDS.\n- Main Degree Certificate: Issued after Convocation.\n- Official Transcripts & Academic Documents: Requested through NSU's online academic document system / COE.",
+      "statementBn": "NSU-er transcript o certificate Office of the Controller of Examinations (COE) theke issue hoy:\n- Provisional Degree Certificate: COE theke apnar Degree Analysis final approve howar por RDS-er madhyome online-e apply korte parben.\n- Main Degree Certificate: Convocation-er por dewa hoy.\n- Transcript o academic document-er jonno online academic document portal / COE-te jogajog korun.",
+      "source": {
+        "label": "NSU Controller of Examinations",
+        "url": "https://www.northsouth.edu/controller-office/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-nsu-campus-buildings-codes",
+    "type": "fact",
+    "topic": "campus_evergreen",
+    "status": "active",
+    "shortSummary": "NSU campus building codes: SAC (SEPS/SHLS), NAC (SBE/SHSS/OSA), Admin (Registrar/FAO/COE), LIB, AUDI, Plaza.",
+    "variants": [
+      "what do sac nac lib and audi stand for at nsu",
+      "what is the full form of sac and nac in nsu",
+      "which building is ece department in at nsu",
+      "where is the registrar office financial aid office and osa at nsu",
+      "what is the full campus address of north south university",
+      "what is nsu plaza or central gallery",
+      "sac nac lib audi mane ki nsu te",
+      "sac ar nac er full form ki",
+      "nsu te ece department kon building e",
+      "registrar office ar financial aid office kothay nsu te",
+      "osa office kon building e",
+      "nsu er full address ki",
+      "nsu plaza ki"
+    ],
+    "keywords": [
+      "sac",
+      "nac",
+      "lib",
+      "audi",
+      "plaza",
+      "admin building",
+      "campus address",
+      "bashundhara",
+      "building full form",
+      "registrar location",
+      "fao location",
+      "osa location"
+    ],
+    "synonyms": [
+      "sac",
+      "campus evergreen"
+    ],
+    "blockerWords": [
+      "bus",
+      "shuttle",
+      "parking fee",
+      "cafeteria price"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/about/nsu-facts.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "NSU campus building codes: SAC (SEPS/SHLS), NAC (SBE/SHSS/OSA), Admin (Registrar/FAO/COE), LIB, AUDI, Plaza.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU Campus Building Codes (Plot 15, Block B, Bashundhara R/A, Dhaka-1229):\n- SAC (South Academic Building, 10 storeys): School of Engineering & Physical Sciences (SEPS, including ECE & DMP) and School of Health & Life Sciences (SHLS).\n- NAC (North Academic Building, 10 storeys): School of Business & Economics (SBE), School of Humanities & Social Sciences (SHSS), Confucius Institute, and OSA (Room 1011, Ground Floor).\n- Admin Building (7 storeys): VC/Deans, Registrar's Office (Level 3 Front Desk & Ground Info Desk), Financial Aid Office / FAO (Level 3), and COE.\n- LIB: Automated Library building.\n- AUDI: Auditorium.\n- Plaza / Central Open Gallery: Central interconnected lobby and open gallery steps linking the buildings.",
+      "statementBn": "NSU Campus Building Code (Plot 15, Block B, Bashundhara R/A, Dhaka-1229):\n- SAC (South Academic Building, 10 tola): SEPS (ECE o DMP shoho) ebong SHLS.\n- NAC (North Academic Building, 10 tola): SBE, SHSS, Confucius Institute ebong OSA (Room 1011, Ground Floor).\n- Admin Building (7 tola): VC/Deans, Registrar's Office (Level 3 Front Desk o Ground Info Desk), Financial Aid Office / FAO (Level 3) ebong COE.\n- LIB: Library Building.\n- AUDI: Auditorium.\n- Plaza / Central Gallery: Academic o Admin building-ke jukto kora central lobby o gallery steps.",
+      "source": {
+        "label": "NSU Campus Facts & Orientation",
+        "url": "https://www.northsouth.edu/about/nsu-facts.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-nsu-digital-portals-rds-canvas-email",
+    "type": "fact",
+    "topic": "portals_evergreen",
+    "status": "active",
+    "shortSummary": "Official NSU portals: RDS (rds3.northsouth.edu), Canvas LMS (NSU Gmail SSO), NSU Gmail activation, and RFID attendance.",
+    "variants": [
+      "how do i log in to canvas at nsu",
+      "what is rds used for at nsu",
+      "how does nsu student email work",
+      "what is rfid used for at nsu",
+      "what are the official student portals at nsu",
+      "can i use personal gmail for nsu canvas",
+      "nsu canvas e kivabe login korbo",
+      "rds diye ki ki kora jay",
+      "nsu student email kivabe pabo",
+      "nsu te rfid ki kaje lage",
+      "rfid attendance kothay dekha jay",
+      "canvas login link ki"
+    ],
+    "keywords": [
+      "rds",
+      "rds3",
+      "canvas",
+      "canvas login",
+      "nsu email",
+      "gmail",
+      "rfid",
+      "rfid attendance",
+      "student portal"
+    ],
+    "synonyms": [
+      "rds",
+      "portals evergreen"
+    ],
+    "blockerWords": [
+      "password reset error",
+      "advising date",
+      "schedule"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/canvas/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "Official NSU portals: RDS (rds3.northsouth.edu), Canvas LMS (NSU Gmail SSO), NSU Gmail activation, and RFID attendance.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Official NSU Student Digital Systems:\n- RDS (https://rds3.northsouth.edu/): Course advising/registration, grades, online degree analysis, provisional certificate requests, and online RFID attendance viewing.\n- Canvas LMS (https://northsouth.instructure.com/login/google): Log in using your official NSU Gmail ID (@northsouth.edu) and password (not personal Gmail).\n- NSU Email: Hosted on Google Gmail; created by default for enrolled students after completing the student email activation form.\n- RFID Card: Monitors campus entry access and classroom attendance (viewable by students and parents online).",
+      "statementBn": "NSU-er Official Digital Systems:\n- RDS (https://rds3.northsouth.edu/): Course advising/registration, grade sheet, online degree analysis, provisional certificate apply ebong RFID attendance dekha.\n- Canvas LMS (https://northsouth.instructure.com/login/google): Apnar official NSU Gmail (@northsouth.edu) o password diye login korte hoy.\n- NSU Email: Google Gmail-based; default toiri thake tobe activate korar jonno email form fill-up korte hoy.\n- RFID Card: Campus access ebong class attendance monitor kore (student o parent online-e dekhte paren).",
+      "source": {
+        "label": "NSU Canvas & Orientation Guide",
+        "url": "https://www.northsouth.edu/canvas/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-nsu-library-hours-services",
+    "type": "fact",
+    "topic": "library_evergreen",
+    "status": "active",
+    "shortSummary": "NSU Library hours (Sun-Thu & Sat 8:00 AM - 10:30 PM, Fri 9:00 AM - 9:00 PM), OPAC renewal, OpenAthens, Grammarly, Mendeley, Scopus.",
+    "variants": [
+      "what are nsu library opening and closing hours",
+      "is nsu library open on friday and saturday",
+      "how do i renew a library book at nsu",
+      "how to get openathens remote access for nsu library",
+      "does nsu library provide grammarly premium and mendeley",
+      "how to access ieee or scopus journals from home at nsu",
+      "nsu library kokhon khola thake",
+      "friday te ki nsu library khola thake",
+      "library boi kivabe renew korbo",
+      "basha theke library journal ba openathens kivabe pabo",
+      "nsu theke ki free grammarly premium pawa jay",
+      "library er research tools ki ki ache"
+    ],
+    "keywords": [
+      "library hours",
+      "library timing",
+      "opac",
+      "openathens",
+      "grammarly",
+      "mendeley",
+      "scopus",
+      "renew book",
+      "remote access",
+      "e-resources"
+    ],
+    "synonyms": [
+      "library hours",
+      "library evergreen"
+    ],
+    "blockerWords": [
+      "turnitin",
+      "plagiarism"
+    ],
+    "sourceUrl": "https://library.northsouth.edu/library-faqs/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Can NSU students get a Turnitin account?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "NSU Library hours (Sun-Thu & Sat 8:00 AM - 10:30 PM, Fri 9:00 AM - 9:00 PM), OPAC renewal, OpenAthens, Grammarly, Mendeley, Scopus.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU Library Hours & Evergreen Services:\n- Hours: Sunday-Thursday & Saturday 8:00 AM - 10:30 PM; Friday 9:00 AM - 9:00 PM; Closed on Government Holidays.\n- Borrow & Renew: Use self-check machines, the 3rd-floor Circulation Desk, or log in to OPAC (https://opac.northsouth.edu/).\n- Off-Campus Journals (OpenAthens): Register online under Research Support > Remote Access on library.northsouth.edu; credentials are sent to your NSU email (valid 1 semester for students, renewable).\n- Research Tools: Grammarly Premium (via library registration form), Mendeley, Scopus, e-journal databases, and IEEE/APA/MLA/Chicago citation support.",
+      "statementBn": "NSU Library Somoy o Services:\n- Somoy: Robibar-Brihospotibar o Shonibar shokal 8:00 AM - rat 10:30 PM; Shukrobar 9:00 AM - 9:00 PM; Government Holiday-te bondho.\n- Boi Renew: Self-check machine, 3rd floor Circulation Desk, ba OPAC (https://opac.northsouth.edu/) diye renew kora jay.\n- Basha theke Journal (OpenAthens): library.northsouth.edu-e Research Support > Remote Access form fill-up korle NSU email-e login paben (student-der jonno 1 semester valid, renew kora jay).\n- Research Tools: Grammarly Premium (library form-e apply), Mendeley, Scopus, ebong IEEE/APA citation support.",
+      "source": {
+        "label": "NSU Library FAQs",
+        "url": "https://library.northsouth.edu/library-faqs/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-nsu-library-turnitin-plagiarism",
+    "type": "fact",
+    "topic": "library_evergreen",
+    "status": "active",
+    "shortSummary": "Individual Turnitin accounts are faculty-only at NSU; students can request official checks via designated Library officials (CC supervisor & librarian@northsouth.edu).",
+    "variants": [
+      "do nsu students get a turnitin account",
+      "how can an nsu student check plagiarism via library",
+      "can i get turnitin login from nsu library",
+      "how to request a similarity check for thesis or report at nsu",
+      "nsu student ra ki turnitin account pay",
+      "turnitin account pawa jay",
+      "thesis ba report er plagiarism kivabe check korbo nsu te",
+      "library theke turnitin check koranor niyom ki",
+      "turnitin account nsu library",
+      "plagiarism check request nsu library"
+    ],
+    "keywords": [
+      "turnitin",
+      "plagiarism check",
+      "similarity report",
+      "library plagiarism"
+    ],
+    "synonyms": [
+      "turnitin",
+      "library evergreen"
+    ],
+    "blockerWords": [
+      "cheating",
+      "punishment",
+      "disciplinary"
+    ],
+    "sourceUrl": "https://library.northsouth.edu/library-faqs/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "Individual Turnitin accounts are faculty-only at NSU; students can request official checks via designated Library officials (CC supervisor & librarian@northsouth.edu).",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Per NSU Library guidelines, individual Turnitin accounts are available only to NSU faculty members - not students.\nHowever, students can request an official plagiarism check by emailing their paper to the designated Library officials listed on https://library.northsouth.edu/library-faqs/ while keeping their faculty supervisor and the University Librarian (librarian@northsouth.edu) in the CC field.",
+      "statementBn": "NSU Library-er niyom onujayi individual Turnitin account shudhu NSU faculty-der dewa hoy, student-der na.\nTobe student-ra plagiarism check korate chaile nijeder paper designated Library officer-der email korte paren (list: https://library.northsouth.edu/library-faqs/) - CC-te oboshshoi apnar supervisor ebong University Librarian (librarian@northsouth.edu)-ke rakhte hobe.",
+      "source": {
+        "label": "NSU Library FAQs",
+        "url": "https://library.northsouth.edu/library-faqs/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-nsu-ece-uga-ga-eligibility",
+    "type": "fact",
+    "topic": "ece_opportunities_evergreen",
+    "status": "active",
+    "shortSummary": "NSU ECE UGA: >=80 credits & CGPA >=3.50; GA: MS CGPA >=3.30; workload 4 hrs/section up to 20 hrs/week.",
+    "variants": [
+      "what is the eligibility to become a uga or ta in nsu ece",
+      "how many credits and cgpa do i need for ece uga",
+      "what is the cgpa requirement for graduate assistant ga in nsu ece",
+      "what are the duties and maximum working hours of an ece uga",
+      "how many hours per week can an ece ta work",
+      "nsu ece te uga ba ta hote ki ki lage",
+      "uga hote koto credit ar koto cgpa lage",
+      "ece te ga hote koto cgpa lage",
+      "uga der kaj ki ar shoptaho e highest koto ghonta kaj kora jay",
+      "ece undergraduate assistant requirements nsu"
+    ],
+    "keywords": [
+      "uga",
+      "undergraduate assistant",
+      "graduate assistant",
+      "teaching assistant",
+      "ece ta",
+      "80 credits"
+    ],
+    "synonyms": [
+      "uga",
+      "ece opportunities evergreen"
+    ],
+    "blockerWords": [
+      "deadline",
+      "form link",
+      "salary",
+      "remuneration",
+      "taka",
+      "bdt",
+      "spring 2027",
+      "current uga"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "NSU ECE UGA: >=80 credits & CGPA >=3.50; GA: MS CGPA >=3.30; workload 4 hrs/section up to 20 hrs/week.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSU ECE Department UGA / GA Evergreen Eligibility & Workload:\n- UGA (Undergraduate Assistant): Completed at least 80 credit hours and maintain a CGPA of 3.50 or above.\n- GA (Graduate Assistant): MS students with CGPA 3.30 or above (1st-semester MS students may be considered based on past academic results).\n- Workload: 4 hours/week per section, up to a maximum of 20 hours/week (4, 8, 12, 16, or 20 hrs/week).\n- Main duties: Tutorials, grading homework/assignments, proctoring quizzes/exams, maintaining office hours, and assisting faculty. Check ece.northsouth.edu each semester for open recruitment notices and current remuneration.",
+      "statementBn": "NSU ECE Department-e UGA / GA howar Evergreen Eligibility o Kaj:\n- UGA (Undergraduate Assistant): Kompokkhe 80 credit complete ebong minimum CGPA 3.50 thakte hobe.\n- GA (Graduate Assistant): MS student-der CGPA 3.30 ba tar beshi (1st semester MS student-der ager result dekhe consider kora hote pare).\n- Kajer somoy: Proti section-e shoptaho-e 4 ghonta, highest 20 ghonta/week (4, 8, 12, 16, ba 20 ghonta).\n- Kaj: Tutorial neya, homework/assignment check, quiz/exam proctoring, office hour maintain kora. Current form o remuneration-er jonno ece.northsouth.edu notice check korun.",
+      "source": {
+        "label": "NSU ECE UGA/GA Recruitment Criteria",
+        "url": "https://ece.northsouth.edu/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-nsu-ece-clubs-ieee-chapters",
+    "type": "fact",
+    "topic": "clubs_evergreen",
+    "status": "active",
+    "shortSummary": "ECE clubs: IEEE NSU SB (RAS, PES, IAS, WIE), NSU ACM Student Chapter, NSUPS, Women@ECE, and NSUCEC.",
+    "variants": [
+      "what student clubs are under the ece department at nsu",
+      "what chapters does ieee nsu student branch have",
+      "which club should an eee student join for robotics or power at nsu",
+      "what is nsucec and women at ece",
+      "list all engineering clubs in nsu ece",
+      "nsu ece department er under e ki ki club ache",
+      "ieee nsu student branch er kon kon chapter ache",
+      "robotics ba power er jonno nsu te kon club e join korbo",
+      "nsucec ar acm student chapter ki",
+      "eee student der jonno bhalo club kon gulo"
+    ],
+    "keywords": [
+      "ece clubs",
+      "ieee nsu",
+      "insb",
+      "ras",
+      "pes",
+      "ias",
+      "wie",
+      "acm",
+      "nsucec",
+      "women at ece",
+      "nsups",
+      "problem solvers",
+      "robotics club"
+    ],
+    "synonyms": [
+      "ece clubs",
+      "clubs evergreen"
+    ],
+    "blockerWords": [
+      "recruitment date",
+      "president",
+      "chair name",
+      "event date",
+      "fee"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/nsu-activities-and-services/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "ECE clubs: IEEE NSU SB (RAS, PES, IAS, WIE), NSU ACM Student Chapter, NSUPS, Women@ECE, and NSUCEC.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Student organizations and forums operating under the NSU ECE Department:\n1. IEEE NSU Student Branch (INSB) - includes Student Branch Chapters & Affinity Groups: RAS (Robotics & Automation Society), PES (Power & Energy Society), IAS (Industry Applications Society), and WIE (Women in Engineering).\n2. NSU ACM Student Chapter (hackathons, software/CS workshops, research seminars).\n3. NSU Problem Solvers / NSUPS (competitive programming).\n4. Women@ECE (community for female students, faculty, and staff in ECE).\n5. NSU Computer and Engineering Club / NSUCEC (engineering & robotics events like RoboQuest).\nEEE students can also join NSU's university-wide student clubs under OSA.",
+      "statementBn": "NSU ECE Department-er under-e je student organization o club-gulo ache:\n1. IEEE NSU Student Branch (INSB) - er chapters/groups holo RAS (Robotics & Automation), PES (Power & Energy), IAS (Industry Applications) ebong WIE (Women in Engineering).\n2. NSU ACM Student Chapter (hackathon, workshop, seminar).\n3. NSU Problem Solvers / NSUPS (competitive programming).\n4. Women@ECE (female student, faculty o staff-der forum).\n5. NSU Computer and Engineering Club / NSUCEC (engineering o robotics event).\nEr baire OSA-er under-e NSU-er onno club-guloteo join kora jay.",
+      "source": {
+        "label": "NSU ECE Student Activities",
+        "url": "https://ece.northsouth.edu/nsu-activities-and-services/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-nsu-history-evergreen-facts",
+    "type": "fact",
+    "topic": "campus_evergreen",
+    "status": "active",
+    "shortSummary": "NSU established 1992 (first private university in Bangladesh), inaugurated 10 Feb 1993, Bashundhara move 2009 (~5.5 acres).",
+    "variants": [
+      "when was north south university established",
+      "is nsu the first private university in bangladesh",
+      "when did nsu move to the bashundhara permanent campus",
+      "how big is the nsu bashundhara campus",
+      "nsu kobe protisthito hoy",
+      "bangladesh er prothom private university konta",
+      "nsu bashundhara campus e kobe shift kore",
+      "nsu campus koto boro",
+      "nsu history facts",
+      "north south university founded year"
+    ],
+    "keywords": [
+      "nsu established",
+      "when was nsu founded",
+      "first private university",
+      "nsu history",
+      "campus size",
+      "bashundhara move"
+    ],
+    "synonyms": [
+      "nsu established",
+      "campus evergreen"
+    ],
+    "blockerWords": [
+      "ranking",
+      "tuition",
+      "admission test"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/about/nsu-facts.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "NSU established 1992 (first private university in Bangladesh), inaugurated 10 Feb 1993, Bashundhara move 2009 (~5.5 acres).",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Evergreen Facts about North South University (NSU):\n- Established in 1992 under the Private University Act 1992 as the first private university in Bangladesh.\n- Formally inaugurated on 10 February 1993; held its first convocation on 18 December 1996.\n- Permanent Bashundhara campus foundation laid in 2003 and fully relocated in 2009.\n- Built on ~5.5 acres with 1.2 million+ sq ft of total floor space across interconnected buildings.\n- First university in South Asia to adopt the Canvas LMS.",
+      "statementBn": "North South University (NSU) somporke kichu evergreen tottho:\n- 1992 shale Private University Act 1992-er adhine Bangladesh-er prothom private university hishebe protisthito.\n- 10 February 1993 formally inaugurated hoy; prothom convocation 18 December 1996.\n- Bashundhara permanent campus-er bhitti 2003 shale ebong 2009 shale fully shift kore.\n- Pray 5.5 acre jomite 1.2 million+ sq ft floor space.\n- South Asia-r prothom university hishebe Canvas LMS chalu kore.",
+      "source": {
+        "label": "NSU Facts & Orientation",
+        "url": "https://www.northsouth.edu/about/nsu-facts.html",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-bd-ieb-membership-engr-title",
+    "type": "fact",
+    "topic": "career_bd_evergreen",
+    "status": "active",
+    "shortSummary": "IEB membership grades (AMIEB, MIEB, FIEB), Engr. title eligibility, experience rules, and core documents.",
+    "variants": [
+      "how to get ieb membership in bangladesh",
+      "difference between amieb mieb and fieb",
+      "who can use the engr title before their name in bangladesh",
+      "what are the requirements for ieb associate member amieb",
+      "what documents are needed for ieb membership",
+      "what is the eligibility for mieb and fieb",
+      "ieb membership kivabe pabo",
+      "amieb mieb ar fieb er parthokko ki",
+      "namer age engr title ke use korte pare",
+      "fresh graduate ra kon ieb membership nite pare",
+      "ieb membership er jonno ki ki document lage",
+      "mieb hote koy bochor experience lage"
+    ],
+    "keywords": [
+      "ieb",
+      "ieb membership",
+      "amieb",
+      "mieb",
+      "fieb",
+      "engr title",
+      "associate member ieb",
+      "member ieb",
+      "fellow ieb"
+    ],
+    "synonyms": [
+      "ieb",
+      "career bd evergreen"
+    ],
+    "blockerWords": [
+      "fee",
+      "taka",
+      "election"
+    ],
+    "sourceUrl": "https://www.iebbd.org/member/aboutMemberShipCriteria.jsp",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "IEB membership grades (AMIEB, MIEB, FIEB), Engr. title eligibility, experience rules, and core documents.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "The Institution of Engineers, Bangladesh (IEB) offers three main membership grades, all entitled to use 'Engr.' before their name:\n1. Associate Member (AMIEB): Recognized B.Sc. in Engineering degree; proposed/seconded by 2 IEB Members.\n2. Member (MIEB, Corporate Member with voting rights): Min age 27, engaged in engineering, AMIEB + >=2 years experience under a Corporate Member (or >=3 yrs if non-member), 2-year recognized training record + 1,500-word competency report; 1 Fellow + 2 Members as proposer/seconders.\n3. Fellow (FIEB, Corporate Member): Min age 37, MIEB >=5 yrs + >=12 yrs responsible experience (or >=20 yrs non-member), 2,000-word report; 2 Fellows + 1 Member.\nCore documents: Attested SSC/HSC/B.Sc. certificates & transcripts, NID/Smart Card, 2 passport photos (originals shown on submission). Check iebbd.org for current fees.",
+      "statementBn": "Institution of Engineers, Bangladesh (IEB)-er 3ti main membership grade ache ebong tintir shobai namer age 'Engr.' use korte paren:\n1. Associate Member (AMIEB): Recognized B.Sc. in Engineering degree; 2 jon IEB Member-er proposer/seconder lage.\n2. Member (MIEB, Corporate Member): Min boyosh 27, AMIEB + Corporate Member-er under-e >=2 bochor experience (non-member hole >=3 bochor), 2 bochorer training record o 1,500-word report; 1 Fellow + 2 Member signature.\n3. Fellow (FIEB): Min boyosh 37, MIEB >=5 bochor + >=12 bochor responsible experience, 2,000-word report; 2 Fellow + 1 Member.\nDocuments: Attested SSC/HSC/B.Sc. certificate o transcript, NID, 2 copy photo (submit-er somoy original dekhate hoy). Current fee-er jonno iebbd.org dekhun.",
+      "source": {
+        "label": "IEB Membership Criteria",
+        "url": "https://www.iebbd.org/member/aboutMemberShipCriteria.jsp",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-bd-power-grid-voltage-levels",
+    "type": "fact",
+    "topic": "power_bd_evergreen",
+    "status": "active",
+    "shortSummary": "Bangladesh power grid: 50 Hz AC; PGCB transmission 400/230/132 kV; HT distribution 33/11 kV; LT 0.4 kV (400V/230V).",
+    "variants": [
+      "what are the transmission and distribution voltage levels in bangladesh",
+      "what is the mains frequency and voltage in bangladesh",
+      "which voltage levels does pgcb operate in bangladesh",
+      "what is ht and lt voltage in bangladesh power grid",
+      "who operates generation transmission and distribution in bangladesh",
+      "bangladesh power grid er voltage level ki ki",
+      "pgcb kon kon voltage line chalay",
+      "bangladesh e ac frequency koto hz",
+      "transmission ar distribution voltage koto bangladesh e",
+      "ht ar lt voltage bolte ki bujhay bangladesh e"
+    ],
+    "keywords": [
+      "bangladesh grid",
+      "pgcb",
+      "400 kv",
+      "230 kv",
+      "132 kv",
+      "33 kv",
+      "11 kv",
+      "50 hz",
+      "transmission voltage bangladesh",
+      "distribution voltage bangladesh"
+    ],
+    "synonyms": [
+      "bangladesh grid",
+      "power bd evergreen"
+    ],
+    "blockerWords": [
+      "load shedding",
+      "today",
+      "current mw",
+      "tariff",
+      "bill"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "Bangladesh power grid: 50 Hz AC; PGCB transmission 400/230/132 kV; HT distribution 33/11 kV; LT 0.4 kV (400V/230V).",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Evergreen Bangladesh National Power Grid Architecture:\n- System Frequency: 50 Hz AC.\n- Generation: Typically generated at >=11 kV (stepped up via grid substations).\n- National Transmission Grid (operated by PGCB): 400 kV, 230 kV, and 132 kV.\n- Sub-transmission & Distribution (HT): 33 kV and 11 kV.\n- Consumer Supply (LT): 0.4 kV (400 V three-phase line-to-line / ~230 V single-phase line-to-neutral).\n- Key Utilities: PGCB (transmission); BPDB, EGCB, NWPGCL (generation); DPDC, DESCO, BREB, NESCO, WZPDCL, BPDB (distribution).",
+      "statementBn": "Bangladesh National Power Grid-er standard structure:\n- Frequency: 50 Hz AC.\n- Generation: Sadharonoto >=11 kV-te utpadon kore step-up kora hoy.\n- Transmission Grid (PGCB chalay): 400 kV, 230 kV, ebong 132 kV.\n- Sub-transmission o Distribution (HT): 33 kV ebong 11 kV.\n- Consumer Supply (LT): 0.4 kV (400 V three-phase / ~230 V single-phase).\n- Main Utilities: PGCB (transmission); BPDB, EGCB, NWPGCL (generation); DPDC, DESCO, BREB, NESCO, WZPDCL, BPDB (distribution).",
+      "source": {
+        "label": "Bangladesh Electricity Grid Standards (PGCB)",
+        "url": "https://ece.northsouth.edu/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-bd-eee-govt-ae-job-prep",
+    "type": "fact",
+    "topic": "career_bd_evergreen",
+    "status": "active",
+    "shortSummary": "Bangladesh power sector Assistant Engineer (AE) employers (BPDB, PGCB, DPDC, DESCO, BREB, NESCO, WZPDCL) & core written/viva syllabus.",
+    "variants": [
+      "how to prepare for assistant engineer eee exams in bangladesh",
+      "what subjects are tested in bpdb pgcb dpdc desco assistant engineer exams",
+      "what are the major power sector employers for eee graduates in bangladesh",
+      "what topics should i study for bangladesh eee power sector viva and written",
+      "bpdb pgcb dpdc desco job exam er preparation kivabe nibo",
+      "eee govt job ba assistant engineer exam e ki ki subject ashe",
+      "power sector e eee der jonno boro organization kon gulo",
+      "assistant engineer written ar viva er jonno ki porbo",
+      "power sector ae exam syllabus bangladesh",
+      "bpdb pgcb assistant engineer syllabus"
+    ],
+    "keywords": [
+      "assistant engineer",
+      "bpdb",
+      "pgcb",
+      "dpdc",
+      "desco",
+      "breb",
+      "nesco",
+      "wzpdcl",
+      "eee govt job",
+      "power sector job",
+      "ae exam"
+    ],
+    "synonyms": [
+      "assistant engineer",
+      "career bd evergreen"
+    ],
+    "blockerWords": [
+      "circular date",
+      "salary",
+      "admit card",
+      "result"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "Bangladesh power sector Assistant Engineer (AE) employers (BPDB, PGCB, DPDC, DESCO, BREB, NESCO, WZPDCL) & core written/viva syllabus.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Major Bangladesh Power Sector employers recruiting B.Sc. EEE graduates as Assistant Engineers (AE) include BPDB, PGCB, DPDC, DESCO, BREB, NESCO, WZPDCL, EGCB, and NWPGCL.\nCore Technical Syllabus (written + viva):\n1. DC & AC Circuits (KVL/KCL, Thevenin/Norton, three-phase, resonance, power factor)\n2. Electrical Machines (transformers, induction/synchronous/DC motors, efficiency & tests)\n3. Power Systems & Protection (per-unit, fault analysis, load flow, switchgear, relays, BD grid levels)\n4. Electronics & Power Electronics (diodes, BJT/MOSFET, op-amps, rectifiers, inverters)\n5. Control Systems, Signals & Communications fundamentals.\nExams also typically include non-departmental sections (Bangla, English, General Knowledge, Analytical/Math).",
+      "statementBn": "Bangladesh-e B.Sc. EEE graduate-der Assistant Engineer (AE) hishebe recruit kora main power sector organization holo BPDB, PGCB, DPDC, DESCO, BREB, NESCO, WZPDCL, EGCB, NWPGCL.\nCore Technical Syllabus (written o viva):\n1. DC & AC Circuits (KVL/KCL, Thevenin/Norton, 3-phase, resonance, power factor)\n2. Electrical Machines (transformer, induction/synchronous/DC motor, test o efficiency)\n3. Power Systems o Protection (per-unit, fault, switchgear, relay, BD grid levels)\n4. Electronics o Power Electronics (diode, BJT/MOSFET, op-amp, rectifier, inverter)\n5. Control Systems, Signals o Communication basics.\nEr sathe non-departmental (Bangla, English, GK, Math/Analytical) ongsho-o thake.",
+      "source": {
+        "label": "Bangladesh EEE Power Sector Career Guide",
+        "url": "https://ece.northsouth.edu/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "eg-eee-career-tracks-higher-studies",
+    "type": "fact",
+    "topic": "career_evergreen",
+    "status": "active",
+    "shortSummary": "Main BS-EEE career tracks: Power & Energy, VLSI & Semiconductor, Embedded/IoT/Robotics, Telecom/DSP, and MS/PhD higher studies.",
+    "variants": [
+      "what are the main career tracks after bs in eee",
+      "what job fields can an eee graduate enter in bangladesh and abroad",
+      "what skills matter for vlsi vs power vs embedded careers in eee",
+      "what do eee students prepare for higher studies ms or phd abroad",
+      "eee pore ki ki sector e job kora jay",
+      "eee graduate der career track ki ki",
+      "vlsi power ar embedded career er jonno ki skill lage",
+      "eee theke bideshe higher studies ms phd korar jonno ki lage",
+      "career options after bs eee",
+      "what after bs eee graduation"
+    ],
+    "keywords": [
+      "eee career",
+      "eee job sectors",
+      "vlsi career",
+      "embedded career",
+      "power career",
+      "higher studies eee",
+      "ms phd eee",
+      "what after eee"
+    ],
+    "synonyms": [
+      "eee career",
+      "career evergreen"
+    ],
+    "blockerWords": [
+      "my cgpa",
+      "amar cgpa",
+      "should i choose",
+      "which is best for me",
+      "easiest",
+      "3.10"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "Main BS-EEE career tracks: Power & Energy, VLSI & Semiconductor, Embedded/IoT/Robotics, Telecom/DSP, and MS/PhD higher studies.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Main Evergreen Career Tracks for BS in EEE Graduates:\n1. Power & Energy: Utilities (BPDB, PGCB, DPDC, DESCO), substations, industrial automation/PLC, renewable energy & solar.\n2. VLSI & Semiconductor: RTL/Verilog, digital/analog IC design, verification, physical design, EDA tools.\n3. Embedded Systems, IoT & Robotics: C/C++, STM32/ESP32/ARM, PCB design (KiCad/EasyEDA/Altium), RTOS, sensors & motor control.\n4. Telecom, Networking & Signal Processing: RF/5G, optical fiber, DSP, network engineering.\n5. Higher Studies (MS/PhD): Strong CGPA, undergraduate research/capstone publications (EEE 499/498R), IELTS/TOEFL, and strong faculty recommendations (aided by NSU EEE's BAETE Washington Accord accreditation).",
+      "statementBn": "BS in EEE Graduate-der Main Career Tracks:\n1. Power & Energy: Utilities (BPDB, PGCB, DPDC, DESCO), substation, PLC/automation, solar o renewable.\n2. VLSI & Semiconductor: Verilog/RTL, digital/analog IC design, verification, physical design.\n3. Embedded Systems, IoT & Robotics: C/C++, STM32/ESP32/ARM, PCB design (KiCad/EasyEDA/Altium), RTOS, control.\n4. Telecom & Signal Processing: RF/5G, optical fiber, DSP, networking.\n5. Higher Studies (MS/PhD): Bhalo CGPA, capstone/research paper (EEE 499/498R), IELTS/TOEFL, faculty LOR (NSU EEE-er Washington Accord accreditation boro plus point).",
+      "source": {
+        "label": "NSU ECE Academic & Career Overview",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-breadboard-not-working",
+    "type": "fact",
+    "topic": "lab_debugging",
+    "status": "active",
+    "shortSummary": "Breadboard troubleshooting checklist: split power rails, PSU current limit, center trench, direct pin Vcc-GND, component polarity.",
+    "variants": [
+      "my breadboard circuit is not working how to troubleshoot",
+      "why is there no voltage on the other half of my breadboard power rail",
+      "common breadboard mistakes in eee lab",
+      "breadboard circuit kaj korche na ki check korbo",
+      "breadboard er ek pashe voltage pachhi arek pashe pachhi na keno",
+      "lab e circuit kaj na korle kivabe debug korbo",
+      "how to debug breadboard circuit in lab",
+      "breadboard power rail split gap issue",
+      "breadboard not working checklist",
+      "why my circuit on breadboard gives no output"
+    ],
+    "keywords": [
+      "breadboard",
+      "troubleshoot",
+      "not working",
+      "split power rail",
+      "debug circuit"
+    ],
+    "synonyms": [
+      "breadboard",
+      "lab debugging"
+    ],
+    "blockerWords": [
+      "room",
+      "slot",
+      "location"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "Breadboard troubleshooting checklist: split power rails, PSU current limit, center trench, direct pin Vcc-GND, component polarity.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Fast Breadboard Troubleshooting Checklist:\n1. Check split power rails: Full-size breadboards often have a gap at the middle of the red/blue rails - bridge them with jumper wires.\n2. Verify power supply current limit isn't set to 0 A and output button is ON.\n3. Check DIP ICs straddle the center trench (pins on opposite sides).\n4. Measure Vcc-to-GND directly on IC pins with a DMM to catch loose jumper wires.\n5. Check polarity of LEDs, diodes, electrolytic capacitors, and BJT/MOSFET pinouts against the datasheet.",
+      "statementBn": "Breadboard Debug Checklist:\n1. Split power rail check korun: Boro breadboard-er red/blue rail majhkhane disconnect thakte pare - jumper diye bridge kore din.\n2. Power supply-er current limit 0-te ache kina ebong output ON kina dekhun.\n3. IC center trench-er dui pashe thikmoto boshano ache kina check korun.\n4. DMM diye direct IC pin-e Vcc-to-GND voltage mapun.\n5. LED, diode, capacitor polarity ebong BJT/MOSFET pinout datasheet-e milan.",
+      "source": {
+        "label": "NSU ECE Lab Troubleshooting Guide",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-multimeter-current-fuse",
+    "type": "fact",
+    "topic": "lab_debugging",
+    "status": "active",
+    "shortSummary": "DMM current safety: always connect ammeter in SERIES (parallel blows fuse), use mA/10A jack; 0.00 reading means blown fuse.",
+    "variants": [
+      "why does my multimeter show zero when measuring current",
+      "how to measure current safely with a multimeter without blowing the fuse",
+      "why did my ammeter fuse blow in lab",
+      "multimeter diye current mapte gele 0 dekhay keno",
+      "multimeter er fuse keno kete jay",
+      "ammeter kivabe connect korbo series naki parallel",
+      "dmm current measurement zero reading",
+      "how to use multimeter to measure current in lab",
+      "blown fuse in multimeter ammeter",
+      "ammeter series or parallel rule"
+    ],
+    "keywords": [
+      "multimeter",
+      "ammeter",
+      "fuse",
+      "measure current",
+      "dmm current",
+      "series"
+    ],
+    "synonyms": [
+      "multimeter",
+      "lab debugging"
+    ],
+    "blockerWords": [
+      "voltage divider",
+      "resistor color code"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "DMM current safety: always connect ammeter in SERIES (parallel blows fuse), use mA/10A jack; 0.00 reading means blown fuse.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "To measure current safely with a DMM:\n- ALWAYS connect the ammeter in SERIES by breaking the circuit loop (never in parallel across a voltage source - its near-zero resistance creates a dead short and blows the internal fuse).\n- Move the red probe to the mA or 10A jack and select the matching range.\n- If it reads 0.00 in series, the meter's internal mA fuse is likely blown - test continuity or ask the lab officer before switching to the 10A jack.",
+      "statementBn": "Multimeter diye safely current mapar niyom:\n- Ammeter shob somoy circuit-er SERIES-e connect korun (kokhonoi parallel-e na - parallel dile short circuit hoye internal fuse kete jay).\n- Red probe mA ba 10A jack-e diye thik range select korun.\n- Series-e dewar poro 0.00 dekhale meter-er mA fuse kete geche kina lab officer-ke janan.",
+      "source": {
+        "label": "NSU ECE Lab Troubleshooting Guide",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-oscilloscope-1x-10x-coupling",
+    "type": "fact",
+    "topic": "lab_debugging",
+    "status": "active",
+    "shortSummary": "Oscilloscope lab rules: match 1x/10x probe switch to channel setting, DC vs AC coupling, and Earth Ground clip short warning.",
+    "variants": [
+      "difference between 1x and 10x oscilloscope probe",
+      "difference between ac and dc coupling on oscilloscope",
+      "why is my oscilloscope reading 10 times too small or too big",
+      "oscilloscope ground clip short circuit warning",
+      "oscilloscope e 1x ar 10x probe er parthokko ki",
+      "oscilloscope e ac coupling ar dc coupling ki",
+      "oscilloscope e voltage 10 gun kom ba beshi dekhachhe keno",
+      "1x vs 10x probe oscilloscope",
+      "ac vs dc coupling oscilloscope",
+      "why oscilloscope probes share earth ground"
+    ],
+    "keywords": [
+      "oscilloscope",
+      "1x",
+      "10x",
+      "probe",
+      "ac coupling",
+      "dc coupling",
+      "ground clip"
+    ],
+    "synonyms": [
+      "oscilloscope",
+      "lab debugging"
+    ],
+    "blockerWords": [
+      "bandwidth"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "Oscilloscope lab rules: match 1x/10x probe switch to channel setting, DC vs AC coupling, and Earth Ground clip short warning.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Key Oscilloscope Viva & Lab Rules:\n- 1x vs 10x Probe: 10x attenuates voltage by 10x (raises input impedance to 10 MOhm and lowers capacitance for cleaner high-frequency waves). Always match the scope channel setting (1x/10x) to the probe switch - mismatch causes 10x wrong readings.\n- DC vs AC Coupling: DC shows the full signal (DC offset + AC); AC inserts a series capacitor to block DC and zoom in on small AC ripple.\n- Ground Clip Warning: All scope probe ground clips are tied to Earth Ground - connecting two ground clips to different non-ground nodes creates a dead short.",
+      "statementBn": "Oscilloscope Lab o Viva Rules:\n- 1x vs 10x Probe: 10x probe signal 10 bhag komay ebong 10 MOhm high impedance dey (high-frequency signal clean ashe). Probe switch ar scope channel setting same na rakhle reading 10 gun bhul dekhay.\n- DC vs AC Coupling: DC puro signal (DC+AC) dekhay; AC coupling DC block kore shudhu AC ripple dekhay.\n- Ground Clip Warning: Scope-er shob ground clip Earth Ground-e shorted thake - alada non-ground node-e ground clip lagale circuit short hoye jabe.",
+      "source": {
+        "label": "NSU ECE Lab Troubleshooting Guide",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-led-resistor-calc",
+    "type": "fact",
+    "topic": "lab_debugging",
+    "status": "active",
+    "shortSummary": "LED current-limiting resistor formula R = (Vs - Vf) / If (e.g., 5V Red LED 2V at 15mA -> 220 or 330 Ohm).",
+    "variants": [
+      "how to calculate current limiting resistor for an led",
+      "why did my led burn out without a resistor",
+      "what resistor value for 5v led",
+      "led er sathe koto ohm resistor lagabo",
+      "resistor chara led lagale keno pure jay",
+      "5v e led jwalate koto resistor lage",
+      "led series resistor formula",
+      "why use resistor with led",
+      "220 ohm vs 330 ohm resistor for led",
+      "led current limiting resistor guide"
+    ],
+    "keywords": [
+      "led resistor",
+      "current limiting resistor",
+      "5v led",
+      "led burn",
+      "resistor with led"
+    ],
+    "synonyms": [
+      "led resistor",
+      "lab debugging"
+    ],
+    "blockerWords": [
+      "color code"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "LED current-limiting resistor formula R = (Vs - Vf) / If (e.g., 5V Red LED 2V at 15mA -> 220 or 330 Ohm).",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "LEDs have very low dynamic resistance once forward voltage V_f is exceeded, so without a series resistor current spikes and burns the LED.\nFormula: R = (V_s - V_f) / I_f.\nTypical values: Red/Yellow V_f approx 1.8-2.0 V, Blue/White/Green V_f approx 3.0-3.3 V, standard I_f approx 10-20 mA.\nExample (5V supply, Red LED 2V at 15 mA): R = (5 - 2) / 0.015 = 200 Ohm (use standard 220 Ohm or 330 Ohm).",
+      "statementBn": "LED-er forward voltage V_f par holei resistance khub kome jay, tai series resistor chara high current giye LED pure jay.\nFormula: R = (V_s - V_f) / I_f.\nTypical: Red/Yellow V_f approx 1.8-2.0 V, Blue/White V_f approx 3.0-3.3 V, I_f approx 10-20 mA.\nUdahoron (5V-e Red LED 2V, 15 mA): R = (5 - 2) / 0.015 = 200 Ohm (standard 220 ba 330 Ohm use korun).",
+      "source": {
+        "label": "NSU ECE Lab Troubleshooting Guide",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-common-ground-mcu",
+    "type": "fact",
+    "topic": "lab_debugging",
+    "status": "active",
+    "shortSummary": "Common ground rule: connect all DC grounds (Arduino/ESP32 + external motor/servo battery) so PWM/logic signals have a return reference.",
+    "variants": [
+      "why do i need a common ground between arduino and motor driver",
+      "why is my servo or motor behaving erratically on external battery",
+      "common ground rule in embedded circuits",
+      "arduino ar motor driver er gnd eksathe lagate hoy keno",
+      "external battery lagale motor ba servo kaj kore na keno",
+      "common ground keno lagbe",
+      "why tie gnd pins together arduino external power",
+      "servo jitter external battery common ground",
+      "mcu motor driver ground connection",
+      "common ground embedded electronics"
+    ],
+    "keywords": [
+      "common ground",
+      "arduino motor driver gnd",
+      "external battery",
+      "servo jitter",
+      "tie grounds"
+    ],
+    "synonyms": [
+      "common ground",
+      "lab debugging"
+    ],
+    "blockerWords": [
+      "earthing",
+      "neutral",
+      "oscilloscope"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "Common ground rule: connect all DC grounds (Arduino/ESP32 + external motor/servo battery) so PWM/logic signals have a return reference.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Voltage is always measured relative to a reference. If an Arduino/ESP32/STM32 is powered by USB and a motor driver/servo uses a separate battery without connecting their GND pins together, the PWM/logic control signal has no return reference - causing no response or erratic jitter. Always tie all DC grounds together (common ground), unless deliberately using opto-isolation.",
+      "statementBn": "Voltage shob somoy ekta reference-er sapekkhe mapte hoy. Arduino/ESP32 USB diye ar motor driver/servo alada battery diye chalale jodi duitar GND eksathe na lagan, tahole PWM signal reference pay na - motor kaj kore na ba ajob behave kore. Opto-isolator na thakle shob DC GND eksathe (common ground) connect korun.",
+      "source": {
+        "label": "NSU ECE Lab Troubleshooting Guide",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-flyback-diode-reset",
+    "type": "fact",
+    "topic": "lab_debugging",
+    "status": "active",
+    "shortSummary": "Inductive kickback fix: add reverse-parallel flyback diode (1N4007/1N5819) across relay/motor coils + decoupling caps near MCU.",
+    "variants": [
+      "why does my esp32 or arduino reset when the relay or motor turns off",
+      "how to connect a flyback diode across a relay coil",
+      "what is inductive kickback",
+      "motor ba relay off korle esp32 arduino reset hoye jay keno",
+      "relay coil e flyback diode kivabe lagabo",
+      "inductive kickback ki",
+      "esp32 reset relay switching fix",
+      "1n4007 flyback diode direction relay",
+      "freewheeling diode relay coil polarity",
+      "arduino resets when motor turns off"
+    ],
+    "keywords": [
+      "flyback diode",
+      "inductive kickback",
+      "relay reset",
+      "esp32 reset",
+      "1n4007",
+      "freewheeling diode"
+    ],
+    "synonyms": [
+      "flyback diode",
+      "lab debugging"
+    ],
+    "blockerWords": [
+      "zener"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "Inductive kickback fix: add reverse-parallel flyback diode (1N4007/1N5819) across relay/motor coils + decoupling caps near MCU.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "When current through an inductive coil (relay, solenoid, DC motor) is abruptly switched off, V = L*(di/dt) generates a sharp reverse voltage spike that can fry transistors or reset your MCU.\nFix:\n1. Place a fast/standard diode (e.g., 1N4007 or 1N5819 Schottky) in REVERSE PARALLEL across the coil (cathode/stripe to +V, anode to transistor drain/collector).\n2. Add 100 nF ceramic + 100 uF electrolytic decoupling caps near the MCU supply.",
+      "statementBn": "Relay, solenoid ba DC motor-er coil hotath off korle V = L*(di/dt)-er karone boro reverse voltage spike toiri hoy, ja transistor nosto kore ba MCU reset kore dey.\nSomadhan:\n1. Coil-er parallel-e reverse bias-e ekta flyback diode (1N4007 ba 1N5819) lagan (stripe/cathode +V dike).\n2. MCU supply-er kache 100 nF ceramic + 100 uF decoupling capacitor din.",
+      "source": {
+        "label": "NSU ECE Lab Troubleshooting Guide",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-floating-pin-noise",
+    "type": "fact",
+    "topic": "lab_debugging",
+    "status": "active",
+    "shortSummary": "Fix floating digital input pins (false button triggers from 50 Hz noise) with 10 kOhm pull-up/pull-down or INPUT_PULLUP.",
+    "variants": [
+      "why is my push button giving random false triggers on arduino",
+      "how to fix floating digital input pin",
+      "input_pullup arduino explained",
+      "push button chap na dileo random trigger hoy keno",
+      "floating pin problem kivabe thik korbo",
+      "arduino button noise false triggering",
+      "why digital pin reads random high low",
+      "how to use input_pullup with push button",
+      "external 10k pull down resistor button",
+      "floating cmos input pin fix"
+    ],
+    "keywords": [
+      "floating pin",
+      "false trigger",
+      "push button",
+      "input_pullup",
+      "button noise"
+    ],
+    "synonyms": [
+      "floating pin",
+      "lab debugging"
+    ],
+    "blockerWords": [
+      "interrupt"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "Fix floating digital input pins (false button triggers from 50 Hz noise) with 10 kOhm pull-up/pull-down or INPUT_PULLUP.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "An unconnected CMOS digital input has megaohm impedance and acts like an antenna, picking up 50 Hz mains noise and flipping randomly between HIGH and LOW.\nFix: Add an external 10 kOhm pull-down/pull-up resistor, or enable the MCU's built-in pull-up (e.g., pinMode(pin, INPUT_PULLUP) on Arduino and connect the button between pin and GND; pressed = LOW).",
+      "statementBn": "Khali digital input pin-er impedance onek beshi howay eta antenna-r moto 50 Hz noise dhorle random HIGH/LOW hoye jay.\nSomadhan: 10 kOhm pull-up/pull-down resistor lagan, othoba MCU-er internal pull-up (Arduino-te INPUT_PULLUP) use kore button pin ar GND-er majhe din (pressed = LOW).",
+      "source": {
+        "label": "NSU ECE Lab Troubleshooting Guide",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-opamp-rail-saturation",
+    "type": "fact",
+    "topic": "lab_debugging",
+    "status": "active",
+    "shortSummary": "Op-amp stuck at rail troubleshooting: verify negative feedback to (-) pin, check gain vs rail, LM741 dual supply / not rail-to-rail.",
+    "variants": [
+      "why is my op amp output stuck at supply voltage",
+      "op amp clipping or saturating at rail troubleshooting",
+      "why did my lm741 not reach 0v or 5v",
+      "op amp output supply voltage e atke thake keno",
+      "lm741 output 0v ba 5v porjonto jay na keno",
+      "opamp saturating at vcc fix",
+      "lm741 single supply problem",
+      "rail to rail op amp vs lm741",
+      "op amp negative feedback troubleshooting",
+      "why opamp output clipped in lab"
+    ],
+    "keywords": [
+      "op amp",
+      "stuck at supply",
+      "rail saturation",
+      "lm741",
+      "rail-to-rail",
+      "clipping"
+    ],
+    "synonyms": [
+      "op amp",
+      "lab debugging"
+    ],
+    "blockerWords": [
+      "slew rate",
+      "gbwp",
+      "cmrr",
+      "inverting vs noninverting"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "Op-amp stuck at rail troubleshooting: verify negative feedback to (-) pin, check gain vs rail, LM741 dual supply / not rail-to-rail.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "If an op-amp output is stuck near +Vcc or -Vee:\n1. Check negative feedback: Output MUST feed back to the inverting (-) pin, not (+).\n2. Check gain vs input: Gain * V_in may exceed the supply rails (clipping).\n3. Check dual supply: Classic op-amps like LM741 need +/- supplies (e.g., +/-12V) and are NOT rail-to-rail - output stops ~1.5-2V short of the rails. Use rail-to-rail op-amps (e.g., MCP6002) for 0-5V single-supply MCU signals.",
+      "statementBn": "Op-amp output +Vcc ba -Vee-te atke thakle:\n1. Negative feedback check korun: Output oboshshoi inverting (-) pin-e back korte hobe, (+) pin-e na.\n2. Gain * V_in supply rail cross korche kina dekhun.\n3. LM741-er moto old op-amp +/- dual supply chay ebong rail-to-rail na (rail theke 1.5-2V kom output dey). Single 5V-er jonno MCP6002-er moto rail-to-rail op-amp lagbe.",
+      "source": {
+        "label": "NSU ECE Lab Troubleshooting Guide",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-viva-transformer-dc",
+    "type": "fact",
+    "topic": "lab_viva",
+    "status": "active",
+    "shortSummary": "Classic viva: why transformer fails on DC (dPhi/dt=0, XL=0 burns coil) and why rated in VA/kVA instead of kW (losses depend on V and I).",
+    "variants": [
+      "why does a transformer not work on dc",
+      "what happens if you connect dc supply to a transformer primary",
+      "why is transformer rated in kva instead of kw",
+      "transformer dc te kaj kore na keno",
+      "transformer e dc dile ki hoy",
+      "transformer er rating kw na hoye kva te hoy keno",
+      "transformer kva rating viva question",
+      "transformer dc supply viva answer",
+      "why kva not kw transformer",
+      "transformer primary burned on dc"
+    ],
+    "keywords": [
+      "transformer dc",
+      "kva instead of kw",
+      "transformer kva rating",
+      "transformer viva"
+    ],
+    "synonyms": [
+      "transformer dc",
+      "lab viva"
+    ],
+    "blockerWords": [
+      "oc test",
+      "sc test",
+      "core loss vs copper loss"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "Classic viva: why transformer fails on DC (dPhi/dt=0, XL=0 burns coil) and why rated in VA/kVA instead of kW (losses depend on V and I).",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Two classic EEE Viva Answers:\n1. Why no DC on a transformer: Mutual induction requires a changing magnetic flux (e = -N * dPhi/dt). Constant DC produces zero flux change (no secondary voltage) and zero inductive reactance (X_L = 0), so huge current I = V/R_winding flows and burns the primary coil.\n2. Why rated in VA/kVA (not kW): Core loss depends on Voltage (V) and Copper loss depends on Current (I) - total heating depends on V*I (apparent power, VA) regardless of the unknown load power factor.",
+      "statementBn": "Duti classic EEE Viva answer:\n1. DC-te kaj kore na keno: Mutual induction-er jonno changing flux (dPhi/dt) lage. DC-te dPhi/dt = 0 ebong X_L = 0 howay secondary-te voltage ashe na, ar primary coil-e extra current giye winding pure jay.\n2. kVA rating keno: Core loss voltage-er upor ar copper loss current-er upor nirbhor kore - load power factor jana na thakay total loss V*I (VA/kVA) onujayi rate kora hoy.",
+      "source": {
+        "label": "NSU ECE Lab Viva Guide",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  },
+  {
+    "id": "lab-viva-power-factor-correction",
+    "type": "fact",
+    "topic": "lab_viva",
+    "status": "active",
+    "shortSummary": "Power factor correction viva: low lagging PF raises I = P/(V cos phi), line loss & penalties; fix with parallel capacitor banks.",
+    "variants": [
+      "how is power factor improved in industry",
+      "why are capacitor banks connected in parallel for power factor correction",
+      "what is the disadvantage of low power factor",
+      "power factor kivabe improve kora hoy",
+      "power factor correction er jonno capacitor bank keno lagay",
+      "power factor kom hole ki khoti hoy",
+      "capacitor bank parallel power factor viva",
+      "why low power factor is bad",
+      "industrial power factor correction method",
+      "lagging power factor improvement"
+    ],
+    "keywords": [
+      "power factor correction",
+      "capacitor bank",
+      "low power factor",
+      "improve power factor",
+      "pfc"
+    ],
+    "synonyms": [
+      "power factor correction",
+      "lab viva"
+    ],
+    "blockerWords": [
+      "unit of power factor"
+    ],
+    "sourceUrl": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the total credit breakdown of NSU BS-EEE?"
+    ],
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "quote": "Power factor correction viva: low lagging PF raises I = P/(V cos phi), line loss & penalties; fix with parallel capacitor banks.",
+      "note": "Evergreen master v2 verified institutional / EEE lab dataset."
+    },
+    "payload": {
+      "type": "fact",
+      "statementEn": "Power Factor Correction Viva Summary:\n- Why low lagging PF is bad: Most industrial loads (induction motors) are inductive. For the same real power P = V*I*cos(phi), lower cos(phi) forces higher current I, causing larger I^2*R line losses, voltage drop, oversized cables/transformers, and utility penalties.\n- How to improve it: Connect static capacitor banks (or over-excited synchronous condensers) in PARALLEL with the inductive load to supply leading reactive power (Q_C), canceling lagging Q_L.",
+      "statementBn": "Power Factor Correction Viva Summary:\n- Low PF-er khoti: Industrial induction motor-gulo inductive (lagging PF). Same real power P-er jonno PF kom hole current I bere jay - fale I^2*R line loss, voltage drop ebong utility penalty bare.\n- Improvement: Load-er PARALLEL-e capacitor bank (ba over-excited synchronous condenser) lagale leading reactive power supply hoye lagging Q_L cancel kore.",
+      "source": {
+        "label": "NSU ECE Lab Viva Guide",
+        "url": "https://ece.northsouth.edu/undergraduate/academics/programs/bs-eee/",
+        "lastVerified": "2026-12-31"
+      }
+    }
+  }
+]

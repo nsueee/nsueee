@@ -228,6 +228,20 @@ const TYPO_AND_BANGLISH_MAP: Readonly<Record<string, string>> = {
   diod: 'diode',
   inducter: 'inductor',
   semicondactor: 'semiconductor',
+  accredition: 'accreditation',
+  acreditation: 'accreditation',
+  washingtn: 'washington',
+  provisonal: 'provisional',
+  turnitn: 'turnitin',
+  plagarism: 'plagiarism',
+  gramerly: 'grammarly',
+  openathen: 'openathens',
+  thevnin: 'thevenin',
+  schmit: 'schmitt',
+  hysterisis: 'hysteresis',
+  osciloscope: 'oscilloscope',
+  multimetr: 'multimeter',
+  breadbord: 'breadboard',
   arduno: 'arduino',
   // Banglish spelling variants (bon, vai, bhai kept safely as-is)
   lagbe: 'lagbe',
@@ -312,6 +326,14 @@ const MULTI_WORD_NORMALIZATIONS: ReadonlyArray<readonly [RegExp, string]> = [
   [/\bpre\s+advsing\b/g, 'pre advising'],
   [/\bpre\s+advicing\b/g, 'pre advising'],
   [/\bpre\s+advizing\b/g, 'pre advising'],
+  // Evergreen Banglish multi-word normalizations
+  [/\bnamer\s+age\s+engr\b/g, 'engr title ieb'],
+  [/\bkobe\s+khola\b/g, 'opening hours'],
+  [/\bkokhon\s+khola\b/g, 'opening hours'],
+  [/\bkoto\s+bochor\s+experience\b/g, 'experience years'],
+  [/\bkon\s+building\s+e\b/g, 'which building'],
+  [/\ber\s+rating\s+kva\b/g, 'transformer rated in kva'],
+  [/\bdc\s+te\s+kaj\s+kore\s+na\b/g, 'transformer not work on dc'],
   // NSU term shorthands (expanded safely for matching)
   [/\bsp\s*26\b/g, 'spring 2026'],
   [/\bsp\s*27\b/g, 'spring 2027'],
@@ -980,15 +1002,15 @@ function detectFollowUp(
     return true;
   }
 
-  // Anchored short situational follow-up triggers (never cached in Worker KV or browser replyCache).
+  // Anchored short situational & evergreen follow-up triggers (never cached in Worker KV or browser replyCache).
   const situationalFollowUpRe =
-    /^(?:koto\s+semester|koy\s+semester|koto\s+term|koybar|kotobar|taka\s+ferot|refund|cgpa\s+kome|cgpa\s+te\s+effect|best\s+grade|average|parents\s+lagbe|guardian\s+lagbe|chair\s+er\s+kache|undertaking|how\s+to\s+get\s+out|ber\s+hobo\s+kivabe|kivabe\s+ber\s+hobo|how\s+to\s+apply|kivabe\s+apply\s+korbo|keep\s+waiver|waiver\s+rakhte|extra\s+credit|clear\s+korte|koto\s+din|deadline|last\s+date|kobe\s+last\s+date|after\s+deadline|deadline\s+par\s+hole|readmit|abar\s+bhorti|fresh\s+start|probation\s+count)(?:\s+(?:time\s+pabo|pabo|lagbe|lage|hobe|hoy|kobe|koto|naki|ache|korbo|kora\s+jay|dewa\s+jay|count\s+hoy))?$/i;
+    /^(?:koto\s+semester|koy\s+semester|koto\s+term|koybar|kotobar|taka\s+ferot|refund|cgpa\s+kome|cgpa\s+te\s+effect|best\s+grade|average|parents\s+lagbe|guardian\s+lagbe|chair\s+er\s+kache|undertaking|how\s+to\s+get\s+out|ber\s+hobo\s+kivabe|kivabe\s+ber\s+hobo|how\s+to\s+apply|kivabe\s+apply\s+korbo|keep\s+waiver|waiver\s+rakhte|extra\s+credit|clear\s+korte|koto\s+din|deadline|last\s+date|kobe\s+last\s+date|after\s+deadline|deadline\s+par\s+hole|readmit|abar\s+bhorti|fresh\s+start|probation\s+count|trails?|elective\s+trails?|kon\s+kon\s+trail|library\s+hours|library\s+timing|turnitin|plagiarism|ieb\s+membership|engr\s+title|amieb|mieb|fieb|documents?|ki\s+ki\s+document|ae\s+exam|grid\s+voltage|first\s+class|second\s+class|gold\s+medal|honors|cum\s+laude|summa)(?:\s+(?:time\s+pabo|pabo|lagbe|lage|hobe|hoy|kobe|koto|naki|ache|korbo|kora\s+jay|dewa\s+jay|count\s+hoy))?$/i;
   if (situationalFollowUpRe.test(normalized)) return true;
 
-  // Multi-word situational follow-up phrases that are unambiguous follow-ups when history exists.
+  // Multi-word situational & evergreen follow-up phrases that are unambiguous follow-ups when history exists.
   if (
     hasHistory &&
-    /\b(?:koto\s+semester|koy\s+semester|koto\s+term|koybar|kotobar|taka\s+ferot|refund|cgpa\s+kome|cgpa\s+te\s+effect|best\s+grade|average|parents\s+lagbe|guardian\s+lagbe|chair\s+er\s+kache|undertaking|how\s+to\s+get\s+out|ber\s+hobo\s+kivabe|kivabe\s+ber\s+hobo|how\s+to\s+apply|kivabe\s+apply\s+korbo|keep\s+waiver|waiver\s+rakhte|extra\s+credit|clear\s+korte|koto\s+din|after\s+deadline|deadline\s+par\s+hole|readmit|abar\s+bhorti|fresh\s+start|probation\s+count)\b/i.test(
+    /\b(?:koto\s+semester|koy\s+semester|koto\s+term|koybar|kotobar|taka\s+ferot|refund|cgpa\s+kome|cgpa\s+te\s+effect|best\s+grade|average|parents\s+lagbe|guardian\s+lagbe|chair\s+er\s+kache|undertaking|how\s+to\s+get\s+out|ber\s+hobo\s+kivabe|kivabe\s+ber\s+hobo|how\s+to\s+apply|kivabe\s+apply\s+korbo|keep\s+waiver|waiver\s+rakhte|extra\s+credit|clear\s+korte|koto\s+din|after\s+deadline|deadline\s+par\s+hole|readmit|abar\s+bhorti|fresh\s+start|probation\s+count|kon\s+kon\s+trail|elective\s+trails?|library\s+hours|library\s+timing|turnitin|ieb\s+membership|engr\s+title|amieb|mieb|fieb|ki\s+ki\s+document|ae\s+exam|grid\s+voltage|first\s+class|second\s+class|gold\s+medal|cum\s+laude|summa)\b/i.test(
       normalized
     )
   ) {

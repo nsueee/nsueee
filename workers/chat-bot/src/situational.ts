@@ -43,7 +43,7 @@ const URLS = {
 } as const;
 
 const PERSONAL_DILEMMA_RE =
-  /\b(?:amar\s+cgpa\s+\d\.\d+|my\s+cgpa\s+(?:is\s+|was\s+)?\d\.\d+|what\s+should\s+i\s+plan|ki\s+plan\s+korbo|failed\s+two\s+courses|duita\s+course\s+e?\s*fail|drop\s+dibo\s+naki\s+retake|retake\s+nibo\s+naki\s+drop|drop\s+or\s+retake|retake\s+or\s+drop|waiver\s+might\s+get\s+cancelled|ekhon\s+ki\s+semester\s+drop)\b/i;
+  /\b(?:amar\s+cgpa\s+\d\.\d+|my\s+cgpa\s+(?:is\s+|was\s+)?\d\.\d+|what\s+should\s+i\s+plan|ki\s+plan\s+korbo|failed\s+two\s+courses|duita\s+course\s+e?\s*fail|drop\s+dibo\s+naki\s+retake|retake\s+nibo\s+naki\s+drop|drop\s+or\s+retake|retake\s+or\s+drop|waiver\s+might\s+get\s+cancelled|ekhon\s+ki\s+semester\s+drop|easiest\s+(?:trail|elective)|which\s+trail\b.*\beasiest\b|should\s+i\s+choose\b.*\btrail\b|best\s+trail\s+for\s+me|calculate\s+my\s+cgpa|amar\s+cgpa\s+calculate|current\s+uga\s+salary|uga\s+salary|ga\s+salary|remuneration\s+for\s+(?:spring|summer|fall)\s+202\d)\b/i;
 
 export function isPersonalMultiConditionDilemma(raw: string, q: NormalizedQuery): boolean {
   const isPhaseComparison =

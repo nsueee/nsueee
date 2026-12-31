@@ -324,7 +324,7 @@ const FACULTY_INITIALS_LOWER = new Set<string>(
   ALL_FACULTY.map((f) => f.initials.trim().toLowerCase()).filter(Boolean)
 );
 
-// 44 curated evergreen EEE acronyms (zero overlap with NSU faculty initials as of 2026-12-31).
+// 114 curated evergreen EEE & NSU/BD acronyms (zero overlap with NSU faculty initials as of 2027-01-01).
 const EEE_ACRONYMS: Readonly<Record<string, string>> = {
   bjt: 'Bipolar Junction Transistor',
   mosfet: 'Metal-Oxide-Semiconductor Field-Effect Transistor',
@@ -369,7 +369,79 @@ const EEE_ACRONYMS: Readonly<Record<string, string>> = {
   led: 'Light-Emitting Diode',
   alu: 'Arithmetic Logic Unit',
   fsm: 'Finite State Machine',
-  lfr: 'Line-Following Robot'
+  lfr: 'Line-Following Robot',
+  // Extended EEE technical acronyms (50)
+  vswr: 'Voltage Standing Wave Ratio',
+  gbwp: 'Gain-Bandwidth Product',
+  ldo: 'Low-Dropout (Voltage Regulator)',
+  mppt: 'Maximum Power Point Tracking',
+  vfd: 'Variable Frequency Drive',
+  mcb: 'Miniature Circuit Breaker',
+  mccb: 'Molded Case Circuit Breaker',
+  rccb: 'Residual Current Circuit Breaker',
+  elcb: 'Earth Leakage Circuit Breaker',
+  spd: 'Surge Protection Device',
+  acsr: 'Aluminum Conductor Steel-Reinforced',
+  xlpe: 'Cross-Linked Polyethylene (Cable Insulation)',
+  gis: 'Gas-Insulated Switchgear',
+  ais: 'Air-Insulated Switchgear',
+  avr: 'Automatic Voltage Regulator (Power) / AVR RISC Microcontroller Family',
+  svc: 'Static VAR Compensator',
+  facts: 'Flexible AC Transmission Systems',
+  ask: 'Amplitude Shift Keying',
+  fsk: 'Frequency Shift Keying',
+  psk: 'Phase Shift Keying',
+  qpsk: 'Quadrature Phase Shift Keying',
+  qam: 'Quadrature Amplitude Modulation',
+  ofdm: 'Orthogonal Frequency-Division Multiplexing',
+  mimo: 'Multiple-Input Multiple-Output',
+  tdma: 'Time-Division Multiple Access',
+  fdma: 'Frequency-Division Multiple Access',
+  cdma: 'Code-Division Multiple Access',
+  ber: 'Bit Error Rate',
+  eirp: 'Effective Isotropic Radiated Power',
+  rfid: 'Radio-Frequency Identification',
+  nfc: 'Near-Field Communication',
+  ble: 'Bluetooth Low Energy',
+  can: 'Controller Area Network',
+  rs485: 'Recommended Standard 485 (Differential Serial Bus)',
+  dma: 'Direct Memory Access',
+  isr: 'Interrupt Service Routine',
+  rtos: 'Real-Time Operating System',
+  hdl: 'Hardware Description Language',
+  vhdl: 'VHSIC Hardware Description Language',
+  rtl: 'Register-Transfer Level',
+  soc: 'System on a Chip',
+  sram: 'Static Random-Access Memory',
+  dram: 'Dynamic Random-Access Memory',
+  eeprom: 'Electrically Erasable Programmable Read-Only Memory',
+  esd: 'Electrostatic Discharge',
+  emi: 'Electromagnetic Interference',
+  emc: 'Electromagnetic Compatibility',
+  eda: 'Electronic Design Automation',
+  lti: 'Linear Time-Invariant',
+  vco: 'Voltage-Controlled Oscillator',
+  // Extended NSU / Bangladesh Engineering acronyms (20)
+  baete: 'Board of Accreditation for Engineering and Technical Education',
+  ieb: 'Institution of Engineers, Bangladesh',
+  amieb: 'Associate Member of the Institution of Engineers, Bangladesh',
+  mieb: 'Member of the Institution of Engineers, Bangladesh',
+  fieb: 'Fellow of the Institution of Engineers, Bangladesh',
+  pgcb: 'Power Grid Company of Bangladesh',
+  bpdb: 'Bangladesh Power Development Board',
+  dpdc: 'Dhaka Power Distribution Company',
+  desco: 'Dhaka Electric Supply Company',
+  breb: 'Bangladesh Rural Electrification Board',
+  nesco: 'Northern Electricity Supply Company',
+  wzpdcl: 'West Zone Power Distribution Company Limited',
+  rds: 'Registration and Degree System (NSU Student Portal)',
+  lms: 'Learning Management System (Canvas at NSU)',
+  cgpa: 'Cumulative Grade Point Average',
+  sgpa: 'Semester Grade Point Average',
+  seps: 'School of Engineering and Physical Sciences (NSU)',
+  ece: 'Department of Electrical and Computer Engineering (NSU)',
+  coe: 'Office of the Controller of Examinations (NSU)',
+  fao: 'Financial Aid Office (NSU)'
 };
 
 // Map acronyms that also map to a concept ID under a different key.
@@ -377,6 +449,7 @@ const ACRONYM_TO_CONCEPT: Readonly<Record<string, string>> = {
   bjt: 'bjt',
   mosfet: 'mosfet',
   jfet: 'jfet',
+  igbt: 'igbt',
   cmos: 'cmos',
   opamp: 'opamp',
   'op-amp': 'opamp',
@@ -390,15 +463,40 @@ const ACRONYM_TO_CONCEPT: Readonly<Record<string, string>> = {
   i2c: 'i2c',
   pcb: 'pcb',
   vlsi: 'vlsi',
+  fpga: 'fpga',
+  asic: 'asic',
   cmrr: 'cmrr',
   rms: 'rms',
   emf: 'voltage',
   smps: 'smps',
-  scr: 'thyristor',
+  scr: 'scr_triac_igbt',
   pid: 'pid',
   dso: 'oscilloscope',
   dmm: 'multimeter',
-  led: 'led'
+  led: 'led',
+  fsm: 'mealy_moore_fsm',
+  vswr: 'transmission_line_vswr',
+  gbwp: 'slew_rate_gbwp',
+  ldo: 'linear_regulator',
+  mcb: 'mcb',
+  mccb: 'mccb',
+  rccb: 'rccb',
+  elcb: 'rccb',
+  ask: 'digital_modulation_schemes',
+  fsk: 'digital_modulation_schemes',
+  psk: 'digital_modulation_schemes',
+  qpsk: 'digital_modulation_schemes',
+  qam: 'digital_modulation_schemes',
+  ofdm: 'digital_modulation_schemes',
+  can: 'interrupts_dma_can',
+  dma: 'interrupts_dma_can',
+  isr: 'interrupts_dma_can',
+  lti: 'lti_convolution',
+  lpf: 'lpf',
+  hpf: 'hpf',
+  bpf: 'passive_filters',
+  fir: 'fir',
+  iir: 'iir'
 };
 
 const CONCEPTS: ConceptDef[] = [
@@ -423,7 +521,7 @@ const CONCEPTS: ConceptDef[] = [
   { id: 'reactance', aliases: ['reactance', 'capacitive reactance', 'inductive reactance'], unitId: 'unit_reactance' },
   { id: 'resonance', aliases: ['resonance', 'resonant', 'resonant frequency', 'rlc resonance', 'series resonance', 'parallel resonance'], whatId: 'resonance_what', formulaId: 'resonance_formula', unitId: 'unit_resonance', useId: 'use_resonance', whyId: 'why_resonance' },
   { id: 'power_factor', aliases: ['power factor', 'pf'], whatId: 'power_factor_what', formulaId: 'power_factor_formula', unitId: 'unit_power_factor', useId: 'use_power_factor', whyId: 'why_power_factor_correction' },
-  { id: 'three_phase', aliases: ['three phase', '3 phase', 'star delta', 'wye delta', 'line voltage', 'phase voltage'], whatId: 'three_phase_what', formulaId: 'three_phase_formula', unitId: 'unit_three_phase', useId: 'use_three_phase', whyId: 'why_three_phase' },
+  { id: 'three_phase', aliases: ['three phase', '3 phase', 'line voltage', 'phase voltage'], whatId: 'three_phase_what', formulaId: 'three_phase_formula', unitId: 'unit_three_phase', useId: 'use_three_phase', whyId: 'why_three_phase' },
   { id: 'thevenin', aliases: ['thevenin', 'thevenins', 'thevenin theorem', 'thevenins theorem', 'vth', 'rth'], whatId: 'thevenin_what', formulaId: 'thevenin_formula', unitId: 'unit_thevenin', useId: 'use_thevenin', whyId: 'why_thevenin' },
   { id: 'norton', aliases: ['norton', 'nortons', 'norton theorem', 'nortons theorem', 'inorton', 'rn'], whatId: 'norton_what', formulaId: 'norton_formula', unitId: 'unit_norton', useId: 'use_norton', whyId: 'why_norton' },
   { id: 'superposition', aliases: ['superposition', 'superposition theorem'], whatId: 'superposition_what', unitId: 'unit_superposition', useId: 'use_superposition', whyId: 'why_superposition' },
@@ -477,7 +575,7 @@ const CONCEPTS: ConceptDef[] = [
   { id: 'open_circuit', aliases: ['open circuit'], whatId: 'open_circuit_what' },
   { id: 'short_circuit', aliases: ['short circuit'], whatId: 'short_circuit_what' },
   { id: 'fuse', aliases: ['fuse'], whatId: 'fuse_what' },
-  { id: 'circuit_breaker', aliases: ['circuit breaker', 'breaker', 'mcb'], whatId: 'circuit_breaker_what' },
+  { id: 'circuit_breaker', aliases: ['circuit breaker', 'breaker'], whatId: 'circuit_breaker_what' },
   { id: 'relay', aliases: ['relay'], whatId: 'relay_what' },
   { id: 'pwm', aliases: ['pwm', 'pulse width modulation'], whatId: 'pwm_what', formulaId: 'pwm_formula', unitId: 'unit_pwm', useId: 'use_pwm', whyId: 'why_pwm' },
   { id: 'duty_cycle', aliases: ['duty cycle'], whatId: 'duty_cycle_what', formulaId: 'duty_cycle_formula' },
@@ -496,7 +594,7 @@ const CONCEPTS: ConceptDef[] = [
   { id: 'passive', aliases: ['passive component', 'passive components', 'passive'] },
   { id: 'ram', aliases: ['ram', 'sram', 'dram'] },
   { id: 'rom', aliases: ['rom'] },
-  { id: '555_timer', aliases: ['555', '555 timer'], whatId: '555_timer_what', formulaId: '555_timer_formula' },
+  { id: '555_timer', aliases: ['555', '555 timer', 'ne555', 'astable mode', 'monostable mode', '555 ic'], whatId: '555_timer_what', formulaId: '555_timer_formula', unitId: 'unit_555_timer', useId: 'use_555_timer', whyId: 'why_555_timer' },
   { id: 'pullup', aliases: ['pullup', 'pull up', 'pulldown', 'pull down', 'pull up resistor', 'pull down resistor', 'floating pin'], whatId: 'pullup_what', formulaId: 'pullup_formula', unitId: 'unit_pullup', useId: 'use_pullup', whyId: 'why_pullup_resistor' },
   { id: 'bypass', aliases: ['bypass capacitor', 'decoupling capacitor', 'decoupling'], whyId: 'why_bypass_capacitor' },
   { id: 'high_voltage', aliases: ['high voltage transmission', 'high voltage'], whyId: 'why_high_voltage_transmission' },
@@ -529,7 +627,7 @@ const CONCEPTS: ConceptDef[] = [
   { id: 'oscilloscope', aliases: ['oscilloscope', 'scope', 'dso', 'cro'], whatId: 'oscilloscope_what', formulaId: 'oscilloscope_formula', unitId: 'unit_oscilloscope', useId: 'use_oscilloscope', whyId: 'why_oscilloscope' },
   { id: 'breadboard', aliases: ['breadboard', 'protoboard', 'breadboard layout'], whatId: 'breadboard_what', formulaId: 'breadboard_formula', unitId: 'unit_breadboard', useId: 'use_breadboard', whyId: 'why_breadboard' },
   { id: 'smps', aliases: ['smps'], whatId: 'smps_what' },
-  { id: 'inverter', aliases: ['inverter'], whatId: 'inverter_what' },
+  { id: 'inverter', aliases: ['inverter', 'dc to ac', 'spwm', 'pure sine wave inverter', 'ips inverter'], whatId: 'inverter_what', formulaId: 'inverter_formula', unitId: 'unit_inverter', useId: 'use_inverter', whyId: 'why_inverter' },
   { id: 'solar_cell', aliases: ['solar cell', 'solar panel'], whatId: 'solar_cell_what' },
   { id: 'vlsi', aliases: ['vlsi'], whatId: 'vlsi_what' },
   { id: 'iot', aliases: ['iot'], whatId: 'iot_what' },
@@ -542,7 +640,7 @@ const CONCEPTS: ConceptDef[] = [
   { id: 'actuator', aliases: ['actuator', 'actuators'], whatId: 'actuator_what' },
   { id: 'servo_motor', aliases: ['servo', 'servo motor'], whatId: 'servo_motor_what' },
   { id: 'stepper_motor', aliases: ['stepper', 'stepper motor'], whatId: 'stepper_motor_what' },
-  { id: 'dc_motor', aliases: ['dc motor'], whatId: 'dc_motor_what', formulaId: 'dc_motor_formula' },
+  { id: 'dc_motor', aliases: ['dc motor', 'back emf', 'counter emf', 'armature current', 'dc motor speed control'], whatId: 'dc_motor_what', formulaId: 'dc_motor_formula', unitId: 'unit_dc_motor', useId: 'use_dc_motor', whyId: 'why_dc_motor' },
   { id: 'battery', aliases: ['battery'], whatId: 'battery_what', formulaId: 'battery_formula' },
   { id: 'power_grid', aliases: ['power grid', 'grid'], whatId: 'power_grid_what' },
   { id: 'substation', aliases: ['substation'], whatId: 'substation_what' },
@@ -554,13 +652,13 @@ const CONCEPTS: ConceptDef[] = [
   { id: 'transfer_function', aliases: ['transfer function'], whatId: 'transfer_function_what', formulaId: 'transfer_function_formula' },
   { id: 'control_system', aliases: ['control system', 'control systems'], whatId: 'control_system_what', formulaId: 'control_system_formula' },
   { id: 'signal', aliases: ['signal', 'signals'], whatId: 'signal_what' },
-  { id: 'z_transform', aliases: ['z transform'], whatId: 'z_transform_what', formulaId: 'z_transform_formula' },
+  { id: 'z_transform', aliases: ['z transform', 'z-transform', 'region of convergence', 'roc', 'unit circle stability'], whatId: 'z_transform_what', formulaId: 'z_transform_formula', unitId: 'unit_z_transform', useId: 'use_z_transform', whyId: 'why_z_transform' },
   { id: 'modulation', aliases: ['modulation', 'amplitude modulation', 'frequency modulation'], whatId: 'modulation_what', formulaId: 'modulation_formula', unitId: 'unit_modulation', useId: 'use_modulation', whyId: 'why_modulation' },
   { id: 'antenna', aliases: ['antenna', 'antennas'], whatId: 'antenna_what', formulaId: 'antenna_formula' },
   { id: 'decibel', aliases: ['decibel', 'db', 'dbm', 'power gain db', 'voltage gain db'], whatId: 'decibel_what', formulaId: 'decibel_formula', unitId: 'unit_decibel', useId: 'use_decibel', whyId: 'why_decibel' },
   { id: 'bandwidth', aliases: ['bandwidth'], whatId: 'bandwidth_what', formulaId: 'bandwidth_formula' },
   { id: 'phasor', aliases: ['phasor'], whatId: 'phasor_what' },
-  { id: 'karnaugh_map', aliases: ['kmap', 'k map', 'karnaugh map'], whatId: 'karnaugh_map_what' },
+  { id: 'karnaugh_map', aliases: ['kmap', 'k map', 'karnaugh map', 'sop', 'pos', 'dont care', 'gray code'], whatId: 'karnaugh_map_what', formulaId: 'karnaugh_map_formula', unitId: 'unit_karnaugh_map', useId: 'use_karnaugh_map', whyId: 'why_karnaugh_map' },
   { id: 'binary', aliases: ['binary'], whatId: 'binary_what' },
   { id: 'color_code', aliases: ['color code', 'resistor color code', 'bbroygbvgw', 'resistor bands'], whatId: 'color_code_what', formulaId: 'color_code_formula', unitId: 'unit_color_code', useId: 'use_color_code', whyId: 'why_color_code' },
   { id: 'coulombs_law', aliases: ['coulomb law', 'coulombs law'], whatId: 'coulombs_law_what', formulaId: 'coulombs_law_formula' },
@@ -568,16 +666,82 @@ const CONCEPTS: ConceptDef[] = [
   { id: 'ampere_law', aliases: ['ampere law', 'amperes law'], whatId: 'amperes_law_what', formulaId: 'amperes_law_formula' },
   { id: 'lenz_law', aliases: ['lenz law', 'lenzs law'], whatId: 'lenzs_law_what' },
   { id: 'lorentz_force', aliases: ['lorentz force'], whatId: 'lorentz_force_what', formulaId: 'lorentz_force_formula' },
-  { id: 'maxwell', aliases: ['maxwell', 'maxwells equations', 'maxwell equations'], whatId: 'maxwells_equations_what', formulaId: 'maxwells_equations_formula' },
-  { id: 'nodal', aliases: ['nodal', 'nodal analysis'], whatId: 'nodal_analysis_what' },
-  { id: 'mesh', aliases: ['mesh', 'mesh analysis'], whatId: 'mesh_analysis_what' },
+  { id: 'maxwell', aliases: ['maxwell', 'maxwells equations', 'maxwell equations', 'faraday maxwell', 'ampere maxwell law', 'displacement current'], whatId: 'maxwells_equations_what', formulaId: 'maxwells_equations_formula', unitId: 'unit_maxwells_equations', useId: 'use_maxwells_equations', whyId: 'why_maxwells_equations' },
+  { id: 'nodal', aliases: ['nodal', 'nodal analysis', 'node voltage method', 'supernode'], whatId: 'nodal_analysis_what', formulaId: 'nodal_analysis_formula', unitId: 'unit_nodal_analysis', useId: 'use_nodal_analysis', whyId: 'why_nodal_analysis' },
+  { id: 'mesh', aliases: ['mesh', 'mesh analysis', 'mesh current method', 'loop analysis', 'supermesh'], whatId: 'mesh_analysis_what', formulaId: 'mesh_analysis_formula', unitId: 'unit_mesh_analysis', useId: 'use_mesh_analysis', whyId: 'why_mesh_analysis' },
   { id: 'clipper', aliases: ['clipper'], whatId: 'clipper_what' },
   { id: 'clamper', aliases: ['clamper'], whatId: 'clamper_what' },
   { id: 'biasing', aliases: ['biasing'], whatId: 'biasing_what' },
-  { id: 'thyristor', aliases: ['thyristor', 'scr'], whatId: 'thyristor_what' },
-  { id: 'converter', aliases: ['converter', 'buck', 'boost'], whatId: 'converter_what', formulaId: 'converter_formula' },
+  { id: 'thyristor', aliases: ['thyristor'], whatId: 'thyristor_what' },
+  { id: 'converter', aliases: ['converter', 'dc dc converter'], whatId: 'converter_what', formulaId: 'converter_formula' },
   { id: 'voltage_regulator', aliases: ['voltage regulator', 'regulator'], whatId: 'voltage_regulator_what' },
-  { id: 'comparator', aliases: ['comparator'], whatId: 'comparator_what' }
+  { id: 'comparator', aliases: ['comparator'], whatId: 'comparator_what' },
+  // --- Evergreen Master v2 Concepts (new + comparison anchors) ---
+  { id: 'star_delta_transform', aliases: ['star delta', 'wye delta', 'y delta', 'delta to star', 'star to delta', 'delta wye'], whatId: 'star_delta_transform_what', formulaId: 'star_delta_transform_formula', unitId: 'unit_star_delta_transform', useId: 'use_star_delta_transform', whyId: 'why_star_delta_transform' },
+  { id: 'star', aliases: ['star', 'wye', 'star connection'], whatId: 'star_delta_transform_what', formulaId: 'star_delta_transform_formula', unitId: 'unit_star_delta_transform', useId: 'use_star_delta_transform', whyId: 'why_star_delta_transform' },
+  { id: 'delta', aliases: ['delta', 'delta connection'], whatId: 'star_delta_transform_what', formulaId: 'star_delta_transform_formula', unitId: 'unit_star_delta_transform', useId: 'use_star_delta_transform', whyId: 'why_star_delta_transform' },
+  { id: 'passive_filters', aliases: ['passive filter', 'passive filters', 'band pass filter', 'notch filter', 'cutoff frequency', 'bpf'], whatId: 'passive_filters_what', formulaId: 'passive_filters_formula', unitId: 'unit_passive_filters', useId: 'use_passive_filters', whyId: 'why_passive_filters' },
+  { id: 'lpf', aliases: ['lpf', 'low pass filter', 'low pass'], whatId: 'passive_filters_what', formulaId: 'passive_filters_formula', unitId: 'unit_passive_filters', useId: 'use_passive_filters', whyId: 'why_passive_filters' },
+  { id: 'hpf', aliases: ['hpf', 'high pass filter', 'high pass'], whatId: 'passive_filters_what', formulaId: 'passive_filters_formula', unitId: 'unit_passive_filters', useId: 'use_passive_filters', whyId: 'why_passive_filters' },
+  { id: 'bode_plot', aliases: ['bode plot', 'bode diagram', 'frequency response plot', 'decade slope', 'bode'], whatId: 'bode_plot_what', formulaId: 'bode_plot_formula', unitId: 'unit_bode_plot', useId: 'use_bode_plot', whyId: 'why_bode_plot' },
+  { id: 'two_port_networks', aliases: ['two port network', 'two port networks', 'z parameters', 'y parameters', 'h parameters', 'abcd parameters', 'hybrid parameters', 'transmission parameters'], whatId: 'two_port_networks_what', formulaId: 'two_port_networks_formula', unitId: 'unit_two_port_networks', useId: 'use_two_port_networks', whyId: 'why_two_port_networks' },
+  { id: 'rlc_damping', aliases: ['rlc damping', 'damping ratio', 'underdamped', 'overdamped', 'critically damped', 'natural frequency'], whatId: 'rlc_damping_what', formulaId: 'rlc_damping_formula', unitId: 'unit_rlc_damping', useId: 'use_rlc_damping', whyId: 'why_rlc_damping' },
+  { id: 'quality_factor', aliases: ['quality factor', 'q factor', 'selectivity', 'resonant bandwidth'], whatId: 'quality_factor_what', formulaId: 'quality_factor_formula', unitId: 'unit_quality_factor', useId: 'use_quality_factor', whyId: 'why_quality_factor' },
+  { id: 'semiconductor_doping', aliases: ['doping', 'semiconductor doping', 'majority carrier', 'minority carrier', 'depletion region'], whatId: 'semiconductor_doping_what', formulaId: 'semiconductor_doping_formula', unitId: 'unit_semiconductor_doping', useId: 'use_semiconductor_doping', whyId: 'why_semiconductor_doping' },
+  { id: 'intrinsic', aliases: ['intrinsic', 'intrinsic semiconductor'], whatId: 'semiconductor_doping_what', formulaId: 'semiconductor_doping_formula', unitId: 'unit_semiconductor_doping', useId: 'use_semiconductor_doping', whyId: 'why_semiconductor_doping' },
+  { id: 'extrinsic', aliases: ['extrinsic', 'extrinsic semiconductor'], whatId: 'semiconductor_doping_what', formulaId: 'semiconductor_doping_formula', unitId: 'unit_semiconductor_doping', useId: 'use_semiconductor_doping', whyId: 'why_semiconductor_doping' },
+  { id: 'bjt_operating_regions', aliases: ['bjt regions', 'bjt operating regions', 'bjt active region', 'bjt saturation', 'bjt cutoff', 'q point', 'load line'], whatId: 'bjt_operating_regions_what', formulaId: 'bjt_operating_regions_formula', unitId: 'unit_bjt_operating_regions', useId: 'use_bjt_operating_regions', whyId: 'why_bjt_operating_regions' },
+  { id: 'bjt_amplifier_configs', aliases: ['ce cb cc', 'bjt amplifier configurations'], whatId: 'bjt_amplifier_configs_what', formulaId: 'bjt_amplifier_configs_formula', unitId: 'unit_bjt_amplifier_configs', useId: 'use_bjt_amplifier_configs', whyId: 'why_bjt_amplifier_configs' },
+  { id: 'bjt_ce', aliases: ['common emitter', 'common emitter amplifier', 'ce'], whatId: 'bjt_amplifier_configs_what', formulaId: 'bjt_amplifier_configs_formula', unitId: 'unit_bjt_amplifier_configs', useId: 'use_bjt_amplifier_configs', whyId: 'why_bjt_amplifier_configs' },
+  { id: 'bjt_cb', aliases: ['common base', 'common base amplifier', 'cb'], whatId: 'bjt_amplifier_configs_what', formulaId: 'bjt_amplifier_configs_formula', unitId: 'unit_bjt_amplifier_configs', useId: 'use_bjt_amplifier_configs', whyId: 'why_bjt_amplifier_configs' },
+  { id: 'bjt_cc', aliases: ['common collector', 'emitter follower', 'cc'], whatId: 'bjt_amplifier_configs_what', formulaId: 'bjt_amplifier_configs_formula', unitId: 'unit_bjt_amplifier_configs', useId: 'use_bjt_amplifier_configs', whyId: 'why_bjt_amplifier_configs' },
+  { id: 'mosfet_operating_regions', aliases: ['mosfet regions', 'mosfet operating regions', 'mosfet triode', 'mosfet saturation', 'pinch off', 'channel length modulation'], whatId: 'mosfet_operating_regions_what', formulaId: 'mosfet_operating_regions_formula', unitId: 'unit_mosfet_operating_regions', useId: 'use_mosfet_operating_regions', whyId: 'why_mosfet_operating_regions' },
+  { id: 'slew_rate_gbwp', aliases: ['slew rate', 'gbwp', 'gain bandwidth product', 'op amp bandwidth', 'full power bandwidth'], whatId: 'slew_rate_gbwp_what', formulaId: 'slew_rate_gbwp_formula', unitId: 'unit_slew_rate_gbwp', useId: 'use_slew_rate_gbwp', whyId: 'why_slew_rate_gbwp' },
+  { id: 'barkhausen_oscillator', aliases: ['barkhausen criterion', 'barkhausen', 'wien bridge oscillator', 'crystal oscillator', 'positive feedback'], whatId: 'barkhausen_oscillator_what', formulaId: 'barkhausen_oscillator_formula', unitId: 'unit_barkhausen_oscillator', useId: 'use_barkhausen_oscillator', whyId: 'why_barkhausen_oscillator' },
+  { id: 'schmitt_trigger', aliases: ['schmitt trigger', 'hysteresis', 'comparator hysteresis', 'upper threshold lower threshold'], whatId: 'schmitt_trigger_what', formulaId: 'schmitt_trigger_formula', unitId: 'unit_schmitt_trigger', useId: 'use_schmitt_trigger', whyId: 'why_schmitt_trigger' },
+  { id: 'linear_regulator', aliases: ['ldo', 'ldo regulator', '7805', 'linear regulator', 'dropout voltage', 'switching regulator'], whatId: 'linear_vs_smps_regulator_what', formulaId: 'linear_vs_smps_regulator_formula', unitId: 'unit_linear_vs_smps_regulator', useId: 'use_linear_vs_smps_regulator', whyId: 'why_linear_vs_smps_regulator' },
+  { id: 'buck_converter', aliases: ['buck converter', 'buck', 'step down converter', 'dc dc step down'], whatId: 'buck_converter_what', formulaId: 'buck_converter_formula', unitId: 'unit_buck_converter', useId: 'use_buck_converter', whyId: 'why_buck_converter' },
+  { id: 'boost_converter', aliases: ['boost converter', 'boost', 'step up converter', 'buck boost converter', 'dc dc step up'], whatId: 'boost_converter_what', formulaId: 'boost_converter_formula', unitId: 'unit_boost_converter', useId: 'use_boost_converter', whyId: 'why_boost_converter' },
+  { id: 'scr_triac_igbt', aliases: ['scr', 'triac', 'latching current', 'holding current'], whatId: 'scr_triac_igbt_what', formulaId: 'scr_triac_igbt_formula', unitId: 'unit_scr_triac_igbt', useId: 'use_scr_triac_igbt', whyId: 'why_scr_triac_igbt' },
+  { id: 'igbt', aliases: ['igbt'], whatId: 'scr_triac_igbt_what', formulaId: 'scr_triac_igbt_formula', unitId: 'unit_scr_triac_igbt', useId: 'use_scr_triac_igbt', whyId: 'why_scr_triac_igbt' },
+  { id: 'twos_complement', aliases: ['twos complement', '2s complement', 'binary hexadecimal', 'signed binary', 'bcd'], whatId: 'twos_complement_what', formulaId: 'twos_complement_formula', unitId: 'unit_twos_complement', useId: 'use_twos_complement', whyId: 'why_twos_complement' },
+  { id: 'adders_half_full', aliases: ['half adder', 'full adder', 'ripple carry adder', 'carry lookahead'], whatId: 'adders_half_full_what', formulaId: 'adders_half_full_formula', unitId: 'unit_adders_half_full', useId: 'use_adders_half_full', whyId: 'why_adders_half_full' },
+  { id: 'decoder_encoder', aliases: ['decoder', 'encoder', 'priority encoder', '3 to 8 decoder', '7 segment decoder'], whatId: 'decoder_encoder_what', formulaId: 'decoder_encoder_formula', unitId: 'unit_decoder_encoder', useId: 'use_decoder_encoder', whyId: 'why_decoder_encoder' },
+  { id: 'counter_shift_register', aliases: ['counter', 'shift register', 'siso sipo piso pipo', '74hc595', 'mod counter'], whatId: 'counter_shift_register_what', formulaId: 'counter_shift_register_formula', unitId: 'unit_counter_shift_register', useId: 'use_counter_shift_register', whyId: 'why_counter_shift_register' },
+  { id: 'sync_counter', aliases: ['synchronous counter', 'sync counter'], whatId: 'counter_shift_register_what', formulaId: 'counter_shift_register_formula', unitId: 'unit_counter_shift_register', useId: 'use_counter_shift_register', whyId: 'why_counter_shift_register' },
+  { id: 'async_counter', aliases: ['asynchronous counter', 'async counter', 'ripple counter'], whatId: 'counter_shift_register_what', formulaId: 'counter_shift_register_formula', unitId: 'unit_counter_shift_register', useId: 'use_counter_shift_register', whyId: 'why_counter_shift_register' },
+  { id: 'mealy_moore_fsm', aliases: ['fsm', 'finite state machine', 'state diagram'], whatId: 'mealy_moore_fsm_what', formulaId: 'mealy_moore_fsm_formula', unitId: 'unit_mealy_moore_fsm', useId: 'use_mealy_moore_fsm', whyId: 'why_mealy_moore_fsm' },
+  { id: 'mealy', aliases: ['mealy', 'mealy machine'], whatId: 'mealy_moore_fsm_what', formulaId: 'mealy_moore_fsm_formula', unitId: 'unit_mealy_moore_fsm', useId: 'use_mealy_moore_fsm', whyId: 'why_mealy_moore_fsm' },
+  { id: 'moore', aliases: ['moore', 'moore machine'], whatId: 'mealy_moore_fsm_what', formulaId: 'mealy_moore_fsm_formula', unitId: 'unit_mealy_moore_fsm', useId: 'use_mealy_moore_fsm', whyId: 'why_mealy_moore_fsm' },
+  { id: 'setup_hold_time', aliases: ['setup time', 'hold time', 'metastability', 'clock skew', 'max clock frequency', 'static timing analysis'], whatId: 'setup_hold_time_what', formulaId: 'setup_hold_time_formula', unitId: 'unit_setup_hold_time', useId: 'use_setup_hold_time', whyId: 'why_setup_hold_time' },
+  { id: 'lti_convolution', aliases: ['lti', 'lti system', 'convolution', 'impulse response', 'bibo stability', 'causality'], whatId: 'lti_convolution_what', formulaId: 'lti_convolution_formula', unitId: 'unit_lti_convolution', useId: 'use_lti_convolution', whyId: 'why_lti_convolution' },
+  { id: 'fir', aliases: ['fir', 'fir filter', 'finite impulse response'], whatId: 'fir_iir_filters_what', formulaId: 'fir_iir_filters_formula', unitId: 'unit_fir_iir_filters', useId: 'use_fir_iir_filters', whyId: 'why_fir_iir_filters' },
+  { id: 'iir', aliases: ['iir', 'iir filter', 'infinite impulse response'], whatId: 'fir_iir_filters_what', formulaId: 'fir_iir_filters_formula', unitId: 'unit_fir_iir_filters', useId: 'use_fir_iir_filters', whyId: 'why_fir_iir_filters' },
+  { id: 'routh_hurwitz', aliases: ['routh hurwitz', 'routh array', 'routh stability', 'rhp poles', 'routh hurwitz criterion'], whatId: 'routh_hurwitz_what', formulaId: 'routh_hurwitz_formula', unitId: 'unit_routh_hurwitz', useId: 'use_routh_hurwitz', whyId: 'why_routh_hurwitz' },
+  { id: 'root_locus', aliases: ['root locus', 'closed loop poles', 'evans root locus'], whatId: 'root_locus_what', formulaId: 'root_locus_formula', unitId: 'unit_root_locus', useId: 'use_root_locus', whyId: 'why_root_locus' },
+  { id: 'gain_phase_margin', aliases: ['gain margin', 'phase margin', 'relative stability', 'gain crossover', 'phase crossover'], whatId: 'gain_phase_margin_what', formulaId: 'gain_phase_margin_formula', unitId: 'unit_gain_phase_margin', useId: 'use_gain_phase_margin', whyId: 'why_gain_phase_margin' },
+  { id: 'transmission_line_vswr', aliases: ['transmission line', 'characteristic impedance', 'vswr', 'reflection coefficient', 'impedance matching', 'smith chart'], whatId: 'transmission_line_vswr_what', formulaId: 'transmission_line_vswr_formula', unitId: 'unit_transmission_line_vswr', useId: 'use_transmission_line_vswr', whyId: 'why_transmission_line_vswr' },
+  { id: 'shannon_hartley', aliases: ['shannon capacity', 'shannon hartley', 'shannon hartley theorem', 'channel capacity', 'shannon limit'], whatId: 'shannon_hartley_what', formulaId: 'shannon_hartley_formula', unitId: 'unit_shannon_hartley', useId: 'use_shannon_hartley', whyId: 'why_shannon_hartley' },
+  { id: 'digital_modulation_schemes', aliases: ['ask fsk psk', 'qpsk', 'qam', 'ofdm', 'constellation diagram'], whatId: 'digital_modulation_schemes_what', formulaId: 'digital_modulation_schemes_formula', unitId: 'unit_digital_modulation_schemes', useId: 'use_digital_modulation_schemes', whyId: 'why_digital_modulation_schemes' },
+  { id: 'digital_mod', aliases: ['digital modulation'], whatId: 'digital_modulation_schemes_what', formulaId: 'digital_modulation_schemes_formula', unitId: 'unit_digital_modulation_schemes', useId: 'use_digital_modulation_schemes', whyId: 'why_digital_modulation_schemes' },
+  { id: 'analog_mod', aliases: ['analog modulation'], whatId: 'modulation_what', formulaId: 'modulation_formula', unitId: 'unit_modulation', useId: 'use_modulation', whyId: 'why_modulation' },
+  { id: 'transformer_losses_tests', aliases: ['transformer loss', 'transformer losses', 'hysteresis loss', 'eddy current loss', 'oc sc test'], whatId: 'transformer_losses_tests_what', formulaId: 'transformer_losses_tests_formula', unitId: 'unit_transformer_losses_tests', useId: 'use_transformer_losses_tests', whyId: 'why_transformer_losses_tests' },
+  { id: 'core_loss', aliases: ['core loss', 'iron loss'], whatId: 'transformer_losses_tests_what', formulaId: 'transformer_losses_tests_formula', unitId: 'unit_transformer_losses_tests', useId: 'use_transformer_losses_tests', whyId: 'why_transformer_losses_tests' },
+  { id: 'copper_loss', aliases: ['copper loss'], whatId: 'transformer_losses_tests_what', formulaId: 'transformer_losses_tests_formula', unitId: 'unit_transformer_losses_tests', useId: 'use_transformer_losses_tests', whyId: 'why_transformer_losses_tests' },
+  { id: 'oc_test', aliases: ['open circuit test', 'oc test'], whatId: 'transformer_losses_tests_what', formulaId: 'transformer_losses_tests_formula', unitId: 'unit_transformer_losses_tests', useId: 'use_transformer_losses_tests', whyId: 'why_transformer_losses_tests' },
+  { id: 'sc_test', aliases: ['short circuit test', 'sc test'], whatId: 'transformer_losses_tests_what', formulaId: 'transformer_losses_tests_formula', unitId: 'unit_transformer_losses_tests', useId: 'use_transformer_losses_tests', whyId: 'why_transformer_losses_tests' },
+  { id: 'per_unit_system', aliases: ['per unit', 'per unit system', 'pu system', 'base impedance'], whatId: 'per_unit_system_what', formulaId: 'per_unit_system_formula', unitId: 'unit_per_unit_system', useId: 'use_per_unit_system', whyId: 'why_per_unit_system' },
+  { id: 'mcb', aliases: ['mcb'], whatId: 'power_protection_earthing_what', formulaId: 'power_protection_earthing_formula', unitId: 'unit_power_protection_earthing', useId: 'use_power_protection_earthing', whyId: 'why_power_protection_earthing' },
+  { id: 'mccb', aliases: ['mccb'], whatId: 'power_protection_earthing_what', formulaId: 'power_protection_earthing_formula', unitId: 'unit_power_protection_earthing', useId: 'use_power_protection_earthing', whyId: 'why_power_protection_earthing' },
+  { id: 'rccb', aliases: ['rccb', 'elcb'], whatId: 'power_protection_earthing_what', formulaId: 'power_protection_earthing_formula', unitId: 'unit_power_protection_earthing', useId: 'use_power_protection_earthing', whyId: 'why_power_protection_earthing' },
+  { id: 'neutral', aliases: ['neutral', 'neutral wire'], whatId: 'diff_earthing_neutral' },
+  { id: 'interrupts_dma_can', aliases: ['interrupt', 'interrupts', 'isr', 'dma', 'direct memory access', 'can bus', 'polling vs interrupt', 'watchdog timer'], whatId: 'interrupts_dma_can_what', formulaId: 'interrupts_dma_can_formula', unitId: 'unit_interrupts_dma_can', useId: 'use_interrupts_dma_can', whyId: 'why_interrupts_dma_can' },
+  { id: 'h_bridge_flyback_decoupling', aliases: ['h bridge', 'l298n', 'tb6612', 'flyback diode', 'freewheeling diode'], whatId: 'h_bridge_flyback_decoupling_what', formulaId: 'h_bridge_flyback_decoupling_formula', unitId: 'unit_h_bridge_flyback_decoupling', useId: 'use_h_bridge_flyback_decoupling', whyId: 'why_h_bridge_flyback_decoupling' },
+  { id: 'physical_constants_si_prefixes', aliases: ['physical constants', 'electron charge', 'permittivity', 'permeability', 'boltzmann constant', 'thermal voltage', 'si prefixes', 'pico nano micro milli kilo mega giga'], whatId: 'physical_constants_si_prefixes_what', formulaId: 'physical_constants_si_prefixes_formula', unitId: 'unit_physical_constants_si_prefixes', useId: 'use_physical_constants_si_prefixes', whyId: 'why_physical_constants_si_prefixes' },
+  { id: 'bldc_motor', aliases: ['bldc', 'bldc motor', 'brushless dc'] },
+  { id: 'fpga', aliases: ['fpga'] },
+  { id: 'asic', aliases: ['asic'] },
+  { id: 'single_phase', aliases: ['single phase', '1 phase'] }
 ];
 
 const CONCEPT_BY_ID = new Map<string, ConceptDef>();
@@ -643,6 +807,58 @@ registerPair('uart', 'i2c', 'diff_uart_spi_i2c');
 registerPair('combinational', 'sequential', 'diff_7');
 registerPair('active', 'passive', 'diff_6');
 registerPair('ram', 'rom', 'diff_ram_rom');
+// --- Evergreen Master v2 Comparisons (20 new pairs + 3/4-way groups) ---
+registerPair('mesh', 'nodal', 'diff_mesh_nodal');
+registerPair('star', 'delta', 'diff_star_delta');
+registerPair('lpf', 'hpf', 'diff_lpf_hpf');
+registerPair('fir', 'iir', 'diff_fir_iir');
+registerPair('mealy', 'moore', 'diff_mealy_moore');
+registerPair('linear_regulator', 'smps', 'diff_linear_smps');
+registerPair('linear_regulator', 'buck_converter', 'diff_linear_smps');
+registerPair('bjt_ce', 'bjt_cb', 'diff_bjt_ce_cb_cc');
+registerPair('bjt_ce', 'bjt_cc', 'diff_bjt_ce_cb_cc');
+registerPair('bjt_cb', 'bjt_cc', 'diff_bjt_ce_cb_cc');
+registerPair('stepper_motor', 'servo_motor', 'diff_stepper_servo_bldc');
+registerPair('servo_motor', 'bldc_motor', 'diff_stepper_servo_bldc');
+registerPair('stepper_motor', 'bldc_motor', 'diff_stepper_servo_bldc');
+registerPair('dc_motor', 'bldc_motor', 'diff_stepper_servo_bldc');
+registerPair('arduino', 'esp32', 'diff_arduino_esp32_stm32_rpi');
+registerPair('esp32', 'stm32', 'diff_arduino_esp32_stm32_rpi');
+registerPair('arduino', 'stm32', 'diff_arduino_esp32_stm32_rpi');
+registerPair('arduino', 'raspberry_pi', 'diff_arduino_esp32_stm32_rpi');
+registerPair('esp32', 'raspberry_pi', 'diff_arduino_esp32_stm32_rpi');
+registerPair('stm32', 'raspberry_pi', 'diff_arduino_esp32_stm32_rpi');
+registerPair('mcb', 'mccb', 'diff_mcb_mccb_rccb');
+registerPair('mcb', 'rccb', 'diff_mcb_mccb_rccb');
+registerPair('mccb', 'rccb', 'diff_mcb_mccb_rccb');
+registerPair('ground', 'neutral', 'diff_earthing_neutral');
+registerPair('oc_test', 'sc_test', 'diff_oc_sc_transformer_test');
+registerPair('igbt', 'mosfet', 'diff_igbt_mosfet');
+registerPair('fpga', 'asic', 'diff_fpga_asic_mcu');
+registerPair('fpga', 'microcontroller', 'diff_fpga_asic_mcu');
+registerPair('asic', 'microcontroller', 'diff_fpga_asic_mcu');
+registerPair('intrinsic', 'extrinsic', 'diff_intrinsic_extrinsic');
+registerPair('sync_counter', 'async_counter', 'diff_sync_async_counter');
+registerPair('fourier', 'laplace', 'diff_fourier_laplace_z');
+registerPair('laplace', 'z_transform', 'diff_fourier_laplace_z');
+registerPair('fourier', 'z_transform', 'diff_fourier_laplace_z');
+registerPair('core_loss', 'copper_loss', 'diff_core_copper_loss');
+registerPair('single_phase', 'three_phase', 'diff_single_three_phase');
+registerPair('analog_mod', 'digital_mod', 'diff_analog_digital_mod');
+
+const MULTI_DIFF_MAP: Readonly<Record<string, string>> = {
+  'i2c|spi|uart': 'diff_uart_spi_i2c',
+  'bjt_cb|bjt_cc|bjt_ce': 'diff_bjt_ce_cb_cc',
+  'bldc_motor|servo_motor|stepper_motor': 'diff_stepper_servo_bldc',
+  'arduino|esp32|stm32': 'diff_arduino_esp32_stm32_rpi',
+  'arduino|esp32|raspberry_pi': 'diff_arduino_esp32_stm32_rpi',
+  'arduino|raspberry_pi|stm32': 'diff_arduino_esp32_stm32_rpi',
+  'esp32|raspberry_pi|stm32': 'diff_arduino_esp32_stm32_rpi',
+  'arduino|esp32|raspberry_pi|stm32': 'diff_arduino_esp32_stm32_rpi',
+  'mcb|mccb|rccb': 'diff_mcb_mccb_rccb',
+  'asic|fpga|microcontroller': 'diff_fpga_asic_mcu',
+  'fourier|laplace|z_transform': 'diff_fourier_laplace_z'
+};
 
 // --- Coverage Rule: Forbidden / Leftover words that MUST force pass-through ---
 const BLOCK_WORDS: ReadonlySet<string> = new Set([
@@ -692,7 +908,10 @@ const STOP_WORDS: ReadonlySet<string> = new Set([
   'tenth', 'eleventh', 'twelfth', 'ditio', 'tritio', 'protom', 'prothom', 'circuit', 'circuits',
   'unlock', 'unlocks', 'after', 'next', 'comes', 'come', 'follow', 'follows', 'then', 'por', 'porer',
   'which', 'kon', 'have', 'has', 'naki', 'details', 'detail', 'more', 'info', 'aro', 'bistarito', 'theory', 'paired', 'linked', 'for', 'required', 'require',
-  'sathe', 'component', 'components', 'motors', 'amplifier', 'rectifier'
+  'sathe', 'component', 'components', 'motors', 'amplifier', 'rectifier',
+  'filter', 'filters', 'mode', 'theorem', 'condition', 'system', 'systems',
+  'value', 'room', 'temperature', 'connection', 'test', 'between', 'conversion',
+  'relation', 'criterion'
 ]);
 
 function extractOrdinalSemester(norm: string): number | null {
@@ -803,7 +1022,7 @@ function detectIntentFromText(norm: string, tokens: string[]): IntentType | null
   // EEE concept intents
   if (has(/\b(difference|different|tofat|parthokko|distinguish|vs|versus)\b/)) return 'difference';
   if (has(/\b(formula|formulas|equation|equations|sutro)\b/)) return 'formula';
-  if (has(/\b(unit|units|ekok|si\s+unit)\b/)) return 'unit';
+  if (/\b(unit|units|ekok|si\s+unit)\b/.test(norm.replace(/\bper\s+unit\b/g, ' '))) return 'unit';
   if (has(/\b(use|uses|used\s+for|application|applications|purpose|job|diye\s+ki)\b/)) return 'use';
   if (has(/\b(why|keno)\b/)) return 'why';
   if (has(/\b(lab|labs)\b/)) return 'course_lab';
@@ -965,19 +1184,18 @@ function renderLabAnswer(lab: LabRecord, detailMode: boolean = false): string {
 function getLastEntityFromHistory(
   history: ChatHistoryTurn[]
 ): { kind: 'course'; code: string } | { kind: 'concept'; id: string } | { kind: 'lab'; id: string } | null {
+  // Check most recent user turn first for concepts/acronyms so model reply words (like "DC")
+  // never shadow the specific concept the user asked about (like "buck converter" or "FIR filter").
   for (let i = history.length - 1; i >= 0; i--) {
     const turn = history[i];
-    if (!turn || !turn.text) continue;
+    if (!turn || !turn.text || turn.role !== 'user') continue;
     const hq = analyzeQuery(turn.text);
-    // Check course codes first (e.g. "EEE 141", "EEE 141L")
     if (hq.courseCodes.length > 0) {
       const code = canonicalCode(hq.courseCodes[0]);
       if (COURSE_BY_CODE.has(code)) return { kind: 'course', code };
     }
-    // Check lab names (e.g. "Electrical Circuits Lab")
     const lab = findLabByText(hq.normalized);
     if (lab) return { kind: 'lab', id: lab.id };
-    // Check EEE concepts (including ACRONYM_TO_CONCEPT from full_form answers)
     const { conceptIds } = matchConceptsInTokens(hq.tokens);
     if (conceptIds.length > 0) {
       return { kind: 'concept', id: conceptIds[0] };
@@ -987,6 +1205,168 @@ function getLastEntityFromHistory(
       if (mapped && CONCEPT_BY_ID.has(mapped)) {
         return { kind: 'concept', id: mapped };
       }
+    }
+  }
+  // Fallback: scan model turns in reverse (covers context seeded only with model text).
+  for (let i = history.length - 1; i >= 0; i--) {
+    const turn = history[i];
+    if (!turn || !turn.text || turn.role !== 'model') continue;
+    const hq = analyzeQuery(turn.text);
+    if (hq.courseCodes.length > 0) {
+      const code = canonicalCode(hq.courseCodes[0]);
+      if (COURSE_BY_CODE.has(code)) return { kind: 'course', code };
+    }
+    const lab = findLabByText(hq.normalized);
+    if (lab) return { kind: 'lab', id: lab.id };
+    const { conceptIds } = matchConceptsInTokens(hq.tokens);
+    if (conceptIds.length > 0) {
+      return { kind: 'concept', id: conceptIds[0] };
+    }
+    for (const tok of hq.tokens) {
+      const mapped = ACRONYM_TO_CONCEPT[tok];
+      if (mapped && CONCEPT_BY_ID.has(mapped)) {
+        return { kind: 'concept', id: mapped };
+      }
+    }
+  }
+  return null;
+}
+
+// --- Scenario follow-up routing for evergreen NSU/BD presets (always usedHistory: true -> cacheable: false) ---
+interface EvergreenFollowUpRule {
+  historyRe: RegExp;
+  triggersRe: RegExp;
+  targetPresetId: string;
+  label: string;
+}
+
+const EVERGREEN_FOLLOWUP_RULES: ReadonlyArray<EvergreenFollowUpRule> = [
+  // Curriculum -> trails / capstone
+  {
+    historyRe: /\b(?:130\s*credit|135\s*credit|credit\s*breakdown|bs[\s-]*eee.*credit|total.*credit|university\s+core)\b/i,
+    triggersRe: /\b(?:trails?|elective\s+trails?|kon\s+kon\s+trail|specialized\s+electives?)\b/i,
+    targetPresetId: 'eg-nsu-bseee-elective-trails',
+    label: 'NSU BS-EEE specialized elective trails'
+  },
+  {
+    historyRe: /\b(?:130\s*credit|135\s*credit|credit\s*breakdown|bs[\s-]*eee.*credit|total.*credit|university\s+core)\b/i,
+    triggersRe: /\b(?:capstone|499|299|capstone\s+credits?)\b/i,
+    targetPresetId: 'eg-nsu-bseee-capstone-499-sequence',
+    label: 'NSU BS-EEE capstone sequence'
+  },
+  // Trails -> credits
+  {
+    historyRe: /\b(?:specialized\s+elective|5\s+(?:official\s+)?trails?|solid\s+state\s+electronics|robotics\s+and\s+intelligence)\b/i,
+    triggersRe: /\b(?:total\s+credits?|credit\s+breakdown|open\s+elective)\b/i,
+    targetPresetId: 'eg-nsu-bseee-credits-structure',
+    label: 'NSU BS-EEE credit breakdown'
+  },
+  // BAETE -> IEB
+  {
+    historyRe: /\b(?:baete|washington\s+accord|accredited|accreditation)\b/i,
+    triggersRe: /\b(?:ieb|ieb\s+membership|engr\s+title|amieb|mieb|fieb)\b/i,
+    targetPresetId: 'eg-bd-ieb-membership-engr-title',
+    label: 'IEB membership & Engr. title'
+  },
+  // IEB -> BAETE
+  {
+    historyRe: /\b(?:amieb|mieb|fieb|institution\s+of\s+engineers|ieb\s+membership)\b/i,
+    triggersRe: /\b(?:baete|washington\s+accord|nsu\s+accredited|accredited)\b/i,
+    targetPresetId: 'eg-nsu-baete-washington-accord',
+    label: 'NSU EEE BAETE Washington Accord accreditation'
+  },
+  // Campus buildings -> library / history
+  {
+    historyRe: /\b(?:south\s+academic\s+building|north\s+academic\s+building|sac\s*\(|nac\s*\(|building\s+codes?|bashundhara)\b/i,
+    triggersRe: /\b(?:library\s+hours?|library\s+timing|library\s+kobe\s+khola|library\s+kokhon)\b/i,
+    targetPresetId: 'eg-nsu-library-hours-services',
+    label: 'NSU Library hours & services'
+  },
+  {
+    historyRe: /\b(?:south\s+academic\s+building|north\s+academic\s+building|sac\s*\(|nac\s*\(|building\s+codes?)\b/i,
+    triggersRe: /\b(?:established|history|when\s+moved|how\s+big|founded)\b/i,
+    targetPresetId: 'eg-nsu-history-evergreen-facts',
+    label: 'NSU history & evergreen facts'
+  },
+  // Digital portals -> library
+  {
+    historyRe: /\b(?:rds3\.northsouth\.edu|canvas\s+lms|rfid\s+card|digital\s+systems)\b/i,
+    triggersRe: /\b(?:library|openathens|grammarly|turnitin)\b/i,
+    targetPresetId: 'eg-nsu-library-hours-services',
+    label: 'NSU Library services'
+  },
+  // Library hours -> Turnitin
+  {
+    historyRe: /\b(?:library\s+hours?|opac\.northsouth\.edu|openathens|grammarly|library\s+somoy|library\s+kokhon)\b/i,
+    triggersRe: /\b(?:turnitin|plagiarism|similarity\s+check)\b/i,
+    targetPresetId: 'eg-nsu-library-turnitin-plagiarism',
+    label: 'NSU Library Turnitin & plagiarism check'
+  },
+  // Honors <-> CGPA formula
+  {
+    historyRe: /\b(?:summa\s+cum\s+laude|magna\s+cum\s+laude|cum\s+laude|gold\s+medal|valedictorian)\b/i,
+    triggersRe: /\b(?:first\s+class|second\s+class|cgpa\s+formula|calculate\s+cgpa)\b/i,
+    targetPresetId: 'eg-nsu-gpa-cgpa-formula-class',
+    label: 'NSU GPA/CGPA formula & class equivalence'
+  },
+  {
+    historyRe: /\b(?:first\s+class|second\s+class|third\s+class|total\s+grade\s+points\s+earned)\b/i,
+    triggersRe: /\b(?:cum\s+laude|summa|magna|gold\s+medal|honors)\b/i,
+    targetPresetId: 'eg-nsu-latin-honors-gold-medal',
+    label: 'NSU graduation honors & gold medal'
+  },
+  // Power grid -> AE job prep
+  {
+    historyRe: /\b(?:pgcb|400\s*kv|230\s*kv|132\s*kv|national\s+power\s+grid)\b/i,
+    triggersRe: /\b(?:job|assistant\s+engineer|ae\s+exam|bpdb\s+exam|pgcb\s+exam|preparation)\b/i,
+    targetPresetId: 'eg-bd-eee-govt-ae-job-prep',
+    label: 'Bangladesh power sector AE exam prep'
+  },
+  // AE job prep -> IEB / grid
+  {
+    historyRe: /\b(?:assistant\s+engineer|bpdb|dpdc|desco|power\s+sector\s+organization)\b/i,
+    triggersRe: /\b(?:ieb|amieb|engr)\b/i,
+    targetPresetId: 'eg-bd-ieb-membership-engr-title',
+    label: 'IEB membership & Engr. title'
+  },
+  {
+    historyRe: /\b(?:assistant\s+engineer|bpdb|dpdc|desco|power\s+sector\s+organization)\b/i,
+    triggersRe: /\b(?:grid|voltage\s+levels?|pgcb\s+voltage)\b/i,
+    targetPresetId: 'eg-bd-power-grid-voltage-levels',
+    label: 'Bangladesh power grid voltage levels'
+  },
+  // Career tracks -> trails / BAETE
+  {
+    historyRe: /\b(?:career\s+tracks?|vlsi\s*&\s*semiconductor|embedded\s+systems.*iot)\b/i,
+    triggersRe: /\b(?:trails?|nsu\s+trails?|electives?)\b/i,
+    targetPresetId: 'eg-nsu-bseee-elective-trails',
+    label: 'NSU BS-EEE elective trails'
+  },
+  {
+    historyRe: /\b(?:career\s+tracks?|vlsi\s*&\s*semiconductor|embedded\s+systems.*iot)\b/i,
+    triggersRe: /\b(?:baete|washington\s+accord)\b/i,
+    targetPresetId: 'eg-nsu-baete-washington-accord',
+    label: 'NSU EEE BAETE Washington Accord accreditation'
+  }
+];
+
+function matchEvergreenFollowUp(
+  norm: string,
+  history: ChatHistoryTurn[],
+  lang: 'en' | 'bn'
+): IntentMatchResult | null {
+  if (history.length === 0) return null;
+  const recentText = history.slice(-2).map((t) => t.text).join(' ');
+  for (const rule of EVERGREEN_FOLLOWUP_RULES) {
+    if (!rule.historyRe.test(recentText)) continue;
+    if (!rule.triggersRe.test(norm)) continue;
+    const hit = renderApprovedPresetById(rule.targetPresetId, lang, 'grading_policy', rule.label);
+    if (hit.id.startsWith('preset:')) {
+      return {
+        ...hit,
+        id: `followup:${hit.id}`,
+        usedHistory: true
+      };
     }
   }
   return null;
@@ -1354,6 +1734,12 @@ export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] =
       sourceLabel: situationalHit.sourceLabel,
       sourceUrl: situationalHit.sourceUrl
     };
+  }
+
+  // --- 0a. Evergreen scenario follow-up routing (always usedHistory: true -> cacheable: false) ---
+  if (!q.isMultiQuestion && !q.hasExtraConditions) {
+    const egFollow = matchEvergreenFollowUp(norm, history, lang);
+    if (egFollow) return egFollow;
   }
 
   // --- 0b. Dynamic 2-course comparison (standalone & multi-turn follow-up, before single-course & concept handlers) ---
@@ -1951,15 +2337,16 @@ export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] =
     };
   }
 
-  // --- 3a-bis. Three-way comparison: I2C vs SPI vs UART ---
-  if (conceptIds.length === 3 && intent === 'difference') {
-    const sorted3 = [...conceptIds].sort().join('|');
-    if (sorted3 === 'i2c|spi|uart') {
-      const reply = getEntryReply('diff_uart_spi_i2c', lang);
+  // --- 3a-bis. Multi-way (3 or 4 concept) comparisons ---
+  if ((conceptIds.length === 3 || conceptIds.length === 4) && intent === 'difference') {
+    const sortedKey = [...conceptIds].sort().join('|');
+    const diffId = MULTI_DIFF_MAP[sortedKey];
+    if (diffId) {
+      const reply = getEntryReply(diffId, lang);
       if (reply) {
         return {
           matched: true,
-          id: 'eee:diff_uart_spi_i2c',
+          id: `eee:${diffId}`,
           intent: 'difference',
           entities: conceptIds,
           lang,
@@ -1971,17 +2358,19 @@ export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] =
     return null;
   }
 
-  // --- 3b. Two concepts with "why" intent sharing the same whyId (e.g. silicon vs germanium) ---
-  if (conceptIds.length === 2 && intent === 'why') {
+  // --- 3b. Two concepts sharing the exact same target entry (e.g. silicon/germanium why, or lpf + cutoff frequency formula) ---
+  if (conceptIds.length === 2 && intent && intent !== 'difference') {
     const c1 = CONCEPT_BY_ID.get(conceptIds[0]);
     const c2 = CONCEPT_BY_ID.get(conceptIds[1]);
-    if (c1 && c2 && c1.whyId && c1.whyId === c2.whyId) {
-      const reply = getEntryReply(c1.whyId, lang);
+    const sharedId1 = c1 ? pickConceptEntryId(c1, intent) : null;
+    const sharedId2 = c2 ? pickConceptEntryId(c2, intent) : null;
+    if (sharedId1 && sharedId1 === sharedId2) {
+      const reply = getEntryReply(sharedId1, lang);
       if (reply) {
         return {
           matched: true,
-          id: `eee:${c1.whyId}`,
-          intent: 'why',
+          id: `eee:${sharedId1}`,
+          intent,
           entities: conceptIds,
           lang,
           reply,
@@ -1989,7 +2378,7 @@ export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] =
         };
       }
     }
-    return null;
+    if (!/\b(and|ar|ebong|dutai|duita|duiti|both)\b/i.test(rawQuery)) return null;
   }
 
   // --- 3c. Two concepts joined by "and / ar / dutai" -> return both answers ---
