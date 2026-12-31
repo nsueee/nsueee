@@ -550,50 +550,6 @@
       }
     },
     {
-      "id": "cms-auto-bn-amar-cgpa-1-85-ar-eee-141-e-f-ashche-f9ba59",
-      "type": "fact",
-      "topic": "general",
-      "status": "active",
-      "shortSummary": "Apnar CGPA 2.00 er niche, tai apni academic probation e achen. Probation e thakle 3 term er moddhe CGPA 2.00 er upore tulte hoy, otherwise d",
-      "variants": [
-        "Amar CGPA 1.85 ar EEE 141 e F ashche, ekhon ki semester drop dibo naki retake nibo?"
-      ],
-      "keywords": [
-        "amar",
-        "cgpa",
-        "141",
-        "ashche",
-        "ekhon",
-        "semester",
-        "drop",
-        "dibo",
-        "naki",
-        "retake",
-        "nibo"
-      ],
-      "synonyms": [],
-      "blockerWords": [],
-      "sourceUrl": "https://ece.northsouth.edu/",
-      "lastVerified": "2026-12-31",
-      "expiry": null,
-      "followUps": [],
-      "verification": {
-        "status": "user_verified_exception",
-        "checkedAt": "2026-12-31",
-        "note": "Approved by main admin via NSUEEE Admin Dashboard."
-      },
-      "payload": {
-        "type": "fact",
-        "statementEn": "Apnar CGPA 2.00 er niche, tai apni academic probation e achen. Probation e thakle 3 term er moddhe CGPA 2.00 er upore tulte hoy, otherwise dismissal hote pare. \n\nRetake er byapare kichu tottho:\n- Apni F grade er course retake korte parben. Retake korle shudhu best grade ti CGPA te count hobe, kintu purono F grade transcript e theke jabe.\n- EEE 141 er prerequisite niye NSU te discrepancy ache, tai register korar age ECE Advising e (ece@northsouth.edu) confirm kore nin.\n- Retake er jonno full tuition fee dite hobe, kono waiver kaj korbe na. \n- Semester drop deya ba continue korar decision neyar age Registrar's Office e academic status niye kotha bole niben. \n\nEshob decision neyar age oboshoy RDS check korun ebong ECE advising office (SAC 9th floor) e jogajog korun.",
-        "statementBn": "Apnar CGPA 2.00 er niche, tai apni academic probation e achen. Probation e thakle 3 term er moddhe CGPA 2.00 er upore tulte hoy, otherwise dismissal hote pare. \n\nRetake er byapare kichu tottho:\n- Apni F grade er course retake korte parben. Retake korle shudhu best grade ti CGPA te count hobe, kintu purono F grade transcript e theke jabe.\n- EEE 141 er prerequisite niye NSU te discrepancy ache, tai register korar age ECE Advising e (ece@northsouth.edu) confirm kore nin.\n- Retake er jonno full tuition fee dite hobe, kono waiver kaj korbe na. \n- Semester drop deya ba continue korar decision neyar age Registrar's Office e academic status niye kotha bole niben. \n\nEshob decision neyar age oboshoy RDS check korun ebong ECE advising office (SAC 9th floor) e jogajog korun.",
-        "source": {
-          "label": "NSU ECE Department",
-          "url": "https://ece.northsouth.edu/",
-          "lastVerified": "2026-12-31"
-        }
-      }
-    },
-    {
       "id": "cms-auto-en-compare-141-and-241-473baf",
       "type": "fact",
       "topic": "general",
