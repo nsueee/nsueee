@@ -1024,11 +1024,11 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
             ? 'Listening (Bangla / Banglish)…'
             : 'Listening (Auto BN / EN)…';
 
-      // Watchdog: if online engine silently hangs with zero result for 8s, show exact stage & switch to Offline
+      // If Google Voice doesn't open the mic within 2s, switch seamlessly to offline TinyASR
       clearOnlineWatchdog();
       onlineWatchdog = window.setTimeout(() => {
         if (onlineActive && !hasSpoken && isTinyAsrSupported) {
-          const reason = `Google timeout [${targetLang}] at ${onlineStage}`;
+          onlineFallBackBlocked = true; // Next taps stay instant for this visit
           try {
             rec.onend = null;
             rec.onerror = null;
@@ -1041,9 +1041,9 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           onlineActive = false;
           recording = false;
           clearSilenceTimer();
-          void startTinyAsrRecording(reason);
+          void startTinyAsrRecording();
         }
-      }, 8000);
+      }, 2000);
 
       // Attach lifecycle diagnostics so we know the exact stage Google Chrome reaches
       const rAny = rec as unknown as {
@@ -1057,6 +1057,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       };
       rAny.onaudiostart = () => {
         if (!onlineActive) return;
+        clearOnlineWatchdog();
         onlineStage = `mic-open(${targetLang})`;
         setStatus(label, 'recording', true, undefined, 'Online');
       };
@@ -1113,17 +1114,17 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           errCode === 'audio-capture' ||
           (!hasSpoken && errCode === 'aborted')
         ) {
-          const reason = `Google error [${targetLang}]: ${errCode}`;
+          onlineFallBackBlocked = true;
           onlineRec = null;
           onlineActive = false;
           recording = false;
           clearSilenceTimer();
           if (isTinyAsrSupported) {
-            void startTinyAsrRecording(reason);
+            void startTinyAsrRecording();
           } else {
             syncMicButton();
             syncLangButton();
-            setStatus(reason, 'error');
+            setStatus(`Online voice unavailable (${errCode}).`, 'error');
           }
           return;
         }
