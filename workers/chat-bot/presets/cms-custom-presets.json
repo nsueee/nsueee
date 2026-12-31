@@ -727,6 +727,46 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-does-the-8-000-bdt-rate-apply-to-pre-41a9c1",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "No, the 8,000 BDT per-credit tuition rate does not apply to pre-261 batches.",
+      "variants": [
+        "Does the 8,000 BDT rate apply to pre-261 batches?"
+      ],
+      "keywords": [
+        "000",
+        "bdt",
+        "rate",
+        "apply",
+        "pre",
+        "261",
+        "batches"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "No, the 8,000 BDT per-credit tuition rate does not apply to pre-261 batches.",
+        "statementBn": "No, the 8,000 BDT per-credit tuition rate does not apply to pre-261 batches.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
