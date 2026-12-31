@@ -1750,6 +1750,45 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-bn-eee-er-ekta-course-sajest-koro-hum-d87eab",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Apni kon semester e achen ba ki dhoroner course khujchen ta bolle bhalo hoy. Apni https://nsueee.com/courses link e giye apnar current progr",
+      "variants": [
+        "EEE er ekta course sajest koro.. hum",
+        "EEE er ekta course sajest koro"
+      ],
+      "keywords": [
+        "ekta",
+        "course",
+        "sajest",
+        "koro",
+        "hum"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Apni kon semester e achen ba ki dhoroner course khujchen ta bolle bhalo hoy. Apni https://nsueee.com/courses link e giye apnar current progress onujayi course map dekhun.\n\nKono course select korar age prerequisite check kore nibe, karon oita na thakle registration e problem hote pare. Apnar advising ba course selection niye kono confusion thakle ECE Advising office e ece@northsouth.edu te mail korun ba SAC 9th floor e jogajog korun.",
+        "statementBn": "Apni kon semester e achen ba ki dhoroner course khujchen ta bolle bhalo hoy. Apni https://nsueee.com/courses link e giye apnar current progress onujayi course map dekhun.\n\nKono course select korar age prerequisite check kore nibe, karon oita na thakle registration e problem hote pare. Apnar advising ba course selection niye kono confusion thakle ECE Advising office e ece@northsouth.edu te mail korun ba SAC 9th floor e jogajog korun.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
