@@ -495,6 +495,10 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     }
   }
 
+  function withFallbackNote(msg: string): string {
+    return onlineFallbackNote ? `${onlineFallbackNote} · ${msg}` : msg;
+  }
+
   function syncLangButton(): void {
     langBtn.textContent = modeBadge(mode);
     langBtn.classList.toggle('is-auto', mode === 'auto');
@@ -614,7 +618,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
 
       (async () => {
         try {
-          setStatus('Loading voice engine…', 'info', false, 15);
+          setStatus(withFallbackNote('Loading voice engine…'), 'info', false, 15);
           const [wasmBuf, vadGz] = await Promise.all([
             fetchWithCache(`${BASE}/tinyasr.wasm`),
             fetchWithCache(`${BASE}/models/silero_vad.onnx.gz`)
@@ -635,10 +639,10 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     if (lidLoadPromise) return lidLoadPromise;
     lidLoadPromise = (async () => {
       await ensureWorker();
-      setStatus('Loading auto language detector…', 'info', false, 20);
+      setStatus(withFallbackNote('Loading auto language detector…'), 'info', false, 20);
       const gz = await fetchWithCache(`${BASE}/models/tinylid.bin.gz`, (loaded, total) => {
         const pct = Math.min(99, Math.round((loaded / Math.max(1, total)) * 100));
-        setStatus(`Downloading auto-detect model… ${pct}%`, 'info', false, pct);
+        setStatus(withFallbackNote(`Downloading auto-detect model… ${pct}%`), 'info', false, pct);
       });
       const buf = await gunzipArrayBuffer(gz);
       await new Promise<void>((resolve) => {
@@ -670,7 +674,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
         const got = loadedPerPart.reduce((a, b) => a + b, 0);
         const tot = totalPerPart.reduce((a, b) => a + b, 0);
         const pct = Math.min(99, Math.round((got / Math.max(1, tot)) * 100));
-        setStatus(`Downloading ${spec.label} model… ${pct}% (offline cache)`, 'info', false, pct);
+        setStatus(withFallbackNote(`Downloading ${spec.label} model… ${pct}% (offline cache)`), 'info', false, pct);
       };
 
       reportProgress();
@@ -684,7 +688,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
         )
       );
 
-      setStatus(`Preparing ${spec.label} model…`, 'info', false, 100);
+      setStatus(withFallbackNote(`Preparing ${spec.label} model…`), 'info', false, 100);
       const totalLen = partBufs.reduce((sum, b) => sum + b.byteLength, 0);
       const joined = new Uint8Array(totalLen);
       let off = 0;
@@ -987,15 +991,16 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     }
   }
 
-  function tryStartOnlineSpeech(): boolean {
-    if (onlineFallBackBlocked || !navigator.onLine) return false;
+  function tryStartOnlineSpeech(overrideLang?: string): boolean {
+    if (onlineFallBackBlocked) return false;
     const speechCtor = getBrowserSpeechCtor();
     if (!speechCtor) return false;
     try {
       const rec = new speechCtor();
       const isMobileUa = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       activeLang = mode === 'en' ? 'en' : 'bn';
-      rec.lang = mode === 'en' ? 'en-US' : 'bn-BD';
+      const targetLang = overrideLang || (mode === 'en' ? 'en-US' : 'bn-BD');
+      rec.lang = targetLang;
       // Android Chrome's SpeechRecognition works reliably only with continuous = false
       rec.continuous = !isMobileUa;
       rec.interimResults = true;
@@ -1003,8 +1008,8 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
 
       prefixText = input.value.trim();
       onlineFinalText = '';
-      onlineFallbackNote = '';
-      onlineStage = 'starting';
+      if (!overrideLang) onlineFallbackNote = '';
+      onlineStage = `starting(${targetLang})`;
       hasSpoken = false;
       lastSpeechAt = performance.now();
       onlineRec = rec;
@@ -1023,7 +1028,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       clearOnlineWatchdog();
       onlineWatchdog = window.setTimeout(() => {
         if (onlineActive && !hasSpoken && isTinyAsrSupported) {
-          const reason = `Google timeout at: ${onlineStage}`;
+          const reason = `Google timeout [${targetLang}] at ${onlineStage}`;
           try {
             rec.onend = null;
             rec.onerror = null;
@@ -1048,21 +1053,21 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       };
       rAny.onstart = () => {
         if (!onlineActive) return;
-        onlineStage = 'onstart';
+        onlineStage = `onstart(${targetLang})`;
       };
       rAny.onaudiostart = () => {
         if (!onlineActive) return;
-        onlineStage = 'mic-open';
+        onlineStage = `mic-open(${targetLang})`;
         setStatus(label, 'recording', true, undefined, 'Online');
       };
       rAny.onspeechstart = () => {
         if (!onlineActive) return;
-        onlineStage = 'hearing-speech';
+        onlineStage = `hearing-speech(${targetLang})`;
       };
 
       rec.onresult = (ev: BrowserSpeechEvent) => {
         if (!onlineActive) return;
-        onlineStage = 'onresult';
+        onlineStage = `onresult(${targetLang})`;
         let combined = '';
         if (!rec.continuous && ev.results.length > 0) {
           // Single-utterance mobile mode: take the latest cumulative result to avoid duplicates
@@ -1092,6 +1097,14 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
         if (!onlineActive) return;
         clearOnlineWatchdog();
         const errCode = ev.error || 'unknown';
+        // Automatic bn-BD -> bn-IN retry on Android Chrome if bn-BD isn't supported
+        if (errCode === 'language-not-supported' && targetLang === 'bn-BD') {
+          onlineRec = null;
+          onlineActive = false;
+          recording = false;
+          clearSilenceTimer();
+          if (tryStartOnlineSpeech('bn-IN')) return;
+        }
         // Fall back to offline TinyASR if browser blocks/fails online speech — AND keep the exact reason visible!
         if (
           errCode === 'network' ||
@@ -1100,7 +1113,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           errCode === 'audio-capture' ||
           (!hasSpoken && errCode === 'aborted')
         ) {
-          const reason = `Google error: ${errCode}`;
+          const reason = `Google error [${targetLang}]: ${errCode}`;
           onlineRec = null;
           onlineActive = false;
           recording = false;
@@ -1125,9 +1138,9 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           return;
         }
         if (errCode === 'no-speech') {
-          onlineFallbackNote = `Google heard no speech (stage: ${onlineStage})`;
+          onlineFallbackNote = `Google heard no speech (${onlineStage})`;
         } else {
-          onlineFallbackNote = `Google error: ${errCode}`;
+          onlineFallbackNote = `Google error [${targetLang}]: ${errCode}`;
         }
       };
 
