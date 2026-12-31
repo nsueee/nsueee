@@ -360,7 +360,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
   let onlineRec: BrowserSpeechRecognition | null = null;
   let onlineActive = false;
   let onlineFinalText = '';
-  let onlineFallBackBlocked = true; // Default directly to reliable TinyASR (browser SpeechRecognition hangs on Android Chrome)
+  let onlineFallBackBlocked = false; // Always try Google online SpeechRecognition first when online
   let onlineWatchdog: number | null = null;
 
   function clearOnlineWatchdog(): void {
@@ -1009,11 +1009,10 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
             : 'Listening (Auto BN / EN)…';
       setStatus(label, 'recording', true, undefined, 'Online');
 
-      // Watchdog: if Android Chrome silently hangs with zero results for 6s, auto-switch to offline TinyASR
+      // Watchdog: if online engine silently hangs with zero events for 10s, show clear reason and fall back
       clearOnlineWatchdog();
       onlineWatchdog = window.setTimeout(() => {
         if (onlineActive && !hasSpoken && isTinyAsrSupported) {
-          onlineFallBackBlocked = true;
           try {
             rec.onend = null;
             rec.onerror = null;
@@ -1026,10 +1025,10 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           onlineActive = false;
           recording = false;
           clearSilenceTimer();
-          setStatus('Switching to offline voice engine…', 'info');
+          setStatus('Online voice got no response from browser — using Offline.', 'info');
           void startTinyAsrRecording();
         }
-      }, 6000);
+      }, 10000);
 
       rec.onresult = (ev: BrowserSpeechEvent) => {
         if (!onlineActive) return;
@@ -1055,7 +1054,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       rec.onerror = (ev: BrowserSpeechErrorEvent) => {
         if (!onlineActive) return;
         clearOnlineWatchdog();
-        const errCode = ev.error || '';
+        const errCode = ev.error || 'unknown';
         // Silently fall back to offline TinyASR if browser blocks/fails online speech
         if (
           errCode === 'network' ||
@@ -1064,18 +1063,17 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           errCode === 'audio-capture' ||
           (!hasSpoken && errCode === 'aborted')
         ) {
-          onlineFallBackBlocked = true;
           onlineRec = null;
           onlineActive = false;
           recording = false;
           clearSilenceTimer();
           if (isTinyAsrSupported) {
-            setStatus('Switching to offline voice engine…', 'info');
+            setStatus(`Online voice unavailable (${errCode}) — using Offline.`, 'info');
             void startTinyAsrRecording();
           } else {
             syncMicButton();
             syncLangButton();
-            setStatus('Online voice is not available in this browser.', 'error');
+            setStatus(`Online voice error: ${errCode}`, 'error');
           }
           return;
         }
@@ -1087,6 +1085,12 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           syncMicButton();
           syncLangButton();
           setStatus('Microphone permission denied. Allow mic access in your browser to speak.', 'error');
+          return;
+        }
+        if (errCode === 'no-speech') {
+          setStatus('No speech heard by Google voice yet — speak closer or try Offline.', 'info');
+        } else {
+          setStatus(`Google voice error: ${errCode}`, 'error');
         }
       };
 
