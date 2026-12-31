@@ -25,6 +25,7 @@ interface ChatResponsePayload {
   error?: unknown;
   privacyWarning?: unknown;
   source?: unknown;
+  cacheable?: unknown;
   matchedId?: unknown;
   sourceLabel?: unknown;
   sourceUrl?: unknown;
@@ -68,6 +69,16 @@ const REPEAT_COMMANDS = new Set([
   'abar bolun'
 ]);
 const CACHEABLE_SOURCES = new Set(['preset', 'conflict', 'ai', 'clarify']);
+const NON_FEEDBACK_SOURCES = new Set(['guard', 'fallback', 'smalltalk', 'cache', 'creator', 'followup']);
+const COURSE_CODE_STRIP_RE =
+  /\b(?:EEE|CSE|ETE|ENG|BAN|BEN|HIS|PHI|LBA|MAT|PHY|CHE|BIO|CEE|ECO|POL|SOC|ANT|ENV|GEO|BUS|ACT|MIS|FIN|MKT|MGT|ARC|PBH|MIC|BBT|PAD|INB|CEG)\s*[-_]?\s*\d{3}[A-Z]?\b/gi;
+const FOLLOW_UP_CLIENT_RE =
+  /(?:^|[\s,.;:!?()'"-])(?:he|him|himself|he's|hes|she|her|hers|herself|she's|shes|his(?!\s*-?\s*\d{3}\b)|they|them|their|theirs|it|its|uni|onar|unar|onr|onake|unake|tini|tar|take|tarpor|tarpore|erpor|erpore|oita|oitai|oitar|etar|etai|ota|otar|sheta|shetar|উনি|ওনার|উনার|ওনাকে|উনাকে|তিনি|তাঁর|তার|তাঁকে|তাকে|ওর|ওকে)(?=$|[\s,.;:!?()'"-])|\b(?:what\s+about|how\s+about|more\s+about|tell\s+me\s+more|what\s+else|anything\s+else|same\s+(?:for|with|thing))\b/i;
+
+function isFollowUpForClientCache(raw: string): boolean {
+  const withoutCodes = raw.replace(COURSE_CODE_STRIP_RE, ' ');
+  return FOLLOW_UP_CLIENT_RE.test(withoutCodes);
+}
 
 function normalizeCacheKey(raw: string): string {
   return raw
@@ -463,10 +474,7 @@ function initTipoli(): void {
       reportsAvailable &&
       options.feedback &&
       reportUrl &&
-      options.feedback.source !== 'guard' &&
-      options.feedback.source !== 'fallback' &&
-      options.feedback.source !== 'smalltalk' &&
-      options.feedback.source !== 'cache'
+      !NON_FEEDBACK_SOURCES.has(options.feedback.source)
     ) {
       const fb = options.feedback;
       const fbWrap = document.createElement('div');
@@ -708,7 +716,8 @@ function initTipoli(): void {
       return;
     }
 
-    const cacheKey = normalizeCacheKey(question);
+    const isFollowUpMessage = history.length > 0 || isFollowUpForClientCache(question);
+    const cacheKey = isFollowUpMessage ? '' : normalizeCacheKey(question);
     if (cacheKey) {
       const cached = replyCache.get(cacheKey);
       if (cached) {
@@ -827,11 +836,7 @@ function initTipoli(): void {
         followUps,
         pageLinks,
         feedback:
-          reportsAvailable &&
-          sourceStr !== 'guard' &&
-          sourceStr !== 'fallback' &&
-          sourceStr !== 'smalltalk' &&
-          sourceStr !== 'cache'
+          reportsAvailable && !NON_FEEDBACK_SOURCES.has(sourceStr)
             ? {
                 question,
                 source: sourceStr,
@@ -843,6 +848,8 @@ function initTipoli(): void {
 
       if (
         cacheKey &&
+        !isFollowUpMessage &&
+        data.cacheable !== false &&
         CACHEABLE_SOURCES.has(sourceStr) &&
         data.privacyWarning !== true &&
         canTrustExpiry &&

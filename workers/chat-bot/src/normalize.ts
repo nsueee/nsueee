@@ -920,10 +920,19 @@ function detectFollowUp(
 ): boolean {
   const hasHistory = Boolean(history && history.length > 0);
 
-  // Explicit pronoun / ellipsis / Banglish reference phrases
+  // Explicit pronoun / ellipsis / Banglish reference phrases (including standalone third-person person pronouns
+  // so follow-ups are never cached in KV even when sent with empty history; excludes HIS 101/102/103 course codes).
   const explicitFollowUpRe =
-    /\b(?:what\s+about\s+(?:it|that|this|those|them|him|her|there|the\s+other)|how\s+about\s+(?:it|that|this|those|them|there)|how\s+much\s+(?:for|is)\s+(?:that|it|this|those|one)|same\s+(?:for|with|thing|policy|rule|fee)|and\s+what\s+about|what\s+else|anything\s+else|more\s+about\s+(?:it|that|this)|tarpor|tarpore|erpor|erpore|oita|oitai|oitar|etar|etai|eta\s+ki|ota|otar|sheta|shetar)\b/i;
+    /\b(?:what\s+about\s+(?:it|that|this|those|them|him|her|there|the\s+other)|how\s+about\s+(?:it|that|this|those|them|him|her|there)|how\s+much\s+(?:for|is)\s+(?:that|it|this|those|one)|same\s+(?:for|with|thing|policy|rule|fee)|and\s+what\s+about|what\s+else|anything\s+else|more\s+about\s+(?:it|that|this|him|her)|tarpor|tarpore|erpor|erpore|oita|oitai|oitar|etar|etai|eta\s+ki|ota|otar|sheta|shetar)\b/i;
   if (explicitFollowUpRe.test(normalized)) return true;
+
+  const thirdPersonPronounRe =
+    /(?:^|[\s,.;:!?()'"-])(?:he|him|himself|he's|hes|she|her|hers|herself|she's|shes|his(?!\s*-?\s*\d{3}\b)|uni|onar|unar|onr|onake|unake|tini|tar|take|উনি|ওনার|উনার|ওনাকে|উনাকে|তিনি|তাঁর|তার|তাঁকে|তাকে|ওর|ওকে)(?=$|[\s,.;:!?()'"-])/i;
+  const rawWithoutCourseCodes = raw.replace(
+    /\b(?:EEE|CSE|ETE|ENG|BAN|BEN|HIS|PHI|LBA|MAT|PHY|CHE|BIO|CEE|ECO|POL|SOC|ANT|ENV|GEO|BUS|ACT|MIS|FIN|MKT|MGT|ARC|PBH|MIC|BBT|PAD|INB|CEG)\s*[-_]?\s*\d{3}[A-Z]?\b/gi,
+    ' '
+  );
+  if (thirdPersonPronounRe.test(rawWithoutCourseCodes)) return true;
 
   if (
     /\band\s+(?:the\s+|for\s+)?(?:fee|fees|deadline|cost|room|hours|time|date|dates|duration|waiver|lab|prereq|prerequisite|credit|credits|grade|limit|it|that|this|they|them|those)\s*\??$/i.test(

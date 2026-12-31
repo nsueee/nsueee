@@ -14,11 +14,11 @@ export interface CreatorMatchResult {
 
 // Verified facts only (never store student ID, birthday, phone, address, or private info here).
 export const CREATOR_FACTS: readonly string[] = [
-  'Md. Mahathir Jaman Neloy (Mahathir J. Neloy)',
-  'Creator of TIPOLI and this website',
-  'EEE student at North South University (NSU), Dhaka, since Sep 2025',
-  'IEEE NSU volunteer',
-  'Into robotics; works with Arduino, ESP32, STM32, Python, MATLAB'
+  'Md. Mahathir Jaman Neloy (Mahathir J. Neloy), creator of TIPOLI and this website',
+  'EEE student at North South University since Sep 2025',
+  'IEEE NSU volunteer: logistics/operations and PR/membership development',
+  'Skills: MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, Python',
+  'Interested in robotics'
 ];
 
 // Single editable answer list — add new lines freely.
@@ -36,6 +36,55 @@ export const CREATOR_ANSWERS: Record<CreatorLang, readonly string[]> = {
     'Mahathir Neloy holo amar creator 😎 NSU te EEE porche, ar ei website ta o banaise.',
     'Arre, uni to amar boss 🤖 NSU EEE student, robotics lover, TIPOLI er creator.'
   ]
+};
+
+export type CreatorFollowUpKind = 'details' | 'skills' | 'activity' | 'private';
+
+// Short Gen Z follow-up replies using ONLY the verified creator facts above (zero private details).
+export const CREATOR_FOLLOWUP_ANSWERS: Record<CreatorFollowUpKind, Record<CreatorLang, readonly string[]>> = {
+  details: {
+    en: [
+      'That’s Md. Mahathir Jaman Neloy (Mahathir J. Neloy) — the dev who built TIPOLI and this site 😎 EEE student at NSU since Sep 2025, IEEE NSU volunteer (logistics/operations & PR/membership development), into robotics, and works with MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, and Python.',
+      'Quick lore on my creator: Mahathir J. Neloy (Md. Mahathir Jaman Neloy), creator of TIPOLI and this website ⚡ Studying EEE at North South University since Sep 2025, volunteering with IEEE NSU in logistics/operations and PR/membership development, obsessed with robotics, and flexing MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, and Python.',
+      'Say less — Md. Mahathir Jaman Neloy is the brain behind TIPOLI and this website 🤖 NSU EEE since Sep 2025, IEEE NSU volunteer (logistics/operations & PR/membership development), robotics enthusiast. Stack: MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, Python.'
+    ],
+    bn: [
+      'Md. Mahathir Jaman Neloy (Mahathir J. Neloy) — TIPOLI ar ei website er creator 😎 Sep 2025 theke NSU te EEE porche, IEEE NSU volunteer (logistics/operations ar PR/membership development), robotics niye interest ache. Skills: MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, Python.',
+      'Amar creator er short intro: Md. Mahathir Jaman Neloy (Mahathir J. Neloy), TIPOLI ar ei website er creator ⚡ NSU te EEE student (Sep 2025 theke), IEEE NSU te logistics/operations ar PR/membership development e volunteer kore. Robotics lover, ar MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, Python niye kaj kore.',
+      'TIPOLI ar ei site ta banaise Md. Mahathir Jaman Neloy 🤖 Sep 2025 theke NSU EEE, IEEE NSU volunteer (logistics/operations & PR/membership development). Robotics e interest, skills holo MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino ar Python.'
+    ]
+  },
+  skills: {
+    en: [
+      'Mahathir J. Neloy’s stack hits hard ⚡ MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, and Python — plus he’s big into robotics.',
+      'My creator Mahathir builds with MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, and Python. Total robotics energy 🤖',
+      'Skills check for Mahathir Neloy: MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino, and Python — all while vibing with robotics 🚀'
+    ],
+    bn: [
+      'Mahathir J. Neloy er skills: MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino ar Python ⚡ Sathe robotics e bhalo interest ache.',
+      'Amar creator Mahathir kaj kore MATLAB, EasyEDA, Multisim, ESP32, STM32, Arduino ar Python niye — pure robotics vibe 🤖'
+    ]
+  },
+  activity: {
+    en: [
+      'Mahathir J. Neloy is an EEE student at North South University (since Sep 2025), volunteers with IEEE NSU in logistics/operations and PR/membership development, loves robotics, and built TIPOLI plus this whole website 😎',
+      'Md. Mahathir Jaman Neloy studies EEE at NSU (since Sep 2025), runs volunteer work at IEEE NSU (logistics/operations & PR/membership development), dives into robotics, and is the creator of TIPOLI and this site 🚀'
+    ],
+    bn: [
+      'Mahathir J. Neloy Sep 2025 theke NSU te EEE porche, IEEE NSU te logistics/operations ar PR/membership development e volunteer kore, robotics e interest ache, ar TIPOLI + ei website ta banaise 😎',
+      'Md. Mahathir Jaman Neloy holo NSU EEE student (Sep 2025 theke), IEEE NSU volunteer (logistics/operations ar PR/membership development), robotics fan, ar TIPOLI er creator 🚀'
+    ]
+  },
+  private: {
+    en: [
+      'Nah, keeping Mahathir’s privacy locked 🔒 I don’t share his ID, birthday, phone, or any private details — only public stuff like him being an NSU EEE student, IEEE NSU volunteer, robotics fan, and TIPOLI’s creator.',
+      'No private leaks here 👀 I can’t share Mahathir’s ID, birthday, phone, or personal info. Happy to share his NSU EEE, IEEE NSU, robotics, or skills details though!'
+    ],
+    bn: [
+      'Na, Mahathir er private info share kora jay na 🔒 ID, birthday, phone ba kono personal detail amar kache nei. Shudhu public info bolte pari — NSU EEE student, IEEE NSU volunteer, robotics interest, ar TIPOLI er creator.',
+      'Private detail lock kora 👀 Mahathir er ID, birthday, phone ba personal kichu ami dei na. Chaile onar skills, IEEE NSU volunteer work ba robotics interest niye bolte pari!'
+    ]
+  }
 };
 
 const BENGALI_SCRIPT_RE = /[\u0980-\u09FF]/;
@@ -502,10 +551,65 @@ function detectCreatorLang(raw: string, tokens: string[]): CreatorLang {
 
 // Track previous index per language inside the Worker isolate so consecutive replies never repeat.
 const lastIndexByLang: Record<CreatorLang, number> = { en: -1, bn: -1 };
+const lastDetailIndex: Record<string, number> = {};
+
+const ALL_CREATOR_MODEL_REPLIES: ReadonlySet<string> = new Set([
+  ...CREATOR_ANSWERS.en,
+  ...CREATOR_ANSWERS.bn,
+  ...Object.values(CREATOR_FOLLOWUP_ANSWERS).flatMap((group) => [...group.en, ...group.bn])
+]);
 
 export function resetCreatorRandomState(): void {
   lastIndexByLang.en = -1;
   lastIndexByLang.bn = -1;
+  for (const key of Object.keys(lastDetailIndex)) {
+    delete lastDetailIndex[key];
+  }
+}
+
+export function isCreatorHistoryText(text: string): boolean {
+  if (!text || typeof text !== 'string') return false;
+  const trimmed = text.trim();
+  if (!trimmed) return false;
+  if (ALL_CREATOR_MODEL_REPLIES.has(trimmed)) return true;
+
+  const cleaned = cleanCreatorInput(trimmed);
+  if (!cleaned) return false;
+  const tokens = cleaned.split(' ');
+  if (isPmExcluded(cleaned, tokens)) return false;
+
+  if (matchCreatorQuery(trimmed)) return true;
+
+  // Also catch creator references inside longer history strings (without matching Malaysian PM).
+  if (/\b(?:mahathir|neloy|niloy)\b/.test(cleaned)) return true;
+  if (BN_NAMES_NORMALIZED.some((n) => cleaned.includes(n))) return true;
+  if (/\b(?:tipoli|nsueee)\b/.test(cleaned) && /\b(?:creator|developer|dev|built|created|made|banaise)\b/.test(cleaned)) {
+    return true;
+  }
+  return false;
+}
+
+export function pickCreatorFollowUpReply(
+  kind: CreatorFollowUpKind,
+  lang: CreatorLang
+): { answerIndex: number; reply: string } {
+  const pool = CREATOR_FOLLOWUP_ANSWERS[kind][lang];
+  if (!pool || pool.length === 0) {
+    return { answerIndex: 0, reply: CREATOR_FOLLOWUP_ANSWERS.details.en[0] };
+  }
+  if (pool.length === 1) {
+    return { answerIndex: 0, reply: pool[0] };
+  }
+  const key = `${kind}:${lang}`;
+  const prev = lastDetailIndex[key] ?? -1;
+  let idx = Math.floor(Math.random() * (pool.length - 1));
+  if (prev >= 0 && idx >= prev) {
+    idx += 1;
+  } else if (prev < 0) {
+    idx = Math.floor(Math.random() * pool.length);
+  }
+  lastDetailIndex[key] = idx;
+  return { answerIndex: idx, reply: pool[idx] };
 }
 
 function pickCreatorAnswer(lang: CreatorLang): { answerIndex: number; reply: string } {

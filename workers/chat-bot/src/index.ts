@@ -17,6 +17,7 @@ import { buildKnowledgeAllowlist } from './allowlist';
 import { buildSystemInstruction, sanitizePlainTextReplyWithStats, type ChatTurn } from './prompt';
 import { checkBadWordsOrInsult, checkDistress } from './moderation';
 import { matchCreatorQuery } from './creator';
+import { matchPersonFollowUp } from './person-followup';
 import { analyzeQuery } from './normalize';
 import { handleSmallTalk } from './smalltalk';
 import { matchFacultyQuery } from './faculty';
@@ -578,7 +579,8 @@ export default {
     }
 
     // Check #3: Creator check (before personal-info filter, preset matcher, KV cache, and Gemini).
-    // Returns source: 'smalltalk' so the browser won't cache one reply and consecutive asks stay random.
+    // Returns source: 'creator' + cacheable: false so the browser keeps it in chat history
+    // for follow-ups ("details about him") without caching one reply across consecutive asks.
     const creatorHit = matchCreatorQuery(message);
     if (creatorHit) {
       trackStat('local');
@@ -593,7 +595,8 @@ export default {
       return jsonResponse(
         {
           reply: creatorHit.reply,
-          source: 'smalltalk',
+          source: 'creator',
+          cacheable: false,
           matchedId: 'creator:mahathir',
           expiry: null,
           followUps: [],
@@ -728,6 +731,39 @@ export default {
           allowedOrigins
         );
       }
+    }
+
+    // Check #5b: Third-person follow-up resolution ("he/him/his/she/her/uni/onar/...") using last person in history.
+    // Runs after explicit creator/faculty/guard checks so new names & guards always win, and NEVER gets cached.
+    const personFollowUp = matchPersonFollowUp(activeMessage, history, activeQuery.isBanglish);
+    if (personFollowUp) {
+      trackStat('local');
+      logEvent({
+        event: 'chat_person_followup',
+        status: 200,
+        target: personFollowUp.target,
+        matchedId: personFollowUp.matchedId,
+        lang: personFollowUp.lang,
+        durationMs: Date.now() - startMs
+      });
+      return jsonResponse(
+        {
+          reply: personFollowUp.reply,
+          source: 'followup',
+          cacheable: false,
+          matchedId: personFollowUp.matchedId,
+          ...(personFollowUp.sourceLabel ? { sourceLabel: personFollowUp.sourceLabel } : {}),
+          ...(personFollowUp.sourceUrl ? { sourceUrl: personFollowUp.sourceUrl } : {}),
+          ...(personFollowUp.lastVerified ? { lastVerified: personFollowUp.lastVerified } : {}),
+          expiry: null,
+          followUps: [],
+          privacyWarning: false,
+          reportsEnabled
+        },
+        200,
+        origin,
+        allowedOrigins
+      );
     }
 
     if (smallTalk.matched) {

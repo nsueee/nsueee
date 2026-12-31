@@ -1070,6 +1070,201 @@ export function buildFacultyKnowledgeDoc(): string {
   ].join('\n');
 }
 
+export function findFacultyMemberInText(text: string, role: 'user' | 'model'): FacultyMember | null {
+  const trimmed = (text || '').trim();
+  if (!trimmed) return null;
+
+  if (role === 'model') {
+    const lines = trimmed
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    // 1. Prefer the card header line (first 2 lines) so embedded notes (e.g. mtn mentioning SfM1) never hijack resolution.
+    for (const line of lines.slice(0, 2)) {
+      const initHeader = line.match(/^\[([A-Za-z0-9]{2,5})\]\s+(.+)$/);
+      if (initHeader) {
+        const hit = BY_INITIAL_LOWER.get(initHeader[1].toLowerCase());
+        if (hit && hit.length === 1) return hit[0].member;
+        if (hit && hit.length > 1) {
+          const restNorm = normalizeAlphaNum(initHeader[2]);
+          const exact = hit.find((e) => restNorm.includes(e.nameLower));
+          if (exact) return exact.member;
+          return hit[0].member;
+        }
+      }
+      if (/^\[(?:Directory te initial|No initial listed)/i.test(line)) {
+        const lineNorm = normalizeAlphaNum(line);
+        const byName = INDEXED_FACULTY
+          .filter((e) => lineNorm.includes(e.nameLower))
+          .sort((a, b) => b.nameLower.length - a.nameLower.length);
+        if (byName.length > 0) return byName[0].member;
+      }
+    }
+
+    // 2. Fallback: scan non-note, non-source lines for a unique full faculty name.
+    const bodyLines = lines.filter(
+      (l) => !/^(?:Note|Tip|Ullekh|Source|-\s*Note|-\s*Tip|https?:)/i.test(l)
+    );
+    const bodyNorm = normalizeAlphaNum(bodyLines.join(' '));
+    if (bodyNorm) {
+      const matches = INDEXED_FACULTY
+        .filter((e) => e.nameLower.length >= 8 && bodyNorm.includes(e.nameLower))
+        .sort((a, b) => b.nameLower.length - a.nameLower.length);
+      if (matches.length > 0) {
+        const topName = matches[0].nameLower;
+        const sameName = matches.filter((m) => m.nameLower === topName);
+        if (sameName.length === 1) return sameName[0].member;
+      }
+    }
+    return null;
+  }
+
+  // User turn: only resolve when the query uniquely identifies ONE faculty member or single-person role.
+  const hit = matchFacultyQuery(trimmed, false);
+  if (!hit) return null;
+  const roleMap: Readonly<Record<string, FacultyMember>> = {
+    'faculty:role:chair': CURRENT_ECE_CHAIR,
+    'faculty:role:dmp_chair': DMP_CHAIR,
+    'faculty:role:dean': DEAN_MEMBER,
+    'faculty:role:controller': CONTROLLER_MEMBER,
+    'faculty:role:ug_eee': UG_COORD_EEE_MEMBER,
+    'faculty:role:ug_cse': UG_COORD_CSE_MEMBER,
+    'faculty:role:grad_coord': GRAD_COORD_MEMBER,
+    'faculty:role:lab_coord': LAB_COORD_MEMBER,
+    'faculty:role:web_coord': WEB_COORD_MEMBER,
+    'faculty:role:osa_dir': OSA_DIRECTOR_MEMBER
+  };
+  if (roleMap[hit.matchedId]) return roleMap[hit.matchedId];
+  if (hit.matchedId.startsWith('faculty:') && !/^faculty:(?:multi|ambiguous|not_found|summary|list|role):/.test(hit.matchedId)) {
+    const rest = hit.matchedId.slice('faculty:'.length);
+    if (rest.startsWith('name:')) {
+      const slug = rest.slice('name:'.length);
+      const found = INDEXED_FACULTY.find(
+        (e) => e.member.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') === slug
+      );
+      return found ? found.member : null;
+    }
+    const found = BY_INITIAL_LOWER.get(rest.toLowerCase());
+    return found && found.length === 1 ? found[0].member : null;
+  }
+  return null;
+}
+
+export function buildFacultyFollowUpAnswer(
+  member: FacultyMember,
+  rawQuery: string,
+  lang: Lang
+): FacultyMatchResult {
+  const norm = normalizeAlphaNum(rawQuery);
+  const src = deptSource(member.department, member);
+  const desigDisplay = member.designation
+    ? member.designation
+    : lang === 'bn'
+      ? 'Directory te podobi deya nei'
+      : 'Designation not listed on directory';
+  const initDisplay = member.initials
+    ? `[${member.initials}]`
+    : lang === 'bn'
+      ? 'Directory te initial deya nei'
+      : 'No initial listed on directory';
+  const statusDisplay = formatStatusLabel(member.category, lang);
+  const idKey = member.initials
+    ? `faculty:followup:${member.initials}`
+    : `faculty:followup:name:${member.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+  const note = lang === 'bn' ? member.noteBn : member.noteEn;
+
+  // Private / personal contact asks (we don't store phone/email/ID/birthday for faculty either).
+  if (/\b(?:phone|mobile|cell|number|email|mail|address|birthday|birth\s*date|dob|age|password|student\s*id|nid)\b/i.test(norm)) {
+    const text = lang === 'bn'
+      ? `${member.name} er personal phone, email ba private info amar kache save kora nei. Official directory link e public profile check korte paren.`
+      : `I don't have personal contact or private details saved for ${member.name}. You can check their public profile on the official directory link below.`;
+    return makeAnswer(idKey, lang, text, src, []);
+  }
+
+  // Designation / rank / title / position
+  if (/\b(?:designation|rank|position|title|podobi|role|post|chair|chairman|chairperson|dean|coordinator)\b/i.test(norm)) {
+    const yesNoLead = buildYesNoLead(member, rawQuery, lang);
+    const lines: string[] = [];
+    if (yesNoLead) {
+      lines.push(yesNoLead);
+    } else if (/\b(?:chair|chairman|chairperson)\b/i.test(norm) && /\b(?:is\s+(?:he|she)|uni\s+ki|tini\s+ki)\b/i.test(norm)) {
+      const isEceChair = member.initials === CURRENT_ECE_CHAIR.initials;
+      const isDmpChair = member.initials === DMP_CHAIR.initials;
+      if (lang === 'bn') {
+        lines.push(
+          isEceChair
+            ? `Ji, ${member.name} bortoman NSU ECE Department Chair (directory podobi: ${desigDisplay}).`
+            : isDmpChair
+              ? `Ji, ${member.name} NSU Mathematics & Physics (DMP) er Chair (podobi: ${desigDisplay}).`
+              : `Na, ${member.name} er listed podobi holo ${desigDisplay} (${deptFullName(member.department)}).`
+        );
+      } else {
+        lines.push(
+          isEceChair
+            ? `Yes, ${member.name} is the current NSU ECE Department Chair (directory designation: ${desigDisplay}).`
+            : isDmpChair
+              ? `Yes, ${member.name} is the Chair of NSU Mathematics & Physics (DMP) (designation: ${desigDisplay}).`
+              : `No, ${member.name} is listed as ${desigDisplay} (${deptFullName(member.department)}).`
+        );
+      }
+    } else {
+      lines.push(
+        lang === 'bn'
+          ? `${initDisplay} ${member.name} er podobi: ${desigDisplay} (${deptFullName(member.department)}).`
+          : `${initDisplay} ${member.name}'s designation is ${desigDisplay} (${deptFullName(member.department)}).`
+      );
+    }
+    if (note) lines.push(`- ${note}`);
+    return makeAnswer(idKey, lang, lines.join('\n'), src, []);
+  }
+
+  // Initial / short form
+  if (/\b(?:initial|initials|initiall|initail|short\s+form|code)\b/i.test(norm)) {
+    const text = lang === 'bn'
+      ? `${member.name} er initial: ${initDisplay} (${deptFullName(member.department)}).`
+      : `${member.name}'s initial is ${initDisplay} (${deptFullName(member.department)}).`;
+    return makeAnswer(idKey, lang, text, src, []);
+  }
+
+  // Department
+  if (/\b(?:dept|department)\b/i.test(norm)) {
+    const yesNoLead = buildYesNoLead(member, rawQuery, lang);
+    const text = yesNoLead
+      ? yesNoLead
+      : lang === 'bn'
+        ? `${initDisplay} ${member.name} NSU er ${deptFullName(member.department)} department er faculty.`
+        : `${initDisplay} ${member.name} is in ${deptFullName(member.department)}.`;
+    return makeAnswer(idKey, lang, text, src, []);
+  }
+
+  // Status / leave / adjunct / regular
+  if (/\b(?:status|on\s+leave|leave|chuti|chutite|adjunct|part\s*time|full\s*time|regular|permanent|active)\b/i.test(norm)) {
+    const yesNoLead = buildYesNoLead(member, rawQuery, lang);
+    const text = yesNoLead
+      ? yesNoLead
+      : lang === 'bn'
+        ? `${initDisplay} ${member.name} er status: ${statusDisplay} (${deptFullName(member.department)}).`
+        : `${initDisplay} ${member.name}'s status is ${statusDisplay} (${deptFullName(member.department)}).`;
+    return makeAnswer(idKey, lang, text, src, []);
+  }
+
+  // Skills / interests (never invent faculty skills not in directory!)
+  if (/\b(?:skills?|tech\s+stack|tools?|software|languages?|hobbies?|interests?|robotics)\b/i.test(norm)) {
+    const text = [
+      lang === 'bn'
+        ? `${member.name} er skills ba personal interest amar kache save kora nei — shudhu directory info ache:`
+        : `I don't have skills or personal interests listed for ${member.name} — here's the saved directory info:`,
+      formatMemberCard(member, lang)
+    ].join('\n');
+    return makeAnswer(idKey, lang, text, src, []);
+  }
+
+  // Default: full saved faculty card (details / bio / profile / who is he / what does he do)
+  const lead = buildYesNoLead(member, rawQuery, lang);
+  return makeAnswer(idKey, lang, formatMemberCard(member, lang, lead), src, []);
+}
+
 export function matchFacultyQuery(rawQuery: string, baseIsBanglish: boolean = false): FacultyMatchResult | null {
   const trimmed = rawQuery.trim();
   if (!trimmed || trimmed.length > 120) return null;
