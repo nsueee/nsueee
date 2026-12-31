@@ -27,6 +27,8 @@ export type IntentType =
   | 'course_info'
   | 'course_credits'
   | 'course_prereq'
+  | 'course_unlocks'
+  | 'course_semester'
   | 'course_lab'
   | 'semester_courses'
   | 'total_degree_credits'
@@ -37,6 +39,8 @@ export type IntentType =
   | 'office_contact'
   | 'deadline'
   | 'grading_policy'
+  | 'grade_lookup'
+  | 'retake_policy'
   | 'eee_overview';
 
 export interface IntentMatchResult {
@@ -79,7 +83,7 @@ interface GradingPolicyData {
   lastUpdated: string;
   defaultDegreeCredits: number;
   probationThreshold: number;
-  scale: Array<{ range: string; grade: string; points: number }>;
+  scale: Array<{ minScore: number; range: string; grade: string; points: number }>;
   policies: Array<{ id: string; question: string; answer: string }>;
   notes: string[];
 }
@@ -94,6 +98,32 @@ const COURSES = coursesRaw as CourseRecord[];
 const COURSE_BY_CODE = new Map<string, CourseRecord>();
 for (const c of COURSES) {
   COURSE_BY_CODE.set(canonicalCode(c.code), c);
+}
+
+// Dynamically compute post-requisites ("what does EEE 141 unlock?") and reverse theory-for-lab links from courses.json.
+const UNLOCKS_BY_CODE = new Map<string, CourseRecord[]>();
+const THEORY_FOR_LAB = new Map<string, CourseRecord[]>();
+for (const c of COURSES) {
+  const seenPrereq = new Set<string>();
+  for (const group of c.prerequisites || []) {
+    for (const reqCode of group) {
+      const k = canonicalCode(reqCode);
+      if (seenPrereq.has(k)) continue;
+      seenPrereq.add(k);
+      const arr = UNLOCKS_BY_CODE.get(k) || [];
+      arr.push(c);
+      UNLOCKS_BY_CODE.set(k, arr);
+    }
+  }
+  for (const co of c.corequisites || []) {
+    const coKey = canonicalCode(co);
+    const coCourse = COURSE_BY_CODE.get(coKey);
+    if (coCourse && coCourse.lab === 'yes' && c.lab !== 'yes') {
+      const arr = THEORY_FOR_LAB.get(coKey) || [];
+      if (!arr.some((x) => x.code === c.code)) arr.push(c);
+      THEORY_FOR_LAB.set(coKey, arr);
+    }
+  }
 }
 
 interface LabRecord {
@@ -551,7 +581,9 @@ const STOP_WORDS: ReadonlySet<string> = new Set([
   'payment', 'pay', 'dewar', 'last', 'date', 'deadline', 'timing', 'start', 'when',
   '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th',
   'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth',
-  'tenth', 'eleventh', 'twelfth', 'ditio', 'tritio', 'protom', 'prothom', 'circuit', 'circuits'
+  'tenth', 'eleventh', 'twelfth', 'ditio', 'tritio', 'protom', 'prothom', 'circuit', 'circuits',
+  'unlock', 'unlocks', 'after', 'next', 'comes', 'come', 'follow', 'follows', 'then', 'por', 'porer',
+  'which', 'kon', 'have', 'has', 'naki', 'details', 'detail', 'more', 'info', 'aro', 'bistarito', 'theory', 'paired', 'linked', 'for', 'required', 'require'
 ]);
 
 function extractOrdinalSemester(norm: string): number | null {
@@ -732,9 +764,17 @@ function renderCourseAnswer(course: CourseRecord, intent: IntentType, lang: 'en'
   if (intent === 'course_lab') {
     let base: string;
     if (course.lab === 'yes') {
-      base = lang === 'bn'
-        ? `Hya, ${course.code} (${title}) ekta lab course.`
-        : `Yes, ${course.code} (${title}) is a lab course.`;
+      const theory = THEORY_FOR_LAB.get(canonicalCode(course.code)) || [];
+      if (theory.length > 0) {
+        const tStr = theory.map((t) => `${t.code} (${t.title})`).join(', ');
+        base = lang === 'bn'
+          ? `Hya, ${course.code} (${title}) ekta lab course — linked theory course: ${tStr}.`
+          : `Yes, ${course.code} (${title}) is a lab course paired with theory course: ${tStr}.`;
+      } else {
+        base = lang === 'bn'
+          ? `Hya, ${course.code} (${title}) ekta lab course.`
+          : `Yes, ${course.code} (${title}) is a lab course.`;
+      }
     } else if (coreqStr) {
       base = lang === 'bn'
         ? `${course.code} (${title}) theory course, tobe sathe alada lab corequisite ache: ${coreqStr}.`
@@ -745,6 +785,27 @@ function renderCourseAnswer(course: CourseRecord, intent: IntentType, lang: 'en'
         : `No, ${course.code} (${title}) does not have a listed lab course.`;
     }
     return base + formatDiscrepancyNote(course, ['lab'], lang);
+  }
+
+  if (intent === 'course_unlocks') {
+    const unlocks = UNLOCKS_BY_CODE.get(canonicalCode(course.code)) || [];
+    if (unlocks.length === 0) {
+      return lang === 'bn'
+        ? `${course.code} (${title}) amader NSUEEE Course Map e onno kono course er direct prerequisite hishebe list kora nei.`
+        : `${course.code} (${title}) is not listed as a direct prerequisite for another course in the NSUEEE Course Map.`;
+    }
+    const list = unlocks.slice(0, 12).map((u) => `- ${u.code}: ${u.title}`).join('\n');
+    const extra = unlocks.length > 12 ? `\n(+${unlocks.length - 12} more on /courses/)` : '';
+    return (lang === 'bn'
+      ? `${course.code} (${title}) complete korle ei course gulo unlock hoy (${unlocks.length} ti):\n${list}${extra}`
+      : `${course.code} (${title}) is a prerequisite for ${unlocks.length} course(s):\n${list}${extra}`) + formatDiscrepancyNote(course, ['all'], lang);
+  }
+
+  if (intent === 'course_semester') {
+    return (lang === 'bn'
+      ? `${course.code} (${title}) সাধারণত ${sem} e deya hoy (${course.credits} credit, ${course.category}).`
+      : `${course.code} (${title}) is listed in ${sem} (${course.credits} credit(s), ${course.category}).`)
+      .replace('সাধারণত', 'normally') + formatDiscrepancyNote(course, ['all'], lang);
   }
 
   // Default course_info
@@ -759,15 +820,55 @@ function renderCourseAnswer(course: CourseRecord, intent: IntentType, lang: 'en'
   return lines.join('\n') + formatDiscrepancyNote(course, ['all'], lang);
 }
 
-function getLastEntityFromHistory(history: ChatHistoryTurn[]): { kind: 'course'; code: string } | { kind: 'concept'; id: string } | null {
+const LAB_KEYWORD_MAP: Array<[RegExp, string]> = [
+  [/\belectrical\s+circuits?\b/i, 'electrical-circuits'],
+  [/\belectronics?\b/i, 'electronics'],
+  [/\belectrical\s+machines?\b|\bmachines?\b/i, 'electrical-machines'],
+  [/\bpower\s+electronics?\b/i, 'power-electronics'],
+  [/\btransmission\b|\bdistribution\b/i, 'transmission-distribution'],
+  [/\bcontrol(?:\s+systems?)?\b/i, 'control-systems'],
+  [/\bsignals?\b|\bcomms?\b|\bcommunication\b/i, 'signals-comms'],
+  [/\bfiber\b|\boptic\b/i, 'fiber-optic'],
+  [/\bvlsi\b|\bverilog\b/i, 'vlsi-verilog'],
+  [/\b(?:is|ml|intelligent\s+systems?|machine\s+learning)\b/i, 'is-ml-lab'],
+  [/\bdatabase\b/i, 'database-lab'],
+  [/\bsoftware(?:\s+eng(?:ineering)?)?\b/i, 'software-eng-lab'],
+  [/\bweb\b/i, 'web-lab'],
+  [/\bcomputer\b/i, 'computer-lab']
+];
+
+function findLabByText(norm: string): LabRecord | null {
+  if (!/\b(lab|labs|laboratory)\b/i.test(norm)) return null;
+  for (const [re, labId] of LAB_KEYWORD_MAP) {
+    if (re.test(norm)) {
+      return LABS.find((l) => l.id === labId) ?? null;
+    }
+  }
+  return null;
+}
+
+function renderLabAnswer(lab: LabRecord, detailMode: boolean = false): string {
+  const itemLines = (lab.sections || []).flatMap((s) => s.items || []).slice(0, detailMode ? 12 : 6).map((i) => `- ${i}`);
+  const hi = lab.highlights?.length ? `Highlights: ${lab.highlights.join(', ')}` : '';
+  return [`${lab.name}: ${lab.summary}`, hi, ...itemLines].filter(Boolean).join('\n');
+}
+
+function getLastEntityFromHistory(
+  history: ChatHistoryTurn[]
+): { kind: 'course'; code: string } | { kind: 'concept'; id: string } | { kind: 'lab'; id: string } | null {
   for (let i = history.length - 1; i >= 0; i--) {
     const turn = history[i];
     if (!turn || !turn.text) continue;
     const hq = analyzeQuery(turn.text);
+    // Check course codes first (e.g. "EEE 141", "EEE 141L")
     if (hq.courseCodes.length > 0) {
       const code = canonicalCode(hq.courseCodes[0]);
       if (COURSE_BY_CODE.has(code)) return { kind: 'course', code };
     }
+    // Check lab names (e.g. "Electrical Circuits Lab")
+    const lab = findLabByText(hq.normalized);
+    if (lab) return { kind: 'lab', id: lab.id };
+    // Check EEE concepts
     const { conceptIds } = matchConceptsInTokens(hq.tokens);
     if (conceptIds.length > 0) {
       return { kind: 'concept', id: conceptIds[0] };
@@ -868,11 +969,19 @@ export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] =
       return null;
     }
 
-    // Check if the query asks for a course prerequisite/credit/lab
+    // Check if the query asks for a course prerequisite/credit/lab/unlocks/semester
     let cIntent: IntentType = 'course_info';
-    if (/\b(credit|credits|cr)\b/i.test(norm)) cIntent = 'course_credits';
-    else if (/\b(prereq|prerequisite|prerequisites|before|age|lage|lagbe)\b/i.test(norm)) cIntent = 'course_prereq';
-    else if (/\b(lab|labs)\b/i.test(norm)) cIntent = 'course_lab';
+    if (/\b(unlock|unlocks|next\s+course|comes?\s+after|after\s+this|follow|follows)\b/i.test(norm) && !/\b(prereq|prerequisite)\b/i.test(norm)) {
+      cIntent = 'course_unlocks';
+    } else if (/\b(credit|credits|cr)\b/i.test(norm)) {
+      cIntent = 'course_credits';
+    } else if (/\b(prereq|prerequisite|prerequisites|before|age|lage|lagbe)\b/i.test(norm)) {
+      cIntent = 'course_prereq';
+    } else if (/\b(lab|labs|theory|paired)\b/i.test(norm)) {
+      cIntent = 'course_lab';
+    } else if (/\b(semester|sem)\b/i.test(norm)) {
+      cIntent = 'course_semester';
+    }
 
     // Strict coverage: ensure no tricky extra question (e.g. "harder", "faculty", "schedule", "room")
     const codeTokens = new Set(rawCode.toLowerCase().split(/\s+/));
@@ -919,8 +1028,8 @@ export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] =
     };
   }
 
-  // Trails (from courses.json)
-  if (/\b(trail|trails|vlsi|solid\s+state|power\s+system|robotics\s+and\s+intelligence|telecommunication\s+system)\b/i.test(norm) && !/\b(499|498)\b/i.test(norm)) {
+  // Trails / tracks (from courses.json) — skip when user is asking about a lab (e.g. "vlsi lab")
+  if (/\b(trail|trails|track|tracks|vlsi|solid\s+state|power\s+system|robotics\s+and\s+intelligence|telecommunication\s+system)\b/i.test(norm) && !/\b(499|498|lab|labs|laboratory)\b/i.test(norm)) {
     const trailMatchers: Array<[RegExp, string]> = [
       [/\b(vlsi|solid\s+state)\b/i, 'Solid State Electronics Trail'],
       [/\b(power\s+system)\b/i, 'Power System Engineering Trail'],
@@ -953,43 +1062,20 @@ export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] =
     }
   }
 
-  // Lab equipment / details (from labs.json)
-  if (/\b(equipment|equipments|devices?|instruments?|tools?|ki\s+ki\s+ache|what\s+is\s+in|focus|about)\b/i.test(norm) && /\b(lab|laboratory)\b/i.test(norm)) {
-    const labKeywords: Array<[RegExp, string]> = [
-      [/\belectrical\s+circuits?\b/i, 'electrical-circuits'],
-      [/\belectronics?\b/i, 'electronics'],
-      [/\bmachines?\b/i, 'electrical-machines'],
-      [/\bpower\s+electronics?\b/i, 'power-electronics'],
-      [/\btransmission\b|\bdistribution\b/i, 'transmission-distribution'],
-      [/\bcontrol\b/i, 'control-systems'],
-      [/\bsignals?\b|\bcomms?\b|\bcommunication\b/i, 'signals-comms'],
-      [/\bfiber\b|\boptic\b/i, 'fiber-optic'],
-      [/\bvlsi\b|\bverilog\b/i, 'vlsi-verilog'],
-      [/\bdatabase\b/i, 'database-lab'],
-      [/\bsoftware\b/i, 'software-eng-lab'],
-      [/\bweb\b/i, 'web-lab'],
-      [/\bcomputer\b/i, 'computer-lab']
-    ];
-    for (const [re, labId] of labKeywords) {
-      if (re.test(norm)) {
-        const lab = LABS.find((l) => l.id === labId);
-        if (lab) {
-          const itemLines = (lab.sections || []).flatMap((s) => s.items || []).slice(0, 6).map((i) => `- ${i}`);
-          const hi = lab.highlights?.length ? `Highlights: ${lab.highlights.join(', ')}` : '';
-          return {
-            matched: true,
-            id: `nsu:lab:${lab.id}`,
-            intent: 'course_lab',
-            entities: [lab.id],
-            lang,
-            reply: [`${lab.name}: ${lab.summary}`, hi, ...itemLines].filter(Boolean).join('\n'),
-            usedHistory: false,
-            sourceLabel: 'NSUEEE Labs (labs.json)',
-            sourceUrl: 'https://nsueee.com/infos/'
-          };
-        }
-      }
-    }
+  // Lab equipment / details / direct lookup (from labs.json)
+  const matchedLab = findLabByText(norm);
+  if (matchedLab && !/\b(room|location|floor|slot|slots|schedule|time|hours?|open|safety|damage|id\s+card|component)\b/i.test(norm)) {
+    return {
+      matched: true,
+      id: `nsu:lab:${matchedLab.id}`,
+      intent: 'course_lab',
+      entities: [matchedLab.id],
+      lang,
+      reply: renderLabAnswer(matchedLab),
+      usedHistory: false,
+      sourceLabel: 'NSUEEE Labs (labs.json)',
+      sourceUrl: 'https://nsueee.com/infos/'
+    };
   }
 
   // Advising dates: list ALL unexpired Spring 2027 advising phases together (never ask "did you mean")
@@ -1081,6 +1167,106 @@ export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] =
       sourceLabel: GRADING_POLICY.sourceTitle,
       sourceUrl: 'https://www.northsouth.edu/academic/grading-policy.html'
     };
+  }
+
+  // Direct grade / score / passing grade / I / W lookup (backed by src/data/grading-policy.json)
+  if (!q.isMultiQuestion && !q.hasExtraConditions && q.tokens.length <= 7) {
+    // 1. Passing grade ("passing grade", "minimum pass grade")
+    if (/\bpass\s+grade\b/i.test(norm) || /\bminimum\s+grade\b/i.test(norm)) {
+      return {
+        matched: true,
+        id: 'nsu:grade:pass',
+        intent: 'grade_lookup',
+        entities: ['D'],
+        lang,
+        reply: lang === 'bn'
+          ? 'NSU grading scale onujayi D (60 to 66, 1.0 point) holo lowest passing grade. 60 er niche hole F (0.0).'
+          : 'On the NSU grading scale, D (60 to 66, 1.0 point) is the lowest passing grade. Below 60 is F (0.0).',
+        usedHistory: false,
+        sourceLabel: GRADING_POLICY.sourceTitle,
+        sourceUrl: 'https://www.northsouth.edu/academic/grading-policy.html'
+      };
+    }
+
+    // 2. Non-credit I / W grade meaning
+    if (/\b([iw])\s+grade\b|\bgrade\s+([iw])\b/i.test(norm) && /\b(mean|means|meaning|ki|gpa|cgpa|point|points|what)\b/i.test(norm)) {
+      const letter = (norm.match(/\b([iw])\s+grade\b|\bgrade\s+([iw])\b/i)?.[1] || norm.match(/\b([iw])\s+grade\b|\bgrade\s+([iw])\b/i)?.[2] || '').toUpperCase();
+      if (letter === 'W') {
+        return {
+          matched: true,
+          id: 'nsu:grade:W',
+          intent: 'grade_lookup',
+          entities: ['W'],
+          lang,
+          reply: lang === 'bn'
+            ? 'W (Withdrawal) 0.0 point carry kore ebong GPA/CGPA te count hoy na. Week 3 sesh theke week 6 sesh (semester system e week 12) er moddhe drop korle W ashe.'
+            : 'W (Withdrawal) carries 0.0 points and is excluded from GPA/CGPA. Dropping from the end of week 3 to the end of week 6 (week 12 in the semester system) shows a W.',
+          usedHistory: false,
+          sourceLabel: GRADING_POLICY.sourceTitle,
+          sourceUrl: 'https://www.northsouth.edu/academic/grading-policy.html'
+        };
+      }
+      if (letter === 'I') {
+        return {
+          matched: true,
+          id: 'nsu:grade:I',
+          intent: 'grade_lookup',
+          entities: ['I'],
+          lang,
+          reply: lang === 'bn'
+            ? 'I (Incomplete) 0.0 point carry kore ebong GPA/CGPA te count hoy na. Exact clearance deadline amader verified notes e nei — Registrar / Controller of Examinations e confirm korun.'
+            : 'I (Incomplete) carries 0.0 points and is excluded from GPA/CGPA. The general clearance deadline is not in our verified notes — confirm with the Registrar or Controller of Examinations.',
+          usedHistory: false,
+          sourceLabel: GRADING_POLICY.sourceTitle,
+          sourceUrl: 'https://www.northsouth.edu/academic/grading-policy.html'
+        };
+      }
+    }
+
+    // 3. Score percentage -> grade ("85% kon grade", "what grade is 90")
+    const scoreMatch = trimmed.match(/\b(100|[1-9]?\d)\s*%?\b/);
+    if (scoreMatch && /\b(grade|kon\s+grade|which\s+grade|what\s+grade)\b/i.test(norm) && !/\b(cgpa|gpa|waiver|scholarship|retake)\b/i.test(norm)) {
+      const score = Number(scoreMatch[1]);
+      if (score >= 0 && score <= 100) {
+        const entry = GRADING_POLICY.scale.find((s) => score >= s.minScore);
+        if (entry) {
+          return {
+            matched: true,
+            id: `nsu:grade_score:${entry.grade}`,
+            intent: 'grade_lookup',
+            entities: [entry.grade],
+            lang,
+            reply: lang === 'bn'
+              ? `${score}% score holo ${entry.grade} grade (${entry.range}, ${entry.points.toFixed(1)} point).`
+              : `A score of ${score}% is ${entry.grade} (${entry.range}, ${entry.points.toFixed(1)} points).`,
+            usedHistory: false,
+            sourceLabel: GRADING_POLICY.sourceTitle,
+            sourceUrl: 'https://www.northsouth.edu/academic/grading-policy.html'
+          };
+        }
+      }
+    }
+
+    // 4. Letter grade -> points/range ("what is B+ grade point", "A- koto point", "what score is A")
+    if (q.grades.length === 1 && /\b(point|points|gpa|score|range|percent|percentage|marks?|koto|what\s+is)\b/i.test(norm) && !/\b(retake|repeat|drop|waiver|probation)\b/i.test(norm)) {
+      const g = q.grades[0];
+      const entry = GRADING_POLICY.scale.find((s) => s.grade === g);
+      if (entry) {
+        return {
+          matched: true,
+          id: `nsu:grade:${entry.grade}`,
+          intent: 'grade_lookup',
+          entities: [entry.grade],
+          lang,
+          reply: lang === 'bn'
+            ? `NSU grading scale e ${entry.grade}: ${entry.points.toFixed(1)} point (score range: ${entry.range}).`
+            : `On the NSU grading scale, ${entry.grade} is ${entry.points.toFixed(1)} points (score range: ${entry.range}).`,
+          usedHistory: false,
+          sourceLabel: GRADING_POLICY.sourceTitle,
+          sourceUrl: 'https://www.northsouth.edu/academic/grading-policy.html'
+        };
+      }
+    }
   }
 
   if (intent === 'probation') {
@@ -1196,18 +1382,43 @@ export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] =
   // --- 3. EEE Concept entities ---
   const { conceptIds, consumed } = matchConceptsInTokens(q.tokens);
 
-  // Follow-up resolution: intent with NO entity -> look at history
-  if (conceptIds.length === 0 && intent && history.length > 0) {
-    const isFollowUpCue = /(?:^(?:or|ar|and|taile|tahole|then)\b|\b(?:er|tar|oitar|etar|its|it|that|this|what about|how about)\b)/i.test(rawQuery.trim());
-    if (isFollowUpCue) {
-      const last = getLastEntityFromHistory(history);
-      if (last && last.kind === 'course') {
+  // Follow-up resolution:
+  // (a) Pronoun or pronoun-less short follow-up with NO new entity -> look at last entity in history (course / lab / concept).
+  // (b) "vs [other concept]" / "difference with [other concept]" -> pair last concept in history with the new concept!
+  if (history.length > 0 && !q.isMultiQuestion && !q.hasExtraConditions) {
+    const last = getLastEntityFromHistory(history);
+    const hasPronounCue = /(?:^(?:or|ar|and|taile|tahole|then)\b|\b(?:er|tar|oitar|etar|its|it|that|this|what about|how about)\b)/i.test(rawQuery.trim());
+    const isShortPronounLess = q.tokens.length <= 5 && /\b(prereq|prerequisite|prerequisites|credits?|cr|lab|labs|unlock|unlocks|next|after|semester|sem|formula|formulas|equation|sutro|unit|units|ekok|use|uses|application|applications|why|keno|details?|detail|more|info|aro|bistarito|course)\b/i.test(norm);
+
+    // (b) Concept "vs X" / "difference with X" follow-up
+    if (conceptIds.length === 1 && last && last.kind === 'concept' && last.id !== conceptIds[0] && /\b(vs|versus|difference|tofat|parthokko)\b/i.test(norm) && q.tokens.length <= 6) {
+      const key = [last.id, conceptIds[0]].sort().join('|');
+      const diffId = PAIR_DIFF_MAP.get(key);
+      const reply = diffId ? getEntryReply(diffId, lang) : null;
+      if (diffId && reply) {
+        return {
+          matched: true,
+          id: `followup:eee:${diffId}`,
+          intent: 'difference',
+          entities: [last.id, conceptIds[0]],
+          lang,
+          reply,
+          usedHistory: true
+        };
+      }
+    }
+
+    // (a) Zero new entities -> resolve against last course / lab / concept in history
+    if (conceptIds.length === 0 && last && (hasPronounCue || isShortPronounLess)) {
+      if (last.kind === 'course') {
         const course = COURSE_BY_CODE.get(last.code)!;
         let cIntent: IntentType | null = null;
-        if (/\b(lab|labs)\b/i.test(norm)) cIntent = 'course_lab';
+        if (/\b(unlock|unlocks|next|after)\b/i.test(norm)) cIntent = 'course_unlocks';
+        else if (/\b(lab|labs|theory)\b/i.test(norm)) cIntent = 'course_lab';
         else if (/\b(credit|credits|cr)\b/i.test(norm)) cIntent = 'course_credits';
-        else if (/\b(prereq|prerequisite|before|age)\b/i.test(norm)) cIntent = 'course_prereq';
-        else if (intent === 'define') cIntent = 'course_info';
+        else if (/\b(prereq|prerequisite|prerequisites|before|age)\b/i.test(norm)) cIntent = 'course_prereq';
+        else if (/\b(semester|sem)\b/i.test(norm)) cIntent = 'course_semester';
+        else if (/\b(details?|detail|more|info|aro|bistarito)\b/i.test(norm) || intent === 'define') cIntent = 'course_info';
         if (cIntent) {
           return {
             matched: true,
@@ -1221,21 +1432,61 @@ export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] =
             sourceUrl: 'https://nsueee.com/courses/'
           };
         }
-      } else if (last && last.kind === 'concept') {
-        const concept = CONCEPT_BY_ID.get(last.id);
-        if (concept) {
-          const entryId = pickConceptEntryId(concept, intent);
-          const reply = entryId ? getEntryReply(entryId, lang) : null;
-          if (entryId && reply) {
+      } else if (last.kind === 'lab') {
+        const lab = LABS.find((l) => l.id === last.id);
+        if (lab) {
+          if (/\b(details?|detail|more|info|aro|bistarito)\b/i.test(norm)) {
             return {
               matched: true,
-              id: `followup:eee:${entryId}`,
-              intent,
-              entities: [concept.id],
+              id: `followup:lab:${lab.id}:details`,
+              intent: 'course_lab',
+              entities: [lab.id],
               lang,
-              reply,
-              usedHistory: true
+              reply: renderLabAnswer(lab, true),
+              usedHistory: true,
+              sourceLabel: 'NSUEEE Labs (labs.json)',
+              sourceUrl: 'https://nsueee.com/infos/'
             };
+          }
+          if (/\b(credit|credits|cr|course|prereq|prerequisite|prerequisites)\b/i.test(norm)) {
+            return {
+              matched: true,
+              id: `followup:lab:${lab.id}:course_info`,
+              intent: 'course_lab',
+              entities: [lab.id],
+              lang,
+              reply: lang === 'bn'
+                ? `${lab.name} er specific course code, credit ba prerequisite labs.json e save kora nei. Course Map (/courses/) e lab course code likhe (jemon: EEE 141L) exact credit ar prereq dekhun.`
+                : `Specific course credits and prerequisites for ${lab.name} are not stored in the lab equipment summary. Ask with the lab course code (e.g., EEE 141L) or check the Course Map (/courses/).`,
+              usedHistory: true,
+              sourceLabel: 'NSUEEE Labs & Course Map',
+              sourceUrl: 'https://nsueee.com/courses/'
+            };
+          }
+        }
+      } else if (last.kind === 'concept') {
+        const concept = CONCEPT_BY_ID.get(last.id);
+        if (concept) {
+          const followIntent: IntentType | null =
+            intent === 'formula' || intent === 'unit' || intent === 'use' || intent === 'why' || intent === 'define'
+              ? intent
+              : /\b(details?|detail|more|info|aro|bistarito)\b/i.test(norm)
+                ? 'define'
+                : null;
+          if (followIntent) {
+            const entryId = pickConceptEntryId(concept, followIntent);
+            const reply = entryId ? getEntryReply(entryId, lang) : null;
+            if (entryId && reply) {
+              return {
+                matched: true,
+                id: `followup:eee:${entryId}`,
+                intent: followIntent,
+                entities: [concept.id],
+                lang,
+                reply,
+                usedHistory: true
+              };
+            }
           }
         }
       }

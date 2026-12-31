@@ -868,6 +868,7 @@ export default {
         {
           reply: intentHit.reply,
           source: 'preset',
+          ...(intentHit.usedHistory ? { cacheable: false } : {}),
           matchedId: intentHit.id,
           ...(intentHit.sourceLabel ? { sourceLabel: intentHit.sourceLabel } : {}),
           ...(intentHit.sourceUrl ? { sourceUrl: intentHit.sourceUrl } : {}),
@@ -937,6 +938,7 @@ export default {
         {
           reply: rendered?.text || '',
           source: sourceKind,
+          ...(match.signals.usedHistoryContext ? { cacheable: false } : {}),
           ...(match.matchedId ? { matchedId: match.matchedId } : {}),
           ...(rendered?.sourceLabel ? { sourceLabel: rendered.sourceLabel } : {}),
           ...(rendered?.sourceUrl ? { sourceUrl: rendered.sourceUrl } : {}),

@@ -124,4 +124,95 @@ check('Ordinary study stress does NOT trigger distress', () => {
   assert.equal(checkDistress('this course is killing me'), null);
 });
 
+// --- Phase 7 Coverage & Multi-turn Follow-up Tests ---
+check('Course unlocks (dynamic from courses.json)', () => {
+  const r = matchIntentEngine('what does EEE 141 unlock?', []);
+  assert.ok(r && r.matched && r.intent === 'course_unlocks', JSON.stringify(r));
+  assert.ok(r.reply.includes('EEE 141'));
+  assert.equal(r.usedHistory, false);
+
+  const bn = matchIntentEngine('EEE 141 er por ki', []);
+  assert.ok(bn && bn.matched && bn.intent === 'course_unlocks', JSON.stringify(bn));
+});
+
+check('Reverse lab link (which theory course is EEE 141L for)', () => {
+  const r = matchIntentEngine('which theory course is EEE 141L for?', []);
+  assert.ok(r && r.matched && r.intent === 'course_lab', JSON.stringify(r));
+  assert.ok(r.reply.includes('EEE 141'));
+});
+
+check('Direct lab lookup (labs.json)', () => {
+  const r = matchIntentEngine('electrical circuits lab', []);
+  assert.ok(r && r.matched && r.id === 'nsu:lab:electrical-circuits', JSON.stringify(r));
+  const vlsi = matchIntentEngine('vlsi lab', []);
+  assert.ok(vlsi && vlsi.matched && vlsi.id === 'nsu:lab:vlsi-verilog', JSON.stringify(vlsi));
+});
+
+check('Direct grade, score, passing grade, W/I meaning (grading-policy.json)', () => {
+  const bp = matchIntentEngine('what is B+ grade point', []);
+  assert.ok(bp && bp.matched && bp.reply.includes('3.3'), JSON.stringify(bp));
+  const am = matchIntentEngine('A- koto point', []);
+  assert.ok(am && am.matched && am.reply.includes('3.7'), JSON.stringify(am));
+  const sc = matchIntentEngine('85% kon grade', []);
+  assert.ok(sc && sc.matched && sc.reply.includes('B'), JSON.stringify(sc));
+  const pg = matchIntentEngine('passing grade', []);
+  assert.ok(pg && pg.matched && pg.reply.includes('D'), JSON.stringify(pg));
+  const wg = matchIntentEngine('what does W grade mean', []);
+  assert.ok(wg && wg.matched && wg.reply.includes('Withdrawal'), JSON.stringify(wg));
+  const ig = matchIntentEngine('I grade meaning', []);
+  assert.ok(ig && ig.matched && ig.reply.includes('Incomplete'), JSON.stringify(ig));
+});
+
+check('Multi-turn course chain (EEE 141 -> prereq -> lab ache? -> er por ki?)', () => {
+  const t1 = matchIntentEngine('EEE 141', []);
+  assert.ok(t1 && t1.matched && t1.entities[0] === 'EEE 141');
+  const h1 = [{ role: 'user', text: 'EEE 141' }, { role: 'model', text: t1.reply }];
+
+  const t2 = matchIntentEngine('prereq', h1);
+  assert.ok(t2 && t2.matched && t2.usedHistory && t2.intent === 'course_prereq', JSON.stringify(t2));
+  const h2 = [...h1, { role: 'user', text: 'prereq' }, { role: 'model', text: t2.reply }];
+
+  const t3 = matchIntentEngine('lab ache?', h2);
+  assert.ok(t3 && t3.matched && t3.usedHistory && t3.intent === 'course_lab', JSON.stringify(t3));
+  const h3 = [...h2, { role: 'user', text: 'lab ache?' }, { role: 'model', text: t3.reply }];
+
+  const t4 = matchIntentEngine('er por ki?', h3);
+  assert.ok(t4 && t4.matched && t4.usedHistory && t4.intent === 'course_unlocks', JSON.stringify(t4));
+});
+
+check('Multi-turn EEE concept chain (Ohm law -> formula, Capacitor -> unit, BJT -> vs MOSFET)', () => {
+  const ohm = matchIntentEngine("What is Ohm's law?", []);
+  assert.ok(ohm && ohm.matched);
+  const f = matchIntentEngine('formula', [{ role: 'user', text: "What is Ohm's law?" }, { role: 'model', text: ohm.reply }]);
+  assert.ok(f && f.matched && f.usedHistory && f.intent === 'formula', JSON.stringify(f));
+
+  const cap = matchIntentEngine('What is a capacitor?', []);
+  assert.ok(cap && cap.matched);
+  const u = matchIntentEngine('unit', [{ role: 'user', text: 'What is a capacitor?' }, { role: 'model', text: cap.reply }]);
+  assert.ok(u && u.matched && u.usedHistory && u.intent === 'unit', JSON.stringify(u));
+
+  const bjt = matchIntentEngine('What is a BJT?', []);
+  assert.ok(bjt && bjt.matched);
+  const diff = matchIntentEngine('vs MOSFET', [{ role: 'user', text: 'What is a BJT?' }, { role: 'model', text: bjt.reply }]);
+  assert.ok(diff && diff.matched && diff.usedHistory && diff.intent === 'difference', JSON.stringify(diff));
+});
+
+check('Entity switching: EEE 141 -> prereq of EEE 241 answers EEE 241', () => {
+  const t1 = matchIntentEngine('EEE 141', []);
+  const h = [{ role: 'user', text: 'EEE 141' }, { role: 'model', text: t1.reply }];
+  const t2 = matchIntentEngine('prereq of EEE 241', h);
+  assert.ok(t2 && t2.matched && !t2.usedHistory && t2.entities[0] === 'EEE 241', JSON.stringify(t2));
+});
+
+check('Empty history: bare follow-ups do not hallucinate or leak', () => {
+  for (const bare of ['prereq', 'formula', 'unit', 'details', 'er por ki']) {
+    assert.equal(matchIntentEngine(bare, []), null, `Expected null for empty-history "${bare}"`);
+  }
+});
+
+check('Precision check: personal advice & multi-question fall through to Gemini', () => {
+  const q = 'I got 2.1 CGPA and failed EEE 141, should I drop or retake?';
+  assert.equal(matchIntentEngine(q, []), null);
+});
+
 console.log(`\nALL INTENT ENGINE TESTS PASSED (${passed}/${passed}).`);

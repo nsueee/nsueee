@@ -1249,6 +1249,14 @@ export function buildFacultyFollowUpAnswer(
     return makeAnswer(idKey, lang, text, src, []);
   }
 
+  // Courses taught / schedule (never invent teaching assignments not stored in directory!)
+  if (/\b(?:courses?|class|classes|subjects?|teach|teaches|teaching|section|sections|schedule|poran|poray)\b/i.test(norm)) {
+    const text = lang === 'bn'
+      ? `${member.name} kon kon course poran ba section schedule amar kache save kora nei. RDS ba official NSU directory check korun.`
+      : `I don't have teaching assignments or course schedules saved for ${member.name}. Please check RDS or the official NSU directory link below.`;
+    return makeAnswer(idKey, lang, text, src, []);
+  }
+
   // Skills / interests (never invent faculty skills not in directory!)
   if (/\b(?:skills?|tech\s+stack|tools?|software|languages?|hobbies?|interests?|robotics)\b/i.test(norm)) {
     const text = [

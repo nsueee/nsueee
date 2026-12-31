@@ -1,0 +1,611 @@
+[
+  {
+    "id": "site-tools-flowchart",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Interactive 12-semester BS-EEE prerequisite flowchart with drop-impact checker, progress tracker, PDF print & PNG export (/courses).",
+    "variants": [
+      "How do I use the prerequisite flowchart on nsueee?",
+      "Where is the BS-EEE course map and flowchart?",
+      "Does this site have a prerequisite flowchart?",
+      "Can I track my completed courses on nsueee?",
+      "How to export the course flowchart as PDF or PNG?",
+      "Prerequisite flowchart kothay pabo?",
+      "Course map e progress save hoy kivabe?",
+      "Drop impact checker kothay ache?",
+      "Flowchart PDF download kora jay?",
+      "BS-EEE 12 semester roadmap kothay dekhbo?"
+    ],
+    "keywords": [
+      "flowchart",
+      "course map",
+      "drop impact",
+      "progress tracker",
+      "roadmap"
+    ],
+    "synonyms": [
+      "prerequisite graph",
+      "12 semester map",
+      "course tracker"
+    ],
+    "blockerWords": [
+      "cgpa calculator",
+      "cover page",
+      "convocation"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Where is the CGPA calculator?",
+      "How do I make a lab cover page?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Open the Course Map (/courses/) on https://nsueee.com/ for the interactive 12-semester BS-EEE prerequisite flowchart (98 entries, 130 credits with choice groups counted once). You can track completed courses in your browser (localStorage only — never sent to a server), check drop impact, browse trails, print to PDF, and export as PNG.",
+      "statementBn": "Course Map (/courses/) e interactive 12-semester BS-EEE prerequisite flowchart paben (98 entries, choice group ekbar gune 130 credit). Ekhane completed course browser e save kore rakha jay (shudhu apnar device e), drop impact check kora jay, trail dekha jay, ar PDF print / PNG export kora jay: https://nsueee.com/",
+      "source": {
+        "label": "NSUEEE Site Guide (01-site-guide.txt)",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    },
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "note": "Grounded in workers/chat-bot/knowledge/01-site-guide.txt.",
+      "quote": "Interactive 12-semester BS-EEE prerequisite flowchart covering 98 entries (130 credits counted in Semesters 1-12 with choice groups counted once), completion tracker, drop-impact checker, trail browser, PDF print, and PNG export."
+    }
+  },
+  {
+    "id": "site-tools-cgpa-calc",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "In-memory CGPA, semester GPA, retake, and target CGPA calculator at /calculator (never saves grades).",
+    "variants": [
+      "Where is the CGPA calculator on nsueee?",
+      "Does nsueee have a retake or target CGPA calculator?",
+      "Are my grades saved in the CGPA calculator?",
+      "How to calculate my NSU GPA or CGPA?",
+      "CGPA calculator kothay pabo?",
+      "Retake CGPA calculate korbo kivabe?",
+      "Target CGPA calculator ache ki?",
+      "Amar grade ki website e save hoy?",
+      "Semester GPA calculator link dao",
+      "NSU CGPA calculator tool"
+    ],
+    "keywords": [
+      "cgpa calculator",
+      "gpa calculator",
+      "target cgpa",
+      "retake calculator"
+    ],
+    "synonyms": [
+      "calculate cgpa",
+      "calculate gpa",
+      "grade calculator"
+    ],
+    "blockerWords": [
+      "probation",
+      "waiver",
+      "flowchart"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What CGPA puts you on probation?",
+      "What is the NSU grading scale?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Use the free CGPA Calculator (/calculator/) on https://nsueee.com/ for semester GPA, cumulative CGPA, retake simulation, and target CGPA planning. It runs purely in memory — your grades are never saved to localStorage or sent anywhere.",
+      "statementBn": "Free CGPA Calculator paben /calculator/ e (https://nsueee.com/) — semester GPA, CGPA, retake ar target CGPA calculate kora jay. Eta shudhu memory te chole; apnar grade kothao save hoy na.",
+      "source": {
+        "label": "NSUEEE Site Guide (01-site-guide.txt)",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    },
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "note": "Grounded in workers/chat-bot/knowledge/01-site-guide.txt.",
+      "quote": "In-memory CGPA, semester GPA, retake, and target CGPA calculator. Nothing is saved."
+    }
+  },
+  {
+    "id": "site-tools-cover-pages",
+    "type": "list",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "Free NSU ECE Lab Report Cover Page Generator (PDF/PNG) and Assignment Cover Page Maker (PDF/DOCX/PNG).",
+    "variants": [
+      "Where can I make an NSU lab report cover page?",
+      "Is there an assignment cover page maker on nsueee?",
+      "How to generate a lab cover page PDF?",
+      "Cover page generator link please",
+      "Lab report cover page banabo kivabe?",
+      "Assignment cover page maker kothay pabo?",
+      "DOCX assignment cover page tool ache?",
+      "NSU ECE lab cover page generator",
+      "Free tools on nsueee",
+      "Cover page export PDF PNG DOCX"
+    ],
+    "keywords": [
+      "cover page",
+      "lab cover page",
+      "assignment maker",
+      "assignment cover"
+    ],
+    "synonyms": [
+      "cover generator",
+      "report cover",
+      "nsueee tools"
+    ],
+    "blockerWords": [
+      "capstone",
+      "498r"
+    ],
+    "sourceUrl": "https://nsueee.com/tools/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Where is the Course Map flowchart?",
+      "Where is the CGPA calculator?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "NSUEEE offers two free cover page generators:",
+      "introBn": "NSUEEE te duita free cover page generator tool ache:",
+      "itemsEn": [
+        "NSU ECE Lab Report Cover Page Generator (/tools/lab-cover-page): export as PDF or PNG.",
+        "NSU Assignment Cover Page Maker (/tools/assignment-maker): works for any department, export as PDF, DOCX, or PNG."
+      ],
+      "itemsBn": [
+        "NSU ECE Lab Report Cover Page Generator (/tools/lab-cover-page): PDF ba PNG export kora jay.",
+        "NSU Assignment Cover Page Maker (/tools/assignment-maker): jekono department er jonno, PDF, DOCX ba PNG export kora jay."
+      ],
+      "source": {
+        "label": "NSUEEE Site Guide (01-site-guide.txt)",
+        "url": "https://nsueee.com/tools/",
+        "lastVerified": "2026-12-31"
+      }
+    },
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "note": "Grounded in workers/chat-bot/knowledge/01-site-guide.txt.",
+      "quote": "NSU ECE Lab Report Cover Page Generator with PDF and PNG export. NSU Assignment Cover Page Maker for any department with PDF, DOCX, and PNG export."
+    }
+  },
+  {
+    "id": "site-about-privacy",
+    "type": "fact",
+    "topic": "site_guide",
+    "status": "active",
+    "shortSummary": "NSUEEE is an unofficial, free, ad-free student portal with no accounts or tracking cookies (Asia/Dhaka time).",
+    "variants": [
+      "Is nsueee an official North South University website?",
+      "What is nsueee.com?",
+      "Does nsueee have ads or tracking cookies?",
+      "Do I need an account to use nsueee?",
+      "nsueee ki NSU er official website?",
+      "Ei website e ki ads ba account lage?",
+      "About nsueee portal",
+      "Is nsueee free for students?",
+      "nsueee privacy policy cookies",
+      "ei site ta ki official?"
+    ],
+    "keywords": [
+      "official website",
+      "tracking cookies",
+      "about nsueee",
+      "no ads"
+    ],
+    "synonyms": [
+      "unofficial portal",
+      "nsueee privacy"
+    ],
+    "blockerWords": [
+      "creator",
+      "mahathir",
+      "neloy",
+      "made you",
+      "built this"
+    ],
+    "sourceUrl": "https://nsueee.com/",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "Where is the Course Map flowchart?",
+      "Where is the CGPA calculator?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "NSUEEE is an unofficial, free, ad-free student resource portal for NSU BS-EEE students (not an official NSU website). It uses no accounts and no tracking cookies, runs on Asia/Dhaka (UTC+06:00) time, and keeps Course Map progress strictly in your own browser.",
+      "statementBn": "NSUEEE holo NSU BS-EEE student der jonno unofficial, free ar ad-free student resource portal (eta official NSU website na). Kono account ba tracking cookie nei, ar Course Map progress shudhu apnar browser e save thake.",
+      "source": {
+        "label": "NSUEEE Site Guide (01-site-guide.txt)",
+        "url": "https://nsueee.com/",
+        "lastVerified": "2026-12-31"
+      }
+    },
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "note": "Grounded in workers/chat-bot/knowledge/01-site-guide.txt.",
+      "quote": "Unofficial, free, ad-free student resource portal for North South University (NSU) BS-EEE students. Not an official NSU website."
+    }
+  },
+  {
+    "id": "adv-stop-attending-f",
+    "type": "fact",
+    "topic": "academic_standing",
+    "status": "active",
+    "shortSummary": "Stopping classes without withdrawing gives F in every course; withdraw through Registrar by week 6 (week 12 semester).",
+    "variants": [
+      "What happens if I just stop going to classes at NSU?",
+      "If I stop attending without dropping do I get F?",
+      "How to withdraw properly from a term at NSU?",
+      "Class kora bondho kore dile ki hobe?",
+      "Drop na kore class na korle ki F ashe?",
+      "Semester withdraw korbo kivabe?",
+      "Term withdrawal deadline Registrar",
+      "What if I abandon all my courses?",
+      "Stop attending classes grade F",
+      "Proper way to leave a semester NSU"
+    ],
+    "keywords": [
+      "stop going",
+      "stop attending",
+      "every course",
+      "withdraw through registrar"
+    ],
+    "synonyms": [
+      "leave a term",
+      "abandon classes",
+      "term withdrawal"
+    ],
+    "blockerWords": [
+      "3 classes",
+      "waiver"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/grading-policy.html",
+    "lastVerified": "2026-12-31",
+    "expiry": null,
+    "followUps": [
+      "What is the course drop deadline?",
+      "What CGPA puts you on probation?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "If you just stop going to classes without withdrawing, you get an F in every course. To leave a term properly, withdraw through the Registrar's Office by week 6 (week 12 in the semester system).",
+      "statementBn": "Withdraw na kore class kora bondho kore dile shob course e F ashe. Thik moto term charar jonno week 6 (semester system e week 12) er moddhe Registrar's Office er maddhome withdraw korun.",
+      "source": {
+        "label": "NSUEEE Grading Policy (grading-policy.json)",
+        "url": "https://www.northsouth.edu/academic/grading-policy.html",
+        "lastVerified": "2026-12-31"
+      }
+    },
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "note": "Grounded in src/data/grading-policy.json policy id=quit.",
+      "quote": "You get F in every course. To leave a term properly, withdraw through the Registrar's Office by week 6 (week 12 in the semester system)."
+    }
+  },
+  {
+    "id": "cal-2027-summer-fall-not-posted",
+    "type": "not_available",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Summer 2027 and Fall 2027 academic calendars, holidays, and exam schedules are not published yet.",
+    "variants": [
+      "When is Summer 2027 or Fall 2027 calendar published?",
+      "Summer 2027 ar Fall 2027 er holiday list ar exam schedule ki ber hoyeche?",
+      "Are Summer 2027 holidays announced?",
+      "Fall 2027 exam schedule NSU",
+      "Summer 2027 class start date NSU",
+      "Fall 2027 advising dates NSU",
+      "Summer 2027 exam date kobe?",
+      "Fall 2027 holiday list kobe dibe?",
+      "2027 holiday list ber hoyeche naki?",
+      "NSU Summer 2027 Fall 2027 schedule"
+    ],
+    "keywords": [
+      "summer 2027",
+      "fall 2027",
+      "holiday list",
+      "2027 calendar"
+    ],
+    "synonyms": [
+      "2027 holidays",
+      "2027 exam schedule"
+    ],
+    "blockerWords": [
+      "spring 2027 phase",
+      "convocation"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2026-12-31",
+    "expiry": "2027-06-30",
+    "followUps": [
+      "When is Spring 2027 advising?",
+      "Where can I see official NSU notices?"
+    ],
+    "payload": {
+      "type": "not_available",
+      "missingItemEn": "Official Summer 2027 and Fall 2027 academic calendars, holidays, class dates, exam schedules, and deadlines",
+      "missingItemBn": "Summer 2027 ebong Fall 2027 er official academic calendar, holiday list, class date, exam schedule ebong deadline",
+      "whereToCheckEn": "Official 2027 calendars are not published yet as of 30 December 2026. Only Spring 2027 Phase-2 (5-7 Jan 2027) and Phase-3 (20-26 Jan 2027) advising dates are verified. Check https://www.northsouth.edu/academic/academic-calendar/ and https://www.northsouth.edu/nsu-announcements/ for updates.",
+      "whereToCheckBn": "30 December 2026 porjonto official 2027 calendar publish hoyni. Shudhu Spring 2027 Phase-2 (5-7 Jan 2027) ar Phase-3 (20-26 Jan 2027) advising date verified ache. Update dekhte https://www.northsouth.edu/academic/academic-calendar/ ar https://www.northsouth.edu/nsu-announcements/ check korun.",
+      "contactEmail": "registrarsoffice@northsouth.edu",
+      "source": {
+        "label": "NSU Academic Calendar 2027 Check",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2026-12-31"
+      }
+    },
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "note": "Grounded in workers/chat-bot/knowledge/06-calendar-2027.txt.",
+      "quote": "As of 30 December 2026, the Registrar's Academic Calendar page lists only Spring 2026, Summer 2026, and Fall 2026."
+    }
+  },
+  {
+    "id": "club-ieee-sb-join-overview",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "IEEE NSU Student Branch (est. 2007): portal.ieeensusb.org, info@ieeensusb.org, FB, encompasses PES, IAS, RAS & WIE.",
+    "variants": [
+      "How do I join IEEE NSU Student Branch?",
+      "What is the IEEE NSU SB portal and email?",
+      "Tell me about IEEE NSU Student Branch",
+      "IEEE NSU SB er website ar email ki?",
+      "IEEE NSU te kivabe join korbo?",
+      "INSB recruitment info",
+      "How to renew IEEE NSU membership?",
+      "IEEE NSU SB Facebook page link",
+      "Are there any 2027 IEEE NSU events announced yet?",
+      "IEEE NSU chapters list"
+    ],
+    "keywords": [
+      "ieee nsu",
+      "insb",
+      "ieeensusb",
+      "student branch",
+      "join ieee"
+    ],
+    "synonyms": [
+      "ieee recruitment",
+      "ieee portal"
+    ],
+    "blockerWords": [
+      "pes fee",
+      "1 dollar",
+      "acm"
+    ],
+    "sourceUrl": "https://ieeensusb.org/join/",
+    "lastVerified": "2026-12-31",
+    "expiry": "2027-06-30",
+    "followUps": [
+      "How do I join IEEE NSU PES?",
+      "How do I join NSU ACM Student Chapter?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "IEEE NSU Student Branch (est. 2007) includes PES, IAS, RAS chapters and the WIE affinity group. Join/register via https://portal.ieeensusb.org/ during semesterly recruitment (as of 30 Dec 2026, https://ieeensusb.org/join/ says Recruitment Soon; no 2027 events are posted yet). Contact: info@ieeensusb.org, contact@ieeensusb.org, sb-nsu@ieee.org, or https://www.facebook.com/ieeensusb.",
+      "statementBn": "IEEE NSU Student Branch (2007 e established) er moddhe PES, IAS, RAS chapter ar WIE affinity group ache. Semesterly recruitment er somoy https://portal.ieeensusb.org/ diye join kora jay (30 Dec 2026 porjonto https://ieeensusb.org/join/ e lekha Recruitment Soon; 2027 er event ekhono nei). Contact: info@ieeensusb.org ba https://www.facebook.com/ieeensusb.",
+      "source": {
+        "label": "IEEE NSU Student Branch Official Pages",
+        "url": "https://ieeensusb.org/join/",
+        "lastVerified": "2026-12-31"
+      }
+    },
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "note": "Grounded in workers/chat-bot/knowledge/07-chapters-extra.txt.",
+      "quote": "Established in 2007 under the ECE Department as NSU's first internationally recognized engineering student organization."
+    }
+  },
+  {
+    "id": "club-ieee-pes-join-fee",
+    "type": "fact",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "IEEE NSU PES SBC: must be an IEEE member first; PES society fee is US$1/year and includes free local NSU PES chapter membership.",
+    "variants": [
+      "Do I need to be an IEEE member to join IEEE NSU PES?",
+      "How much is the IEEE PES membership fee?",
+      "IEEE NSU PES SBC te join korte ki age IEEE member howa lage?",
+      "PES fee koto dollar?",
+      "How to join IEEE Power and Energy Society NSU?",
+      "IEEE PES US$1 per year",
+      "IEEE NSU PES Facebook and email",
+      "PES chapter join rule NSU",
+      "IEEE PES benefits free magazine",
+      "Power and Energy Society NSU join"
+    ],
+    "keywords": [
+      "pes",
+      "power and energy",
+      "pes fee",
+      "us$1",
+      "dollar"
+    ],
+    "synonyms": [
+      "ieee pes",
+      "pes sbc"
+    ],
+    "blockerWords": [
+      "acm",
+      "wie",
+      "ias"
+    ],
+    "sourceUrl": "https://ieeensusb.org/ieee-nsu-pes-sbc/",
+    "lastVerified": "2026-12-31",
+    "expiry": "2027-06-30",
+    "followUps": [
+      "How do I join IEEE NSU Student Branch?",
+      "How do I join NSU ACM Student Chapter?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Yes — you must become an IEEE member first. Once you are an IEEE member, joining the IEEE Power & Energy Society (PES) costs US$1/year and includes free membership in the local IEEE NSU PES Student Branch Chapter. Contact: info@ieeensusb.org, contact@ieeensusb.org, or https://www.facebook.com/ieeensupes.",
+      "statementBn": "Hya — age IEEE member hote hobe. IEEE member howar por US$1/year diye IEEE PES e join korle local IEEE NSU PES Student Branch Chapter membership free pawa jay. Contact: info@ieeensusb.org ba https://www.facebook.com/ieeensupes.",
+      "source": {
+        "label": "IEEE NSU PES SBC Official Page",
+        "url": "https://ieeensusb.org/ieee-nsu-pes-sbc/",
+        "lastVerified": "2026-12-31"
+      }
+    },
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "note": "Grounded in workers/chat-bot/knowledge/07-chapters-extra.txt.",
+      "quote": "Must become an IEEE member first; once an IEEE member, join IEEE Power & Energy Society (PES) for US per year, which includes free membership in the local NSU PES Student Branch Chapter."
+    }
+  },
+  {
+    "id": "club-ieee-wie-ias-overview",
+    "type": "list",
+    "topic": "chapters",
+    "status": "active",
+    "shortSummary": "Official links and public emails for IEEE NSU WIE AG (ieeewie.nsu@gmail.com) and IEEE NSU IAS SBC.",
+    "variants": [
+      "How do I contact IEEE NSU WIE or IAS?",
+      "IEEE NSU WIE email and Facebook page",
+      "IEEE NSU IAS Facebook page and email",
+      "Tell me about IEEE WIE AG at NSU",
+      "Tell me about IEEE IAS SBC at NSU",
+      "IEEE WIE te kivabe jogajog korbo?",
+      "IEEE IAS chapter er link dao",
+      "Women in Engineering NSU contact",
+      "Industry Applications Society NSU contact",
+      "WIE Empower Mentorship Program NSU"
+    ],
+    "keywords": [
+      "wie",
+      "ias",
+      "women in engineering",
+      "industry applications"
+    ],
+    "synonyms": [
+      "ieee wie",
+      "ieee ias",
+      "wie ag",
+      "ias sbc"
+    ],
+    "blockerWords": [
+      "acm",
+      "pes fee"
+    ],
+    "sourceUrl": "https://ieeensusb.org/panels/",
+    "lastVerified": "2026-12-31",
+    "expiry": "2027-06-30",
+    "followUps": [
+      "How do I join IEEE NSU Student Branch?",
+      "How do I join IEEE NSU PES?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "Verified public contacts for IEEE NSU WIE AG and IAS SBC (exact join fees and 2027 events are not posted yet as of 30 Dec 2026):",
+      "introBn": "IEEE NSU WIE AG ebong IAS SBC er verified contact (30 Dec 2026 porjonto exact fee ar 2027 event publish hoyni):",
+      "itemsEn": [
+        "IEEE NSU WIE AG: https://ieeensusb.org/ieee-nsu-wie-ag/ | Email: ieeewie.nsu@gmail.com | FB: https://www.facebook.com/ieeewiensu",
+        "IEEE NSU IAS SBC: https://ieeensusb.org/ieee-nsu-ias-sbc/ | Email: info@ieeensusb.org | FB: https://www.facebook.com/ieeensuiassbc"
+      ],
+      "itemsBn": [
+        "IEEE NSU WIE AG: https://ieeensusb.org/ieee-nsu-wie-ag/ | Email: ieeewie.nsu@gmail.com | FB: https://www.facebook.com/ieeewiensu",
+        "IEEE NSU IAS SBC: https://ieeensusb.org/ieee-nsu-ias-sbc/ | Email: info@ieeensusb.org | FB: https://www.facebook.com/ieeensuiassbc"
+      ],
+      "source": {
+        "label": "IEEE NSU SB Official Chapter Pages",
+        "url": "https://ieeensusb.org/panels/",
+        "lastVerified": "2026-12-31"
+      }
+    },
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "note": "Grounded in workers/chat-bot/knowledge/07-chapters-extra.txt.",
+      "quote": "ieeewie.nsu@gmail.com (published as chapter contact email on ieeensusb.org/ieee-nsu-wie-ag/), plus branch email info@ieeensusb.org."
+    }
+  },
+  {
+    "id": "contact-it-proctor-fao-combo",
+    "type": "list",
+    "topic": "contacts",
+    "status": "active",
+    "shortSummary": "IT/Canvas Helpdesk (Library Level 5 & 6, Ext. 1400, helpdesk@northsouth.edu), Proctor (Admin Level 5), FAO (Admin Level 3).",
+    "variants": [
+      "What is the IT Helpdesk email and extension for RDS or Canvas problems?",
+      "Which floor are the Proctor Office and Financial Aid Office on?",
+      "RDS ba Canvas e problem hole IT Helpdesk er extension ar email ki?",
+      "Proctor office ar Financial Aid office kon floor e?",
+      "Canvas login helpdesk contact NSU",
+      "How to contact NSU IT office, Proctor, and FAO?",
+      "IT Helpdesk 24/7 hotline number NSU",
+      "Financial Aid Office hours and floor NSU",
+      "Proctor office email and extension",
+      "NSU Library Level 5 IT Helpdesk"
+    ],
+    "keywords": [
+      "helpdesk",
+      "1400",
+      "proctor office",
+      "financial aid office",
+      "fao",
+      "canvas"
+    ],
+    "synonyms": [
+      "it office",
+      "rds problem",
+      "canvas problem"
+    ],
+    "blockerWords": [
+      "ece office",
+      "advising",
+      "controller"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/canvas/",
+    "lastVerified": "2026-12-31",
+    "expiry": "2027-06-30",
+    "followUps": [
+      "How do I contact the Office of the Registrar?",
+      "Where is the ECE Department Office?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "Verified public contacts for IT/Canvas Helpdesk, Proctor Office, and Financial Aid Office (main PABX: +880-2-55668200):",
+      "introBn": "IT/Canvas Helpdesk, Proctor Office ebong Financial Aid Office er verified contact (main PABX: +880-2-55668200):",
+      "itemsEn": [
+        "IT / Canvas Helpdesk: Library Building, Level 5 & 6 | Ext. 1400 (8:00 AM - 10:00 PM) | 24/7 Hotline: 01784 653 322 | helpdesk@northsouth.edu | Canvas: https://northsouth.instructure.com/login/google",
+        "Proctor Office: Admin Building, Level 5 | Ext. 6768 (Front Desk), 1142 | proctor@northsouth.edu",
+        "Financial Aid Office (FAO): Admin Building, Level 3 | Sun-Thu 10:00 AM - 4:00 PM | Ext. 6018, 2182, 2183, 6785 | financial.aid@northsouth.edu"
+      ],
+      "itemsBn": [
+        "IT / Canvas Helpdesk: Library Building, Level 5 & 6 | Ext. 1400 (8:00 AM - 10:00 PM) | 24/7 Hotline: 01784 653 322 | helpdesk@northsouth.edu | Canvas: https://northsouth.instructure.com/login/google",
+        "Proctor Office: Admin Building, Level 5 | Ext. 6768 (Front Desk), 1142 | proctor@northsouth.edu",
+        "Financial Aid Office (FAO): Admin Building, Level 3 | Sun-Thu 10:00 AM - 4:00 PM | Ext. 6018, 2182, 2183, 6785 | financial.aid@northsouth.edu"
+      ],
+      "source": {
+        "label": "NSU Public Office Contacts Directory (09-contacts.txt)",
+        "url": "https://www.northsouth.edu/canvas/",
+        "lastVerified": "2026-12-31"
+      }
+    },
+    "verification": {
+      "status": "live_verified",
+      "checkedAt": "2026-12-31",
+      "note": "Grounded in workers/chat-bot/knowledge/09-contacts.txt.",
+      "quote": "PABX IT Helpdesk (Ext. 1400) operates 8:00 AM - 10:00 PM; Proctor Office: Admin Building, Level 5; Financial Aid Office (FAO): Admin Building, Level 3."
+    }
+  }
+]

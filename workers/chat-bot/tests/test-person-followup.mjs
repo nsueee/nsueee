@@ -234,6 +234,18 @@ check('faculty follow-ups resolve accurately to the last faculty member', () => 
   assert.ok(facDeptBare && facDeptBare.target === 'faculty');
   assert.ok(facDeptBare.reply.includes('ECE'));
 
+  const facAdj = matchPersonFollowUp('adjunct?', rtkHist);
+  assert.ok(facAdj && facAdj.target === 'faculty');
+  assert.ok(/status/i.test(facAdj.reply), facAdj.reply);
+
+  const facLeave = matchPersonFollowUp('on leave?', rtkHist);
+  assert.ok(facLeave && facLeave.target === 'faculty');
+  assert.ok(/status/i.test(facLeave.reply), facLeave.reply);
+
+  const facCourses = matchPersonFollowUp('which courses do they teach?', rtkHist);
+  assert.ok(facCourses && facCourses.target === 'faculty');
+  assert.ok(/don't have teaching assignments/i.test(facCourses.reply), facCourses.reply);
+
   // mtn card contains Note mentioning SfM1 -> must resolve to mtn, NOT SfM1!
   const mtnCard = matchFacultyQuery('mtn ke?', true);
   assert.ok(mtnCard);

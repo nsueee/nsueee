@@ -51,6 +51,21 @@ const TYPO_AND_BANGLISH_MAP: Readonly<Record<string, string>> = {
   prerequisit: 'prerequisite',
   prereq: 'prerequisite',
   prereqs: 'prerequisite',
+  preq: 'prerequisite',
+  cred: 'credits',
+  crdt: 'credits',
+  crdts: 'credits',
+  sem: 'semester',
+  cg: 'cgpa',
+  prob: 'probation',
+  probashon: 'probation',
+  wavr: 'waiver',
+  capston: 'capstone',
+  electiv: 'elective',
+  electivs: 'elective',
+  grad: 'graduation',
+  babohar: 'use',
+  bebohar: 'use',
   internsip: 'internship',
   intership: 'internship',
   internshp: 'internship',
@@ -262,6 +277,22 @@ const TYPO_AND_BANGLISH_MAP: Readonly<Record<string, string>> = {
 
 const MULTI_WORD_NORMALIZATIONS: ReadonlyArray<readonly [RegExp, string]> = [
   [/\bpre\s+req(?:uisite)?s?\b/g, 'prerequisite'],
+  [/\bformula\s+ki\b/g, 'formula'],
+  [/\bekok\s+ki\b/g, 'unit'],
+  [/\bkothay\s+use\s+hoy\b/g, 'use'],
+  [/\bki\s+kaje\s+lage\b/g, 'use'],
+  [/\ber\s+por\s+ki\b/g, 'unlocks'],
+  [/\bporer\s+course\b/g, 'unlocks'],
+  [/\bkoto\s+credit(?:s)?\b/g, 'credits'],
+  [/\bcredit(?:s)?\s+koto\b/g, 'credits'],
+  [/\bkon\s+semester\b/g, 'semester'],
+  [/\bkobe\s+nibo\b/g, 'semester'],
+  [/\blab\s+ki\s+ache\b/g, 'lab'],
+  [/\blab\s+ache\b/g, 'lab'],
+  [/\blab\s+lagbe\b/g, 'lab'],
+  [/\bkoto\s+lagbe\b/g, 'minimum requirement'],
+  [/\bminimum\s+koto\b/g, 'minimum requirement'],
+  [/\bpassing\s+grade\b/g, 'pass grade'],
   [/\bre\s+take\b/g, 'retake'],
   [/\b(?:triple|tripple|tripol)\s+e\b/g, 'eee'],
   [/\btripoli\b/g, 'eee'],
@@ -934,10 +965,10 @@ function detectFollowUp(
   );
   if (thirdPersonPronounRe.test(rawWithoutCourseCodes)) return true;
 
-  // Short pronoun-less person follow-ups ("details", "more", "skills", "aro bolo", "email", "room", etc.)
+  // Short pronoun-less person/course/concept/lab follow-ups ("details", "more", "skills", "prereq", "formula", "unit", "aro bolo", etc.)
   // must NEVER be cached in KV even when sent with empty history.
   const pronounLessFollowUpRe =
-    /^(?:tell\s+me\s+)?(?:more\s+)?(?:details?|detail|info|information|bio|biography|profile|background|intro|introduction|summary|lore|facts?|overview|more|skills?|skillset|tech\s*stack|stack|tools?|projects?|experience|website|web\s*site|portfolio|personal\s+site|github|socials?|aro(?:\s+bolo|\s+bolen|\s+dao)?|aaro(?:\s+bolo)?|bistaro|bistarito|porichoy|email|mail|office|room|chamber|desk|designation|rank|position|title|podobi|department|dept|initial|initials|status)(?:\s+(?:please|pls|plz|dao|din|den|bolo|bolen))?$/i;
+    /^(?:tell\s+me\s+)?(?:more\s+)?(?:details?|detail|info|information|bio|biography|profile|background|intro|introduction|summary|lore|facts?|overview|more|skills?|skillset|tech\s*stack|stack|tools?|projects?|experience|website|web\s*site|portfolio|personal\s+site|github|socials?|aro(?:\s+bolo|\s+bolen|\s+dao)?|aaro(?:\s+bolo)?|bistaro|bistarito|porichoy|email|mail|office|room|chamber|desk|designation|rank|position|title|podobi|department|dept|initial|initials|status|adjunct|on\s+leave|active|prereq|prerequisite|prerequisites|credits?|cr|lab|labs|formula|formulas|equation|sutro|unit|units|ekok|use|uses|application|applications|unlocks?|next\s+course|what\s+comes\s+after|which\s+course|which\s+semester|semester|why|keno|koto\s+credit|lab\s+ache|er\s+por\s+ki|er\s+prereq|er\s+lab|er\s+credit)(?:\s+(?:please|pls|plz|dao|din|den|bolo|bolen|ki|koto|naki|ache))?$/i;
   if (pronounLessFollowUpRe.test(normalized)) return true;
 
   if (
