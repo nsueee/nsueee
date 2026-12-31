@@ -584,6 +584,41 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-i2c-vs-spi-792b80",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "I2C and SPI are both communication protocols used for microcontrollers and peripherals. Please note that specific technical comparisons for ",
+      "variants": [
+        "I2C vs SPI"
+      ],
+      "keywords": [
+        "i2c",
+        "spi"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "I2C and SPI are both communication protocols used for microcontrollers and peripherals. Please note that specific technical comparisons for these protocols are not found in the provided NSUEEE site data.",
+        "statementBn": "I2C and SPI are both communication protocols used for microcontrollers and peripherals. Please note that specific technical comparisons for these protocols are not found in the provided NSUEEE site data.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
