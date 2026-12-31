@@ -1641,6 +1641,41 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-ki-khobor-eee-tomar-d6bb33",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Ami bhalo achi tumi kemon acho",
+      "variants": [
+        "ki khobor EEE tomar."
+      ],
+      "keywords": [
+        "khobor",
+        "tomar"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Ami bhalo achi tumi kemon acho",
+        "statementBn": "Ami bhalo achi tumi kemon acho",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
