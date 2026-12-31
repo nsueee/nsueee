@@ -361,7 +361,15 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
   let onlineRec: BrowserSpeechRecognition | null = null;
   let onlineActive = false;
   let onlineFinalText = '';
-  let onlineFallBackBlocked = false; // If browser blocks Google speech (e.g., Brave), skip straight to TinyASR for rest of session
+  let onlineFallBackBlocked = false; // If browser blocks/hangs online speech, skip straight to TinyASR
+  let onlineWatchdog: number | null = null;
+
+  function clearOnlineWatchdog(): void {
+    if (onlineWatchdog !== null) {
+      window.clearTimeout(onlineWatchdog);
+      onlineWatchdog = null;
+    }
+  }
 
   let mode: VoiceMode = readSavedMode();
   let activeLang: VoiceLang = mode === 'bn' ? 'bn' : 'en';
@@ -831,6 +839,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     stopping = false;
     detectingLang = false;
     acceptingEvents = false;
+    clearOnlineWatchdog();
     if (onlineRec) {
       try {
         onlineRec.onend = null;
@@ -859,6 +868,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
 
   async function stopRecording(autoSubmit = true): Promise<void> {
     if (onlineActive) {
+      clearOnlineWatchdog();
       const rec = onlineRec;
       onlineRec = null;
       onlineActive = false;
@@ -969,9 +979,11 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     if (!speechCtor || onlineFallBackBlocked || !navigator.onLine) return false;
     try {
       const rec = new speechCtor();
+      const isMobileUa = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       activeLang = mode === 'en' ? 'en' : 'bn';
       rec.lang = mode === 'en' ? 'en-US' : 'bn-BD';
-      rec.continuous = true;
+      // Android Chrome's SpeechRecognition silently hangs when continuous = true
+      rec.continuous = !isMobileUa;
       rec.interimResults = true;
       rec.maxAlternatives = 1;
 
@@ -983,6 +995,8 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       onlineActive = true;
       recording = true;
       starting = false;
+      // Hide on-screen mobile keyboard so the chat stays visible while speaking
+      if (isMobileUa) input.blur();
       syncMicButton();
       syncLangButton();
 
@@ -994,6 +1008,28 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
             : 'Listening (Auto BN / EN)…';
       setStatus(label, 'recording', true, undefined, 'Online');
 
+      // Watchdog: if Android Chrome silently hangs with zero results for 6s, auto-switch to offline TinyASR
+      clearOnlineWatchdog();
+      onlineWatchdog = window.setTimeout(() => {
+        if (onlineActive && !hasSpoken && isTinyAsrSupported) {
+          onlineFallBackBlocked = true;
+          try {
+            rec.onend = null;
+            rec.onerror = null;
+            rec.onresult = null;
+            rec.abort();
+          } catch {
+            // ignore
+          }
+          onlineRec = null;
+          onlineActive = false;
+          recording = false;
+          clearSilenceTimer();
+          setStatus('Switching to offline voice engine…', 'info');
+          void startTinyAsrRecording();
+        }
+      }, 6000);
+
       rec.onresult = (ev: BrowserSpeechEvent) => {
         if (!onlineActive) return;
         let combined = '';
@@ -1004,6 +1040,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           }
         }
         if (combined) {
+          clearOnlineWatchdog();
           hasSpoken = true;
           lastSpeechAt = performance.now();
           onlineFinalText = combined;
@@ -1016,9 +1053,16 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
 
       rec.onerror = (ev: BrowserSpeechErrorEvent) => {
         if (!onlineActive) return;
+        clearOnlineWatchdog();
         const errCode = ev.error || '';
-        // Silently fall back to offline TinyASR if browser blocks online speech (e.g., Brave or no network)
-        if (errCode === 'network' || errCode === 'service-not-allowed' || errCode === 'language-not-supported') {
+        // Silently fall back to offline TinyASR if browser blocks/fails online speech
+        if (
+          errCode === 'network' ||
+          errCode === 'service-not-allowed' ||
+          errCode === 'language-not-supported' ||
+          errCode === 'audio-capture' ||
+          (!hasSpoken && errCode === 'aborted')
+        ) {
           onlineFallBackBlocked = true;
           onlineRec = null;
           onlineActive = false;
@@ -1030,7 +1074,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           } else {
             syncMicButton();
             syncLangButton();
-            setStatus('Online voice is blocked in this browser.', 'error');
+            setStatus('Online voice is not available in this browser.', 'error');
           }
           return;
         }
@@ -1046,6 +1090,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       };
 
       rec.onend = () => {
+        clearOnlineWatchdog();
         if (onlineActive) {
           void stopRecording(true);
         }
@@ -1212,6 +1257,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
   // When user taps Send ↑ or presses Enter while recording, keep the box empty and stop cleanly
   input.form?.addEventListener('submit', () => {
     const wasActive = recording || starting || onlineActive;
+    clearOnlineWatchdog();
     if (onlineRec) {
       try {
         onlineRec.onend = null;
