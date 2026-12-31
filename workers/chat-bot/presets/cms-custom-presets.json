@@ -1424,6 +1424,42 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-can-you-give-me-some-info-about-toda-ef855d",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Ask Chatgpt or Gemini or Claude",
+      "variants": [
+        "Can you give me some info about todays weather"
+      ],
+      "keywords": [
+        "info",
+        "todays",
+        "weather"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Ask Chatgpt or Gemini or Claude",
+        "statementBn": "Ask Chatgpt or Gemini or Claude",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
