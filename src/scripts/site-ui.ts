@@ -72,3 +72,59 @@ window.addEventListener('resize', () => {
     setMobileMenu(false);
   }
 });
+
+// PWA Add to Home Screen install banner (dismissible, zero tracking)
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
+const PWA_DISMISS_KEY = 'nsueee_pwa_dismissed_v1';
+const pwaBanner = document.getElementById('pwaInstallBanner');
+const pwaInstallBtn = document.getElementById('pwaInstallBtn') as HTMLButtonElement | null;
+const pwaDismissBtn = document.getElementById('pwaInstallDismiss') as HTMLButtonElement | null;
+let deferredInstallPrompt: BeforeInstallPromptEvent | null = null;
+
+function isPwaDismissed(): boolean {
+  try {
+    return localStorage.getItem(PWA_DISMISS_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  if (!pwaBanner || isPwaDismissed()) return;
+  deferredInstallPrompt = e as BeforeInstallPromptEvent;
+  pwaBanner.hidden = false;
+});
+
+pwaInstallBtn?.addEventListener('click', () => {
+  if (!deferredInstallPrompt) return;
+  const promptEv = deferredInstallPrompt;
+  deferredInstallPrompt = null;
+  if (pwaBanner) pwaBanner.hidden = true;
+  void (async () => {
+    try {
+      await promptEv.prompt();
+      await promptEv.userChoice;
+    } catch {
+      // ignore
+    }
+  })();
+});
+
+pwaDismissBtn?.addEventListener('click', () => {
+  if (pwaBanner) pwaBanner.hidden = true;
+  try {
+    localStorage.setItem(PWA_DISMISS_KEY, '1');
+  } catch {
+    // ignore
+  }
+});
+
+window.addEventListener('appinstalled', () => {
+  if (pwaBanner) pwaBanner.hidden = true;
+  deferredInstallPrompt = null;
+});

@@ -41,6 +41,17 @@ function formatDateRange(start: string, end: string): string {
   return '';
 }
 
+function diffCalendarDays(fromIso: string, toIso: string): number {
+  const ms = new Date(`${toIso}T00:00:00Z`).getTime() - new Date(`${fromIso}T00:00:00Z`).getTime();
+  return Math.round(ms / 86400000);
+}
+
+function formatCountdown(daysLeft: number, isEnd: boolean): string {
+  if (daysLeft <= 0) return isEnd ? 'LAST DAY' : 'TODAY';
+  if (daysLeft === 1) return isEnd ? 'ENDS TOMORROW' : 'TOMORROW';
+  return isEnd ? `ENDS IN ${daysLeft} DAYS` : `IN ${daysLeft} DAYS`;
+}
+
 function sortAndArchiveNotices() {
   if (!activeList || !archivedList) return;
   const today = getTodayInTz(payload.timezone);
@@ -107,23 +118,31 @@ function sortAndArchiveNotices() {
     if (statusEl) {
       statusEl.className = 'notice-status-chip';
       if (urgent) {
-        statusEl.textContent = isOngoing ? 'IMPORTANT · NOW' : 'IMPORTANT';
+        if (isOngoing && end) {
+          statusEl.textContent = `IMPORTANT · ${formatCountdown(diffCalendarDays(today, end), true)}`;
+        } else if (start && start > today) {
+          statusEl.textContent = `IMPORTANT · ${formatCountdown(diffCalendarDays(today, start), false)}`;
+        } else {
+          statusEl.textContent = 'IMPORTANT';
+        }
         statusEl.classList.add('is-urgent');
       } else if (isToday) {
         statusEl.textContent = 'TODAY';
         statusEl.classList.add('is-ongoing');
         card.classList.add('is-ongoing');
       } else if (isOngoing) {
-        statusEl.textContent = 'ONGOING';
+        statusEl.textContent = end ? formatCountdown(diffCalendarDays(today, end), true) : 'ONGOING';
         statusEl.classList.add('is-ongoing');
         card.classList.add('is-ongoing');
       } else if (start && start > today && !nextAssigned) {
-        statusEl.textContent = 'NEXT';
+        const d = diffCalendarDays(today, start);
+        statusEl.textContent = d <= 30 ? `NEXT · ${formatCountdown(d, false)}` : 'NEXT';
         statusEl.classList.add('is-next');
         card.classList.add('is-next');
         nextAssigned = true;
       } else if (start && start > today) {
-        statusEl.textContent = 'UPCOMING';
+        const d = diffCalendarDays(today, start);
+        statusEl.textContent = d <= 30 ? formatCountdown(d, false) : 'UPCOMING';
         statusEl.classList.add('is-upcoming');
       } else {
         statusEl.textContent = 'NOTICE';

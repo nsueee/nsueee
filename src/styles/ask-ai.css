@@ -831,6 +831,133 @@ body.askai-scroll-locked {
   background: var(--accent-soft);
 }
 
+/* Instant tappable course cards inside TIPOLI replies */
+.askai-course-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  margin-top: 0.45rem;
+  max-width: 92%;
+}
+
+.askai-course-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  padding: 0.56rem 0.78rem;
+  border-radius: 12px;
+  border: 1px solid var(--tipoli-line);
+  background: var(--tipoli-surface);
+  color: var(--tipoli-header-fg);
+  text-decoration: none;
+  transition: border-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+
+.askai-course-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(26, 29, 92, 0.08);
+}
+
+.askai-course-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.askai-course-card-top strong {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.askai-course-card-top span {
+  font-size: 0.72rem;
+  color: var(--tipoli-muted);
+  font-weight: 600;
+}
+
+.askai-course-card-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.askai-course-card-pre {
+  font-size: 0.72rem;
+  color: var(--tipoli-muted);
+  line-height: 1.3;
+}
+
+/* Dismissible PWA Add to Home Screen banner */
+.pwa-install-banner[hidden] {
+  display: none !important;
+}
+
+.pwa-install-banner {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(460px, calc(100vw - 24px));
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: 16px;
+  border: 1px solid var(--border, #dde5f0);
+  background: var(--surface, #ffffff);
+  color: var(--text-strong, #1a1d5c);
+  box-shadow: 0 14px 36px rgba(12, 13, 31, 0.22);
+}
+
+.pwa-install-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.pwa-install-text span {
+  font-size: 0.74rem;
+  color: var(--text-muted, #52607e);
+}
+
+.pwa-install-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.pwa-install-btn {
+  border: none;
+  border-radius: 999px;
+  background: var(--accent, #097db2);
+  color: var(--accent-fg, #ffffff);
+  padding: 0.42rem 0.92rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pwa-install-close {
+  border: none;
+  background: transparent;
+  color: var(--text-muted, #52607e);
+  font-size: 1.25rem;
+  line-height: 1;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
 .askai-voice-status-text {
   display: inline-flex;
   align-items: center;

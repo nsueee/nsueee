@@ -180,6 +180,17 @@ const bodyClasses = [wide ? 'is-wide-page' : '', isHome ? 'is-home-page' : ''].f
 
     {!hideChatWidget && <AskAiWidget />}
 
+    <div id="pwaInstallBanner" class="pwa-install-banner" role="region" aria-label="Install NSUEEE app" hidden>
+      <div class="pwa-install-text">
+        <strong>Install NSUEEE</strong>
+        <span>Quick offline access to Course Map, CGPA &amp; TIPOLI.</span>
+      </div>
+      <div class="pwa-install-actions">
+        <button id="pwaInstallBtn" class="pwa-install-btn" type="button">Install</button>
+        <button id="pwaInstallDismiss" class="pwa-install-close" type="button" aria-label="Dismiss install banner">×</button>
+      </div>
+    </div>
+
     <script>
       import '../scripts/site-ui.ts';
       if ('serviceWorker' in navigator && window.location.protocol === 'https:') {

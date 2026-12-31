@@ -657,11 +657,18 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       (async () => {
         try {
           setStatus(withFallbackNote('Loading voice engine…'), 'info', false, 15);
-          const wasmUrl = supportsRelaxedSimd()
+          const relaxed = supportsRelaxedSimd();
+          const wasmUrl = relaxed
             ? `${BASE}/tinyasr-relaxed.wasm`
             : `${BASE}/tinyasr.wasm`;
-          const [wasmBuf, vadGz, paraGz] = await Promise.all([
+          const canMt =
+            relaxed &&
+            self.crossOriginIsolated &&
+            typeof SharedArrayBuffer === 'function' &&
+            (navigator.hardwareConcurrency || 1) >= 2;
+          const [wasmBuf, mtBuf, vadGz, paraGz] = await Promise.all([
             fetchWithCache(wasmUrl).catch(() => fetchWithCache(`${BASE}/tinyasr.wasm`)),
+            canMt ? fetchWithCache(`${BASE}/tinyasr-mt-relaxed.wasm`).catch(() => null) : Promise.resolve(null),
             fetchWithCache(`${BASE}/models/silero_vad.onnx.gz`),
             fetchWithCache(`${BASE}/models/tinypar.tpar.gz`).catch(() => null)
           ]);
@@ -669,7 +676,11 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           const paraBuf = paraGz ? await gunzipArrayBuffer(paraGz).catch(() => null) : null;
           const transfer: Transferable[] = [vadBuf];
           if (paraBuf) transfer.push(paraBuf);
-          worker?.postMessage({ type: 'init', wasm: wasmBuf, vad: vadBuf, para: paraBuf }, transfer);
+          const threads = canMt ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
+          worker?.postMessage(
+            { type: 'init', wasm: wasmBuf, mt: mtBuf, threads, vad: vadBuf, para: paraBuf },
+            transfer
+          );
         } catch (err) {
           workerReady = null;
           reject(err);

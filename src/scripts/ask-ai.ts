@@ -1,4 +1,40 @@
 import { attachVoiceInput } from './voice-input';
+import coursesRaw from '../data/courses.json';
+
+interface CourseCardInfo {
+  code: string;
+  title: string;
+  credits: number;
+  lab: string;
+  semester: number | null;
+  prerequisiteRule: string;
+}
+
+const COURSE_CARD_MAP = new Map<string, CourseCardInfo>();
+for (const c of coursesRaw as CourseCardInfo[]) {
+  if (c && typeof c.code === 'string') {
+    COURSE_CARD_MAP.set(c.code.replace(/\s+/g, ' ').trim().toUpperCase(), c);
+  }
+}
+
+const COURSE_MENTION_RE =
+  /\b(?:EEE|CSE|ETE|ENG|BAN|BEN|HIS|PHI|LBA|MAT|PHY|CHE|BIO|CEE|ECO|POL|SOC|ANT|ENV|GEO|BUS)\s*\d{3}[A-Z]?\b/gi;
+
+function extractMentionedCourses(text: string): CourseCardInfo[] {
+  const seen = new Set<string>();
+  const out: CourseCardInfo[] = [];
+  for (const m of text.matchAll(COURSE_MENTION_RE)) {
+    const key = m[0].replace(/([A-Z])(\d)/i, '$1 $2').replace(/\s+/g, ' ').trim().toUpperCase();
+    if (seen.has(key)) continue;
+    const info = COURSE_CARD_MAP.get(key);
+    if (info) {
+      seen.add(key);
+      out.push(info);
+      if (out.length >= 3) break;
+    }
+  }
+  return out;
+}
 
 interface HistoryTurn {
   role: 'user' | 'model';
@@ -561,6 +597,46 @@ function initTipoli(): void {
 
     const bubbleTextEl = row.querySelector<HTMLElement>('.askai-bubble');
     const copyableText = bubbleTextEl?.textContent?.trim() || '';
+
+    // Instant tappable course cards inside TIPOLI replies (up to 3 mentioned courses)
+    if (copyableText) {
+      const mentioned = extractMentionedCourses(copyableText);
+      if (mentioned.length > 0) {
+        const cardsWrap = document.createElement('div');
+        cardsWrap.className = 'askai-course-cards';
+        for (const c of mentioned) {
+          const card = document.createElement('a');
+          card.className = 'askai-course-card';
+          card.href = '/courses';
+
+          const top = document.createElement('div');
+          top.className = 'askai-course-card-top';
+          const codeEl = document.createElement('strong');
+          codeEl.textContent = c.code;
+          const metaEl = document.createElement('span');
+          const labLabel = c.lab === 'yes' ? ' · Lab' : '';
+          const semLabel = typeof c.semester === 'number' ? ` · Sem ${c.semester}` : '';
+          metaEl.textContent = `${c.credits} cr${labLabel}${semLabel}`;
+          top.append(codeEl, metaEl);
+
+          const titleEl = document.createElement('div');
+          titleEl.className = 'askai-course-card-title';
+          titleEl.textContent = c.title;
+
+          card.append(top, titleEl);
+
+          if (c.prerequisiteRule && c.prerequisiteRule !== 'None') {
+            const preEl = document.createElement('div');
+            preEl.className = 'askai-course-card-pre';
+            preEl.textContent = `Prereq: ${c.prerequisiteRule}`;
+            card.appendChild(preEl);
+          }
+
+          cardsWrap.appendChild(card);
+        }
+        row.appendChild(cardsWrap);
+      }
+    }
     const appendCopyButton = (targetRow: HTMLElement): void => {
       if (!copyableText) return;
       const copyBtn = document.createElement('button');
