@@ -241,7 +241,9 @@ function initTipoli(): void {
   const sendBtn = document.getElementById('askAiSend') as HTMLButtonElement | null;
   const charCount = document.getElementById('askAiCharCount');
 
-  if (!root || !launcher || !panel || !messages || !form || !input || !sendBtn) return;
+  if (!root || !panel || !messages || !form || !input || !sendBtn) return;
+  const isPageMode = root.dataset.mode === 'page';
+  if (!isPageMode && !launcher) return;
 
   const mobileMql = window.matchMedia(MOBILE_QUERY);
   const finePointerMql = window.matchMedia(FINE_POINTER_QUERY);
@@ -423,11 +425,22 @@ function initTipoli(): void {
 
   function scrollToBottom(): void {
     if (!messages) return;
+    if (isPageMode) {
+      form?.scrollIntoView({ behavior: reducedMotionMql.matches ? 'auto' : 'smooth', block: 'nearest' });
+      return;
+    }
     messages.scrollTop = messages.scrollHeight;
   }
 
   function scrollAfterBotReply(botRow: HTMLElement): void {
     if (!messages) return;
+    if (isPageMode) {
+      const rect = botRow.getBoundingClientRect();
+      if (rect.bottom > window.innerHeight - 24 || rect.top < 72) {
+        botRow.scrollIntoView({ behavior: reducedMotionMql.matches ? 'auto' : 'smooth', block: 'nearest' });
+      }
+      return;
+    }
     const viewportH = messages.clientHeight;
     if (viewportH > 0 && botRow.offsetHeight > viewportH * 0.7) {
       messages.scrollTop = Math.max(0, botRow.offsetTop - 10);
@@ -670,6 +683,11 @@ function initTipoli(): void {
     if (!messages) return;
     messages.textContent = '';
 
+    if (isPageMode) {
+      if (clearBtn) clearBtn.hidden = true;
+      return;
+    }
+
     const welcome = document.createElement('div');
     welcome.className = 'askai-welcome';
     const p = document.createElement('p');
@@ -744,8 +762,12 @@ function initTipoli(): void {
       for (const el of replaceRows) el.remove();
     }
 
-    const activeStarters = document.getElementById('askAiStarters');
-    if (activeStarters) activeStarters.hidden = true;
+    if (!isPageMode) {
+      const activeStarters = document.getElementById('askAiStarters');
+      if (activeStarters) activeStarters.hidden = true;
+    } else if (clearBtn) {
+      clearBtn.hidden = false;
+    }
 
     const userRow = appendMessage('user', question);
     if (input) {
@@ -1004,31 +1026,66 @@ function initTipoli(): void {
     el.addEventListener('touchcancel', endSwipe, { passive: true });
   }
 
-  launcher.addEventListener('click', () => {
-    setOpen(!isOpen);
-  });
+  if (!isPageMode && launcher) {
+    launcher.addEventListener('click', () => {
+      setOpen(!isOpen);
+    });
 
-  backdrop?.addEventListener('click', () => {
-    setOpen(false, false);
-  });
-  backdrop?.addEventListener(
-    'wheel',
-    (e) => {
-      e.preventDefault();
-    },
-    { passive: false }
-  );
-  backdrop?.addEventListener(
-    'touchmove',
-    (e) => {
-      e.preventDefault();
-    },
-    { passive: false }
-  );
+    backdrop?.addEventListener('click', () => {
+      setOpen(false, false);
+    });
+    backdrop?.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault();
+      },
+      { passive: false }
+    );
+    backdrop?.addEventListener(
+      'touchmove',
+      (e) => {
+        e.preventDefault();
+      },
+      { passive: false }
+    );
 
-  closeBtn?.addEventListener('click', () => {
-    setOpen(false);
-  });
+    closeBtn?.addEventListener('click', () => {
+      setOpen(false);
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (!isOpen) return;
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      const target = e.target;
+      if (!(target instanceof Node)) return;
+      if (panel.contains(target) || launcher.contains(target)) return;
+      setOpen(false, false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) {
+        setOpen(false, true);
+      }
+    });
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncMobileViewport);
+      window.visualViewport.addEventListener('scroll', syncMobileViewport);
+    }
+    mobileMql.addEventListener('change', () => {
+      if (!panel.hidden) {
+        syncScrollLock(true);
+        syncMobileViewport();
+        panel.setAttribute('aria-modal', mobileMql.matches ? 'true' : 'false');
+      } else {
+        syncScrollLock(false);
+        clearMobileViewportStyles();
+      }
+    });
+
+    attachSwipeClose(grabber);
+    attachSwipeClose(header);
+  }
 
   clearBtn?.addEventListener('click', () => {
     chatGeneration += 1;
@@ -1064,39 +1121,10 @@ function initTipoli(): void {
     });
   });
 
-  document.addEventListener('pointerdown', (e) => {
-    if (!isOpen) return;
-    if (e.button !== 0 && e.pointerType === 'mouse') return;
-    const target = e.target;
-    if (!(target instanceof Node)) return;
-    if (panel.contains(target) || launcher.contains(target)) return;
-    setOpen(false, false);
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isOpen) {
-      setOpen(false, true);
-    }
-  });
-
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', syncMobileViewport);
-    window.visualViewport.addEventListener('scroll', syncMobileViewport);
-  }
-  mobileMql.addEventListener('change', () => {
-    if (!panel.hidden) {
-      syncScrollLock(true);
-      syncMobileViewport();
-      panel.setAttribute('aria-modal', mobileMql.matches ? 'true' : 'false');
-    } else {
-      syncScrollLock(false);
-      clearMobileViewportStyles();
-    }
-  });
-
-  attachSwipeClose(grabber);
-  attachSwipeClose(header);
   syncComposerState();
+  if (isPageMode && canAutoFocus()) {
+    input.focus();
+  }
 }
 
 initTipoli();

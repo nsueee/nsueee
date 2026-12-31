@@ -916,3 +916,344 @@ body.askai-scroll-locked {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   Full-screen TIPOLI page (/tipoli) — clean centered layout
+   ========================================================================== */
+.tipoli-page {
+  --tipoli-page-user-bg: #1a1d5c;
+  --tipoli-page-user-fg: #ffffff;
+  --tipoli-page-bot-bg: #ffffff;
+  --tipoli-page-bot-fg: #1a1d5c;
+  --tipoli-page-border: #dce4f0;
+  --tipoli-page-line-strong: #1a1d5c;
+  --tipoli-page-muted: #52607e;
+  --tipoli-page-card-shadow: 0 8px 28px rgba(26, 29, 92, 0.05), 0 1px 2px rgba(26, 29, 92, 0.03);
+  --tipoli-send-disabled-bg: #d9e2ef;
+  --tipoli-send-disabled-fg: #52607e;
+  --tipoli-line: #dde5f0;
+  --tipoli-line-strong: #bcc9de;
+  --tipoli-surface: #ffffff;
+  --tipoli-header-fg: #1a1d5c;
+  --tipoli-muted: #52607e;
+
+  min-height: calc(100dvh - 64px);
+  display: flex;
+  justify-content: center;
+  padding: clamp(2.25rem, 6vh, 4.5rem) 1.25rem clamp(2rem, 5vh, 3.5rem);
+  background: var(--bg);
+}
+
+[data-theme="dark"] .tipoli-page {
+  --tipoli-page-user-bg: #29b0e7;
+  --tipoli-page-user-fg: #0b0f20;
+  --tipoli-page-bot-bg: #131630;
+  --tipoli-page-bot-fg: #f2f6fc;
+  --tipoli-page-border: #262d56;
+  --tipoli-page-line-strong: #4e5b9c;
+  --tipoli-page-muted: #9aa6c4;
+  --tipoli-page-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --tipoli-send-disabled-bg: #2a325e;
+  --tipoli-send-disabled-fg: #a4b0cc;
+  --tipoli-line: #2a325e;
+  --tipoli-line-strong: #434f8c;
+  --tipoli-surface: #161a38;
+  --tipoli-header-fg: #f2f6fc;
+  --tipoli-muted: #a4b0cc;
+}
+
+.tipoli-page-inner {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tipoli-page-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+.tipoli-page-title {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.6vw, 3.15rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--text-strong);
+}
+
+.tipoli-page-starters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem 0.72rem;
+  max-width: 600px;
+}
+
+.tipoli-page-starter {
+  padding: 0.56rem 1.15rem;
+  border-radius: var(--r-pill);
+  border: 1.25px solid var(--accent);
+  background: var(--surface);
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.tipoli-page-starter:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-hover);
+}
+
+.tipoli-page-starter:active {
+  transform: scale(0.98);
+}
+
+.tipoli-page-starter:focus-visible,
+.tipoli-page-send:focus-visible,
+.tipoli-page-reset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tipoli-page-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.tipoli-page-messages:empty {
+  display: none;
+}
+
+.tipoli-page .askai-row {
+  gap: 0.45rem;
+}
+
+.tipoli-page .askai-bubble--user {
+  max-width: min(82%, 520px);
+  padding: 0.72rem 1.3rem;
+  border-radius: 24px;
+  border-bottom-right-radius: 8px;
+  background: var(--tipoli-page-user-bg);
+  color: var(--tipoli-page-user-fg);
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.45;
+  box-shadow: 0 4px 14px rgba(26, 29, 92, 0.14);
+}
+
+[data-theme="dark"] .tipoli-page .askai-bubble--user {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.tipoli-page .askai-bubble--bot {
+  width: 100%;
+  max-width: 100%;
+  padding: 1.25rem 1.45rem;
+  border-radius: 18px;
+  border: 1px solid var(--tipoli-page-border);
+  background: var(--tipoli-page-bot-bg);
+  color: var(--tipoli-page-bot-fg);
+  font-size: 1.03rem;
+  line-height: 1.62;
+  box-shadow: var(--tipoli-page-card-shadow);
+}
+
+.tipoli-page .askai-bubble--bot.askai-typing {
+  width: auto;
+  padding: 0.9rem 1.2rem;
+}
+
+.tipoli-page .askai-bubble--error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid rgba(180, 35, 24, 0.25);
+  box-shadow: none;
+}
+
+.tipoli-page .askai-bubble--note {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid rgba(154, 91, 6, 0.26);
+  font-size: 0.88rem;
+  padding: 0.72rem 1rem;
+  box-shadow: none;
+}
+
+.tipoli-page .askai-meta {
+  padding: 0 0.35rem;
+  font-size: 0.8rem;
+}
+
+.tipoli-page .askai-chips {
+  padding: 0.15rem 0.1rem 0;
+  gap: 0.45rem;
+}
+
+.tipoli-page .askai-chip {
+  padding: 0.45rem 0.88rem;
+  font-size: 0.82rem;
+}
+
+.tipoli-page-composer-wrap {
+  margin-top: 0.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.tipoli-page-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65rem;
+  padding: 0.42rem 0.44rem 0.42rem 1.35rem;
+  border-radius: 32px;
+  border: 1.5px solid var(--tipoli-page-line-strong);
+  background: var(--surface);
+  box-shadow: 0 6px 24px rgba(26, 29, 92, 0.05);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.tipoli-page-form:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 6px 24px rgba(26, 29, 92, 0.06);
+}
+
+.tipoli-page-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  max-height: 140px;
+  padding: 0.55rem 0;
+  border: none;
+  background: transparent;
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  resize: none;
+  outline: none;
+}
+
+.tipoli-page-input::placeholder {
+  color: var(--tipoli-page-muted);
+}
+
+.tipoli-page-send {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 1.45rem;
+  border: none;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms ease, transform 120ms ease, opacity 140ms ease;
+}
+
+.tipoli-page-send:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.tipoli-page-send:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.tipoli-page-send:disabled {
+  background: var(--tipoli-send-disabled-bg);
+  color: var(--tipoli-send-disabled-fg);
+  opacity: 1;
+  cursor: default;
+}
+
+.tipoli-page-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  padding: 0 0.85rem;
+  font-size: 0.76rem;
+  color: var(--tipoli-page-muted);
+}
+
+.tipoli-page-foot-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.tipoli-page-reset {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+.tipoli-page-reset:hover {
+  border-color: var(--accent);
+  color: var(--text-strong);
+}
+
+@media (max-width: 640px) {
+  .tipoli-page {
+    padding: 1.75rem 0.95rem 2rem;
+  }
+
+  .tipoli-page-inner {
+    gap: 1.2rem;
+  }
+
+  .tipoli-page-starter {
+    font-size: 0.86rem;
+    padding: 0.5rem 0.95rem;
+  }
+
+  .tipoli-page .askai-bubble--bot {
+    padding: 1rem 1.1rem;
+    font-size: 0.96rem;
+  }
+
+  .tipoli-page .askai-bubble--user {
+    max-width: 90%;
+    font-size: 0.94rem;
+    padding: 0.65rem 1.05rem;
+  }
+
+  .tipoli-page-form {
+    padding: 0.36rem 0.38rem 0.36rem 1.1rem;
+  }
+
+  /* 16px prevents iOS Safari auto-zoom on focus */
+  .tipoli-page-input {
+    font-size: 16px;
+  }
+
+  .tipoli-page-send {
+    padding: 0 1.2rem;
+    font-size: 0.92rem;
+  }
+}

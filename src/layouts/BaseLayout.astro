@@ -10,9 +10,10 @@ interface Props {
   description: string;
   currentPath?: string;
   wide?: boolean;
+  hideChatWidget?: boolean;
 }
 
-const { title, description, currentPath = '/', wide = false } = Astro.props;
+const { title, description, currentPath = '/', wide = false, hideChatWidget = false } = Astro.props;
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? `https://${siteConfig.domain}`;
 const canonical = new URL(Astro.url.pathname, siteOrigin).toString();
 const ogImage = `${siteOrigin}/brand/og-card.png`;
@@ -98,6 +99,22 @@ const bodyClasses = [wide ? 'is-wide-page' : '', isHome ? 'is-home-page' : ''].f
         </nav>
 
         <div class="nav-actions">
+          <a
+            href="/tipoli"
+            class="nav-tipoli-btn"
+            aria-current={isNavActive('/tipoli') ? 'page' : undefined}
+            aria-label="Open TIPOLI"
+            title="Ask TIPOLI"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+              <line x1="12" y1="3.5" x2="12" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <circle cx="12" cy="3" r="1.4" fill="var(--brand-cyan)" />
+              <rect x="4.5" y="7" width="15" height="12.5" rx="5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.9" />
+              <circle cx="9.2" cy="13.2" r="1.4" fill="currentColor" />
+              <circle cx="14.8" cy="13.2" r="1.4" fill="currentColor" />
+            </svg>
+            <span>TIPOLI</span>
+          </a>
           <button id="themeToggle" class="icon-btn theme-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
             <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
@@ -119,6 +136,9 @@ const bodyClasses = [wide ? 'is-wide-page' : '', isHome ? 'is-home-page' : ''].f
             {item.label}
           </a>
         ))}
+        <a href="/tipoli" aria-current={isNavActive('/tipoli') ? 'page' : undefined}>
+          TIPOLI
+        </a>
       </nav>
     </header>
 
@@ -158,7 +178,7 @@ const bodyClasses = [wide ? 'is-wide-page' : '', isHome ? 'is-home-page' : ''].f
       </div>
     </footer>
 
-    <AskAiWidget />
+    {!hideChatWidget && <AskAiWidget />}
 
     <script>
       import '../scripts/site-ui.ts';

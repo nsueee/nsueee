@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const chatApiUrl =
+  import.meta.env.PUBLIC_CHAT_API_URL?.trim() ||
+  'https://nsueee-chat.nsueee2009.workers.dev/api/chat';
+
+const starterPrompts = [
+  { label: 'Can I retake a B?', prompt: 'Can I retake a B?' },
+  { label: 'When is my final?', prompt: 'When is my final?' },
+  { label: 'What grade is 88?', prompt: 'What grade is 88?' },
+  { label: 'What comes after EEE 141?', prompt: 'What comes after EEE 141?' }
+];
+---
+<BaseLayout
+  title="Ask TIPOLI — NSUEEE"
+  description="Full-screen chat with TIPOLI, the NSU BS-EEE assistant for courses, prerequisites, grading policies, labs, and notices."
+  currentPath="/tipoli"
+  hideChatWidget={true}
+>
+  <section
+    id="askAiRoot"
+    class="tipoli-page"
+    data-mode="page"
+    data-api-url={chatApiUrl}
+    aria-label="Ask TIPOLI"
+  >
+    <div id="askAiPanel" class="tipoli-page-inner">
+      <header class="tipoli-page-head">
+        <h1 id="askAiTitle" class="tipoli-page-title">Ask TIPOLI</h1>
+
+        <div id="askAiStarters" class="tipoli-page-starters" role="group" aria-label="Suggested questions">
+          {starterPrompts.map((item) => (
+            <button
+              type="button"
+              class="tipoli-page-starter"
+              data-askai-starter={item.prompt}
+              data-askai-label={item.label}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <div
+        id="askAiMessages"
+        class="tipoli-page-messages"
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions"
+      ></div>
+
+      <div class="tipoli-page-composer-wrap">
+        <form id="askAiForm" class="tipoli-page-form" novalidate>
+          <label for="askAiInput" class="visually-hidden">Ask TIPOLI a question</label>
+          <textarea
+            id="askAiInput"
+            class="tipoli-page-input"
+            rows="1"
+            maxlength="500"
+            placeholder="Course, rule or date..."
+            enterkeyhint="send"
+            autocomplete="off"
+            data-gramm="false"
+            data-gramm_editor="false"
+            data-enable-grammarly="false"
+          ></textarea>
+          <button id="askAiSend" class="tipoli-page-send" type="submit" disabled>
+            Ask
+          </button>
+        </form>
+
+        <div class="tipoli-page-foot">
+          <span>AI may be wrong &middot; Don&apos;t share IDs &middot; Verify on RDS</span>
+          <div class="tipoli-page-foot-right">
+            <span id="askAiCharCount" class="askai-count" hidden>0/500</span>
+            <button id="askAiClear" class="tipoli-page-reset" type="button" hidden>
+              New chat
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/ask-ai.ts';
+  </script>
+</BaseLayout>

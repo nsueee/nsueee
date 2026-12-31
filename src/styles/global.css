@@ -246,6 +246,36 @@ button, input, select, textarea { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 .icon-btn:hover { border-color: var(--hf-accent); color: var(--hf-accent); }
+.nav-tipoli-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--hf-text);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+.nav-tipoli-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  text-decoration: none;
+}
+.nav-tipoli-btn[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+.nav-tipoli-btn:active { transform: scale(0.97); }
 .theme-btn { width: 38px; padding: 0; border-radius: 50%; }
 .theme-icon-sun { display: none; }
 [data-theme="dark"] .theme-icon-moon { display: none; }
@@ -264,6 +294,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .nav-links { display: none; }
   .menu-btn { display: inline-flex; }
   .icon-btn { height: 36px; padding: 0 12px; font-size: 0.82rem; }
+  .nav-tipoli-btn { height: 34px; padding: 0 11px; font-size: 0.78rem; gap: 0.34rem; }
 }
 @media (min-width: 901px) {
   .mobile-menu { display: none !important; }
