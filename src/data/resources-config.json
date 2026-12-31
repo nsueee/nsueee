@@ -1,0 +1,6 @@
+{
+  "apiBaseUrl": "https://nsueee-resources.nsueee2009.workers.dev",
+  "allowedEmailDomain": "northsouth.edu",
+  "maxFileSizeMB": 25,
+  "maxFilesPerUpload": 10
+}

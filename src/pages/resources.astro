@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/resources.css';
+import coursesData from '../data/courses.json';
+import resourcesConfig from '../data/resources-config.json';
+import { toCourseSlug, type EeeCourseInfo } from '../utils/resources-schema';
+
+const allCodes = new Set(coursesData.map((c) => c.code));
+
+const eeeCourses: EeeCourseInfo[] = coursesData
+  .filter((c) => c.code.startsWith('EEE') && !/L$/.test(c.code))
+  .map((c) => {
+    const labCodeCandidate = `${c.code}L`;
+    const hasLabCourse =
+      c.lab === 'yes' ||
+      (Array.isArray(c.corequisites) && c.corequisites.includes(labCodeCandidate)) ||
+      allCodes.has(labCodeCandidate);
+    const hasCompanionLab = allCodes.has(labCodeCandidate) ? labCodeCandidate : null;
+    return {
+      code: c.code,
+      slug: toCourseSlug(c.code),
+      title: c.title,
+      credits: c.credits,
+      semester: c.semester,
+      category: c.category,
+      hasLab: hasLabCourse,
+      labCode: hasCompanionLab,
+      trail: c.trail ?? null
+    };
+  })
+  .sort((a, b) => {
+    const semA = typeof a.semester === 'number' ? a.semester : 99;
+    const semB = typeof b.semester === 'number' ? b.semester : 99;
+    if (semA !== semB) return semA - semB;
+    return a.code.localeCompare(b.code);
+  });
+
+const bootstrapPayload = JSON.stringify({
+  config: resourcesConfig,
+  courses: eeeCourses
+}).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title="EEE Resources | NSUEEE"
+  description="Browse, download, and share NSU EEE course slides, assignments, past questions, lab reports, simulations, and research projects organized by faculty."
+  currentPath="/resources"
+>
+  <section class="container res-page">
+    <header class="res-head">
+      <div class="res-head-copy">
+        <h1>Resources</h1>
+        <p>EEE course materials organized by course, faculty folder, and material type. Viewing and downloading need no sign-in — sign in with an <strong>@northsouth.edu</strong> Google account to upload or create faculty folders.</p>
+      </div>
+
+      <div class="res-auth-area">
+        <button id="resSignInTrigger" class="res-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+          <span>Sign in to upload</span>
+        </button>
+
+        <div id="resUserPill" class="res-user-pill" hidden>
+          <span class="res-user-dot" aria-hidden="true"></span>
+          <span id="resUserEmail" class="res-user-email"></span>
+          <button id="resSignOutBtn" class="res-btn res-btn-ghost res-btn-sm" type="button">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="resStatusBanner" class="res-status-banner" role="status" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="16" x2="12" y2="12"/>
+        <line x1="12" y1="8" x2="12.01" y2="8"/>
+      </svg>
+      <div id="resStatusText"></div>
+    </div>
+
+    <nav id="resBreadcrumb" class="res-breadcrumb" aria-label="Resources path"></nav>
+
+    <div id="resViewport" aria-live="polite"></div>
+  </section>
+
+  <!-- Sign-In Modal -->
+  <div id="resSignInModal" class="res-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resSignInTitle" hidden>
+    <div class="res-modal">
+      <div class="res-modal-head">
+        <div>
+          <h3 id="resSignInTitle">Sign in with NSU Google</h3>
+        </div>
+        <button id="resSignInClose" class="res-modal-close" type="button" aria-label="Close sign-in dialog">&times;</button>
+      </div>
+      <p class="res-hint">
+        Viewing and downloading are open to everyone. To create faculty folders or upload files, sign in with any <strong>@northsouth.edu</strong> Google account.
+      </p>
+      <div id="resGoogleBtnSlot" class="res-google-slot"></div>
+      <p id="resSignInNote" class="res-hint"></p>
+      <p id="resSignInError" class="res-error" role="alert" hidden></p>
+    </div>
+  </div>
+
+  <!-- Create Faculty Folder Modal -->
+  <div id="resFacultyModal" class="res-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resFacultyModalTitle" hidden>
+    <div class="res-modal">
+      <div class="res-modal-head">
+        <h3 id="resFacultyModalTitle">New Faculty Folder</h3>
+        <button id="resFacultyClose" class="res-modal-close" type="button" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="resFacultyForm" novalidate>
+        <label class="res-field-label" for="resFacultyInput">Faculty initial or name</label>
+        <input
+          id="resFacultyInput"
+          class="res-input"
+          type="text"
+          maxlength="24"
+          autocomplete="off"
+          placeholder="e.g. KMM, LIh, KAS"
+          required
+        />
+        <p id="resFacultyHint" class="res-hint">
+          Each faculty gets one folder per course. Names are matched regardless of letter case (e.g. KMM, kmm, and KmM are the same).
+        </p>
+        <p id="resFacultyError" class="res-error" role="alert" hidden></p>
+        <div class="res-modal-foot">
+          <button id="resFacultyCancel" class="res-btn" type="button">Cancel</button>
+          <button id="resFacultySubmit" class="res-btn res-btn-primary" type="submit">Create Folder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upload Files Modal -->
+  <div id="resUploadModal" class="res-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resUploadModalTitle" hidden>
+    <div class="res-modal">
+      <div class="res-modal-head">
+        <div>
+          <h3 id="resUploadModalTitle">Upload Files</h3>
+          <p id="resUploadTargetLabel" class="res-hint"></p>
+        </div>
+        <button id="resUploadClose" class="res-modal-close" type="button" aria-label="Close upload dialog">&times;</button>
+      </div>
+
+      <input id="resFileInput" type="file" multiple hidden />
+      <div id="resDropzone" class="res-dropzone" role="button" tabindex="0" aria-label="Choose files to upload or drop them here">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <strong>Click to choose files or drag &amp; drop</strong>
+        <span id="resUploadLimitHint">Up to 10 files at once · 25 MB max per file</span>
+      </div>
+
+      <div id="resSelectedList" class="res-selected-list" hidden></div>
+
+      <div id="resProgressWrap" hidden>
+        <div class="res-progress">
+          <div id="resProgressBar" class="res-progress-bar"></div>
+        </div>
+        <p id="resProgressText" class="res-hint"></p>
+      </div>
+
+      <p id="resUploadError" class="res-error" role="alert" hidden></p>
+
+      <div class="res-modal-foot">
+        <button id="resUploadCancel" class="res-btn" type="button">Cancel</button>
+        <button id="resUploadSubmit" class="res-btn res-btn-primary" type="button" disabled>Upload Files</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="resToast" class="res-toast" role="status" hidden></div>
+
+  <script id="resBootstrap" type="application/json" set:html={bootstrapPayload}></script>
+  <script>
+    import '../scripts/resources.ts';
+  </script>
+</BaseLayout>

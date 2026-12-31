@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
+  "name": "nsueee-resources",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-31",
+  "observability": {
+    "enabled": true
+  },
+  "kv_namespaces": [
+    {
+      "binding": "RESOURCES_KV",
+      "id": "c50cabcd31f642dfa3f7d89a61845dea"
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://nsueee.com,https://www.nsueee.com,https://nsueee.nsueee2009.workers.dev",
+    "ALLOWED_EMAIL_DOMAIN": "northsouth.edu",
+    "MAX_FILE_SIZE_BYTES": "26214400"
+  }
+}

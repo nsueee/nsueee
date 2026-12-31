@@ -63,6 +63,10 @@
               <span>All Questions</span>
               <span id="tabAllQCount" class="ad-tab-count">0</span>
             </button>
+            <button id="tabResources" class="ad-mode-tab" type="button" role="tab" aria-selected="false" aria-controls="panelResources" hidden>
+              <span>Resources</span>
+              <span id="tabResourcesCount" class="ad-tab-count">0</span>
+            </button>
           </div>
         </div>
 
@@ -582,9 +586,33 @@
             </form>
           </section>
         </div>
+
+        <!-- ==================== RESOURCES PANEL (Strictly Allowlisted Admins Only) ==================== -->
+        <div id="panelResources" class="ad-panel" role="tabpanel" aria-labelledby="tabResources" hidden>
+          <section class="ad-card">
+            <div class="ad-card-head">
+              <div>
+                <h2>Manage EEE Resources</h2>
+                <p class="ad-card-sub">Rename or delete faculty folders, rename or move files between folders, or delete files permanently from Google Drive.</p>
+              </div>
+              <div class="ad-form-actions" style="margin:0;">
+                <a href="/resources" class="ad-btn ad-btn-ghost ad-btn-sm" target="_blank" rel="noopener noreferrer">Open /resources ↗</a>
+                <button id="resAdminRefreshBtn" class="ad-btn ad-btn-sm" type="button">Refresh</button>
+              </div>
+            </div>
+
+            <div class="ad-field" style="margin-bottom:14px;">
+              <input id="resAdminSearch" type="search" placeholder="Search course code, faculty folder, or file name..." />
+            </div>
+
+            <p id="resAdminStatus" class="ad-alert ad-alert-warn" role="status" hidden></p>
+            <div id="resAdminTree"></div>
+          </section>
+        </div>
       </section>
     </main>
 
-    <script src="/admin/notices/app.js?v=6" type="module"></script>
+    <script src="/admin/notices/app.js?v=7" type="module"></script>
+    <script src="/admin/notices/resources-admin.js?v=3" type="module"></script>
   </body>
 </html>

@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteConfig from '../data/site-config.json';
+---
+
+<BaseLayout
+  title="Privacy Policy | NSUEEE"
+  description="How NSUEEE handles privacy for viewing, downloading, and uploading course resources using @northsouth.edu Google Sign-In."
+  currentPath="/privacy"
+>
+  <section class="container privacy-page">
+    <header class="page-head">
+      <div>
+        <h1>Privacy Policy</h1>
+        <p class="privacy-lead">
+          NSUEEE is an unofficial, free, student-run resource hub for North South University (NSU) BS-EEE students. We keep data collection as close to zero as possible.
+        </p>
+      </div>
+    </header>
+
+    <div class="privacy-grid">
+      <article class="card privacy-card">
+        <h2>Browsing &amp; Downloading</h2>
+        <p>
+          Viewing courses, notices, events, tools, and downloading resources from <strong>/resources</strong> require <strong>no sign-in</strong> and store no personal data on our servers.
+        </p>
+        <p>
+          Your theme choice (Light or Dark) and Course Map progress stay strictly inside your own browser (<code>localStorage</code>). Your CGPA calculator entries stay only in memory and are never saved.
+        </p>
+      </article>
+
+      <article class="card privacy-card">
+        <h2>Google Sign-In for Uploading</h2>
+        <p>
+          Uploading files or creating a faculty folder on <a href="/resources">/resources</a> uses Google Sign-In strictly to verify that you hold an active <strong>@northsouth.edu</strong> Google account.
+        </p>
+        <ul>
+          <li>Your Google ID token is kept temporarily in your browser session (<code>sessionStorage</code>) and cleared when you sign out or close the tab.</li>
+          <li>When you upload or create a folder, we verify your <strong>@northsouth.edu</strong> email address.</li>
+          <li>Your name and email are stored privately and visible <strong>only to site admins</strong> for moderation and abuse prevention — they are never shown publicly or shared with anyone else.</li>
+          <li>On the public <strong>/resources</strong> page, uploaded files are always labeled simply as <strong>NSU Student</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="card privacy-card">
+        <h2>No Ads, No Tracking Cookies</h2>
+        <ul>
+          <li>No advertisements or sponsored trackers.</li>
+          <li>No analytics cookies or cross-site tracking scripts.</li>
+          <li>We never sell, rent, or share personal information with third parties.</li>
+        </ul>
+      </article>
+
+      <article class="card privacy-card">
+        <h2>Uploaded Files &amp; Removal Requests</h2>
+        <p>
+          Course materials uploaded by students are stored in Google Drive and made publicly viewable so classmates can open and download them without signing in.
+        </p>
+        <p>
+          If you ever need a file removed or notice outdated information, please let us know using our{' '}
+          {siteConfig.forms.reportOutdatedUrl ? (
+            <a href={siteConfig.forms.reportOutdatedUrl} target="_blank" rel="noopener noreferrer">Report outdated info form</a>
+          ) : (
+            <span>report form</span>
+          )}.
+        </p>
+      </article>
+    </div>
+
+    <p class="privacy-updated">Last updated: December 31, 2026</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy-page {
+    padding-top: 1.75rem;
+    padding-bottom: 4rem;
+  }
+
+  .privacy-lead {
+    margin: 0.45rem 0 0;
+    color: var(--text-muted);
+    max-width: 66ch;
+    font-size: 0.98rem;
+  }
+
+  .privacy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .privacy-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.35rem;
+    border-top: 3px solid var(--accent);
+  }
+
+  .privacy-card h2 {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--text-strong);
+  }
+
+  .privacy-card p,
+  .privacy-card li {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.58;
+    color: var(--text-body);
+  }
+
+  .privacy-card ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .privacy-card code {
+    font-family: var(--font-mono);
+    font-size: 0.83rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: var(--r-sm);
+    background: var(--surface-elevated);
+    color: var(--text-strong);
+  }
+
+  .privacy-updated {
+    margin-top: 1.5rem;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+</style>

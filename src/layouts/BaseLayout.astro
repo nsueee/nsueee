@@ -21,6 +21,7 @@ const containerClass = wide ? 'container container-wide' : 'container';
 const nav = [
   { href: '/', label: 'Home' },
   { href: '/courses', label: 'Course Map' },
+  { href: '/resources', label: 'Resources' },
   { href: '/calculator', label: 'CGPA' },
   { href: '/events', label: 'Events' },
   { href: '/notices', label: 'Notices' },
@@ -139,11 +140,13 @@ const bodyClasses = [wide ? 'is-wide-page' : '', isHome ? 'is-home-page' : ''].f
         <div class="footer-right">
           <div class="footer-links">
             <a href="/courses">Course Map</a>
+            <a href="/resources">Resources</a>
             <a href="/calculator">CGPA Calculator</a>
             <a href="/events">Events</a>
             <a href="/notices">Notices</a>
             <a href="/infos">Infos</a>
             <a href="/tools">Tools</a>
+            <a href="/privacy">Privacy</a>
             {siteConfig.forms.reportOutdatedUrl && (
               <a href={siteConfig.forms.reportOutdatedUrl} target="_blank" rel="noopener noreferrer">Report outdated info</a>
             )}
