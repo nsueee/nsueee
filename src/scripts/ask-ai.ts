@@ -8,6 +8,27 @@ interface PageLink {
   url: string;
 }
 
+interface SavedTurn {
+  role: 'user' | 'bot' | 'note';
+  text: string;
+  sourceLabel?: string;
+  sourceUrl?: string;
+  lastVerified?: string;
+  followUps?: string[];
+  pageLinks?: PageLink[];
+}
+
+interface HandoffState {
+  sessionId?: unknown;
+  history?: unknown;
+  transcript?: unknown;
+  draft?: unknown;
+  reportsAvailable?: unknown;
+  lastValidReply?: unknown;
+}
+
+const HANDOFF_KEY = 'tipoli_chat_handoff_v1';
+
 interface CachedReply {
   reply: string;
   source: string;
@@ -233,6 +254,7 @@ function initTipoli(): void {
   const grabber = document.getElementById('askAiGrabber');
   const header = document.getElementById('askAiHeader');
   const closeBtn = document.getElementById('askAiClose') as HTMLButtonElement | null;
+  const maximizeBtn = document.getElementById('askAiMaximize') as HTMLAnchorElement | null;
   const clearBtn = document.getElementById('askAiClear') as HTMLButtonElement | null;
   const messages = document.getElementById('askAiMessages');
   const starters = document.getElementById('askAiStarters');
@@ -268,6 +290,7 @@ function initTipoli(): void {
   };
   let chatSessionId = makeEphemeralSessionId();
   let history: HistoryTurn[] = [];
+  let transcript: SavedTurn[] = [];
   let busy = false;
   let activeController: AbortController | null = null;
   let activeTimeoutId: number | null = null;
@@ -724,9 +747,126 @@ function initTipoli(): void {
     syncComposerState();
   }
 
+  function saveHandoffState(): void {
+    try {
+      const payload = {
+        sessionId: chatSessionId,
+        history: history.slice(-MAX_LOCAL_HISTORY),
+        transcript: transcript.slice(-40),
+        draft: input?.value || '',
+        reportsAvailable,
+        lastValidReply
+      };
+      sessionStorage.setItem(HANDOFF_KEY, JSON.stringify(payload));
+    } catch {
+      // Ignore storage errors (private browsing / restricted storage)
+    }
+  }
+
+  function clearHandoffState(): void {
+    try {
+      sessionStorage.removeItem(HANDOFF_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function restoreHandoffState(): void {
+    let raw: string | null = null;
+    try {
+      raw = sessionStorage.getItem(HANDOFF_KEY);
+      if (raw !== null) sessionStorage.removeItem(HANDOFF_KEY);
+    } catch {
+      return;
+    }
+    if (!raw) return;
+
+    let parsed: HandoffState | null = null;
+    try {
+      parsed = JSON.parse(raw) as HandoffState;
+    } catch {
+      return;
+    }
+    if (!parsed || typeof parsed !== 'object') return;
+
+    if (typeof parsed.sessionId === 'string' && parsed.sessionId.trim()) {
+      chatSessionId = parsed.sessionId.trim();
+    }
+    if (typeof parsed.reportsAvailable === 'boolean') {
+      reportsAvailable = parsed.reportsAvailable;
+    }
+    if (Array.isArray(parsed.history)) {
+      history = parsed.history
+        .filter(
+          (t): t is HistoryTurn =>
+            Boolean(t) &&
+            typeof t === 'object' &&
+            ((t as HistoryTurn).role === 'user' || (t as HistoryTurn).role === 'model') &&
+            typeof (t as HistoryTurn).text === 'string'
+        )
+        .slice(-MAX_LOCAL_HISTORY);
+    }
+    if (parsed.lastValidReply && typeof parsed.lastValidReply === 'object') {
+      const lvr = parsed.lastValidReply as CachedReply;
+      if (typeof lvr.reply === 'string' && typeof lvr.source === 'string') {
+        lastValidReply = lvr;
+      }
+    }
+    if (typeof parsed.draft === 'string' && input) {
+      input.value = parsed.draft.slice(0, MAX_CHARS);
+    }
+
+    if (Array.isArray(parsed.transcript) && parsed.transcript.length > 0) {
+      for (const item of parsed.transcript) {
+        if (!item || typeof item !== 'object') continue;
+        const turn = item as SavedTurn;
+        if (
+          (turn.role !== 'user' && turn.role !== 'bot' && turn.role !== 'note') ||
+          typeof turn.text !== 'string' ||
+          !turn.text
+        ) {
+          continue;
+        }
+        transcript.push(turn);
+        const row = appendMessage(turn.role, turn.text);
+        if (turn.role === 'bot') {
+          appendMetaAndActions(row, {
+            sourceLabel: typeof turn.sourceLabel === 'string' ? turn.sourceLabel : undefined,
+            sourceUrl: typeof turn.sourceUrl === 'string' ? turn.sourceUrl : undefined,
+            lastVerified: typeof turn.lastVerified === 'string' ? turn.lastVerified : undefined,
+            followUps: Array.isArray(turn.followUps)
+              ? turn.followUps.filter((q): q is string => typeof q === 'string' && q.trim().length > 0)
+              : undefined,
+            pageLinks: Array.isArray(turn.pageLinks)
+              ? turn.pageLinks.filter(
+                  (pl): pl is PageLink =>
+                    Boolean(pl) &&
+                    typeof pl === 'object' &&
+                    typeof pl.label === 'string' &&
+                    typeof pl.url === 'string'
+                )
+              : undefined
+          });
+        }
+      }
+      if (transcript.length > 0 && clearBtn) {
+        clearBtn.hidden = false;
+      }
+    }
+  }
+
   function replayCachedReply(entry: CachedReply, questionForHistory?: string): void {
     const displayText = stripDuplicateTrailingSource(entry.reply, entry.sourceUrl, entry.sourceLabel);
     const botRow = appendMessage('bot', displayText);
+    transcript.push({
+      role: 'bot',
+      text: displayText,
+      sourceLabel: entry.sourceLabel,
+      sourceUrl: entry.sourceUrl,
+      lastVerified: entry.lastVerified,
+      followUps: entry.followUps,
+      pageLinks: entry.pageLinks
+    });
     appendMetaAndActions(botRow, {
       sourceLabel: entry.sourceLabel,
       sourceUrl: entry.sourceUrl,
@@ -760,6 +900,9 @@ function initTipoli(): void {
 
     if (replaceRows && replaceRows.length > 0) {
       for (const el of replaceRows) el.remove();
+      if (transcript.length > 0 && transcript[transcript.length - 1].role === 'user' && transcript[transcript.length - 1].text === question) {
+        transcript.pop();
+      }
     }
 
     if (!isPageMode) {
@@ -770,6 +913,7 @@ function initTipoli(): void {
     }
 
     const userRow = appendMessage('user', question);
+    transcript.push({ role: 'user', text: question });
     if (input) {
       input.value = '';
       syncComposerState();
@@ -901,6 +1045,15 @@ function initTipoli(): void {
 
       const displayText = stripDuplicateTrailingSource(replyText, sourceUrl, sourceLabel);
       const botRow = appendMessage('bot', displayText);
+      transcript.push({
+        role: 'bot',
+        text: displayText,
+        sourceLabel,
+        sourceUrl,
+        lastVerified,
+        followUps,
+        pageLinks
+      });
 
       appendMetaAndActions(botRow, {
         sourceLabel,
@@ -944,7 +1097,9 @@ function initTipoli(): void {
       }
 
       if (data.privacyWarning === true) {
-        appendMessage('note', "Reminder: Don't share student IDs, phone numbers, emails, or passwords.");
+        const noteText = "Reminder: Don't share student IDs, phone numbers, emails, or passwords.";
+        appendMessage('note', noteText);
+        transcript.push({ role: 'note', text: noteText });
       }
 
       if (data.source !== 'fallback' && sourceStr !== 'smalltalk') {
@@ -1053,6 +1208,10 @@ function initTipoli(): void {
       setOpen(false);
     });
 
+    maximizeBtn?.addEventListener('click', () => {
+      saveHandoffState();
+    });
+
     document.addEventListener('pointerdown', (e) => {
       if (!isOpen) return;
       if (e.button !== 0 && e.pointerType === 'mouse') return;
@@ -1092,8 +1251,10 @@ function initTipoli(): void {
     cancelActiveRequest();
     chatSessionId = makeEphemeralSessionId();
     history = [];
+    transcript = [];
     replyCache.clear();
     lastValidReply = null;
+    clearHandoffState();
     setBusy(false);
     buildWelcomeAndStarters();
     if (canAutoFocus()) {
@@ -1121,6 +1282,9 @@ function initTipoli(): void {
     });
   });
 
+  if (isPageMode) {
+    restoreHandoffState();
+  }
   syncComposerState();
   if (isPageMode && canAutoFocus()) {
     input.focus();
