@@ -366,6 +366,41 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-credit-fee-379687",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "For students up to batch 253, the tuition is 6,500 BDT per credit. For students starting with batch 261 and onwards, the tuition is 8,000 BD",
+      "variants": [
+        "Credit fee"
+      ],
+      "keywords": [
+        "credit",
+        "fee"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "For students up to batch 253, the tuition is 6,500 BDT per credit.\nFor students starting with batch 261 and onwards, the tuition is 8,000 BDT per credit.",
+        "statementBn": "For students up to batch 253, the tuition is 6,500 BDT per credit.\nFor students starting with batch 261 and onwards, the tuition is 8,000 BDT per credit.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
