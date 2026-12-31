@@ -345,14 +345,13 @@ function getBrowserSpeechCtor(): BrowserSpeechCtor | null {
 export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerHandle {
   const { micBtn, langBtn, statusEl, input, onTranscriptChange, onFinalTranscript, isBusy } = opts;
 
-  const speechCtor = getBrowserSpeechCtor();
   const isTinyAsrSupported =
     typeof Worker !== 'undefined' &&
     typeof WebAssembly !== 'undefined' &&
     typeof navigator.mediaDevices?.getUserMedia === 'function' &&
     typeof AudioContext !== 'undefined';
 
-  if (!speechCtor && !isTinyAsrSupported) {
+  if (!isTinyAsrSupported) {
     micBtn.hidden = true;
     langBtn.hidden = true;
     return { reset: () => {} };
@@ -361,7 +360,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
   let onlineRec: BrowserSpeechRecognition | null = null;
   let onlineActive = false;
   let onlineFinalText = '';
-  let onlineFallBackBlocked = false; // If browser blocks/hangs online speech, skip straight to TinyASR
+  let onlineFallBackBlocked = true; // Default directly to reliable TinyASR (browser SpeechRecognition hangs on Android Chrome)
   let onlineWatchdog: number | null = null;
 
   function clearOnlineWatchdog(): void {
@@ -976,7 +975,9 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
   }
 
   function tryStartOnlineSpeech(): boolean {
-    if (!speechCtor || onlineFallBackBlocked || !navigator.onLine) return false;
+    if (onlineFallBackBlocked || !navigator.onLine) return false;
+    const speechCtor = getBrowserSpeechCtor();
+    if (!speechCtor) return false;
     try {
       const rec = new speechCtor();
       const isMobileUa = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -1145,6 +1146,9 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
 
       mediaStream = stream;
       prefixText = input.value.trim();
+      if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        input.blur();
+      }
       audioCtx = new AudioContext();
       if (audioCtx.state === 'suspended') {
         await audioCtx.resume();
