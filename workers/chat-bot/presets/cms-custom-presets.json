@@ -1169,6 +1169,41 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-i-have-many-issues-about-you-ffa7b0",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "I dont give a fuck.",
+      "variants": [
+        "I have many issues about you"
+      ],
+      "keywords": [
+        "many",
+        "issues"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "I dont give a fuck.",
+        "statementBn": "I dont give a fuck.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
