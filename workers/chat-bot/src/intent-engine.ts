@@ -16,6 +16,7 @@ import {
   type ChatHistoryTurn
 } from './normalize.ts';
 import { getDhakaTodayIso, renderTemplate, type AnswerPayload } from './templates.ts';
+import { matchSituationalQuery, isPersonalMultiConditionDilemma } from './situational.ts';
 
 export type IntentType =
   | 'define'
@@ -924,14 +925,34 @@ export function matchIntentEngine(rawQuery: string, history: ChatHistoryTurn[] =
   const norm = q.normalized;
   if (!norm) return null;
 
-  // Never intercept prompt injection or privacy messages (also guarded upstream in index.ts)
-  if (q.isPromptInjection || q.hasPrivacySignal) return null;
+  // Never intercept prompt injection, privacy messages, or personal multi-condition dilemmas
+  if (q.isPromptInjection || q.hasPrivacySignal || isPersonalMultiConditionDilemma(trimmed, q)) return null;
 
   // Never intercept multi-clause questions with '?' > 1
   const qMarks = (trimmed.match(/\?/g) || []).length;
   if (qMarks > 1) return null;
 
   const lang: 'en' | 'bn' = isBanglishQuery(trimmed, norm) ? 'bn' : 'en';
+
+  // --- 0. Situational English/Banglish & multi-turn follow-up matcher ---
+  const situationalHit = matchSituationalQuery(trimmed, history, q);
+  if (situationalHit) {
+    return {
+      matched: true,
+      id: situationalHit.id,
+      intent: situationalHit.topic === 'probation' ? 'probation'
+        : situationalHit.topic === 'course_drop' || situationalHit.topic === 'semester_drop' ? 'drop'
+        : situationalHit.topic === 'waiver' ? 'waiver'
+        : situationalHit.topic === 'i_grade' ? 'grade_lookup'
+        : 'grading_policy',
+      entities: [situationalHit.topic],
+      lang: situationalHit.lang,
+      reply: situationalHit.reply,
+      usedHistory: situationalHit.usedHistory,
+      sourceLabel: situationalHit.sourceLabel,
+      sourceUrl: situationalHit.sourceUrl
+    };
+  }
 
   // --- 1. Course-code questions (NEVER fuzz course codes!) ---
   if (q.courseCodes.length === 1) {

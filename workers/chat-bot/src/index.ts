@@ -23,6 +23,7 @@ import { handleSmallTalk } from './smalltalk';
 import { matchFacultyQuery } from './faculty';
 import { getDhakaTodayIso, renderTemplate, resolveMandatoryConflict, type OutOfScopePayload, type PrivacyRefusalPayload } from './templates';
 import { matchIntentEngine } from './intent-engine';
+import { isPersonalMultiConditionDilemma } from './situational';
 import { checkOffTopic } from './offtopic';
 import { matchPreset, type PresetIndex } from './matcher';
 import {
@@ -793,8 +794,9 @@ export default {
 
     // Check #6: Mandatory conflicts (retake, external transfer, EEE 498/498R 3-figure conflict, English hold).
     const hasPersonalAttempt = /\balready\s+(?:failed|took|taken|retaken|repeated|dropped)\b/i.test(activeMessage);
+    const isPersonalDilemma = isPersonalMultiConditionDilemma(activeMessage, activeQuery);
     const conflictPayload = resolveMandatoryConflict(activeMessage);
-    if (conflictPayload && !activeQuery.isMultiQuestion && !hasPersonalAttempt) {
+    if (conflictPayload && !activeQuery.isMultiQuestion && !hasPersonalAttempt && !isPersonalDilemma) {
       trackStat('local');
       const rendered = renderTemplate(conflictPayload, activeQuery.isBanglish ? 'bn' : 'en', todayDhaka);
       logEvent({
@@ -806,6 +808,7 @@ export default {
         {
           reply: rendered.text,
           source: 'conflict',
+          ...(activeQuery.isFollowUp || history.length > 0 ? { cacheable: false } : {}),
           matchedId: 'conflict:mandatory',
           expiry: null,
           followUps: rendered.followUps.slice(0, 3),
@@ -884,74 +887,76 @@ export default {
     }
 
     // Check #9: Precomputed preset matcher (approvedOnly: true blocks all held/pending entries!).
-    const match = matchPreset(message, PRESET_INDEX, {
-      approvedOnly: true,
-      history,
-      todayDhaka
-    });
-
-    if (
-      match.action === 'privacy_refusal' ||
-      match.action === 'out_of_scope' ||
-      match.action === 'preset_match' ||
-      match.action === 'clarify'
-    ) {
-      trackStat('local');
-      const rendered = match.rendered;
-      const sourceKind =
-        match.action === 'privacy_refusal'
-          ? 'guard'
-          : match.reason === 'smalltalk'
-            ? 'smalltalk'
-            : match.action === 'out_of_scope'
-              ? 'guard'
-              : match.reason === 'mandatory_conflict'
-                ? 'conflict'
-                : match.action === 'clarify'
-                  ? 'clarify'
-                  : 'preset';
-      const matchedExpiry = match.matchedId
-        ? (PRESET_INDEX.docs.find((d) => d.id === match.matchedId)?.expiry ?? null)
-        : null;
-      if (match.action === 'clarify' && env.CHAT_CACHE_KV) {
-        const logTask = recordQuestionForReview(env.CHAT_CACHE_KV, {
-          question: message,
-          aiReply: rendered?.text || '',
-          reason: 'clarify',
-          lang: match.lang === 'bn' ? 'bn' : 'en',
-          hasHistory: history.length > 0
-        }).catch(() => {});
-        if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(logTask);
-        else await logTask;
-      }
-      logEvent({
-        event: 'chat_preset',
-        status: 200,
-        action: match.action,
-        reason: match.reason,
-        matchedId: match.matchedId,
-        banglish: match.lang === 'bn',
-        cpuMs: match.cpuMs,
-        durationMs: Date.now() - startMs
+    if (!isPersonalDilemma) {
+      const match = matchPreset(message, PRESET_INDEX, {
+        approvedOnly: true,
+        history,
+        todayDhaka
       });
-      return jsonResponse(
-        {
-          reply: rendered?.text || '',
-          source: sourceKind,
-          ...(match.signals.usedHistoryContext ? { cacheable: false } : {}),
-          ...(match.matchedId ? { matchedId: match.matchedId } : {}),
-          ...(rendered?.sourceLabel ? { sourceLabel: rendered.sourceLabel } : {}),
-          ...(rendered?.sourceUrl ? { sourceUrl: rendered.sourceUrl } : {}),
-          ...(rendered?.lastVerified ? { lastVerified: rendered.lastVerified } : {}),
-          expiry: matchedExpiry,
-          followUps: match.followUps.slice(0, 3),
-          privacyWarning: match.action === 'privacy_refusal',
-          reportsEnabled
-        },
-        200,
-        origin,
-        allowedOrigins
-      );
+
+      if (
+        match.action === 'privacy_refusal' ||
+        match.action === 'out_of_scope' ||
+        match.action === 'preset_match' ||
+        match.action === 'clarify'
+      ) {
+        trackStat('local');
+        const rendered = match.rendered;
+        const sourceKind =
+          match.action === 'privacy_refusal'
+            ? 'guard'
+            : match.reason === 'smalltalk'
+              ? 'smalltalk'
+              : match.action === 'out_of_scope'
+                ? 'guard'
+                : match.reason === 'mandatory_conflict'
+                  ? 'conflict'
+                  : match.action === 'clarify'
+                    ? 'clarify'
+                    : 'preset';
+        const matchedExpiry = match.matchedId
+          ? (PRESET_INDEX.docs.find((d) => d.id === match.matchedId)?.expiry ?? null)
+          : null;
+        if (match.action === 'clarify' && env.CHAT_CACHE_KV) {
+          const logTask = recordQuestionForReview(env.CHAT_CACHE_KV, {
+            question: message,
+            aiReply: rendered?.text || '',
+            reason: 'clarify',
+            lang: match.lang === 'bn' ? 'bn' : 'en',
+            hasHistory: history.length > 0
+          }).catch(() => {});
+          if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(logTask);
+          else await logTask;
+        }
+        logEvent({
+          event: 'chat_preset',
+          status: 200,
+          action: match.action,
+          reason: match.reason,
+          matchedId: match.matchedId,
+          banglish: match.lang === 'bn',
+          cpuMs: match.cpuMs,
+          durationMs: Date.now() - startMs
+        });
+        return jsonResponse(
+          {
+            reply: rendered?.text || '',
+            source: sourceKind,
+            ...(match.signals.usedHistoryContext ? { cacheable: false } : {}),
+            ...(match.matchedId ? { matchedId: match.matchedId } : {}),
+            ...(rendered?.sourceLabel ? { sourceLabel: rendered.sourceLabel } : {}),
+            ...(rendered?.sourceUrl ? { sourceUrl: rendered.sourceUrl } : {}),
+            ...(rendered?.lastVerified ? { lastVerified: rendered.lastVerified } : {}),
+            expiry: matchedExpiry,
+            followUps: match.followUps.slice(0, 3),
+            privacyWarning: match.action === 'privacy_refusal',
+            reportsEnabled
+          },
+          200,
+          origin,
+          allowedOrigins
+        );
+      }
     }
 
     // Check #10: Auto-cache (`qa:v1:<lang>:<hash>`), then off-topic guard, then Gemini, then fallback.

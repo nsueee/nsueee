@@ -79,11 +79,14 @@ const FOLLOW_UP_CLIENT_RE =
 const PRONOUN_LESS_FOLLOWUP_CLIENT_RE =
   /^(?:more\s+)?(?:details?|detail|info|information|bio|biography|profile|background|intro|introduction|summary|lore|facts?|overview|more|skills?|skillset|tech\s*stack|stack|tools?|projects?|experience|website|web\s*site|portfolio|personal\s+site|github|socials?|aro(?:\s+bolo|\s+bolen|\s+dao)?|aaro(?:\s+bolo)?|bistaro|bistarito|porichoy|email|mail|office|room|chamber|desk|designation|rank|position|title|podobi|department|dept|initial|initials|status|adjunct|on\s+leave|active|prereq|prerequisite|prerequisites|credits?|cr|lab|labs|formula|formulas|equation|sutro|unit|units|ekok|use|uses|application|applications|unlocks?|next\s+course|what\s+comes\s+after|which\s+course|which\s+semester|semester|why|keno|koto\s+credit|lab\s+ache|er\s+por\s+ki|er\s+prereq|er\s+lab|er\s+credit)(?:\s+(?:please|pls|plz|dao|din|den|bolo|bolen|ki|koto|naki|ache))?$/i;
 
+const SITUATIONAL_FOLLOWUP_CLIENT_RE =
+  /^(?:koto\s+semester|koy\s+semester|koto\s+term|koybar|kotobar|taka\s+ferot|refund|cgpa\s+kome|cgpa\s+te\s+effect|best\s+grade|average|parents\s+lagbe|guardian\s+lagbe|chair\s+er\s+kache|undertaking|how\s+to\s+get\s+out|ber\s+hobo\s+kivabe|kivabe\s+ber\s+hobo|how\s+to\s+apply|kivabe\s+apply\s+korbo|keep\s+waiver|waiver\s+rakhte|extra\s+credit|clear\s+korte|koto\s+din|deadline|last\s+date|kobe\s+last\s+date|after\s+deadline|deadline\s+par\s+hole|readmit|abar\s+bhorti|fresh\s+start|probation\s+count)(?:\s+(?:time\s+pabo|pabo|lagbe|lage|hobe|hoy|kobe|koto|naki|ache|korbo|kora\s+jay|dewa\s+jay|count\s+hoy))?$/i;
+
 function isFollowUpForClientCache(raw: string): boolean {
   const withoutCodes = raw.replace(COURSE_CODE_STRIP_RE, ' ');
   if (FOLLOW_UP_CLIENT_RE.test(withoutCodes)) return true;
   const trimmed = withoutCodes.trim().replace(/[?!.,;:]+$/g, '').trim();
-  return PRONOUN_LESS_FOLLOWUP_CLIENT_RE.test(trimmed);
+  return PRONOUN_LESS_FOLLOWUP_CLIENT_RE.test(trimmed) || SITUATIONAL_FOLLOWUP_CLIENT_RE.test(trimmed);
 }
 
 function normalizeCacheKey(raw: string): string {
