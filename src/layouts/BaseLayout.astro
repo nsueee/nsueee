@@ -182,6 +182,11 @@ const bodyClasses = [wide ? 'is-wide-page' : '', isHome ? 'is-home-page' : ''].f
 
     <script>
       import '../scripts/site-ui.ts';
+      if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+        window.addEventListener('load', () => {
+          void navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
     </script>
   </body>
 </html>

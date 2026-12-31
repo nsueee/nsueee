@@ -766,6 +766,71 @@ body.askai-scroll-locked {
   background: var(--accent-soft);
 }
 
+.askai-engine-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-left: 0.15rem;
+}
+
+.askai-engine-badge.is-online {
+  background: rgba(6, 118, 71, 0.12);
+  color: #067647;
+}
+
+[data-theme="dark"] .askai-engine-badge.is-online {
+  background: rgba(71, 205, 137, 0.18);
+  color: #75e0a7;
+}
+
+.askai-engine-badge.is-offline {
+  background: rgba(9, 125, 178, 0.12);
+  color: #097db2;
+}
+
+[data-theme="dark"] .askai-engine-badge.is-offline {
+  background: rgba(41, 176, 231, 0.2);
+  color: #7cd4f5;
+}
+
+.tipoli-voice-hints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.1rem 0.25rem 0;
+  font-size: 0.76rem;
+  color: var(--tipoli-page-muted);
+}
+
+.tipoli-voice-hints-label {
+  font-weight: 600;
+  margin-right: 0.1rem;
+}
+
+.tipoli-voice-hint {
+  border: 1px dashed var(--tipoli-line-strong);
+  background: transparent;
+  color: var(--tipoli-page-muted);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.tipoli-voice-hint:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
 .askai-voice-status-text {
   display: inline-flex;
   align-items: center;

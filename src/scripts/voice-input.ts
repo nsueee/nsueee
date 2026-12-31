@@ -427,7 +427,8 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     text: string,
     tone: 'info' | 'recording' | 'error' = 'info',
     showCancel = false,
-    progressPct?: number
+    progressPct?: number,
+    engineBadge?: 'Online' | 'Offline'
   ): void {
     clearStatusTimer();
     if (!text) {
@@ -452,6 +453,12 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       textWrap.appendChild(dot);
     }
     textWrap.appendChild(document.createTextNode(text));
+    if (engineBadge) {
+      const badge = document.createElement('span');
+      badge.className = `askai-engine-badge is-${engineBadge.toLowerCase()}`;
+      badge.textContent = engineBadge;
+      textWrap.appendChild(badge);
+    }
     row.appendChild(textWrap);
 
     if (showCancel) {
@@ -755,7 +762,9 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     setStatus(
       lang === 'bn' ? 'Listening (Bangla / Banglish)…' : 'Listening (English)…',
       'recording',
-      true
+      true,
+      undefined,
+      'Offline'
     );
   }
 
@@ -983,7 +992,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           : mode === 'bn'
             ? 'Listening (Bangla / Banglish)…'
             : 'Listening (Auto BN / EN)…';
-      setStatus(label, 'recording', true);
+      setStatus(label, 'recording', true, undefined, 'Online');
 
       rec.onresult = (ev: BrowserSpeechEvent) => {
         if (!onlineActive) return;
@@ -1130,7 +1139,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
 
       if (mode === 'auto') {
         detectingLang = true;
-        setStatus('Listening (Auto EN / BN)…', 'recording', true);
+        setStatus('Listening (Auto EN / BN)…', 'recording', true, undefined, 'Offline');
       } else {
         detectingLang = false;
         await startAsrSession(mode, []);

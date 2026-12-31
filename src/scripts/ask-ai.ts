@@ -559,6 +559,34 @@ function initTipoli(): void {
       row.appendChild(retryBtn);
     }
 
+    const bubbleTextEl = row.querySelector<HTMLElement>('.askai-bubble');
+    const copyableText = bubbleTextEl?.textContent?.trim() || '';
+    const appendCopyButton = (targetRow: HTMLElement): void => {
+      if (!copyableText) return;
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'askai-fb-btn askai-copy-btn';
+      copyBtn.textContent = 'Copy';
+      copyBtn.setAttribute('aria-label', 'Copy answer');
+      copyBtn.addEventListener('click', () => {
+        void (async () => {
+          try {
+            await navigator.clipboard.writeText(copyableText);
+            copyBtn.textContent = 'Copied!';
+            window.setTimeout(() => {
+              copyBtn.textContent = 'Copy';
+            }, 1600);
+          } catch {
+            copyBtn.textContent = 'Failed';
+            window.setTimeout(() => {
+              copyBtn.textContent = 'Copy';
+            }, 1600);
+          }
+        })();
+      });
+      targetRow.appendChild(copyBtn);
+    };
+
     if (
       reportsAvailable &&
       options.feedback &&
@@ -659,6 +687,7 @@ function initTipoli(): void {
 
       fbWrap.appendChild(upBtn);
       fbWrap.appendChild(downBtn);
+      appendCopyButton(fbWrap);
       fbWrap.appendChild(status);
       row.appendChild(fbWrap);
       row.appendChild(reportBox);
