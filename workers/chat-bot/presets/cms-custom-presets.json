@@ -548,6 +548,42 @@
           "lastVerified": "2026-12-31"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-which-is-harder-eee-141-or-eee-241-c6223f",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Na porle both but in general EEE 241",
+      "variants": [
+        "Which is harder, EEE 141 or EEE 241?"
+      ],
+      "keywords": [
+        "harder",
+        "141",
+        "241"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2026-12-31",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2026-12-31",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Na porle both but in general EEE 241",
+        "statementBn": "Na porle both but in general EEE 241",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2026-12-31"
+        }
+      }
     }
   ]
 }
