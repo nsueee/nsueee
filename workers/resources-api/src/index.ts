@@ -70,7 +70,9 @@ const FACULTY_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9 ._-]{0,23}$/;
 const COURSE_CODE_RE = /^EEE\s+\d{3}[A-Z]?$/;
 const MIME_TYPE_RE = /^[a-z0-9][a-z0-9!#$&^_.+-]{0,60}\/[a-z0-9][a-z0-9!#$&^_.+-]{0,60}$/i;
 const MAX_FACULTIES_PER_COURSE = 200;
+const MAX_FILES_PER_FOLDER = 200;
 const MAX_FILENAME_LEN = 120;
+const JWKS_MIN_REFRESH_MS = 60 * 1000;
 const BLOCKED_EXTENSIONS = new Set([
   '.exe', '.bat', '.cmd', '.sh', '.ps1', '.msi', '.vbs', '.js', '.mjs',
   '.cjs', '.html', '.htm', '.xhtml', '.svg', '.scr', '.dll', '.com', '.jar',
@@ -78,7 +80,18 @@ const BLOCKED_EXTENSIONS = new Set([
 ]);
 
 let cachedJwks: { keys: GoogleJwk[]; expiresAt: number } | null = null;
+let jwksLastFetchedAt = 0;
 let cachedDriveToken: { token: string; expiresAt: number } | null = null;
+
+function safeParseArray<T>(raw: string | null): T[] {
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as T[]) : [];
+  } catch {
+    return [];
+  }
+}
 
 function safeDecode(raw: string): string | null {
   try {
@@ -96,7 +109,9 @@ function sanitizeFilename(raw: string): string {
     .replace(/\.\.+/g, '.')
     .trim()
     .replace(/^\.+/, '')
+    .replace(/[.\s]+$/, '')
     .slice(0, MAX_FILENAME_LEN)
+    .replace(/[.\s]+$/, '')
     .trim();
   return cleaned || 'resource-file';
 }
@@ -129,11 +144,14 @@ function normalizeCourseCode(raw: string): string | null {
 }
 
 function corsHeaders(req: Request, env: Env): Record<string, string> {
-  const origin = req.headers.get('Origin') || '';
-  const allowed = (env.ALLOWED_ORIGINS || '')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const rawOrigin = req.headers.get('Origin') || '';
+  const normOrigin = rawOrigin.trim().replace(/\/+$/, '').toLowerCase();
+  const allowed = new Set(
+    (env.ALLOWED_ORIGINS || '')
+      .split(',')
+      .map((s) => s.trim().replace(/\/+$/, '').toLowerCase())
+      .filter(Boolean)
+  );
   const headers: Record<string, string> = {
     'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
@@ -142,8 +160,8 @@ function corsHeaders(req: Request, env: Env): Record<string, string> {
     'Referrer-Policy': 'no-referrer',
     Vary: 'Origin'
   };
-  if (origin && allowed.includes(origin)) {
-    headers['Access-Control-Allow-Origin'] = origin;
+  if (rawOrigin && allowed.has(normOrigin)) {
+    headers['Access-Control-Allow-Origin'] = rawOrigin;
   }
   return headers;
 }
@@ -168,12 +186,17 @@ function decodeBase64Url(input: string): Uint8Array {
   return bytes;
 }
 
-async function getGoogleJwks(): Promise<GoogleJwk[]> {
-  if (cachedJwks && Date.now() < cachedJwks.expiresAt) return cachedJwks.keys;
+async function getGoogleJwks(forceRefresh = false): Promise<GoogleJwk[]> {
+  const now = Date.now();
+  if (!forceRefresh && cachedJwks && now < cachedJwks.expiresAt) return cachedJwks.keys;
+  if (forceRefresh && now - jwksLastFetchedAt < JWKS_MIN_REFRESH_MS && cachedJwks) {
+    return cachedJwks.keys;
+  }
   const res = await fetch('https://www.googleapis.com/oauth2/v3/certs');
   if (!res.ok) throw new Error('Unable to fetch Google signing keys.');
   const data = (await res.json()) as { keys: GoogleJwk[] };
-  cachedJwks = { keys: data.keys || [], expiresAt: Date.now() + 60 * 60 * 1000 };
+  jwksLastFetchedAt = now;
+  cachedJwks = { keys: Array.isArray(data.keys) ? data.keys : [], expiresAt: now + 60 * 60 * 1000 };
   return cachedJwks.keys;
 }
 
@@ -185,6 +208,7 @@ async function verifyGoogleUser(
   const match = /^Bearer\s+(.+)$/i.exec(auth);
   if (!match) return null;
   const token = match[1].trim();
+  if (token.length > 8192) return null;
   const parts = token.split('.');
   if (parts.length !== 3) return null;
 
@@ -215,9 +239,13 @@ async function verifyGoogleUser(
     const email = payload.email.trim().toLowerCase();
     if (!email || !email.includes('@')) return null;
 
-    const jwks = await getGoogleJwks();
-    const jwk = jwks.find((k) => k.kid === header.kid);
-    if (!jwk) return null;
+    let jwk = (await getGoogleJwks(false)).find((k) => k.kid === header.kid);
+    if (!jwk) {
+      jwk = (await getGoogleJwks(true)).find((k) => k.kid === header.kid);
+    }
+    if (!jwk || jwk.kty !== 'RSA' || (jwk.alg && jwk.alg !== 'RS256') || (jwk.use && jwk.use !== 'sig')) {
+      return null;
+    }
 
     const key = await crypto.subtle.importKey(
       'jwk',
@@ -371,7 +399,7 @@ async function uploadToGoogleDrive(
   };
 
   // Allow anyone with link to view/download (public course resources)
-  await fetch(`https://www.googleapis.com/drive/v3/files/${uploaded.id}/permissions`, {
+  await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(uploaded.id)}/permissions`, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${token}`,
@@ -397,12 +425,12 @@ function filesListKey(courseCode: string, facultyKey: string, folderId: string):
 
 async function getFaculties(env: Env, courseCode: string): Promise<StoredFaculty[]> {
   const raw = await env.RESOURCES_KV.get(facultyListKey(courseCode));
-  return raw ? (JSON.parse(raw) as StoredFaculty[]) : [];
+  return safeParseArray<StoredFaculty>(raw);
 }
 
 async function getFiles(env: Env, courseCode: string, facultyKey: string, folderId: string): Promise<StoredFile[]> {
   const raw = await env.RESOURCES_KV.get(filesListKey(courseCode, facultyKey, folderId));
-  return raw ? (JSON.parse(raw) as StoredFile[]) : [];
+  return safeParseArray<StoredFile>(raw);
 }
 
 export default {
@@ -457,7 +485,7 @@ export default {
       for (const k of list.keys) {
         const raw = await env.RESOURCES_KV.get(k.name);
         if (!raw) continue;
-        const faculties = JSON.parse(raw) as StoredFaculty[];
+        const faculties = safeParseArray<StoredFaculty>(raw);
         if (faculties.length === 0) continue;
         const courseCode = faculties[0]?.courseCode || k.name.replace('faculties:', '').toUpperCase();
         const enrichedFacs = await Promise.all(
@@ -687,7 +715,7 @@ export default {
       for (const k of list.keys) {
         const raw = await env.RESOURCES_KV.get(k.name);
         if (!raw) continue;
-        const faculties = JSON.parse(raw) as StoredFaculty[];
+        const faculties = safeParseArray<StoredFaculty>(raw);
         let totalFiles = 0;
         const courseCode = faculties[0]?.courseCode || k.name.replace('faculties:', '').toUpperCase();
         for (const fac of faculties) {
@@ -801,9 +829,10 @@ export default {
         const user = await verifyNsuUser(req, env);
         if (!user) return json({ error: 'Please sign in with an @northsouth.edu Google account.' }, 401, req, env);
         const courseCode = normalizeCourseCode(filesMatch[1]);
-        const facultyKey = normalizeKey(decodeURIComponent(filesMatch[2]));
-        const folderId = decodeURIComponent(filesMatch[3]);
-        if (!courseCode || !VALID_FOLDERS.has(folderId)) {
+        const decodedFaculty = safeDecode(filesMatch[2]);
+        const folderId = safeDecode(filesMatch[3]);
+        const facultyKey = decodedFaculty ? normalizeKey(decodedFaculty) : '';
+        if (!courseCode || !facultyKey || !folderId || !VALID_FOLDERS.has(folderId)) {
           return json({ error: 'Invalid course or folder.' }, 400, req, env);
         }
 
@@ -811,11 +840,21 @@ export default {
         const faculty = faculties.find((f) => f.key === facultyKey);
         if (!faculty) return json({ error: 'Faculty folder not found.' }, 404, req, env);
 
+        const existing = await getFiles(env, courseCode, facultyKey, folderId);
+        if (existing.length >= MAX_FILES_PER_FOLDER) {
+          return json({ error: `This folder has reached the maximum of ${MAX_FILES_PER_FOLDER} files.` }, 429, req, env);
+        }
+
+        const maxBytes = Number(env.MAX_FILE_SIZE_BYTES || 26214400);
+        const contentLen = Number.parseInt(req.headers.get('Content-Length') || '', 10);
+        if (Number.isFinite(contentLen) && contentLen > maxBytes + 1024 * 1024) {
+          return json({ error: `Upload payload exceeds the ${Math.round(maxBytes / (1024 * 1024))} MB file limit.` }, 413, req, env);
+        }
+
         const form = await req.formData();
         const file = form.get('file');
         if (!(file instanceof File)) return json({ error: 'Missing file.' }, 400, req, env);
 
-        const maxBytes = Number(env.MAX_FILE_SIZE_BYTES || 26214400);
         if (file.size <= 0 || file.size > maxBytes) {
           return json({ error: `File size must be between 1 byte and ${Math.round(maxBytes / (1024 * 1024))} MB.` }, 400, req, env);
         }
@@ -857,7 +896,6 @@ export default {
           viewUrl: uploaded.viewUrl
         };
 
-        const existing = await getFiles(env, courseCode, facultyKey, folderId);
         existing.unshift(item);
         await env.RESOURCES_KV.put(filesListKey(courseCode, facultyKey, folderId), JSON.stringify(existing));
 

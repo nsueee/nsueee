@@ -285,9 +285,10 @@ function normalizeHistory(raw: unknown): ChatTurn[] {
 }
 
 function hasLikelyPersonalInfo(text: string): boolean {
-  // NSU-style 7–10 digit student IDs, email addresses, or BD mobile numbers
+  // NSU-style 7–10 digit student IDs (plain or spaced/hyphenated), email addresses, or BD mobile numbers
   return (
     /\b\d{7,10}\b/.test(text) ||
+    /\b\d{3}[\s-]\d{4}[\s-]\d{3}\b/.test(text) ||
     /\b(?:\+?880|0)1[3-9]\d{8}\b/.test(text.replace(/[\s-]/g, '')) ||
     /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(text)
   );

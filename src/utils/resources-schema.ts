@@ -157,6 +157,7 @@ export function isSafeHttpUrl(raw: string): boolean {
   try {
     const u = new URL(raw);
     if (u.protocol !== 'https:') return false;
+    if (u.username || u.password) return false;
     const host = u.hostname.toLowerCase();
     return host === 'drive.google.com' || host === 'docs.google.com';
   } catch {

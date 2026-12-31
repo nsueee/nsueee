@@ -37,7 +37,7 @@ interface ChatResponsePayload {
 }
 
 function isSafeRelativePageLink(rawUrl: string): string | null {
-  return /^\/[a-z0-9/_-]*$/i.test(rawUrl) ? rawUrl : null;
+  return /^\/(?!\/)[a-z0-9/_-]*$/i.test(rawUrl) ? rawUrl : null;
 }
 
 const ALLOWED_LINK_HOSTS = [
@@ -144,6 +144,7 @@ function isAllowedLink(rawUrl: string): string | null {
   try {
     const parsed = new URL(cleaned);
     if (parsed.protocol !== 'https:') return null;
+    if (parsed.username || parsed.password) return null;
     const host = parsed.hostname.toLowerCase();
     const ok = ALLOWED_LINK_HOSTS.some((d) => host === d || host.endsWith(`.${d}`));
     return ok ? parsed.toString() : null;

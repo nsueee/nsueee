@@ -72,6 +72,7 @@ function isAllowed(raw) {
   try {
     const u = new URL(cleaned);
     if (u.protocol !== 'https:') return false;
+    if (u.username || u.password) return false;
     const h = u.hostname.toLowerCase();
     for (const d of allAllowed) {
       if (h === d || h.endsWith('.' + d)) return true;

@@ -158,8 +158,6 @@ export function sanitizePlainTextReplyWithStats(
     text = text.replace(
       /(^|[\s(:])((?:www\.)?(?:northsouth\.edu|ece\.northsouth\.edu|admissions\.northsouth\.edu|rds3\.northsouth\.edu|ieeensusb\.org|portal\.ieeensusb\.org|nsusc\.acm\.org|dash\.nsuacmsc\.org|nsuacmsc\.org|nsueee\.com)(?:\/[^\s),;]*)?)/gi,
       (full, lead: string, bare: string) => {
-        // Skip if this is part of an email address (e.g. @northsouth.edu)
-        if (lead === '' && full.startsWith('@')) return full;
         const candidate = `https://${bare}`;
         if (isUrlAllowed(candidate, allowlist)) {
           return `${lead}${candidate}`;

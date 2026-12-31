@@ -104,6 +104,7 @@ jobs:
             try {
               const u = new URL(cleanUrl(raw));
               if (u.protocol !== 'https:') return false;
+              if (u.username || u.password) return false;
               const h = u.hostname.toLowerCase();
               return domains.some((d) => h === d || h.endsWith('.' + d));
             } catch {

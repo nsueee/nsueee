@@ -1281,14 +1281,16 @@ uploadSubmit?.addEventListener('click', async () => {
   if (uploadError) uploadError.hidden = true;
   if (progressWrap) progressWrap.hidden = false;
 
+  let done = 0;
+  const totalCount = selectedFiles.length;
   try {
-    let done = 0;
-    for (const file of selectedFiles) {
+    while (selectedFiles.length > 0) {
+      const file = selectedFiles[0];
       if (progressText) {
-        progressText.textContent = `Uploading ${done + 1} of ${selectedFiles.length}: ${file.name}`;
+        progressText.textContent = `Uploading ${done + 1} of ${totalCount}: ${file.name}`;
       }
       if (progressBar) {
-        progressBar.style.width = `${Math.round((done / selectedFiles.length) * 100)}%`;
+        progressBar.style.width = `${Math.round((done / totalCount) * 100)}%`;
       }
 
       const form = new FormData();
@@ -1310,6 +1312,7 @@ uploadSubmit?.addEventListener('click', async () => {
         const data = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(data.error || `Failed to upload ${file.name}`);
       }
+      selectedFiles.shift();
       done++;
     }
 
@@ -1318,14 +1321,20 @@ uploadSubmit?.addEventListener('click', async () => {
     await fetchFacultyFolders(course.code, true);
     await fetchSummaries();
     closeUploadModal();
-    showToast(`Uploaded ${selectedFiles.length === 1 ? '1 file' : `${done} files`} to ${folder.shortLabel}`);
+    showToast(`Uploaded ${done === 1 ? '1 file' : `${done} files`} to ${folder.shortLabel}`);
     pushRoute({ courseCode: course.code, facultyKey: faculty.key, folderId: folder.id }, true);
   } catch (error) {
+    renderSelectedFiles();
+    if (done > 0) {
+      await fetchFolderFiles(course.code, faculty.key, folder.id, true);
+      await fetchFacultyFolders(course.code, true);
+      await fetchSummaries();
+    }
     if (uploadError) {
       uploadError.textContent = error instanceof Error ? error.message : 'Upload failed.';
       uploadError.hidden = false;
     }
-    uploadSubmit.disabled = false;
+    uploadSubmit.disabled = selectedFiles.length === 0;
   }
 });
 
