@@ -1310,6 +1310,40 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-tell-me-some-features-of-you-that-on-24654b",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Iam the goat",
+      "variants": [
+        "Tell me some features of you that only you know"
+      ],
+      "keywords": [
+        "features"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Iam the goat",
+        "statementBn": "Iam the goat",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
