@@ -691,6 +691,42 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-mama-department-chair-k-38b9c9",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "The current ECE Department Chair is Dr. Sifat Momen [SfM1]. Please note that the official ECE directory page may still show the previous cha",
+      "variants": [
+        "mama department chair k"
+      ],
+      "keywords": [
+        "mama",
+        "department",
+        "chair"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "The current ECE Department Chair is Dr. Sifat Momen [SfM1]. Please note that the official ECE directory page may still show the previous chair, Dr. Mohammad Abdul Matin [mtn].",
+        "statementBn": "The current ECE Department Chair is Dr. Sifat Momen [SfM1]. Please note that the official ECE directory page may still show the previous chair, Dr. Mohammad Abdul Matin [mtn].",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
