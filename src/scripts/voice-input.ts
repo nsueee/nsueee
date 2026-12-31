@@ -778,13 +778,23 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     }
   });
 
-  // Stop recording cleanly if the form is submitted manually
+  // When the user submits manually (taps Send ↑ or presses Enter), the message is already being sent.
+  // Stop recording cleanly, discard buffers, and NEVER write old text back into the input box.
   input.form?.addEventListener('submit', () => {
-    if (recording) {
-      void stopRecording(false);
-    } else {
-      acceptingEvents = false;
-      clearTranscriptBuffers();
+    const wasActive = recording || starting;
+    recording = false;
+    starting = false;
+    stopping = false;
+    acceptingEvents = false;
+    releaseAudio();
+    clearTranscriptBuffers();
+    input.value = '';
+    onTranscriptChange();
+    syncMicButton();
+    syncLangButton();
+    setStatus('', 'info');
+    if (wasActive && worker) {
+      worker.postMessage({ type: 'stop' });
     }
   });
 
