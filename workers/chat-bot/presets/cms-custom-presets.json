@@ -1098,6 +1098,42 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-why-my-rds-portal-is-not-opening-58a6ef",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "World famous it things. Try later or contact them",
+      "variants": [
+        "Why my rds portal is not opening"
+      ],
+      "keywords": [
+        "rds",
+        "portal",
+        "opening"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-01",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-01",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "World famous it things. Try later or contact them",
+        "statementBn": "World famous it things. Try later or contact them",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-01"
+        }
+      }
     }
   ]
 }
