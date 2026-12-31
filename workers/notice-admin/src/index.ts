@@ -73,7 +73,7 @@ const MAX_EVENT_BODY_BYTES = 450 * 1024; // 450 KB for event PUT with <=300 KB W
 const JWKS_MIN_REFRESH_MS = 60 * 1000;
 
 const EVENT_CHAPTERS: ChapterSlug[] = ['ieee-sb', 'ieee-pes', 'ieee-wie', 'ieee-ias', 'acm'];
-const EVENT_AUDIENCES = ['Freshers', 'All NSU Students', 'EEE Students', 'Chapter Members', 'Open to All'];
+const EVENT_AUDIENCES = ['Freshers', 'All NSU Students', 'EEE Students', 'ECE Students', 'CSE Students', 'Chapter Members', 'Open to All'];
 
 const ALLOWED_CATEGORIES = [
   'Advising & Registration',

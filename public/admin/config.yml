@@ -43,7 +43,7 @@ collections:
       - { label: "Registration Link (HTTPS only)", name: "registrationUrl", widget: "string", required: false, pattern: ["^https://.+", "Must start with https://"] }
       - { label: "Registration Deadline (+06:00)", name: "registrationDeadline", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: false }
       - { label: "Registration Fee (e.g., Free or BDT 200)", name: "fee", widget: "string", default: "Free", required: true }
-      - { label: "Target Audience", name: "audience", widget: "select", options: ["Freshers", "All NSU Students", "EEE Students", "Chapter Members", "Open to All"], default: "All NSU Students", required: true }
+      - { label: "Target Audience", name: "audience", widget: "select", options: ["Freshers", "All NSU Students", "EEE Students", "ECE Students", "CSE Students", "Chapter Members", "Open to All"], default: "All NSU Students", required: true }
       - { label: "Semester Archive Tag (e.g., Fall 2026)", name: "semesterTag", widget: "string", required: true }
       - { label: "Event Poster (auto-converted to WebP, max 300 KB)", name: "poster", widget: "image", required: true }
       - { label: "Poster Alt Text", name: "posterAlt", widget: "string", required: true }
@@ -67,7 +67,7 @@ collections:
       - { label: "Registration Link (HTTPS only)", name: "registrationUrl", widget: "string", required: false, pattern: ["^https://.+", "Must start with https://"] }
       - { label: "Registration Deadline (+06:00)", name: "registrationDeadline", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: false }
       - { label: "Registration Fee (e.g., Free or BDT 200)", name: "fee", widget: "string", default: "Free", required: true }
-      - { label: "Target Audience", name: "audience", widget: "select", options: ["Freshers", "All NSU Students", "EEE Students", "Chapter Members", "Open to All"], default: "All NSU Students", required: true }
+      - { label: "Target Audience", name: "audience", widget: "select", options: ["Freshers", "All NSU Students", "EEE Students", "ECE Students", "CSE Students", "Chapter Members", "Open to All"], default: "All NSU Students", required: true }
       - { label: "Semester Archive Tag (e.g., Fall 2026)", name: "semesterTag", widget: "string", required: true }
       - { label: "Event Poster (auto-converted to WebP, max 300 KB)", name: "poster", widget: "image", required: true }
       - { label: "Poster Alt Text", name: "posterAlt", widget: "string", required: true }
@@ -91,7 +91,7 @@ collections:
       - { label: "Registration Link (HTTPS only)", name: "registrationUrl", widget: "string", required: false, pattern: ["^https://.+", "Must start with https://"] }
       - { label: "Registration Deadline (+06:00)", name: "registrationDeadline", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: false }
       - { label: "Registration Fee (e.g., Free or BDT 200)", name: "fee", widget: "string", default: "Free", required: true }
-      - { label: "Target Audience", name: "audience", widget: "select", options: ["Freshers", "All NSU Students", "EEE Students", "Chapter Members", "Open to All"], default: "All NSU Students", required: true }
+      - { label: "Target Audience", name: "audience", widget: "select", options: ["Freshers", "All NSU Students", "EEE Students", "ECE Students", "CSE Students", "Chapter Members", "Open to All"], default: "All NSU Students", required: true }
       - { label: "Semester Archive Tag (e.g., Fall 2026)", name: "semesterTag", widget: "string", required: true }
       - { label: "Event Poster (auto-converted to WebP, max 300 KB)", name: "poster", widget: "image", required: true }
       - { label: "Poster Alt Text", name: "posterAlt", widget: "string", required: true }
@@ -115,7 +115,7 @@ collections:
       - { label: "Registration Link (HTTPS only)", name: "registrationUrl", widget: "string", required: false, pattern: ["^https://.+", "Must start with https://"] }
       - { label: "Registration Deadline (+06:00)", name: "registrationDeadline", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: false }
       - { label: "Registration Fee (e.g., Free or BDT 200)", name: "fee", widget: "string", default: "Free", required: true }
-      - { label: "Target Audience", name: "audience", widget: "select", options: ["Freshers", "All NSU Students", "EEE Students", "Chapter Members", "Open to All"], default: "All NSU Students", required: true }
+      - { label: "Target Audience", name: "audience", widget: "select", options: ["Freshers", "All NSU Students", "EEE Students", "ECE Students", "CSE Students", "Chapter Members", "Open to All"], default: "All NSU Students", required: true }
       - { label: "Semester Archive Tag (e.g., Fall 2026)", name: "semesterTag", widget: "string", required: true }
       - { label: "Event Poster (auto-converted to WebP, max 300 KB)", name: "poster", widget: "image", required: true }
       - { label: "Poster Alt Text", name: "posterAlt", widget: "string", required: true }
@@ -139,7 +139,7 @@ collections:
       - { label: "Registration Link (HTTPS only)", name: "registrationUrl", widget: "string", required: false, pattern: ["^https://.+", "Must start with https://"] }
       - { label: "Registration Deadline (+06:00)", name: "registrationDeadline", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss+06:00", date_format: "YYYY-MM-DD", time_format: "HH:mm", picker_utc: false, required: false }
       - { label: "Registration Fee (e.g., Free or BDT 200)", name: "fee", widget: "string", default: "Free", required: true }
-      - { label: "Target Audience", name: "audience", widget: "select", options: ["Freshers", "All NSU Students", "EEE Students", "Chapter Members", "Open to All"], default: "All NSU Students", required: true }
+      - { label: "Target Audience", name: "audience", widget: "select", options: ["Freshers", "All NSU Students", "EEE Students", "ECE Students", "CSE Students", "Chapter Members", "Open to All"], default: "All NSU Students", required: true }
       - { label: "Semester Archive Tag (e.g., Fall 2026)", name: "semesterTag", widget: "string", required: true }
       - { label: "Event Poster (auto-converted to WebP, max 300 KB)", name: "poster", widget: "image", required: true }
       - { label: "Poster Alt Text", name: "posterAlt", widget: "string", required: true }

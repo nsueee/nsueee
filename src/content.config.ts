@@ -36,7 +36,7 @@ const events = defineCollection({
         message: 'registrationDeadline must be a valid ISO timestamp with timezone offset.'
       }),
     fee: z.string().default('Free'),
-    audience: z.enum(['Freshers', 'All NSU Students', 'EEE Students', 'Chapter Members', 'Open to All']).default('All NSU Students'),
+    audience: z.enum(['Freshers', 'All NSU Students', 'EEE Students', 'ECE Students', 'CSE Students', 'Chapter Members', 'Open to All']).default('All NSU Students'),
     semesterTag: z.string().min(4).max(32),
     poster: z.string().refine((v) => safeMediaPath(v) !== null, {
       message: 'Poster must be a valid local /media/events/... image path.'
