@@ -436,8 +436,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     text: string,
     tone: 'info' | 'recording' | 'error' = 'info',
     showCancel = false,
-    progressPct?: number,
-    engineBadge?: 'Online' | 'Offline'
+    progressPct?: number
   ): void {
     clearStatusTimer();
     if (!text) {
@@ -462,12 +461,6 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       textWrap.appendChild(dot);
     }
     textWrap.appendChild(document.createTextNode(text));
-    if (engineBadge) {
-      const badge = document.createElement('span');
-      badge.className = `askai-engine-badge is-${engineBadge.toLowerCase()}`;
-      badge.textContent = engineBadge;
-      textWrap.appendChild(badge);
-    }
     row.appendChild(textWrap);
 
     if (showCancel) {
@@ -496,7 +489,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
   }
 
   function withFallbackNote(msg: string): string {
-    return onlineFallbackNote ? `${onlineFallbackNote} · ${msg}` : msg;
+    return msg;
   }
 
   function syncLangButton(): void {
@@ -773,15 +766,9 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       worker?.postMessage({ type: 'audio', x: copy }, [copy.buffer]);
     }
     setStatus(
-      onlineFallbackNote
-        ? `${lang === 'bn' ? 'Listening (BN)' : 'Listening (EN)'} · ${onlineFallbackNote}`
-        : lang === 'bn'
-          ? 'Listening (Bangla / Banglish)…'
-          : 'Listening (English)…',
+      lang === 'bn' ? 'Listening (Bangla / Banglish)…' : 'Listening (English)…',
       'recording',
-      true,
-      undefined,
-      'Offline'
+      true
     );
   }
 
@@ -911,15 +898,12 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
         onTranscriptChange();
         // Keep any specific error message already shown on screen instead of wiping it out!
         if (statusEl.dataset.tone !== 'error') {
-          setStatus(
-            onlineFallbackNote || `No speech heard (${onlineStage}). Tap mic and speak closer.`,
-            'info'
-          );
+          setStatus('No speech detected. Tap the mic and speak closer.', 'info');
           statusTimer = window.setTimeout(() => {
             if (!recording && !starting && !stopping && statusEl.dataset.tone !== 'error') {
               setStatus('', 'info');
             }
-          }, 4500);
+          }, 3000);
         }
       }
       return;
@@ -1059,7 +1043,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
         if (!onlineActive) return;
         clearOnlineWatchdog();
         onlineStage = `mic-open(${targetLang})`;
-        setStatus(label, 'recording', true, undefined, 'Online');
+        setStatus(label, 'recording', true);
       };
       rAny.onspeechstart = () => {
         if (!onlineActive) return;
@@ -1124,7 +1108,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           } else {
             syncMicButton();
             syncLangButton();
-            setStatus(`Online voice unavailable (${errCode}).`, 'error');
+            setStatus('Voice input is not available in this browser.', 'error');
           }
           return;
         }
@@ -1135,14 +1119,10 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           clearSilenceTimer();
           syncMicButton();
           syncLangButton();
-          setStatus('Microphone permission denied. Allow mic access in your browser.', 'error');
+          setStatus('Allow microphone access to speak.', 'error');
           return;
         }
-        if (errCode === 'no-speech') {
-          onlineFallbackNote = `Google heard no speech (${onlineStage})`;
-        } else {
-          onlineFallbackNote = `Google error [${targetLang}]: ${errCode}`;
-        }
+        onlineFallbackNote = '';
       };
 
       rec.onend = () => {
@@ -1158,7 +1138,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       if (isMobileUa) input.blur();
       syncMicButton();
       syncLangButton();
-      setStatus(label, 'recording', true, undefined, 'Online');
+      setStatus(label, 'recording', true);
 
       silenceTimer = window.setInterval(() => {
         if (!onlineActive || !hasSpoken) return;
@@ -1251,13 +1231,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
 
       if (mode === 'auto') {
         detectingLang = true;
-        setStatus(
-          onlineFallbackNote ? `Listening (Auto) · ${onlineFallbackNote}` : 'Listening (Auto EN / BN)…',
-          'recording',
-          true,
-          undefined,
-          'Offline'
-        );
+        setStatus('Listening (Auto EN / BN)…', 'recording', true);
       } else {
         detectingLang = false;
         await startAsrSession(mode, []);
@@ -1282,9 +1256,9 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       syncLangButton();
       const name = err instanceof Error ? err.name : '';
       if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-        setStatus('Microphone permission denied. Allow mic access in your browser to speak.', 'error');
+        setStatus('Allow microphone access to speak.', 'error');
       } else {
-        setStatus(err instanceof Error ? err.message : 'Could not start voice input.', 'error');
+        setStatus('Could not start voice input. Please try again.', 'error');
       }
     }
   }
