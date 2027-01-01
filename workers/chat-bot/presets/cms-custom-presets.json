@@ -2279,6 +2279,41 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-chutmaranir-pola-905cd9",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Khankimagir pola tor mare chudi",
+      "variants": [
+        "Chutmaranir pola"
+      ],
+      "keywords": [
+        "chutmaranir",
+        "pola"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Khankimagir pola tor mare chudi",
+        "statementBn": "Khankimagir pola tor mare chudi",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
