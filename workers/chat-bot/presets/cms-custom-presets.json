@@ -1998,6 +1998,40 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-ki-koren-0d478f",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Kichui korina boshe achi",
+      "variants": [
+        "Ki koren"
+      ],
+      "keywords": [
+        "koren"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Kichui korina boshe achi",
+        "statementBn": "Kichui korina boshe achi",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
