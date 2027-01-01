@@ -1893,6 +1893,41 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-nsu-environment-kemon-4ca417",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Two words: Hell and Heaven. North South University provides a vibrant campus environment with numerous student clubs, academic organizations",
+      "variants": [
+        "Nsu environment Kemon?"
+      ],
+      "keywords": [
+        "environment",
+        "kemon"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Two words: Hell and Heaven. North South University provides a vibrant campus environment with numerous student clubs, academic organizations, and modern facilities.",
+        "statementBn": "Two words: Hell and Heaven. North South University provides a vibrant campus environment with numerous student clubs, academic organizations, and modern facilities.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
