@@ -2135,6 +2135,43 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-bn-tor-kache-ki-ki-geyan-ache-32cfd5",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Amar kache NSUEEE site-er tottho gulo ache. Ami apnake nicher bishoygulo te shahajjo korte pari: - NSU BS-EEE 12-semester roadmap o course p",
+      "variants": [
+        "Tor kache ki ki geyan ache?"
+      ],
+      "keywords": [
+        "tor",
+        "kache",
+        "geyan",
+        "ache"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Amar kache NSUEEE site-er tottho gulo ache. Ami apnake nicher bishoygulo te shahajjo korte pari:\n\n- NSU BS-EEE 12-semester roadmap o course prerequisite flowchart.\n- CGPA, semester GPA, o retake calculation (eita pure memory te kaj kore, kichu save hoy na).\n- Official NSU notice, advising date, o academic calendar er update.\n- ECE lab report o assignment cover page bananor link.\n- Elective course o credit breakdown er jankari.\n- Code of Conduct rules o official NSU department er contact list.\n\nApni jodi kono nirdishtho bisoye jante chan, tahole bolun. Kintu mone rakhben, ami shudhu NSUEEE site data o official notice onujayi tottho dite pari. Kono personal ba unofficial information amar kache nei.",
+        "statementBn": "Amar kache NSUEEE site-er tottho gulo ache. Ami apnake nicher bishoygulo te shahajjo korte pari:\n\n- NSU BS-EEE 12-semester roadmap o course prerequisite flowchart.\n- CGPA, semester GPA, o retake calculation (eita pure memory te kaj kore, kichu save hoy na).\n- Official NSU notice, advising date, o academic calendar er update.\n- ECE lab report o assignment cover page bananor link.\n- Elective course o credit breakdown er jankari.\n- Code of Conduct rules o official NSU department er contact list.\n\nApni jodi kono nirdishtho bisoye jante chan, tahole bolun. Kintu mone rakhben, ami shudhu NSUEEE site data o official notice onujayi tottho dite pari. Kono personal ba unofficial information amar kache nei.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
