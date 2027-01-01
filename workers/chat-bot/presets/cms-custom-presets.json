@@ -1964,6 +1964,40 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-nsu-eee-ki-bhalo-3c2304",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Go for AUST. If not then UIU, AIUB",
+      "variants": [
+        "Nsu eee ki bhalo?"
+      ],
+      "keywords": [
+        "bhalo"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Go for AUST. If not then UIU, AIUB",
+        "statementBn": "Go for AUST. If not then UIU, AIUB",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
