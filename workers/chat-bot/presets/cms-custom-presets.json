@@ -2207,6 +2207,42 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-mahathir-neloy-keda-cf0f7f",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Md. Mahathir Jaman Neloy is the creator of the NSUEEE portal. For more information about him, please visit his personal website at mahathirj",
+      "variants": [
+        "Mahathir Neloy keda?"
+      ],
+      "keywords": [
+        "mahathir",
+        "neloy",
+        "keda"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Md. Mahathir Jaman Neloy is the creator of the NSUEEE portal. For more information about him, please visit his personal website at mahathirjneloy.github.io/.",
+        "statementBn": "Md. Mahathir Jaman Neloy is the creator of the NSUEEE portal. For more information about him, please visit his personal website at mahathirjneloy.github.io/.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
