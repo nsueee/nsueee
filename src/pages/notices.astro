@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import siteConfig from '../data/site-config.json';
+import calendarData from '../data/academic-calendar.json';
 import { sanitizeHref } from '../utils/url-guard';
 
 const allNotices = await getCollection('notices');
@@ -10,63 +11,162 @@ const todayStr = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new D
 
 const fmtDay = new Intl.DateTimeFormat('en-GB', { day: 'numeric', timeZone: 'UTC' });
 const fmtDayMonth = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const fmtFull = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-function fmtRange(start?: Date, end?: Date): string {
-  if (start && end && start.getTime() !== end.getTime()) {
-    if (start.getUTCFullYear() === end.getUTCFullYear() && start.getUTCMonth() === end.getUTCMonth()) {
-      return `${fmtDay.format(start)}–${fmtDayMonth.format(end)}`;
+function fmtRange(start?: string, end?: string): string {
+  if (!start && !end) return '';
+  const parse = (iso: string) => new Date(`${iso}T00:00:00Z`);
+  if (start && end && start !== end) {
+    const s = parse(start);
+    const e = parse(end);
+    if (s.getUTCFullYear() === e.getUTCFullYear() && s.getUTCMonth() === e.getUTCMonth()) {
+      return `${fmtDay.format(s)}–${fmtDayMonth.format(e)}`;
     }
-    return `${fmtDayMonth.format(start)} – ${fmtDayMonth.format(end)}`;
+    return `${fmtDayMonth.format(s)} – ${fmtDayMonth.format(e)}`;
   }
-  if (start) return fmtDayMonth.format(start);
-  if (end) return fmtDayMonth.format(end);
-  return '';
+  return fmtDayMonth.format(parse((start || end)!));
 }
 
-const serialized = await Promise.all(
-  allNotices.map(async (n) => {
-    const { Content } = await render(n);
-    const startStr = n.data.startDate ? n.data.startDate.toISOString().slice(0, 10) : '';
-    const endStr = n.data.endDate ? n.data.endDate.toISOString().slice(0, 10) : startStr;
-    const publishedStr = n.data.publishedAt.toISOString().slice(0, 10);
-    const isArchived = Boolean(endStr && endStr < todayStr);
-    return {
-      ...n.data,
-      id: n.id,
-      hasBody: Boolean(n.body?.trim()),
-      Content,
-      startStr,
-      endStr,
-      publishedStr,
-      dateLabel: fmtRange(n.data.startDate, n.data.endDate) || publishedStr,
-      isArchived,
-      officialUrl: sanitizeHref(n.data.officialUrl) || ''
-    };
-  })
+function fmtModalDate(start: string, end: string): string {
+  const parse = (iso: string) => new Date(`${iso}T00:00:00Z`);
+  if (start && end && start !== end) {
+    const s = parse(start);
+    const e = parse(end);
+    if (s.getUTCFullYear() === e.getUTCFullYear() && s.getUTCMonth() === e.getUTCMonth()) {
+      return `${fmtDay.format(s)} – ${fmtFull.format(e)}`;
+    }
+    return `${fmtFull.format(s)} – ${fmtFull.format(e)}`;
+  }
+  return fmtFull.format(parse(start));
+}
+
+function noticeFilterGroup(category: string): string {
+  if (category === 'Advising & Registration') return 'advising';
+  if (category === 'Exams & Rooms') return 'exams';
+  if (category === 'Tuition & Payment') return 'tuition';
+  if (category === 'Campus & Holiday') return 'holidays';
+  return 'advising';
+}
+
+interface TimelineItem {
+  id: string;
+  source: 'notice' | 'calendar';
+  title: string;
+  category: string;
+  group: string;
+  startStr: string;
+  endStr: string;
+  publishedStr: string;
+  dateLabel: string;
+  dayLabel?: string;
+  urgent: boolean;
+  pinned: boolean;
+  summary: string;
+  hasBody: boolean;
+  Content?: any;
+  officialUrl: string;
+  sourceLabel: string;
+  isArchived: boolean;
+  moonDependent?: boolean;
+}
+
+const noticeItems: TimelineItem[] = (
+  await Promise.all(
+    allNotices
+      // The full Spring 2027 calendar is now shown both as individual dynamic rows AND in the side-rail modal
+      .filter((n) => n.id !== '2027-01-01-academic-calendar-spring-2027')
+      .map(async (n) => {
+        const { Content } = await render(n);
+        const startStr = n.data.startDate ? n.data.startDate.toISOString().slice(0, 10) : '';
+        const endStr = n.data.endDate ? n.data.endDate.toISOString().slice(0, 10) : startStr;
+        const publishedStr = n.data.publishedAt.toISOString().slice(0, 10);
+        return {
+          id: n.id,
+          source: 'notice' as const,
+          title: n.data.title,
+          category: n.data.category,
+          group: noticeFilterGroup(n.data.category),
+          startStr,
+          endStr,
+          publishedStr,
+          dateLabel: fmtRange(startStr, endStr) || publishedStr,
+          urgent: n.data.urgent,
+          pinned: n.data.pinned,
+          summary: n.data.summary,
+          hasBody: Boolean(n.body?.trim()),
+          Content,
+          officialUrl: sanitizeHref(n.data.officialUrl) || '',
+          sourceLabel: n.data.sourceLabel,
+          isArchived: Boolean(endStr && endStr < todayStr)
+        };
+      })
+  )
 );
 
-// Build-time sort (client script re-sorts & auto-archives daily in Asia/Dhaka time)
-const activeNotices = serialized
+const calendarItems: TimelineItem[] = calendarData.events.map((ev) => ({
+  id: ev.id,
+  source: 'calendar',
+  title: ev.title,
+  category: ev.category,
+  group: ev.group,
+  startStr: ev.startDate,
+  endStr: ev.endDate,
+  publishedStr: '2027-01-01',
+  dateLabel: fmtRange(ev.startDate, ev.endDate),
+  dayLabel: ev.day,
+  urgent: false,
+  pinned: false,
+  summary: ev.detail,
+  hasBody: false,
+  officialUrl: sanitizeHref(calendarData.officialUrl) || '',
+  sourceLabel: `NSU Academic Calendar (${calendarData.semester})`,
+  isArchived: Boolean(ev.endDate < todayStr),
+  moonDependent: ev.moonDependent
+}));
+
+const allItems: TimelineItem[] = [...noticeItems, ...calendarItems];
+
+const activeItems = allItems
   .filter((n) => !n.isArchived)
   .sort((a, b) => {
     if (a.urgent !== b.urgent) return a.urgent ? -1 : 1;
-    if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
     const aKey = a.startStr || a.endStr;
     const bKey = b.startStr || b.endStr;
     if (aKey && bKey && aKey !== bKey) return aKey.localeCompare(bKey);
     if (aKey && !bKey) return -1;
     if (!aKey && bKey) return 1;
+    if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
     return b.publishedStr.localeCompare(a.publishedStr);
   });
 
-const archivedNotices = serialized
+const archivedItems = allItems
   .filter((n) => n.isArchived)
   .sort((a, b) => (b.endStr || b.publishedStr).localeCompare(a.endStr || a.publishedStr));
+
+const filterTabs = [
+  { key: 'all', label: 'All' },
+  { key: 'advising', label: 'Advising' },
+  { key: 'deadlines', label: 'Deadlines' },
+  { key: 'tuition', label: 'Tuition' },
+  { key: 'holidays', label: 'Holidays' },
+  { key: 'exams', label: 'Exams & Grades' },
+  { key: 'classes', label: 'Classes' }
+];
+
+const modalFilters = [
+  { key: 'all', label: 'All' },
+  { key: 'upcoming', label: 'Upcoming' },
+  { key: 'holidays', label: 'Holidays' },
+  { key: 'tuition', label: 'Tuition' },
+  { key: 'deadlines', label: 'Deadlines' },
+  { key: 'exams', label: 'Exams & Grades' },
+  { key: 'done', label: 'Done' }
+];
 
 const shortLinkLabels: Record<string, string> = {
   'RDS Student Portal': 'RDS Portal',
   'NSU Canvas LMS': 'Canvas LMS',
-  'Academic Calendar': 'Academic Calendar',
+  'Academic Calendar': 'NSU Calendar Portal',
   'NSU Library': 'NSU Library',
   'ECE Department': 'ECE Department',
   'NSU Announcements': 'Announcements',
@@ -85,40 +185,92 @@ const quickLinks = siteConfig.evergreenLinks
 const clientPayload = {
   timezone: tz,
   githubRepo: siteConfig.githubRepo || 'nsueee/nsueee',
-  allowedDomains: siteConfig.allowedDomains || ['northsouth.edu']
+  allowedDomains: siteConfig.allowedDomains || ['northsouth.edu'],
+  defaultVisible: 10
 };
 ---
 <BaseLayout
   title="Notices & Key Dates — NSUEEE"
-  description="Upcoming NSU deadlines, Spring 2027 advising dates, official notices, and archived exam schedules."
+  description="Upcoming NSU deadlines, official Spring 2027 Academic Calendar events, advising dates, and archived schedules."
   currentPath="/notices"
 >
   <div class="container notices-page">
     <div class="notices-hero">
-      <h1>Notices &amp; Key Dates</h1>
-      <p class="notices-subtitle">Sorted automatically — urgent and closest deadlines stay on top; past dates move to archive.</p>
+      <div class="notices-hero-row">
+        <div>
+          <h1>Notices &amp; Key Dates</h1>
+          <p class="notices-subtitle">Sorted automatically in Dhaka time — closest deadlines stay on top; past dates archive automatically.</p>
+        </div>
+        <button
+          id="openCalendarModalHero"
+          type="button"
+          class="cal-trigger-pill"
+          data-open-calendar-modal
+          aria-haspopup="dialog"
+          aria-controls="calendarModal"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>{calendarData.semester} Calendar</span>
+        </button>
+      </div>
     </div>
 
     <div class="notices-hub-layout notices-hub-standalone">
       <div class="timeline-col">
         <section class="notices-group" aria-labelledby="upcomingHeading">
-          <h2 id="upcomingHeading" class="notices-group-heading">Upcoming &amp; active</h2>
+          <div class="notices-section-bar">
+            <h2 id="upcomingHeading" class="notices-group-heading">Upcoming &amp; active</h2>
+            <span id="liveTodayBadge" class="notices-live-date" aria-live="polite"></span>
+          </div>
+
+          <div id="nextUpBanner" class="next-up-banner" hidden>
+            <span class="next-up-kicker">NEXT UP</span>
+            <span id="nextUpText" class="next-up-text"></span>
+            <span id="nextUpCountdown" class="next-up-countdown"></span>
+          </div>
+
+          <div id="noticesFilterBar" class="notices-filter-bar" role="tablist" aria-label="Filter upcoming dates">
+            {filterTabs.map((tab, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class={`notices-filter-chip${idx === 0 ? ' is-active' : ''}`}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-filter-group={tab.key}
+              >
+                <span>{tab.label}</span>
+                <span class="notices-filter-count" data-filter-count={tab.key}></span>
+              </button>
+            ))}
+          </div>
+
           <div id="activeNoticesList" class="timeline-list">
-            {activeNotices.map((n) => (
+            {activeItems.map((n) => (
               <details
                 id={`notice-${n.id}`}
-                class={`archive-card notice-dyn-card${n.urgent ? ' is-urgent' : ''}`}
+                class={`archive-card notice-dyn-card${n.urgent ? ' is-urgent' : ''}${n.source === 'calendar' ? ' is-cal-item' : ''}`}
                 open={n.urgent}
                 data-urgent={String(n.urgent)}
                 data-pinned={String(n.pinned)}
                 data-start={n.startStr}
                 data-end={n.endStr}
                 data-published={n.publishedStr}
+                data-group={n.group}
+                data-source={n.source}
+                data-title={n.title}
               >
                 <summary class="archive-summary notice-dyn-summary">
                   <span class="archive-caret" aria-hidden="true">▸</span>
                   <span class="notice-dyn-date" data-date-label>{n.dateLabel}</span>
-                  <span class="archive-title">{n.title}</span>
+                  <span class="archive-title">
+                    {n.title}
+                    {n.dayLabel && <span class="notice-day-inline">{n.dayLabel}</span>}
+                  </span>
                   <span class={`notice-status-chip${n.urgent ? ' is-urgent' : ''}`} data-status-label>
                     {n.urgent ? 'IMPORTANT' : 'UPCOMING'}
                   </span>
@@ -127,33 +279,54 @@ const clientPayload = {
                   <p class="archive-meta">
                     {n.urgent && <span class="badge badge-warn">Important</span>}
                     {n.pinned && <span class="badge">Pinned</span>}
+                    {n.source === 'calendar' && <span class="badge badge-cal">{calendarData.semester}</span>}
                     <span class="badge badge-accent">{n.category}</span>
-                    <time>Posted {n.publishedStr}</time>
+                    {n.dayLabel && <time>{n.dayLabel}</time>}
+                    {n.source === 'notice' && <time>Posted {n.publishedStr}</time>}
                   </p>
                   <p class="archive-lead">{n.summary}</p>
-                  {n.hasBody && (
+                  {n.hasBody && n.Content && (
                     <div class="md-body"><n.Content /></div>
                   )}
-                  {n.officialUrl && (
-                    <div class="archive-actions">
+                  <div class="archive-actions notice-card-actions">
+                    {n.officialUrl && (
                       <a href={n.officialUrl} class="btn btn-sm" target="_blank" rel="noopener noreferrer">
                         Official source: {n.sourceLabel} →
                       </a>
-                    </div>
-                  )}
+                    )}
+                    {n.source === 'calendar' && (
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-ghost"
+                        data-open-calendar-modal
+                      >
+                        View full {calendarData.semester} table
+                      </button>
+                    )}
+                  </div>
                 </div>
               </details>
             ))}
           </div>
-          <p id="activeNoticesEmpty" class="empty-state" hidden={activeNotices.length > 0}>
-            No active deadlines or upcoming notices right now.
+
+          <div id="noticesShowMoreWrap" class="notices-show-more-wrap" hidden>
+            <button id="noticesShowMoreBtn" type="button" class="btn btn-sm notices-show-more-btn">
+              Show all upcoming dates
+            </button>
+          </div>
+
+          <p id="activeNoticesEmpty" class="empty-state" hidden={activeItems.length > 0}>
+            No active deadlines or upcoming notices match this filter.
           </p>
         </section>
 
-        <section id="archivedNoticesSection" class="notices-group" aria-labelledby="pastHeading" hidden={archivedNotices.length === 0}>
-          <h2 id="pastHeading" class="notices-group-heading is-muted">Past &amp; archived</h2>
+        <section id="archivedNoticesSection" class="notices-group" aria-labelledby="pastHeading" hidden={archivedItems.length === 0}>
+          <div class="notices-section-bar">
+            <h2 id="pastHeading" class="notices-group-heading is-muted">Past &amp; archived</h2>
+            <span id="archivedCountBadge" class="notices-archived-count"></span>
+          </div>
           <div id="archivedNoticesList" class="timeline-list">
-            {archivedNotices.map((n) => (
+            {archivedItems.map((n) => (
               <details
                 id={`notice-${n.id}`}
                 class="archive-card notice-dyn-card is-archived"
@@ -162,6 +335,9 @@ const clientPayload = {
                 data-start={n.startStr}
                 data-end={n.endStr}
                 data-published={n.publishedStr}
+                data-group={n.group}
+                data-source={n.source}
+                data-title={n.title}
               >
                 <summary class="archive-summary notice-dyn-summary">
                   <span class="archive-caret" aria-hidden="true">▸</span>
@@ -171,11 +347,13 @@ const clientPayload = {
                 </summary>
                 <div class="archive-content">
                   <p class="archive-meta">
+                    {n.source === 'calendar' && <span class="badge badge-cal">{calendarData.semester}</span>}
                     <span class="badge badge-accent">{n.category}</span>
-                    <time>Posted {n.publishedStr}</time>
+                    {n.dayLabel && <time>{n.dayLabel}</time>}
+                    {n.source === 'notice' && <time>Posted {n.publishedStr}</time>}
                   </p>
                   <p class="archive-lead">{n.summary}</p>
-                  {n.hasBody && (
+                  {n.hasBody && n.Content && (
                     <div class="md-body"><n.Content /></div>
                   )}
                   {n.officialUrl && (
@@ -192,21 +370,126 @@ const clientPayload = {
         </section>
       </div>
 
-      {quickLinks.length > 0 && (
-        <aside class="quick-links-col" aria-label="Quick links">
-          <h2 class="quick-links-heading">Quick links</h2>
-          <div class="quick-links-list">
-            {quickLinks.map((item) => (
-              <a href={item.url} class="quick-link-card" target="_blank" rel="noopener noreferrer" title={item.fullLabel}>
-                <span>{item.label}</span>
-                <span class="quick-link-arrow" aria-hidden="true">→</span>
-              </a>
-            ))}
+      <aside class="quick-links-col" aria-label="Academic calendar and quick links">
+        <div class="cal-rail-card">
+          <div class="cal-rail-head">
+            <span class="cal-rail-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </span>
+            <div>
+              <h2 class="cal-rail-title">Academic Calendar</h2>
+              <p class="cal-rail-sub">{calendarData.semester} · Official NSU</p>
+            </div>
           </div>
-        </aside>
-      )}
+          <div class="cal-rail-meta">
+            <span id="calRailRemaining" class="cal-rail-pill">{calendarData.events.length} dates</span>
+            <span class="cal-rail-range">18 Jan – 10 May</span>
+          </div>
+          <button
+            type="button"
+            class="cal-rail-btn"
+            data-open-calendar-modal
+            aria-haspopup="dialog"
+            aria-controls="calendarModal"
+          >
+            <span>Open full calendar</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        {quickLinks.length > 0 && (
+          <div class="quick-links-block">
+            <h2 class="quick-links-heading">Quick links</h2>
+            <div class="quick-links-list">
+              {quickLinks.map((item) => (
+                <a href={item.url} class="quick-link-card" target="_blank" rel="noopener noreferrer" title={item.fullLabel}>
+                  <span>{item.label}</span>
+                  <span class="quick-link-arrow" aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </aside>
     </div>
   </div>
+
+  <dialog id="calendarModal" class="cal-modal" aria-labelledby="calendarModalTitle">
+    <div class="cal-modal-panel">
+      <div class="cal-modal-header">
+        <div>
+          <p class="cal-modal-kicker">North South University</p>
+          <h2 id="calendarModalTitle" class="cal-modal-title">Academic Calendar — {calendarData.semester}</h2>
+        </div>
+        <button id="closeCalendarModal" type="button" class="cal-modal-close" aria-label="Close academic calendar">
+          ✕
+        </button>
+      </div>
+
+      <div class="cal-modal-toolbar">
+        <div id="calModalFilters" class="cal-modal-filters" role="tablist" aria-label="Filter calendar table">
+          {modalFilters.map((mf, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class={`notices-filter-chip${idx === 0 ? ' is-active' : ''}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-cal-filter={mf.key}
+            >
+              {mf.label}
+            </button>
+          ))}
+        </div>
+        <a
+          href={sanitizeHref(calendarData.officialUrl) || '#'}
+          class="cal-modal-ext"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Official NSU page →
+        </a>
+      </div>
+
+      <div class="cal-modal-body">
+        <div class="table-scroll">
+          <table class="cal-table">
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Day</th>
+                <th scope="col">Event</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="calModalTbody">
+              {calendarData.events.map((ev) => (
+                <tr
+                  class="cal-row"
+                  data-start={ev.startDate}
+                  data-end={ev.endDate}
+                  data-group={ev.group}
+                >
+                  <td class="cal-td-date">{fmtModalDate(ev.startDate, ev.endDate)}</td>
+                  <td class="cal-td-day">{ev.day}</td>
+                  <td class="cal-td-event">{ev.title}</td>
+                  <td class="cal-td-status">
+                    <span class="notice-status-chip is-upcoming" data-cal-status>UPCOMING</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="cal-modal-footnote">{calendarData.footnote}</p>
+        <p class="cal-modal-disclaimer">{calendarData.disclaimer} Advising Phase-2 (5–7 Jan) and Phase-3 (20–26 Jan) are listed in the main timeline.</p>
+      </div>
+    </div>
+  </dialog>
 
   <script id="noticesPayload" type="application/json" set:html={JSON.stringify(clientPayload).replace(/</g, '\\u003c')}></script>
   <script>
