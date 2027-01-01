@@ -2314,6 +2314,40 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-khankirpola-f349ce",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Ho tui khankirpola ei, Tor mare 100 beda chude",
+      "variants": [
+        "Khankirpola"
+      ],
+      "keywords": [
+        "khankirpola"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Ho tui khankirpola ei, Tor mare 100 beda chude",
+        "statementBn": "Ho tui khankirpola ei, Tor mare 100 beda chude",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
