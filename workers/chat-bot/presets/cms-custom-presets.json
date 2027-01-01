@@ -2453,6 +2453,42 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-final-exam-date-44f85d",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "For the upcoming Spring 2027 semester, the final exams are scheduled to begin on 29 April 2027 (Thursday) and end on 06 May 2027 (Thursday).",
+      "variants": [
+        "Final exam date"
+      ],
+      "keywords": [
+        "final",
+        "exam",
+        "date"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "For the upcoming Spring 2027 semester, the final exams are scheduled to begin on 29 April 2027 (Thursday) and end on 06 May 2027 (Thursday).",
+        "statementBn": "For the upcoming Spring 2027 semester, the final exams are scheduled to begin on 29 April 2027 (Thursday) and end on 06 May 2027 (Thursday).",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
