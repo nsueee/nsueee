@@ -1858,6 +1858,41 @@
           "lastVerified": "2027-01-01"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-i-want-to-study-in-nsu-eca671",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "To apply to North South University, you should review the undergraduate admission requirements and application process at https://admissions",
+      "variants": [
+        "I want to study in nsu"
+      ],
+      "keywords": [
+        "want",
+        "study"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "To apply to North South University, you should review the undergraduate admission requirements and application process at https://admissions.northsouth.edu/.",
+        "statementBn": "To apply to North South University, you should review the undergraduate admission requirements and application process at https://admissions.northsouth.edu/.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
