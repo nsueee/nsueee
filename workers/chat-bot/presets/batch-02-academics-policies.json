@@ -290,8 +290,8 @@
       "type": "fact",
       "statementEn": "Dropping prior to the end of week 3 leaves no entry on the academic record. Dropping between the end of week 3 and week 12 assigns a W grade with 0.0 GPA weight.",
       "statementBn": "Week 3 shesh howar age course drop korle transcript e kono entry thake na. Week 3 shesh theke week 12 er moddhe drop korle W grade ashe (0.0 GPA weight).",
-      "caveatEn": "Exact 2027 calendar cutoff dates are not published yet; confirm on the official 2027 calendar once posted.",
-      "caveatBn": "Exact 2027 calendar cutoff tarikh ekhono prokash hoyni; official 2027 calendar ber hole check korun.",
+      "caveatEn": "Official Spring 2027 online drop deadlines: 100% refund until 31 January 2027 (Sun), 50% refund until 09 February 2027 (Tue), 0% refund with \"W\" grade until 02 March 2027 (Tue).",
+      "caveatBn": "Official Spring 2027 online drop deadline: 100% refund 31 January 2027 (Sun), 50% refund 09 February 2027 (Tue), 0% refund \"W\" grade shoho 02 March 2027 (Tue).",
       "source": {
         "label": "NSU Grading Policy",
         "url": "https://www.northsouth.edu/academic/grading-policy.html",

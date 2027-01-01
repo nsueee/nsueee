@@ -1234,17 +1234,34 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     syncLangButton();
 
     try {
-      const streamPromise = navigator.mediaDevices.getUserMedia({
-        audio: {
-          channelCount: 1,
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true
-        }
-      });
+      let acquiredStream: MediaStream | null = null;
+      const streamPromise = navigator.mediaDevices
+        .getUserMedia({
+          audio: {
+            channelCount: 1,
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true
+          }
+        })
+        .then((s) => {
+          acquiredStream = s;
+          if (!starting) {
+            s.getTracks().forEach((t) => t.stop());
+          }
+          return s;
+        });
 
       const prepPromise = mode === 'auto' ? ensureLid() : ensureModel(MODELS[mode]);
-      const [stream] = await Promise.all([streamPromise, prepPromise]);
+      let stream: MediaStream;
+      try {
+        [stream] = await Promise.all([streamPromise, prepPromise]);
+      } catch (err) {
+        if (acquiredStream) {
+          acquiredStream.getTracks().forEach((t) => t.stop());
+        }
+        throw err;
+      }
       if (!starting) {
         stream.getTracks().forEach((t) => t.stop());
         return;
@@ -1318,10 +1335,12 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       syncMicButton();
       syncLangButton();
       const name = err instanceof Error ? err.name : '';
+      const detail = err instanceof Error && err.message ? ` (${err.message})` : '';
+      console.error('[tipoli-voice] Failed to start voice input:', err);
       if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
         setStatus('Allow microphone access to speak.', 'error');
       } else {
-        setStatus('Could not start voice input. Please try again.', 'error');
+        setStatus(`Could not start voice input${detail}. Please try again.`, 'error');
       }
     }
   }

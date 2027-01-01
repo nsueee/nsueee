@@ -621,8 +621,8 @@ export function matchSituationalQuery(
       'sit:tuition_payment_late_fee',
       'tuition_payment',
       lang,
-      'NSU charges a late registration fee after the calendar deadline (exact 2027 amount is not yet published; recent 2025-2026 schedules charged 2,000 BDT initially, then 2,000 BDT + 100 BDT/day). For installment availability and unpaid-drop rules in 2027 Trimester calendars, please confirm directly with the Accounts Office or Registrar (registrar@northsouth.edu).',
-      'Deadline er por tuition dile late registration fee lage (exact 2027 amount ekhono prokash hoyni; 2025-2026 schedule e prothom e 2,000 BDT, pore 2,000 BDT + 100 BDT/day chilo). Kisti/installment ar payment na korle drop er 2027 niyom Accounts Office ba Registrar (registrar@northsouth.edu) e confirm korun.',
+      'Per the official Spring 2027 Academic Calendar: tuition payment begins 20 Jan 2027 (Wed). Last day without late fee: 23 Feb 2027 (Tue). Late fee of Tk. 2,000/- applies from 24 Feb (Wed) to 14 Mar 2027 (Sun). Starting 15 Mar 2027 (Mon), the late fee is Tk. 2,000/- + Tk. 100/- per day. Financial aid recipients can pay without late fee until 29 Mar 2027 (Mon).',
+      'Official Spring 2027 Academic Calendar onujayi: tuition payment shuru 20 Jan 2027 (Wed). Late fee chara shesh tarikh: 23 Feb 2027 (Tue). 24 Feb (Wed) theke 14 Mar 2027 (Sun) porjonto late fee Tk. 2,000/-. 15 Mar 2027 (Mon) theke late fee Tk. 2,000/- + protidin Tk. 100/-. Financial aid recipient der late fee chara shesh tarikh: 29 Mar 2027 (Mon).',
       false,
       'NSU Tuition & Fees',
       URLS.tuition

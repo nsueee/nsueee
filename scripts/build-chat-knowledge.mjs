@@ -606,8 +606,56 @@ function applySitePriorityOverrides(fileName, content, siteConfig) {
 
   if (fileName === '06-calendar-2027.txt') {
     out = out.replace(
+      /^LAST_UPDATED:.*$/m,
+      'LAST_UPDATED: 2027-01-01'
+    );
+    out = out.replace(
+      /^OFFICIAL_2027_CALENDARS_POSTED_AS_OF_2026_12_30:.*$/m,
+      'OFFICIAL_2027_CALENDARS_POSTED: Official Spring 2027 Academic Calendar IS PUBLISHED (18 January – 10 May 2027). Summer 2027 and Fall 2027 calendars are not yet published.'
+    );
+    out = out.replace(
+      /^SPRING_2027_FULL_ACADEMIC_CALENDAR:.*$/m,
+      'SPRING_2027_FULL_ACADEMIC_CALENDAR: PUBLISHED (Official NSU Spring 2027 Academic Calendar; * Subject to sighting of the moon. ST = Sunday Tuesday, MW = Monday Wednesday, RA = Thursday Saturday. The NSU authority reserves the right to revise the academic calendar as necessary.)'
+    );
+    out = out.replace(
+      /^SPRING_2027_ORIENTATION_UNDERGRAD:.*$/m,
+      'SPRING_2027_ORIENTATION_UNDERGRAD: 18 January 2027 (Monday) — CONFIRMED (Orientation program and on-campus course registration for newly admitted undergraduate students of Spring 2027).'
+    );
+    out = out.replace(
+      /^SPRING_2027_CLASS_START_UNDERGRAD:.*$/m,
+      'SPRING_2027_CLASS_START_UNDERGRAD: 20 January 2027 (Wednesday) — CONFIRMED (Classes begin Spring 2027; Payment of tuition fee BEGINS the same day).'
+    );
+    out = out.replace(
+      /^SPRING_2027_LAST_DAY_OF_CLASSES:.*$/m,
+      'SPRING_2027_LAST_DAY_OF_CLASSES: RA = 22 April 2027 (Thursday); Regular ST classes = 24 April 2027 (Saturday); MW = 26 April 2027 (Monday); ST = 27 April 2027 (Tuesday, Online Teaching Evaluation ENDS); No Classes = 28 April 2027 (Wednesday).'
+    );
+    out = out.replace(
+      /^SPRING_2027_HOLIDAYS:.*$/m,
+      'SPRING_2027_HOLIDAYS: 24 Jan 2027 (Sun) Shab-E-Barat*; 21 Feb 2027 (Sun) Martyrs’ Day & International Mother Language Day; 05 Mar 2027 (Fri) Jumatul Bidah*; 06 Mar 2027 (Sat) No Classes; 07 Mar 2027 (Sun) Shab-E-Qadr*; 08–12 Mar 2027 (Mon–Fri) Eid-ul-Fitr*; 26 Mar 2027 (Fri) Independence Day; 14 Apr 2027 (Wed) Bangla New Year; 01 May 2027 (Sat) May Day. (*Subject to sighting of the moon.)'
+    );
+    out = out.replace(
+      /^SPRING_2027_MIDTERM_EXAMS:.*$/m,
+      'SPRING_2027_MIDTERM_EXAMS: Not listed on the official Spring 2027 Academic Calendar (check individual course syllabus / instructor).'
+    );
+    out = out.replace(
+      /^SPRING_2027_FINAL_EXAMS:.*$/m,
+      'SPRING_2027_FINAL_EXAMS: 29 April 2027 (Thursday) BEGINS – 06 May 2027 (Thursday) ENDS (Holiday – May Day: 01 May 2027, Saturday).'
+    );
+    out = out.replace(
       /^SPRING_2027_ADVISING_AND_REGISTRATION_DATES:.*$/m,
-      'SPRING_2027_ADVISING_AND_REGISTRATION_DATES: Phase-2 Advising (VERIFIED on RDS, 30 December 2026 — applies to these dates only) runs 5 to 7 January 2027. Check RDS for your personal advising slot and eligibility. Phase-3 Advising (VERIFIED by maintainer, 30 December 2026 — covers Phase-3 only, not class start or orientation) runs 20 to 26 January 2027 through your Department Chair. Phase-1 dates are not posted; check RDS / NSU Announcements for updates.'
+      'SPRING_2027_ADVISING_AND_REGISTRATION_DATES: Phase-2 Advising (VERIFIED on RDS, 30 December 2026 — applies to these dates only) runs 5 to 7 January 2027. Check RDS for your personal advising slot and eligibility. Phase-3 Advising (VERIFIED by maintainer, 30 December 2026 — covers Phase-3 only, not class start or orientation) runs 20 to 26 January 2027 through your Department Chair. Phase-1 dates are not posted; check RDS / NSU Announcements for updates. Newly admitted student on-campus registration: 18 January 2027 (Monday).'
+    );
+    out = out.replace(
+      /^SPRING_2027_ADD_DROP_WITHDRAW_DEADLINES:.*$/m,
+      'SPRING_2027_ADD_DROP_WITHDRAW_DEADLINES: 31 January 2027 (Sunday) — Last day of online drop with 100% refund; 09 February 2027 (Tuesday) — Last day of online drop with 50% refund; 02 March 2027 (Tuesday) — Last day of online drop with 0% refund with "W" grade.'
+    );
+    out = out.replace(
+      /^SPRING_2027_TUITION_PAYMENT_DEADLINES:.*$/m,
+      'SPRING_2027_TUITION_PAYMENT_DEADLINES: 20 January 2027 (Wednesday) — Payment of tuition fee BEGINS; 23 February 2027 (Tuesday) — Last day without late fee; 24 February 2027 (Wednesday) – 14 March 2027 (Sunday) — Late fee of Tk. 2,000/-; 15 March 2027 (Monday) — Late fee of Tk. 2,000/- + Tk. 100/- per day BEGINS; 29 March 2027 (Monday) — Last day for financial aid recipients without late fee.'
+    );
+    out = out.replace(
+      /^SPRING_2027_GRADE_SUBMISSION_DEADLINE:.*$/m,
+      'SPRING_2027_GRADE_SUBMISSION_DEADLINE: 10 May 2027 (Monday) — Last day of grade submission (Spring 2027). Online Teaching Evaluation: BEGINS 16 March 2027 (Tuesday), ENDS 27 April 2027 (Tuesday).'
     );
     out = out.replace(
       /^ONLINE_ADVISING_PHASE_STRUCTURE:.*$/m,
@@ -615,7 +663,7 @@ function applySitePriorityOverrides(fileName, content, siteConfig) {
     );
     out = out.replace(
       /^DROP_AND_WITHDRAW_POLICY_WINDOWS:.*$/m,
-      'DROP_AND_WITHDRAW_POLICY_WINDOWS: SITE DATA (grading-policy.json, authoritative) — Dropping until the end of week 3 leaves no entry on the academic record (100% refund through last business day before classes start / published cutoff; 50% refund through weeks 2–3). Dropping from the end of week 3 to the end of week 6 (week 12 in the semester system) assigns a "W" grade (0% refund, 0.0 GPA weight). Exact Spring 2027 cutoff dates: STATUS: NOT FOUND.'
+      'DROP_AND_WITHDRAW_POLICY_WINDOWS: SITE DATA (grading-policy.json, authoritative) + Official Spring 2027 Academic Calendar — Dropping until the end of week 3 leaves no entry on the academic record (Spring 2027: 100% refund until 31 January 2027, 50% refund until 09 February 2027). Dropping with a "W" grade (0% refund, 0.0 GPA weight): Spring 2027 cutoff is 02 March 2027 (Tuesday).'
     );
   }
 

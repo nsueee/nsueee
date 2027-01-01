@@ -44,7 +44,7 @@
     "expiry": "2027-01-08",
     "followUps": [
       "Has NSU published the official 2027 Academic Calendar?",
-      "When do Spring 2027 classes tentatively start?"
+      "When do Spring 2027 classes start?"
     ],
     "payload": {
       "type": "fact",
@@ -289,7 +289,7 @@
     "type": "not_available",
     "topic": "advising_calendar",
     "status": "active",
-    "shortSummary": "Official 2027 Trimester Academic Calendars (Spring, Summer, Fall) are not yet published on NSU's calendar page as of 30 Dec 2026.",
+    "shortSummary": "Official Spring 2027 Academic Calendar IS published (18 Jan–10 May 2027). Summer 2027 and Fall 2027 calendars are not yet published.",
     "variants": [
       "Has NSU published the official 2027 Academic Calendar?",
       "Where is the Spring 2027 Academic Calendar?",
@@ -328,29 +328,29 @@
       "convocation"
     ],
     "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
-    "lastVerified": "2026-12-30",
-    "expiry": "2027-01-31",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
     "followUps": [
       "When is Spring 2027 Phase-2 advising?",
-      "What are the tentative Spring 2027 orientation and class start dates?"
+      "When do Spring 2027 classes start?"
     ],
     "payload": {
       "type": "not_available",
-      "whatEn": "Official 2027 Trimester Academic Calendars (Spring, Summer, and Fall 2027 add/drop, holiday, exam, and payment dates)",
-      "whatBn": "Official 2027 Trimester Academic Calendar (Spring, Summer, Fall 2027 er add/drop, chuti, exam ar payment tarikh)",
+      "whatEn": "Official Summer 2027 and Fall 2027 Trimester Academic Calendars (not yet published). However, the official Spring 2027 Academic Calendar IS published: Orientation 18 Jan, classes begin 20 Jan, drop deadlines 31 Jan (100%) / 09 Feb (50%) / 02 Mar (0%, W), tuition due without late fee 23 Feb, Final Exams 29 Apr–06 May, grade submission 10 May 2027",
+      "whatBn": "Official Summer 2027 o Fall 2027 Trimester Academic Calendar (ekhono prokash hoyni). Tobe official Spring 2027 Academic Calendar prokash hoyeche: Orientation 18 Jan, class shuru 20 Jan, drop deadline 31 Jan (100%) / 09 Feb (50%) / 02 Mar (0%, W), late fee chara tuition payment 23 Feb, Final Exam 29 Apr–06 May, grade submission 10 May 2027",
       "officeEn": "the Office of the Registrar (Admin Building, Level 3)",
       "officeBn": "Office of the Registrar (Admin Building, Level 3)",
       "contactEmail": "registrarsoffice@northsouth.edu",
       "source": {
-        "label": "NSU Academic Calendar Portal (latest posted: Fall 2026)",
+        "label": "NSU Academic Calendar (Spring 2027 published; Summer/Fall 2027 pending)",
         "url": "https://www.northsouth.edu/academic/academic-calendar/",
-        "lastVerified": "2026-12-30"
+        "lastVerified": "2027-01-01"
       }
     },
     "verification": {
       "status": "user_verified_exception",
-      "checkedAt": "2026-12-30",
-      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01. Summer 2027 and Fall 2027 remain not yet published."
     }
   },
   {
@@ -358,12 +358,12 @@
     "type": "fact",
     "topic": "advising_calendar",
     "status": "active",
-    "shortSummary": "Spring 2027 tentative UG orientation (17 Jan) & class start (20 Jan 2027) on Admissions portal — not yet officially confirmed.",
+    "shortSummary": "Official Spring 2027 UG Orientation & on-campus registration: 18 January 2027 (Monday). Classes & tuition payment begin: 20 January 2027 (Wednesday).",
     "variants": [
       "When do Spring 2027 classes start?",
       "When is Spring 2027 undergraduate orientation?",
       "Spring 2027 class start date",
-      "Tentative start date for Spring 2027 at NSU",
+      "Start date for Spring 2027 at NSU",
       "Orientation date Spring 2027",
       "Spring 2027 er class kobe shuru hobe?",
       "Spring 2027 er orientation kobe?",
@@ -381,8 +381,8 @@
     "synonyms": [
       "spring 27",
       "20 january",
-      "17 january",
-      "tentative start"
+      "18 january",
+      "classes begin"
     ],
     "blockerWords": [
       "phase 2",
@@ -392,36 +392,36 @@
       "summer 2027",
       "fall 2027"
     ],
-    "sourceUrl": "https://admissions.northsouth.edu/deadline",
-    "lastVerified": "2026-12-30",
-    "expiry": "2027-01-25",
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
     "followUps": [
       "When is Spring 2027 Phase-2 advising?",
-      "Has NSU published the official 2027 Academic Calendar?"
+      "What are the Spring 2027 tuition payment deadlines?"
     ],
     "payload": {
       "type": "fact",
       "dateWindow": {
-        "startDate": "2027-01-17",
+        "startDate": "2027-01-18",
         "endDate": "2027-01-20",
-        "label": "Orientation 17 January 2027 / Class Start 20 January 2027",
-        "confirmed": false,
-        "verificationNote": "marked Tentative on Admissions portal",
+        "label": "Orientation 18 January 2027 (Mon) / Classes Begin 20 January 2027 (Wed)",
+        "confirmed": true,
+        "verificationNote": "official NSU Spring 2027 Academic Calendar",
         "eventEn": "Spring 2027 undergraduate orientation and class start",
         "eventBn": "Spring 2027 undergraduate orientation ar class shuru"
       },
-      "statementEn": "These dates are NOT officially confirmed until the Registrar publishes the Spring 2027 Academic Calendar.",
-      "statementBn": "Registrar Office official Spring 2027 Academic Calendar prokash na kora porjonto ei tarikh gulo confirm na.",
+      "statementEn": "Official Spring 2027 Academic Calendar: Orientation program and on-campus course registration for newly admitted undergraduate students are on Monday, 18 January 2027. Classes begin and payment of tuition fee begins on Wednesday, 20 January 2027.",
+      "statementBn": "Official Spring 2027 Academic Calendar onujayi: Notun vorti undergraduate student der Orientation o on-campus course registration Monday, 18 January 2027. Class shuru ebong tuition fee payment shuru Wednesday, 20 January 2027.",
       "source": {
-        "label": "NSU Admissions Deadlines Portal",
-        "url": "https://admissions.northsouth.edu/deadline",
-        "lastVerified": "2026-12-30"
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
       }
     },
     "verification": {
       "status": "user_verified_exception",
-      "checkedAt": "2026-12-30",
-      "note": "Approved by maintainer on 2026-12-30. Previous check: Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01 (Orientation updated from tentative 17 Jan to official 18 Jan 2027; Classes begin confirmed 20 Jan 2027)."
     }
   }
 ]

@@ -1194,7 +1194,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-01-31",
+    "expiry": null,
     "followUps": [
       "What is the official NSU announcements link?"
     ],
@@ -1251,7 +1251,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-01-31",
+    "expiry": null,
     "followUps": [
       "What is the official NSU announcements link?"
     ],
@@ -1308,7 +1308,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-01-31",
+    "expiry": null,
     "followUps": [
       "What is the official NSU announcements link?"
     ],
@@ -1365,7 +1365,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-01-31",
+    "expiry": null,
     "followUps": [
       "What is the official NSU announcements link?"
     ],
@@ -1424,7 +1424,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-01-31",
+    "expiry": null,
     "followUps": [
       "What is the official NSU announcements link?"
     ],
@@ -1441,9 +1441,7 @@
         "label": "Fall 2026 Final Exam Notice (08 Dec 2026)",
         "url": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
         "lastVerified": "2026-12-31"
-      },
-      "caveatEn": "As of 2026-12-31 — confirm current details on RDS or official notices.",
-      "caveatBn": "As of 2026-12-31 — bortoman tottho RDS ba official notice e confirm korun."
+      }
     }
   },
   {
@@ -1483,7 +1481,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-28",
+    "expiry": null,
     "followUps": [
       "What is the official NSU announcements link?"
     ],
@@ -1535,7 +1533,7 @@
     ],
     "blockerWords": [
       "spring 2027 start",
-      "orientation 17 jan"
+      "orientation 18 jan"
     ],
     "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
     "lastVerified": "2026-12-31",
@@ -1597,7 +1595,7 @@
     ],
     "sourceUrl": "https://admissions.northsouth.edu/deadline",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-15",
+    "expiry": null,
     "followUps": [
       "Has NSU published the official 2027 academic calendar?"
     ],
@@ -1621,10 +1619,10 @@
   },
   {
     "id": "cal-spring27-last-day-classes-na",
-    "type": "not_available",
+    "type": "fact",
     "topic": "advising_calendar",
     "status": "active",
-    "shortSummary": "Spring 2027 last day of classes is not published yet (calendar pending).",
+    "shortSummary": "Official Spring 2027 last day of classes: RA 22 Apr (Thu), Regular ST 24 Apr (Sat), MW 26 Apr (Mon), ST 27 Apr (Tue); No Classes 28 Apr (Wed).",
     "variants": [
       "When is the last day of classes for Spring 2027 at NSU?",
       "When does the Spring 2027 semester end at NSU?",
@@ -1655,9 +1653,9 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-15",
+    "expiry": null,
     "followUps": [
-      "Has NSU published the official 2027 academic calendar?"
+      "What is the official NSU announcements link?"
     ],
     "verification": {
       "status": "user_verified_exception",
@@ -1665,13 +1663,11 @@
       "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
     },
     "payload": {
-      "type": "not_available",
-      "whatEn": "the Spring 2027 last day of classes",
-      "whatBn": "Spring 2027 er last day of classes",
-      "officeEn": "NSU Registrar Academic Calendar page",
-      "officeBn": "NSU Registrar Academic Calendar page",
+      "type": "fact",
+      "statementEn": "Official Spring 2027 Academic Calendar: Last day of RA classes is 22 April 2027 (Thursday). Regular ST classes are held on 24 April 2027 (Saturday). Last day of MW classes is 26 April 2027 (Monday). Last day of ST classes (and Online Teaching Evaluation ENDS) is 27 April 2027 (Tuesday). Wednesday 28 April 2027 has No Classes.",
+      "statementBn": "Official Spring 2027 Academic Calendar: RA class er shesh din 22 April 2027 (Thursday). Saturday 24 April 2027 e Regular ST class hobe. MW class er shesh din 26 April 2027 (Monday). ST class er shesh din (ebong Online Teaching Evaluation ENDS) 27 April 2027 (Tuesday). Wednesday 28 April 2027 kono class nei.",
       "source": {
-        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "label": "NSU Official Academic Calendar — Spring 2027",
         "url": "https://www.northsouth.edu/academic/academic-calendar/",
         "lastVerified": "2026-12-31"
       }
@@ -1679,10 +1675,10 @@
   },
   {
     "id": "cal-spring27-holidays-na",
-    "type": "not_available",
+    "type": "fact",
     "topic": "advising_calendar",
     "status": "active",
-    "shortSummary": "Spring 2027 official holiday list is not published yet.",
+    "shortSummary": "Official Spring 2027 holidays: Shab-E-Barat* (24 Jan), Martyrs Day (21 Feb), Jumatul Bidah* (05 Mar), No Classes (06 Mar), Shab-E-Qadr* (07 Mar), Eid-ul-Fitr* (08–12 Mar), Independence Day (26 Mar), Bangla New Year (14 Apr), May Day (01 May).",
     "variants": [
       "What are the official holidays in Spring 2027 at NSU?",
       "Is the Spring 2027 holiday list published yet?",
@@ -1712,9 +1708,9 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-15",
+    "expiry": null,
     "followUps": [
-      "Has NSU published the official 2027 academic calendar?"
+      "What is the official NSU announcements link?"
     ],
     "verification": {
       "status": "user_verified_exception",
@@ -1722,13 +1718,11 @@
       "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
     },
     "payload": {
-      "type": "not_available",
-      "whatEn": "the Spring 2027 official holiday list",
-      "whatBn": "Spring 2027 er official holiday list",
-      "officeEn": "NSU Registrar Academic Calendar page",
-      "officeBn": "NSU Registrar Academic Calendar page",
+      "type": "fact",
+      "statementEn": "Official Spring 2027 holidays: 24 Jan (Sun) Shab-E-Barat*; 21 Feb (Sun) Martyrs Day & International Mother Language Day; 05 Mar (Fri) Jumatul Bidah*; 06 Mar (Sat) No Classes; 07 Mar (Sun) Shab-E-Qadr*; 08–12 Mar (Mon–Fri) Eid-ul-Fitr*; 26 Mar (Fri) Independence Day; 14 Apr (Wed) Bangla New Year; 01 May (Sat) May Day. (*Subject to sighting of the moon.)",
+      "statementBn": "Official Spring 2027 chuti (holiday): 24 Jan (Sun) Shab-E-Barat*; 21 Feb (Sun) Martyrs Day & International Mother Language Day; 05 Mar (Fri) Jumatul Bidah*; 06 Mar (Sat) No Classes; 07 Mar (Sun) Shab-E-Qadr*; 08–12 Mar (Mon–Fri) Eid-ul-Fitr*; 26 Mar (Fri) Independence Day; 14 Apr (Wed) Bangla New Year; 01 May (Sat) May Day. (*Chander dekhar upor nirbhorshil.)",
       "source": {
-        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "label": "NSU Official Academic Calendar — Spring 2027",
         "url": "https://www.northsouth.edu/academic/academic-calendar/",
         "lastVerified": "2026-12-31"
       }
@@ -1739,7 +1733,7 @@
     "type": "not_available",
     "topic": "advising_calendar",
     "status": "active",
-    "shortSummary": "Spring 2027 midterm exam dates are not published yet.",
+    "shortSummary": "Spring 2027 midterm exam dates are not listed on the official Academic Calendar (set by individual course instructors).",
     "variants": [
       "When are Spring 2027 midterm exams at NSU?",
       "Are Spring 2027 midterm dates posted yet?",
@@ -1771,7 +1765,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-15",
+    "expiry": null,
     "followUps": [
       "Has NSU published the official 2027 academic calendar?"
     ],
@@ -1782,12 +1776,12 @@
     },
     "payload": {
       "type": "not_available",
-      "whatEn": "Spring 2027 midterm exam dates",
-      "whatBn": "Spring 2027 er midterm exam er tarikh",
-      "officeEn": "NSU Registrar Academic Calendar page",
-      "officeBn": "NSU Registrar Academic Calendar page",
+      "whatEn": "Spring 2027 midterm exam dates (not listed on the official Spring 2027 Academic Calendar; check your course syllabus or instructor)",
+      "whatBn": "Spring 2027 er midterm exam er tarikh (official Spring 2027 Academic Calendar e nei; course syllabus ba instructor er kach theke jenenin)",
+      "officeEn": "your course syllabus, instructor, or RDS",
+      "officeBn": "apnar course syllabus, instructor ba RDS",
       "source": {
-        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "label": "NSU Official Academic Calendar — Spring 2027",
         "url": "https://www.northsouth.edu/academic/academic-calendar/",
         "lastVerified": "2026-12-31"
       }
@@ -1795,10 +1789,10 @@
   },
   {
     "id": "cal-spring27-finals-na",
-    "type": "not_available",
+    "type": "fact",
     "topic": "advising_calendar",
     "status": "active",
-    "shortSummary": "Spring 2027 final exam dates are not published yet.",
+    "shortSummary": "Official Spring 2027 Final Exams: 29 April (Thu) to 06 May 2027 (Thu). May Day holiday on 01 May (Sat).",
     "variants": [
       "When are Spring 2027 final exams at NSU?",
       "Is the Spring 2027 final exam schedule published yet?",
@@ -1830,9 +1824,9 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-15",
+    "expiry": null,
     "followUps": [
-      "Has NSU published the official 2027 academic calendar?"
+      "What is the official NSU announcements link?"
     ],
     "verification": {
       "status": "user_verified_exception",
@@ -1840,13 +1834,11 @@
       "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
     },
     "payload": {
-      "type": "not_available",
-      "whatEn": "Spring 2027 final exam dates",
-      "whatBn": "Spring 2027 er final exam er tarikh",
-      "officeEn": "NSU Registrar or Controller of Examinations notices",
-      "officeBn": "NSU Registrar ba Controller of Examinations notice",
+      "type": "fact",
+      "statementEn": "Official Spring 2027 Academic Calendar: Final Exams BEGIN Thursday, 29 April 2027 and END Thursday, 06 May 2027. Saturday, 01 May 2027 is Holiday – May Day. Check the Controller of Examinations notice closer to finals for slot-wise ST/MW/RA dates.",
+      "statementBn": "Official Spring 2027 Academic Calendar: Final Exam shuru Thursday, 29 April 2027 ebong shesh Thursday, 06 May 2027. Saturday, 01 May 2027 Holiday – May Day. Slot-wise ST/MW/RA tarikh er jonno final er age Controller of Examinations er notice check korun.",
       "source": {
-        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "label": "NSU Official Academic Calendar — Spring 2027",
         "url": "https://www.northsouth.edu/academic/academic-calendar/",
         "lastVerified": "2026-12-31"
       }
@@ -1854,10 +1846,10 @@
   },
   {
     "id": "cal-spring27-drop-deadlines-na",
-    "type": "not_available",
+    "type": "fact",
     "topic": "advising_calendar",
     "status": "active",
-    "shortSummary": "Exact Spring 2027 add/drop/withdraw calendar cutoff dates are not published yet.",
+    "shortSummary": "Official Spring 2027 online drop deadlines: 100% refund 31 Jan (Sun), 50% refund 09 Feb (Tue), 0% refund with \"W\" 02 Mar 2027 (Tue).",
     "variants": [
       "What is the exact Spring 2027 course drop deadline date at NSU?",
       "When are Spring 2027 add, drop, and withdraw cutoff dates?",
@@ -1883,17 +1875,14 @@
       "spring 27 w deadline"
     ],
     "blockerWords": [
-      "week 3",
-      "week 6",
-      "refund",
       "summer 2027",
       "fall 2027"
     ],
     "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-15",
+    "expiry": null,
     "followUps": [
-      "Has NSU published the official 2027 academic calendar?"
+      "What is the official NSU announcements link?"
     ],
     "verification": {
       "status": "user_verified_exception",
@@ -1901,13 +1890,11 @@
       "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
     },
     "payload": {
-      "type": "not_available",
-      "whatEn": "exact Spring 2027 add, drop, and withdraw calendar dates",
-      "whatBn": "Spring 2027 er exact add, drop ar withdraw er calendar tarikh",
-      "officeEn": "NSU Registrar Academic Calendar page",
-      "officeBn": "NSU Registrar Academic Calendar page",
+      "type": "fact",
+      "statementEn": "Official Spring 2027 online course drop deadlines: 31 January 2027 (Sun) — 100% refund; 09 February 2027 (Tue) — 50% refund; 02 March 2027 (Tue) — 0% refund with \"W\" grade.",
+      "statementBn": "Official Spring 2027 online course drop deadline: 31 January 2027 (Sun) — 100% refund; 09 February 2027 (Tue) — 50% refund; 02 March 2027 (Tue) — 0% refund \"W\" grade shoho.",
       "source": {
-        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "label": "NSU Official Academic Calendar — Spring 2027",
         "url": "https://www.northsouth.edu/academic/academic-calendar/",
         "lastVerified": "2026-12-31"
       }
@@ -1915,10 +1902,10 @@
   },
   {
     "id": "cal-spring27-payment-deadline-na",
-    "type": "not_available",
+    "type": "fact",
     "topic": "advising_calendar",
     "status": "active",
-    "shortSummary": "Spring 2027 tuition payment deadlines are not published yet.",
+    "shortSummary": "Official Spring 2027 tuition payment: begins 20 Jan, no late fee until 23 Feb, Tk. 2,000/- 24 Feb–14 Mar, Tk. 2,000/- + Tk. 100/-/day from 15 Mar, financial aid 29 Mar 2027.",
     "variants": [
       "When is the Spring 2027 tuition payment deadline at NSU?",
       "Last date to pay tuition for Spring 2027 without a late fee",
@@ -1943,15 +1930,14 @@
       "spring 27 fee due"
     ],
     "blockerWords": [
-      "late payment fine",
       "summer 2027",
       "fall 2027"
     ],
     "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-15",
+    "expiry": null,
     "followUps": [
-      "Has NSU published the official 2027 academic calendar?"
+      "What is the official NSU announcements link?"
     ],
     "verification": {
       "status": "user_verified_exception",
@@ -1959,13 +1945,11 @@
       "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
     },
     "payload": {
-      "type": "not_available",
-      "whatEn": "Spring 2027 tuition payment deadlines",
-      "whatBn": "Spring 2027 er tuition payment deadline",
-      "officeEn": "RDS Student Portal or NSU Registrar Academic Calendar",
-      "officeBn": "RDS Student Portal ba NSU Registrar Academic Calendar",
+      "type": "fact",
+      "statementEn": "Official Spring 2027 tuition payment schedule: Payment begins 20 January 2027 (Wed). Last day without late fee: 23 February 2027 (Tue). With late fee Tk. 2,000/-: 24 February (Wed) to 14 March 2027 (Sun). With Tk. 2,000/- + Tk. 100/- per day: begins 15 March 2027 (Mon). Financial aid recipients without late fee: 29 March 2027 (Mon).",
+      "statementBn": "Official Spring 2027 tuition payment schedule: Payment shuru 20 January 2027 (Wed). Late fee chara shesh tarikh: 23 February 2027 (Tue). Late fee Tk. 2,000/- shoho: 24 February (Wed) theke 14 March 2027 (Sun). Tk. 2,000/- + protidin Tk. 100/- shuru: 15 March 2027 (Mon). Financial aid recipient der late fee chara shesh tarikh: 29 March 2027 (Mon).",
       "source": {
-        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "label": "NSU Official Academic Calendar — Spring 2027",
         "url": "https://www.northsouth.edu/academic/academic-calendar/",
         "lastVerified": "2026-12-31"
       }
@@ -1973,10 +1957,10 @@
   },
   {
     "id": "cal-spring27-grade-submission-na",
-    "type": "not_available",
+    "type": "fact",
     "topic": "advising_calendar",
     "status": "active",
-    "shortSummary": "Spring 2027 grade submission deadline is not published yet.",
+    "shortSummary": "Official Spring 2027 last day of grade submission: Monday, 10 May 2027.",
     "variants": [
       "When is the Spring 2027 final grade submission deadline?",
       "When will Spring 2027 grades be submitted at NSU?",
@@ -2008,9 +1992,9 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-15",
+    "expiry": null,
     "followUps": [
-      "Has NSU published the official 2027 academic calendar?"
+      "What is the official NSU announcements link?"
     ],
     "verification": {
       "status": "user_verified_exception",
@@ -2018,13 +2002,11 @@
       "note": "Activated per maintainer instruction (31 Dec 2026) from verified local repository data; not live-fetched externally."
     },
     "payload": {
-      "type": "not_available",
-      "whatEn": "the Spring 2027 grade submission deadline",
-      "whatBn": "Spring 2027 er grade submission deadline",
-      "officeEn": "NSU Controller of Examinations notices",
-      "officeBn": "NSU Controller of Examinations notice",
+      "type": "fact",
+      "statementEn": "Official Spring 2027 Academic Calendar: Last day of grade submission (Spring 2027) is Monday, 10 May 2027. Check RDS after grades are posted.",
+      "statementBn": "Official Spring 2027 Academic Calendar: Grade submission (Spring 2027) er shesh din Monday, 10 May 2027. Grade post howar por RDS check korun.",
       "source": {
-        "label": "NSU Academic Calendar (30 Dec 2026)",
+        "label": "NSU Official Academic Calendar — Spring 2027",
         "url": "https://www.northsouth.edu/academic/academic-calendar/",
         "lastVerified": "2026-12-31"
       }
@@ -2067,7 +2049,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-28",
+    "expiry": null,
     "followUps": [
       "Has NSU published the official 2027 academic calendar?"
     ],
@@ -2126,7 +2108,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-28",
+    "expiry": null,
     "followUps": [
       "Has NSU published the official 2027 academic calendar?"
     ],
@@ -2241,7 +2223,7 @@
     ],
     "sourceUrl": "https://www.northsouth.edu/nsu-announcements/final-examination-schedule,-fall-2026-(undergraduate-programs).html",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-01-31",
+    "expiry": null,
     "followUps": [
       "What is the official NSU announcements link?"
     ],
@@ -2355,7 +2337,7 @@
     ],
     "sourceUrl": "https://ieeensusb.org/join/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-28",
+    "expiry": null,
     "followUps": [
       "What is the official NSU announcements link?"
     ],
@@ -2372,9 +2354,7 @@
         "label": "IEEE NSU SB Join Page",
         "url": "https://ieeensusb.org/join/",
         "lastVerified": "2026-12-31"
-      },
-      "caveatEn": "As of 2026-12-31 — confirm current details on RDS or official notices.",
-      "caveatBn": "As of 2026-12-31 — bortoman tottho RDS ba official notice e confirm korun."
+      }
     }
   },
   {
@@ -2529,7 +2509,7 @@
     ],
     "sourceUrl": "https://ieeensusb.org/join/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-28",
+    "expiry": null,
     "followUps": [
       "Has NSU published the official 2027 academic calendar?"
     ],
@@ -2878,7 +2858,7 @@
     ],
     "sourceUrl": "https://ieeensusb.org/ieee-nsu-pes-sbc/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-28",
+    "expiry": null,
     "followUps": [
       "Has NSU published the official 2027 academic calendar?"
     ],
@@ -2995,7 +2975,7 @@
     ],
     "sourceUrl": "https://ieeensusb.org/ieee-nsu-wie-ag/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-28",
+    "expiry": null,
     "followUps": [
       "Has NSU published the official 2027 academic calendar?"
     ],
@@ -3114,7 +3094,7 @@
     ],
     "sourceUrl": "https://ieeensusb.org/ieee-nsu-ias-sbc/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-28",
+    "expiry": null,
     "followUps": [
       "Has NSU published the official 2027 academic calendar?"
     ],
@@ -3404,7 +3384,7 @@
     ],
     "sourceUrl": "https://nsusc.acm.org/join/",
     "lastVerified": "2026-12-31",
-    "expiry": "2027-02-28",
+    "expiry": null,
     "followUps": [
       "What is the official NSU announcements link?"
     ],
@@ -3421,9 +3401,7 @@
         "label": "NSU ACM SC Join Page / ECE Archive",
         "url": "https://nsusc.acm.org/join/",
         "lastVerified": "2026-12-31"
-      },
-      "caveatEn": "As of 2026-12-31 — confirm current details on RDS or official notices.",
-      "caveatBn": "As of 2026-12-31 — bortoman tottho RDS ba official notice e confirm korun."
+      }
     }
   },
   {

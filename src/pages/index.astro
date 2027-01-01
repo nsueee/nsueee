@@ -17,6 +17,23 @@ const chapterMap = new Map(siteConfig.chapters.map((c) => [c.slug, c]));
 
 const todayDhaka = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date());
 
+const datedNotices = [...notices]
+  .map((n) => {
+    const startStr = n.data.startDate ? n.data.startDate.toISOString().slice(0, 10) : '';
+    const endStr = n.data.endDate ? n.data.endDate.toISOString().slice(0, 10) : startStr;
+    return {
+      id: n.id,
+      title: n.data.title,
+      category: n.data.category,
+      startStr,
+      endStr
+    };
+  })
+  .filter((n) => Boolean(n.startStr && (!n.endStr || n.endStr >= todayDhaka)))
+  .sort((a, b) => a.startStr.localeCompare(b.startStr));
+
+const heroCountdownList = datedNotices.slice(0, 5);
+
 const sortedNotices = [...notices]
   .map((n) => {
     const startStr = n.data.startDate ? n.data.startDate.toISOString().slice(0, 10) : '';
@@ -94,6 +111,11 @@ const roadmapNodes = [
     <section class="home-hero">
       <div class="home-inner home-hero-grid">
         <div class="home-hero-left">
+          <a id="homeCountdownBanner" class="home-countdown-pill" href="/notices" hidden>
+            <span class="home-countdown-dot" aria-hidden="true"></span>
+            <span id="homeCountdownText"></span>
+            <span class="home-countdown-arrow" aria-hidden="true">→</span>
+          </a>
           <h1>NSU EEE without the confusion</h1>
           <p class="home-hero-sub">Find a course, see what it unlocks and plan your next semester.</p>
 
@@ -302,7 +324,7 @@ const roadmapNodes = [
   <script
     id="homePayload"
     type="application/json"
-    set:html={JSON.stringify({ courses: searchIndex, answers: quickAnswers }).replace(/</g, '\\u003c')}
+    set:html={JSON.stringify({ courses: searchIndex, answers: quickAnswers, countdowns: heroCountdownList }).replace(/</g, '\\u003c')}
   ></script>
 
   <script>
@@ -320,7 +342,15 @@ const roadmapNodes = [
       aliases: string[];
     }
 
-    let payload: { courses: SearchCourse[]; answers: string[] } = { courses: [], answers: [] };
+    interface CountdownNotice {
+      id: string;
+      title: string;
+      category: string;
+      startStr: string;
+      endStr: string;
+    }
+
+    let payload: { courses: SearchCourse[]; answers: string[]; countdowns?: CountdownNotice[] } = { courses: [], answers: [] };
     if (payloadEl?.textContent) {
       try { payload = JSON.parse(payloadEl.textContent); } catch { /* keep empty fallback */ }
     }
@@ -392,6 +422,27 @@ const roadmapNodes = [
     // Hide expired homepage notices automatically in Asia/Dhaka time & backfill up to 4 active rows
     try {
       const todayDhaka = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
+      const toDayNum = (ymd: string) => {
+        const [y, m, d] = ymd.split('-').map(Number);
+        return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+      };
+      const banner = document.getElementById('homeCountdownBanner') as HTMLAnchorElement | null;
+      const bannerText = document.getElementById('homeCountdownText');
+      if (banner && bannerText && Array.isArray(payload.countdowns)) {
+        const active = payload.countdowns.find((n) => n.startStr && (!n.endStr || n.endStr >= todayDhaka));
+        if (active) {
+          const diff = toDayNum(active.startStr) - toDayNum(todayDhaka);
+          let label = '';
+          if (diff > 1) label = `${active.title} starts in ${diff} days`;
+          else if (diff === 1) label = `${active.title} starts tomorrow`;
+          else if (active.endStr === todayDhaka) label = `${active.title} ends today`;
+          else label = `${active.title} is ongoing`;
+          banner.href = `/notices#notice-${active.id}`;
+          bannerText.textContent = label;
+          banner.hidden = false;
+        }
+      }
+
       let shown = 0;
       document.querySelectorAll<HTMLElement>('[data-home-notice]').forEach((el) => {
         const end = el.dataset.end || '';
@@ -446,6 +497,37 @@ const roadmapNodes = [
       flex-direction: column;
       gap: 22px;
       min-width: 0;
+    }
+    .home-countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      align-self: flex-start;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--home-hero-text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+    .home-countdown-pill:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      color: var(--home-hero-text);
+    }
+    .home-countdown-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--home-bright);
+      flex-shrink: 0;
+    }
+    .home-countdown-arrow {
+      opacity: 0.8;
     }
     .home-hero-left h1 {
       font-family: var(--font-serif);

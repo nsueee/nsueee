@@ -116,7 +116,6 @@ const ROUND5_HELD_IDS = new Set([
   'fee-installment-drop-unverified',
   'waiver-competitive-prog-unverified',
   'contact-ece-labs-email-unverified',
-  'fee-late-payment-unverified',
   'lab-ece-teaching-overview',
   'course-lba-101',
   'course-lba-102',

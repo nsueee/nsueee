@@ -147,7 +147,7 @@ const chaptersWithLinks = siteConfig.chapters.map((c) => ({
                   <h3 style="font-size:1.08rem; margin:0;">{ev.title}</h3>
                   <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">{ev.summary}</p>
                   <div style="font-size:0.82rem; display:grid; gap:0.2rem; color:var(--text-body);">
-                    <span><strong>When:</strong> {formatEventWindow(ev.startAt, ev.endAt)}</span>
+                    <span><strong>When:</strong> {formatEventWindow(ev.startAt, ev.endAt)} <span class="badge badge-warn" data-event-relative style="margin-left:0.35rem; font-size:0.7rem;" hidden></span></span>
                     <span><strong>Venue:</strong> {ev.venue}</span>
                     <span><strong>Fee:</strong> {ev.fee} · <strong>For:</strong> {ev.audience}</span>
                     <span data-countdown style="font-family:var(--font-mono); font-size:0.76rem; color:var(--accent);"></span>
@@ -202,7 +202,7 @@ const chaptersWithLinks = siteConfig.chapters.map((c) => ({
                     <h3 style="font-size:1.08rem; margin:0;">{ev.title}</h3>
                     <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">{ev.summary}</p>
                     <div style="font-size:0.82rem; display:grid; gap:0.2rem; color:var(--text-body);">
-                      <span><strong>When:</strong> {formatEventWindow(ev.startAt, ev.endAt)}</span>
+                      <span><strong>When:</strong> {formatEventWindow(ev.startAt, ev.endAt)} <span class="badge badge-warn" data-event-relative style="margin-left:0.35rem; font-size:0.7rem;" hidden></span></span>
                       <span><strong>Venue:</strong> {ev.venue}</span>
                       <span><strong>Fee:</strong> {ev.fee} · <strong>For:</strong> {ev.audience}</span>
                       <span data-countdown style="font-family:var(--font-mono); font-size:0.76rem; color:var(--accent);"></span>

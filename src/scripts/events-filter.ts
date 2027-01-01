@@ -41,6 +41,28 @@ function computeStatus(startStr: string, endStr?: string): 'upcoming' | 'ongoing
   return 'past';
 }
 
+const dhakaDateFmt = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Dhaka',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit'
+});
+
+function toDhakaDayNumber(ms: number): number {
+  const [y, m, d] = dhakaDateFmt.format(new Date(ms)).split('-').map(Number);
+  return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+}
+
+function fmtRelativeDay(startStr: string): string {
+  const startMs = parseDhakaDate(startStr);
+  if (Number.isNaN(startMs)) return '';
+  const diffDays = toDhakaDayNumber(startMs) - toDhakaDayNumber(Date.now());
+  if (diffDays === 0) return 'Today';
+  if (diffDays === 1) return 'Tomorrow';
+  if (diffDays > 1) return `In ${diffDays} days`;
+  return '';
+}
+
 function fmtCountdown(targetStr: string): string {
   const target = parseDhakaDate(targetStr);
   if (Number.isNaN(target)) return '';
@@ -73,6 +95,12 @@ function applyFilters() {
     if (badge) {
       badge.textContent = status === 'upcoming' ? 'Upcoming' : status === 'ongoing' ? 'Ongoing' : 'Past';
       badge.className = status === 'ongoing' ? 'badge badge-ok' : status === 'upcoming' ? 'badge badge-warn' : 'badge';
+    }
+    const rel = card.querySelector<HTMLElement>('[data-event-relative]');
+    if (rel) {
+      const label = status === 'upcoming' ? fmtRelativeDay(startRaw) : '';
+      rel.textContent = label;
+      rel.hidden = !label;
     }
     const cd = card.querySelector<HTMLElement>('[data-countdown]');
     if (cd) {

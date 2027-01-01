@@ -365,10 +365,10 @@
   },
   {
     "id": "fee-late-payment-unverified",
-    "type": "not_available",
+    "type": "fact",
     "topic": "fees_waivers",
-    "status": "pending_approval",
-    "shortSummary": "2027 late payment fee amounts are not published yet; older 2025-2026 schedules charged 2,000 BDT then 2,000 BDT + 100 BDT/day.",
+    "status": "active",
+    "shortSummary": "Official Spring 2027 late payment fees: Tk. 2,000/- from 24 Feb to 14 Mar 2027, then Tk. 2,000/- + Tk. 100/- per day starting 15 Mar 2027.",
     "variants": [
       "What is the late payment fee for tuition at NSU in 2027?",
       "How much fine do I pay if I miss the tuition deadline?",
@@ -408,30 +408,27 @@
       "waiver renewal",
       "admission fee"
     ],
-    "sourceUrl": "https://www.northsouth.edu/tuition-fees/",
-    "lastVerified": "2026-12-30",
-    "expiry": null,
-    "oldDocFlag": "northsouth.edu/tuition-fees/ mentions a late fee without an amount; the 2,000 BDT / 2,000 + 100 BDT/day figures come from older 2025-2026 schedules (Fall 2025 Orientation Package and Summer 2026 Bi-Semester Calendar), not a 2027 Trimester calendar.",
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
     "followUps": [
       "What are the accepted tuition payment methods?",
-      "Does paying in installments affect course dropping?"
+      "When is the Spring 2027 tuition payment deadline?"
     ],
     "payload": {
-      "type": "not_available",
-      "whatEn": "the exact 2027 late payment / late registration fee amount (northsouth.edu/tuition-fees/ states a late registration fee applies after the calendar deadline without naming an amount; older 2025-2026 schedules—Fall 2025 Orientation Package and Summer 2026 Bi-Semester Calendar—charged 2,000 BDT initially, followed by 2,000 BDT + 100 BDT/day)",
-      "whatBn": "2027 er exact late payment / late registration fee er poriman (northsouth.edu/tuition-fees/ e shudhu bola ache deadline er por late fee lage, kintu koto taka ta lekha nei; ager 2025-2026 schedule — Fall 2025 Orientation Package ar Summer 2026 Bi-Semester Calendar — e prothome 2,000 BDT ebong tarpor 2,000 BDT + protidin 100 BDT chilo)",
-      "officeEn": "your 2027 academic calendar once published, RDS billing, or the NSU Accounts Office",
-      "officeBn": "prokashito 2027 academic calendar, RDS billing ba NSU Accounts Office",
+      "type": "fact",
+      "statementEn": "Per the official Spring 2027 Academic Calendar: tuition payment begins 20 January 2027 (Wed). Last day without late fee is 23 February 2027 (Tue). Late fee of Tk. 2,000/- applies from 24 February (Wed) through 14 March 2027 (Sun). Starting 15 March 2027 (Mon), the late fee is Tk. 2,000/- + Tk. 100/- per day. Financial aid recipients can pay without late fee until 29 March 2027 (Mon).",
+      "statementBn": "Official Spring 2027 Academic Calendar onujayi: tuition payment shuru 20 January 2027 (Wed). Late fee chara shesh tarikh 23 February 2027 (Tue). 24 February (Wed) theke 14 March 2027 (Sun) porjonto late fee Tk. 2,000/-. 15 March 2027 (Mon) theke late fee Tk. 2,000/- + protidin Tk. 100/-. Financial aid recipient der jonno late fee chara shesh tarikh 29 March 2027 (Mon).",
       "source": {
-        "label": "NSU Tuition & Fees (Spring 2026; 2025-2026 schedules referenced)",
-        "url": "https://www.northsouth.edu/tuition-fees/",
-        "lastVerified": "2026-12-30"
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
       }
     },
     "verification": {
-      "status": "held",
-      "checkedAt": "2026-12-30",
-      "note": "Source returned HTTP 403 Cloudflare Managed Challenge (\"Just a moment...\")."
+      "status": "user_verified_exception",
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01."
     }
   },
   {

@@ -805,21 +805,21 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'nsu 2027 holiday list'
   ],
   'cal-spring27-start-tentative': [
-    'spring 2027 tentative orientation 17 jan',
+    'spring 2027 orientation 18 jan',
     'spring 27 class start 20 jan',
     'sp27 orientation date confirmed',
-    'spring 2027 classes begin tentative',
+    'spring 2027 classes begin',
     'spring 27 class shuru 20 january',
-    'ug orientation 17 jan spring 2027',
-    'admissions portal spring 2027 start date',
-    'spring 2027 shuru kobe tentative',
-    'spring 2027 er orientation ar class kobe theke shuru howar kotha ache',
+    'ug orientation 18 jan spring 2027',
+    'spring 2027 official start date',
+    'spring 2027 shuru kobe',
+    'spring 2027 er orientation ar class kobe theke shuru',
     'spring 2027 orientation ar class start kobe',
     'spring 2027 class kobe shuru',
     'spring 2027 orientation kobe',
     'sp27 class start date',
     'sp27 orientation date',
-    'when do spring 2027 classes start tentatively',
+    'when do spring 2027 classes start',
     'spring 2027 first day of class'
   ],
   'cal-fall26-finals-past': [
@@ -1142,8 +1142,8 @@ export const TOP_20_UNAPPROVED_TO_VERIFY: ReadonlyArray<{
   {
     rank: 8,
     id: 'cal-spring27-start-tentative',
-    question: 'Are Spring 2027 orientation (17 Jan) and class start (20 Jan 2027) officially confirmed?',
-    url: 'https://admissions.northsouth.edu/deadline'
+    question: 'When are Spring 2027 orientation (18 Jan) and class start (20 Jan 2027)?',
+    url: 'https://www.northsouth.edu/academic/academic-calendar/'
   },
   {
     rank: 9,
