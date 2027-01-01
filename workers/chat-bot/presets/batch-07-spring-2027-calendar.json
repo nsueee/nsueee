@@ -1,0 +1,964 @@
+[
+  {
+    "id": "cal-sp27-full-overview",
+    "type": "list",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Official Spring 2027 Academic Calendar overview (18 Jan–10 May 2027): orientation, classes, drop/refund cutoffs, tuition, evaluation, finals, and grade submission.",
+    "variants": [
+      "Give me the full Spring 2027 academic calendar summary",
+      "What are all the important dates for Spring 2027 at NSU?",
+      "Spring 2027 key dates overview",
+      "Show me the Spring 2027 trimester timeline",
+      "List all Spring 2027 deadlines and exam dates",
+      "Spring 2027 er sob important date eksathe bolo",
+      "Spring 2027 academic calendar er full summary dao",
+      "Sp27 er main date gulo ki ki?",
+      "Spring 27 full calendar timeline dekhbo kothay?",
+      "Spring 2027 semester er shob milestone bolo"
+    ],
+    "keywords": [
+      "spring 2027",
+      "full calendar",
+      "all dates",
+      "key dates",
+      "summary",
+      "timeline",
+      "overview"
+    ],
+    "synonyms": [
+      "sp27 overview",
+      "spring 27 summary",
+      "all deadlines spring 2027",
+      "semester timeline"
+    ],
+    "blockerWords": [
+      "summer 2027",
+      "fall 2027",
+      "fall 2026",
+      "phase 2",
+      "phase 3",
+      "convocation",
+      "midterm"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
+    "followUps": [
+      "What are the official holidays in Spring 2027 at NSU?",
+      "When are Spring 2027 final exams?"
+    ],
+    "payload": {
+      "type": "list",
+      "introEn": "Official NSU Spring 2027 Academic Calendar highlights (18 Jan – 10 May 2027):",
+      "introBn": "Official NSU Spring 2027 Academic Calendar er main tarikh gulo (18 Jan – 10 May 2027):",
+      "itemsEn": [
+        "18 Jan (Mon): Orientation & on-campus registration for newly admitted UG students.",
+        "20 Jan (Wed): Classes begin & tuition payment begins.",
+        "31 Jan / 09 Feb / 02 Mar: Online drop deadlines — 100% refund / 50% refund / 0% refund with W grade.",
+        "23 Feb (Tue): Last day to pay tuition without late fee (Tk. 2,000/- from 24 Feb–14 Mar; +Tk. 100/-/day from 15 Mar; financial aid 29 Mar).",
+        "16 Mar – 27 Apr: Online Teaching Evaluation.",
+        "22 / 26 / 27 Apr: Last day of RA / MW / ST classes (Regular ST on Sat 24 Apr; No Classes Wed 28 Apr).",
+        "29 Apr – 06 May: Final Exams (May Day holiday 01 May). Grade submission: 10 May 2027 (Mon)."
+      ],
+      "itemsBn": [
+        "18 Jan (Mon): Notun vorti UG student der Orientation o on-campus registration.",
+        "20 Jan (Wed): Class shuru ebong tuition payment shuru.",
+        "31 Jan / 09 Feb / 02 Mar: Online drop deadline — 100% refund / 50% refund / 0% refund W grade shoho.",
+        "23 Feb (Tue): Late fee chara tuition payment er shesh din (24 Feb–14 Mar Tk. 2,000/-; 15 Mar theke +Tk. 100/-/day; financial aid 29 Mar).",
+        "16 Mar – 27 Apr: Online Teaching Evaluation.",
+        "22 / 26 / 27 Apr: RA / MW / ST class er shesh din (Sat 24 Apr Regular ST; Wed 28 Apr No Classes).",
+        "29 Apr – 06 May: Final Exam (01 May May Day holiday). Grade submission: 10 May 2027 (Mon)."
+      ],
+      "caveatEn": "Note: Phase-2 (5–7 Jan) and Phase-3 (20–26 Jan) advising are separate notices. Full table is available on the NSUEEE Notices page (/notices).",
+      "caveatBn": "Phase-2 (5–7 Jan) ar Phase-3 (20–26 Jan) advising alada notice e ache. Full table NSUEEE Notices page (/notices) e dekhte parben.",
+      "source": {
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01."
+    }
+  },
+  {
+    "id": "cal-sp27-shab-e-barat",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Shab-E-Barat* holiday in Spring 2027: Sunday, 24 January 2027 (subject to sighting of the moon).",
+    "variants": [
+      "When is Shab-E-Barat holiday at NSU in Spring 2027?",
+      "Is there a holiday for Shab-e-Barat on 24 January 2027?",
+      "Shab-e-barat off day NSU 2027",
+      "Will NSU have classes on Shab-e-Barat?",
+      "Date of Shab-E-Barat holiday NSU",
+      "Shab-e-barat er chuti kobe NSU te?",
+      "24 January 2027 e ki shab e barat er chuti?",
+      "Shab e barat e ki university bondho thakbe?",
+      "Spring 2027 shab-e-barat holiday date koto?",
+      "Shobeborat er chuti kobe 2027 e?"
+    ],
+    "keywords": [
+      "shab-e-barat",
+      "shab e barat",
+      "shobeborat",
+      "24 january",
+      "holiday"
+    ],
+    "synonyms": [
+      "barat holiday",
+      "24 jan 2027",
+      "shabebarat"
+    ],
+    "blockerWords": [
+      "shab-e-qadr",
+      "shab e qadr",
+      "eid",
+      "jumatul",
+      "summer 2027",
+      "fall 2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
+    "followUps": [
+      "What are the official holidays in Spring 2027 at NSU?",
+      "When is the Eid-ul-Fitr holiday in Spring 2027?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-01-24",
+        "endDate": "2027-01-24",
+        "label": "24 January 2027 (Sunday)",
+        "confirmed": true,
+        "verificationNote": "subject to sighting of the moon",
+        "eventEn": "Holiday – Shab-E-Barat*",
+        "eventBn": "Holiday – Shab-E-Barat*"
+      },
+      "statementEn": "Per the official Spring 2027 Academic Calendar, Shab-E-Barat holiday is on Sunday, 24 January 2027 (*subject to sighting of the moon).",
+      "statementBn": "Official Spring 2027 Academic Calendar onujayi, Shab-E-Barat er chuti Sunday, 24 January 2027 (*chander dekhar upor nirbhorshil).",
+      "source": {
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01."
+    }
+  },
+  {
+    "id": "cal-sp27-martyrs-day",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Martyrs' Day & International Mother Language Day holiday: Sunday, 21 February 2027.",
+    "variants": [
+      "When is the 21 February holiday at NSU in 2027?",
+      "Is NSU closed on Martyrs Day 2027?",
+      "International Mother Language Day holiday NSU",
+      "Ekushey February off day Spring 2027",
+      "Will there be classes on 21 Feb 2027 at NSU?",
+      "21 February er chuti kobe 2027 e NSU te?",
+      "Ekushey February te ki NSU bondho thakbe?",
+      "Martyrs Day holiday date ki Spring 2027?",
+      "Mother language day te class hobe ki?",
+      "21 feb 2027 holiday ache?"
+    ],
+    "keywords": [
+      "martyrs day",
+      "mother language day",
+      "21 february",
+      "ekushey",
+      "21 feb"
+    ],
+    "synonyms": [
+      "shohid dibosh",
+      "shaheed dibosh",
+      "international mother language"
+    ],
+    "blockerWords": [
+      "26 march",
+      "independence",
+      "14 april",
+      "eid",
+      "may day"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
+    "followUps": [
+      "What are the official holidays in Spring 2027 at NSU?",
+      "When is the last day to pay tuition without late fee?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-02-21",
+        "endDate": "2027-02-21",
+        "label": "21 February 2027 (Sunday)",
+        "confirmed": true,
+        "eventEn": "Holiday – Martyrs’ Day & International Mother Language Day",
+        "eventBn": "Holiday – Martyrs’ Day & International Mother Language Day"
+      },
+      "statementEn": "Per the official Spring 2027 Academic Calendar, NSU is closed on Sunday, 21 February 2027 for Martyrs’ Day & International Mother Language Day.",
+      "statementBn": "Official Spring 2027 Academic Calendar onujayi, Martyrs’ Day & International Mother Language Day upolokkhe Sunday, 21 February 2027 NSU bondho thakbe.",
+      "source": {
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01."
+    }
+  },
+  {
+    "id": "cal-sp27-eid-ramadan-holidays",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Eid-ul-Fitr & Ramadan break (Spring 2027): 05 Mar Jumatul Bidah*, 06 Mar No Classes, 07 Mar Shab-E-Qadr*, 08–12 Mar Eid-ul-Fitr*.",
+    "variants": [
+      "When is Eid-ul-Fitr holiday at NSU in Spring 2027?",
+      "How many days is the Eid break in Spring 2027 at NSU?",
+      "When is Jumatul Bidah and Shab-E-Qadr holiday in 2027?",
+      "Spring 2027 Eid vacation dates North South University",
+      "Is 08 to 12 March 2027 Eid holiday at NSU?",
+      "Eid er chuti kobe theke kobe Spring 2027 e?",
+      "NSU te eid ul fitr vacation koydin 2027?",
+      "Jumatul bidah ar shab e qadr er chuti kobe?",
+      "Eid er bondho kobe shuru hobe NSU te?",
+      "March e eid vacation dates koto?"
+    ],
+    "keywords": [
+      "eid-ul-fitr",
+      "eid ul fitr",
+      "eid",
+      "jumatul bidah",
+      "shab-e-qadr",
+      "shab e qadr",
+      "08 march",
+      "12 march"
+    ],
+    "synonyms": [
+      "eid vacation",
+      "eid break",
+      "ramadan holiday",
+      "shobeqodor",
+      "jomatul bida"
+    ],
+    "blockerWords": [
+      "shab-e-barat",
+      "shab e barat",
+      "eid-ul-adha",
+      "summer 2027",
+      "fall 2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
+    "followUps": [
+      "What are the official holidays in Spring 2027 at NSU?",
+      "When does Online Teaching Evaluation begin?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-03-05",
+        "endDate": "2027-03-12",
+        "label": "05 – 12 March 2027 (Fri–Fri)",
+        "confirmed": true,
+        "verificationNote": "subject to sighting of the moon",
+        "eventEn": "Jumatul Bidah*, No Classes, Shab-E-Qadr* & Eid-ul-Fitr*",
+        "eventBn": "Jumatul Bidah*, No Classes, Shab-E-Qadr* o Eid-ul-Fitr*"
+      },
+      "statementEn": "Official Spring 2027 Ramadan/Eid break: 05 Mar (Fri) Jumatul Bidah*; 06 Mar (Sat) No Classes; 07 Mar (Sun) Shab-E-Qadr*; 08–12 Mar (Mon–Fri) Eid-ul-Fitr*. (*Subject to sighting of the moon.)",
+      "statementBn": "Official Spring 2027 Ramadan/Eid chuti: 05 Mar (Fri) Jumatul Bidah*; 06 Mar (Sat) No Classes; 07 Mar (Sun) Shab-E-Qadr*; 08–12 Mar (Mon–Fri) Eid-ul-Fitr*. (*Chander dekhar upor nirbhorshil.)",
+      "source": {
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01."
+    }
+  },
+  {
+    "id": "cal-sp27-independence-day",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Independence Day holiday in Spring 2027: Friday, 26 March 2027.",
+    "variants": [
+      "When is Independence Day holiday at NSU in 2027?",
+      "Is 26 March 2027 a holiday at NSU?",
+      "Shadhinota dibosh holiday Spring 2027",
+      "Will NSU be closed on 26 March 2027?",
+      "26 March holiday date Spring 2027",
+      "26 March er chuti kobe NSU te?",
+      "Independence Day te ki NSU bondho 2027?",
+      "Shadhinota dibosh er chuti ache Spring 2027 e?",
+      "26 mar 2027 holiday ki confirmed?",
+      "March 26 e class hobe ki?"
+    ],
+    "keywords": [
+      "independence day",
+      "26 march",
+      "shadhinota",
+      "26 mar"
+    ],
+    "synonyms": [
+      "swadhinata dibosh",
+      "march 26 holiday"
+    ],
+    "blockerWords": [
+      "21 february",
+      "14 april",
+      "may day",
+      "victory day",
+      "16 december"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
+    "followUps": [
+      "When is the financial aid tuition payment deadline?",
+      "What are the official holidays in Spring 2027 at NSU?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-03-26",
+        "endDate": "2027-03-26",
+        "label": "26 March 2027 (Friday)",
+        "confirmed": true,
+        "eventEn": "Holiday – Independence Day",
+        "eventBn": "Holiday – Independence Day"
+      },
+      "statementEn": "Per the official Spring 2027 Academic Calendar, Independence Day holiday is on Friday, 26 March 2027.",
+      "statementBn": "Official Spring 2027 Academic Calendar onujayi, Independence Day er chuti Friday, 26 March 2027.",
+      "source": {
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01."
+    }
+  },
+  {
+    "id": "cal-sp27-bangla-new-year",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Bangla New Year (Pohela Boishakh) holiday in Spring 2027: Wednesday, 14 April 2027.",
+    "variants": [
+      "When is Bangla New Year holiday at NSU in 2027?",
+      "Is Pohela Boishakh a holiday at NSU in Spring 2027?",
+      "14 April 2027 off day NSU",
+      "Will there be classes on Pohela Boishakh 2027?",
+      "Pahela Baishakh holiday date Spring 2027",
+      "Pohela Boishakh er chuti kobe NSU te 2027?",
+      "Bangla New Year e ki university bondho?",
+      "14 April 2027 e ki class hobe?",
+      "Boishakh er chuti kon din poreche Spring 2027 e?",
+      "14 apr 2027 holiday ache ki?"
+    ],
+    "keywords": [
+      "bangla new year",
+      "pohela boishakh",
+      "pahela baishakh",
+      "14 april",
+      "boishakh"
+    ],
+    "synonyms": [
+      "bengali new year",
+      "14 apr 2027",
+      "poyla boishakh"
+    ],
+    "blockerWords": [
+      "eid",
+      "may day",
+      "26 march",
+      "21 february"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
+    "followUps": [
+      "When is the last day of classes for Spring 2027?",
+      "What are the official holidays in Spring 2027 at NSU?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-04-14",
+        "endDate": "2027-04-14",
+        "label": "14 April 2027 (Wednesday)",
+        "confirmed": true,
+        "eventEn": "Holiday – Bangla New Year",
+        "eventBn": "Holiday – Bangla New Year"
+      },
+      "statementEn": "Per the official Spring 2027 Academic Calendar, Bangla New Year (Pohela Boishakh) holiday is on Wednesday, 14 April 2027.",
+      "statementBn": "Official Spring 2027 Academic Calendar onujayi, Bangla New Year (Pohela Boishakh) er chuti Wednesday, 14 April 2027.",
+      "source": {
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01."
+    }
+  },
+  {
+    "id": "cal-sp27-may-day",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "May Day holiday in Spring 2027: Saturday, 01 May 2027 (during Final Exam window).",
+    "variants": [
+      "When is May Day holiday at NSU in Spring 2027?",
+      "Is 1 May 2027 a holiday during final exams?",
+      "Will NSU hold exams on May Day 2027?",
+      "Labour Day holiday NSU Spring 2027",
+      "01 May 2027 holiday status",
+      "May Day te ki final exam hobe 2027 e?",
+      "1 May 2027 e NSU ki bondho thakbe?",
+      "May Day er chuti kobe Spring 2027 e?",
+      "Shromik dibosh er chuti ache ki?",
+      "01 may 2027 holiday ki confirmed?"
+    ],
+    "keywords": [
+      "may day",
+      "01 may",
+      "1 may",
+      "labour day",
+      "may 1"
+    ],
+    "synonyms": [
+      "labor day",
+      "shromik dibosh",
+      "may 1 2027"
+    ],
+    "blockerWords": [
+      "bangla new year",
+      "independence day",
+      "eid",
+      "21 february"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
+    "followUps": [
+      "When are Spring 2027 final exams?",
+      "When is the Spring 2027 grade submission deadline?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-05-01",
+        "endDate": "2027-05-01",
+        "label": "01 May 2027 (Saturday)",
+        "confirmed": true,
+        "eventEn": "Holiday – May Day",
+        "eventBn": "Holiday – May Day"
+      },
+      "statementEn": "Per the official Spring 2027 Academic Calendar, Saturday, 01 May 2027 is Holiday – May Day (falls within the 29 April – 06 May final exam window).",
+      "statementBn": "Official Spring 2027 Academic Calendar onujayi, Saturday, 01 May 2027 Holiday – May Day (eta 29 April – 06 May final exam er moddhe poreche).",
+      "source": {
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01."
+    }
+  },
+  {
+    "id": "cal-sp27-drop-100-refund",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring 2027 last day of online course drop with 100% refund: Sunday, 31 January 2027.",
+    "variants": [
+      "When is the 100% refund drop deadline for Spring 2027?",
+      "Last day to drop a course with 100% refund in Spring 2027",
+      "100 percent tuition refund cutoff Spring 2027 NSU",
+      "Full refund course drop date Spring 2027",
+      "31 January 2027 drop deadline",
+      "Spring 2027 e 100% refund shoho drop deadline kobe?",
+      "100% refund e course drop korar shesh tarikh koto?",
+      "Puro taka ferot peye drop korar last date kobe Sp27?",
+      "100 percent refund date kobe Spring 27?",
+      "31 jan 2027 ki 100% drop deadline?"
+    ],
+    "keywords": [
+      "100% refund",
+      "100 percent",
+      "31 january",
+      "full refund",
+      "online drop"
+    ],
+    "synonyms": [
+      "31 jan 2027",
+      "100% drop",
+      "puro taka ferot"
+    ],
+    "blockerWords": [
+      "50%",
+      "0%",
+      "w grade",
+      "summer 2027",
+      "fall 2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
+    "followUps": [
+      "When is the 50% refund drop deadline for Spring 2027?",
+      "When is the W grade drop deadline for Spring 2027?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-01-31",
+        "endDate": "2027-01-31",
+        "label": "31 January 2027 (Sunday)",
+        "confirmed": true,
+        "eventEn": "Last day of online drop with 100% refund",
+        "eventBn": "100% refund shoho online course drop er shesh din"
+      },
+      "statementEn": "Per the official Spring 2027 Academic Calendar, the last day of online drop of courses with 100% refund is Sunday, 31 January 2027.",
+      "statementBn": "Official Spring 2027 Academic Calendar onujayi, 100% refund shoho online course drop korar shesh din Sunday, 31 January 2027.",
+      "source": {
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01."
+    }
+  },
+  {
+    "id": "cal-sp27-drop-50-refund",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring 2027 last day of online course drop with 50% refund: Tuesday, 09 February 2027.",
+    "variants": [
+      "When is the 50% refund drop deadline for Spring 2027?",
+      "Last day to drop a course with 50% refund in Spring 2027",
+      "50 percent tuition refund cutoff Spring 2027 NSU",
+      "Half refund course drop date Spring 2027",
+      "09 February 2027 drop deadline",
+      "Spring 2027 e 50% refund shoho drop deadline kobe?",
+      "50% refund e course drop korar shesh tarikh koto?",
+      "Ordhek taka ferot peye drop korar last date kobe Sp27?",
+      "50 percent refund date kobe Spring 27?",
+      "9 feb 2027 ki 50% drop deadline?"
+    ],
+    "keywords": [
+      "50% refund",
+      "50 percent",
+      "09 february",
+      "9 feb",
+      "half refund"
+    ],
+    "synonyms": [
+      "09 feb 2027",
+      "50% drop",
+      "ordhek taka ferot"
+    ],
+    "blockerWords": [
+      "100%",
+      "0%",
+      "w grade",
+      "summer 2027",
+      "fall 2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
+    "followUps": [
+      "When is the W grade drop deadline for Spring 2027?",
+      "When is the last day to pay tuition without late fee?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-02-09",
+        "endDate": "2027-02-09",
+        "label": "09 February 2027 (Tuesday)",
+        "confirmed": true,
+        "eventEn": "Last day of online drop with 50% refund",
+        "eventBn": "50% refund shoho online course drop er shesh din"
+      },
+      "statementEn": "Per the official Spring 2027 Academic Calendar, the last day of online drop of courses with 50% refund is Tuesday, 09 February 2027.",
+      "statementBn": "Official Spring 2027 Academic Calendar onujayi, 50% refund shoho online course drop korar shesh din Tuesday, 09 February 2027.",
+      "source": {
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01."
+    }
+  },
+  {
+    "id": "cal-sp27-drop-w-grade",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring 2027 last day of online course drop with 0% refund and “W” grade: Tuesday, 02 March 2027.",
+    "variants": [
+      "When is the W grade drop deadline for Spring 2027?",
+      "Last day to drop with 0% refund and W grade Spring 2027",
+      "Course withdrawal W deadline Spring 2027 NSU",
+      "02 March 2027 drop deadline",
+      "Last date to withdraw a course in Spring 2027",
+      "Spring 2027 e W grade diye drop korar shesh tarikh kobe?",
+      "0% refund W grade drop deadline koto Sp27?",
+      "Course withdraw korar last date kobe Spring 2027?",
+      "2 march 2027 ki W drop deadline?",
+      "W niye drop korar deadline kobe?"
+    ],
+    "keywords": [
+      "0% refund",
+      "w grade",
+      "02 march",
+      "2 march",
+      "withdraw deadline"
+    ],
+    "synonyms": [
+      "02 mar 2027",
+      "drop with w",
+      "w drop date"
+    ],
+    "blockerWords": [
+      "100%",
+      "50%",
+      "summer 2027",
+      "fall 2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
+    "followUps": [
+      "When is the 50% refund drop deadline for Spring 2027?",
+      "When is the Eid-ul-Fitr holiday in Spring 2027?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-03-02",
+        "endDate": "2027-03-02",
+        "label": "02 March 2027 (Tuesday)",
+        "confirmed": true,
+        "eventEn": "Last day of online drop with 0% refund and “W” grade",
+        "eventBn": "0% refund o “W” grade shoho online drop er shesh din"
+      },
+      "statementEn": "Per the official Spring 2027 Academic Calendar, the last day of online drop of courses with 0% refund and a “W” grade is Tuesday, 02 March 2027.",
+      "statementBn": "Official Spring 2027 Academic Calendar onujayi, 0% refund ebong “W” grade shoho online course drop korar shesh din Tuesday, 02 March 2027.",
+      "source": {
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01."
+    }
+  },
+  {
+    "id": "cal-sp27-tuition-fa-deadline",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring 2027 financial aid recipients tuition deadline without late fee: Monday, 29 March 2027.",
+    "variants": [
+      "When is the tuition deadline for financial aid recipients in Spring 2027?",
+      "Last day for waiver students to pay tuition without late fee Spring 2027",
+      "Financial aid tuition payment date NSU 2027",
+      "29 March 2027 tuition deadline",
+      "Scholarship student payment deadline Spring 2027",
+      "Financial aid student der tuition deyar shesh tarikh kobe Spring 2027?",
+      "Waiver pawa student ra late fee chara kobe porjonto payment dite parbe?",
+      "Scholarship recipient der tuition deadline koto Sp27?",
+      "29 march 2027 ki financial aid payment deadline?",
+      "Financial aid er jonno late fee chara payment date kobe?"
+    ],
+    "keywords": [
+      "financial aid",
+      "tuition",
+      "29 march",
+      "without late fee",
+      "recipients"
+    ],
+    "synonyms": [
+      "waiver payment deadline",
+      "scholarship payment date",
+      "29 mar 2027"
+    ],
+    "blockerWords": [
+      "how to apply",
+      "form price",
+      "1000 bdt",
+      "prime bank",
+      "summer 2027",
+      "fall 2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
+    "followUps": [
+      "When is the Spring 2027 tuition payment deadline?",
+      "How do I contact the Financial Aid Office?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-03-29",
+        "endDate": "2027-03-29",
+        "label": "29 March 2027 (Monday)",
+        "confirmed": true,
+        "eventEn": "Last day of tuition payment for financial aid recipients (without late fee)",
+        "eventBn": "Financial aid recipient der late fee chara tuition payment er shesh din"
+      },
+      "statementEn": "Per the official Spring 2027 Academic Calendar, financial aid recipients can pay tuition without a late fee until Monday, 29 March 2027.",
+      "statementBn": "Official Spring 2027 Academic Calendar onujayi, financial aid recipient ra late fee chara Monday, 29 March 2027 porjonto tuition pay korte parben.",
+      "source": {
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01."
+    }
+  },
+  {
+    "id": "cal-sp27-teaching-evaluation",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Spring 2027 Online Teaching Evaluation: BEGINS 16 March 2027 (Tue), ENDS 27 April 2027 (Tue).",
+    "variants": [
+      "When does Online Teaching Evaluation start in Spring 2027?",
+      "When is the faculty evaluation deadline for Spring 2027 at NSU?",
+      "Teaching evaluation dates Spring 2027 NSU",
+      "16 March to 27 April 2027 evaluation",
+      "When does course evaluation end in Spring 2027?",
+      "Spring 2027 e Online Teaching Evaluation kobe shuru ar kobe shesh?",
+      "Faculty evaluation korar last date kobe Spring 2027?",
+      "Teacher evaluation RDS e kobe khulbe Sp27?",
+      "Teaching evaluation deadline koto 2027?",
+      "Evaluation kobe theke kobe cholbe?"
+    ],
+    "keywords": [
+      "teaching evaluation",
+      "online teaching evaluation",
+      "faculty evaluation",
+      "16 march",
+      "27 april"
+    ],
+    "synonyms": [
+      "course evaluation",
+      "teacher evaluation",
+      "rds evaluation"
+    ],
+    "blockerWords": [
+      "grade submission",
+      "final exam",
+      "summer 2027",
+      "fall 2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
+    "followUps": [
+      "When is the last day of classes for Spring 2027?",
+      "When are Spring 2027 final exams?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-03-16",
+        "endDate": "2027-04-27",
+        "label": "16 March (Tue) – 27 April 2027 (Tue)",
+        "confirmed": true,
+        "eventEn": "Online Teaching Evaluation (Spring 2027)",
+        "eventBn": "Online Teaching Evaluation (Spring 2027)"
+      },
+      "statementEn": "Per the official Spring 2027 Academic Calendar, Online Teaching Evaluation BEGINS Tuesday, 16 March 2027 and ENDS Tuesday, 27 April 2027.",
+      "statementBn": "Official Spring 2027 Academic Calendar onujayi, Online Teaching Evaluation shuru Tuesday, 16 March 2027 ebong shesh Tuesday, 27 April 2027.",
+      "source": {
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01."
+    }
+  },
+  {
+    "id": "cal-sp27-regular-st-saturday",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Saturday, 24 April 2027 has Regular ST classes (Spring 2027).",
+    "variants": [
+      "Are there ST classes on Saturday 24 April 2027?",
+      "What classes are held on 24 April 2027 at NSU?",
+      "Makeup ST class date Spring 2027",
+      "Regular ST classes Saturday April 24",
+      "Why is there ST class on Saturday in Spring 2027?",
+      "24 April 2027 Saturday te kon slot er class hobe?",
+      "Saturday 24 April ki Regular ST class ache?",
+      "Spring 2027 e ST makeup class kobe?",
+      "24 apr 2027 e RA naki ST class?",
+      "Shonibar 24 April kon class cholbe NSU te?"
+    ],
+    "keywords": [
+      "24 april",
+      "regular st",
+      "saturday",
+      "st classes"
+    ],
+    "synonyms": [
+      "24 apr 2027",
+      "makeup st class",
+      "saturday st"
+    ],
+    "blockerWords": [
+      "final exam",
+      "may day",
+      "eid",
+      "summer 2027",
+      "fall 2027"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
+    "followUps": [
+      "When is the last day of classes for Spring 2027?",
+      "When are Spring 2027 final exams?"
+    ],
+    "payload": {
+      "type": "fact",
+      "dateWindow": {
+        "startDate": "2027-04-24",
+        "endDate": "2027-04-24",
+        "label": "24 April 2027 (Saturday)",
+        "confirmed": true,
+        "eventEn": "Regular ST classes",
+        "eventBn": "Regular ST class"
+      },
+      "statementEn": "Per the official Spring 2027 Academic Calendar, Saturday, 24 April 2027 will have Regular ST (Sunday–Tuesday) classes instead of RA classes.",
+      "statementBn": "Official Spring 2027 Academic Calendar onujayi, Saturday, 24 April 2027 e RA er bodole Regular ST (Sunday–Tuesday) class hobe.",
+      "source": {
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01."
+    }
+  },
+  {
+    "id": "cal-sp27-no-classes-days",
+    "type": "fact",
+    "topic": "advising_calendar",
+    "status": "active",
+    "shortSummary": "Official 'No Classes' days in Spring 2027: Saturday, 06 March 2027 and Wednesday, 28 April 2027.",
+    "variants": [
+      "Which days are marked No Classes in Spring 2027 at NSU?",
+      "Is there class on 6 March 2027 at NSU?",
+      "Is there class on 28 April 2027 before final exams?",
+      "Spring 2027 no classes dates",
+      "Off day before Spring 2027 final exams",
+      "Spring 2027 e kon kon din No Classes deya ache?",
+      "6 March ar 28 April 2027 e ki class hobe?",
+      "Final exam er ager din 28 April ki chuti?",
+      "No classes day gulo kobe Spring 27?",
+      "28 apr 2027 e class off naki?"
+    ],
+    "keywords": [
+      "no classes",
+      "06 march",
+      "6 march",
+      "28 april",
+      "28 apr"
+    ],
+    "synonyms": [
+      "class off day",
+      "day before finals",
+      "06 mar 2027"
+    ],
+    "blockerWords": [
+      "summer 2027",
+      "fall 2027",
+      "may day",
+      "bangla new year"
+    ],
+    "sourceUrl": "https://www.northsouth.edu/academic/academic-calendar/",
+    "lastVerified": "2027-01-01",
+    "expiry": "2027-05-15",
+    "followUps": [
+      "When are Spring 2027 final exams?",
+      "What are the official holidays in Spring 2027 at NSU?"
+    ],
+    "payload": {
+      "type": "fact",
+      "statementEn": "Official Spring 2027 'No Classes' days: Saturday, 06 March 2027 (between Jumatul Bidah and Shab-E-Qadr) and Wednesday, 28 April 2027 (the day before Final Exams begin).",
+      "statementBn": "Official Spring 2027 'No Classes' din gulo: Saturday, 06 March 2027 (Jumatul Bidah ar Shab-E-Qadr er majhkhane) ebong Wednesday, 28 April 2027 (Final Exam shuru howar ager din).",
+      "source": {
+        "label": "NSU Official Academic Calendar — Spring 2027",
+        "url": "https://www.northsouth.edu/academic/academic-calendar/",
+        "lastVerified": "2027-01-01"
+      }
+    },
+    "verification": {
+      "status": "user_verified_exception",
+      "checkedAt": "2027-01-01",
+      "note": "Official Spring 2027 Academic Calendar PDF provided by maintainer on 2027-01-01."
+    }
+  }
+]

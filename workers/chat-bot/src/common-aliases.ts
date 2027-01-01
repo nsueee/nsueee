@@ -822,6 +822,106 @@ export const COMMON_EXTRA_VARIANTS: Record<string, string[]> = {
     'when do spring 2027 classes start',
     'spring 2027 first day of class'
   ],
+  'cal-sp27-full-overview': [
+    'spring 2027 academic calendar',
+    'sp27 academic calendar',
+    'spring 27 calendar',
+    'all spring 2027 dates',
+    'spring 2027 full schedule',
+    'sp27 key dates',
+    'spring 2027 timeline',
+    'academic calendar spring 2027'
+  ],
+  'cal-sp27-shab-e-barat': [
+    'shab e barat holiday',
+    'shobeborat chuti',
+    'shab-e-barat kobe',
+    '24 jan holiday nsu',
+    'shab e barat 2027'
+  ],
+  'cal-sp27-martyrs-day': [
+    '21 feb holiday',
+    'ekushey february chuti',
+    'martyrs day 2027',
+    'international mother language day nsu',
+    '21 february nsu closed'
+  ],
+  'cal-sp27-eid-ramadan-holidays': [
+    'eid chuti kobe',
+    'eid holiday spring 2027',
+    'eid ul fitr 2027 nsu',
+    'eid vacation dates nsu',
+    'jumatul bidah holiday',
+    'shab e qadr holiday',
+    'shobeqodor chuti'
+  ],
+  'cal-sp27-independence-day': [
+    '26 march holiday',
+    'independence day nsu 2027',
+    'shadhinota dibosh chuti',
+    '26 mar nsu closed'
+  ],
+  'cal-sp27-bangla-new-year': [
+    'pohela boishakh chuti',
+    'bangla new year holiday 2027',
+    '14 april holiday nsu',
+    'pahela baishakh nsu',
+    'boishakh holiday'
+  ],
+  'cal-sp27-may-day': [
+    'may day holiday 2027',
+    '1 may holiday nsu',
+    'labour day nsu 2027',
+    'exam on may day'
+  ],
+  'cal-sp27-drop-100-refund': [
+    '100 refund drop deadline',
+    '100% refund date spring 2027',
+    'last day drop 100 refund',
+    '31 jan drop deadline',
+    'full refund drop date'
+  ],
+  'cal-sp27-drop-50-refund': [
+    '50 refund drop deadline',
+    '50% refund date spring 2027',
+    'last day drop 50 refund',
+    '9 feb drop deadline',
+    'half refund drop date'
+  ],
+  'cal-sp27-drop-w-grade': [
+    'w grade drop deadline',
+    'last day drop with w',
+    'w deadline spring 2027',
+    '0% refund drop date',
+    '2 march drop deadline',
+    'withdraw deadline sp27'
+  ],
+  'cal-sp27-tuition-fa-deadline': [
+    'financial aid payment deadline',
+    'waiver tuition deadline 2027',
+    'scholarship student payment deadline',
+    '29 march tuition deadline',
+    'fa tuition due date'
+  ],
+  'cal-sp27-teaching-evaluation': [
+    'teaching evaluation spring 2027',
+    'faculty evaluation date',
+    'online teaching evaluation kobe',
+    'course evaluation deadline',
+    'teacher evaluation start end'
+  ],
+  'cal-sp27-regular-st-saturday': [
+    '24 april regular st',
+    'saturday st class spring 2027',
+    'st class on 24 april',
+    'makeup st class 24 apr'
+  ],
+  'cal-sp27-no-classes-days': [
+    'no classes spring 2027',
+    'class off 6 march',
+    'class off 28 april',
+    'day before final exam off'
+  ],
   'cal-fall26-finals-past': [
     'fall 2026 final exam 22-28 dec',
     'fall 26 finals ended already',
