@@ -2489,6 +2489,42 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-bn-retake-fee-koto-6d6021",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Retake er jonno alada kono fee nei. Apnake per-credit tuition fee ar semester er fixed fees dite hobe.  Apnar batch jodi 253 ba tar age hoy,",
+      "variants": [
+        "Retake fee koto?"
+      ],
+      "keywords": [
+        "retake",
+        "fee",
+        "koto"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Retake er jonno alada kono fee nei. Apnake per-credit tuition fee ar semester er fixed fees dite hobe. \n\nApnar batch jodi 253 ba tar age hoy, tobe per-credit fee 6,500 BDT. R jodi Student ID # 261 ba tar pore hoy, tobe per-credit fee 8,000 BDT. \n\nRetake er shomoy kono tuition waiver ba financial aid kaj kore na, tai sobai ke full tuition dite hoy.",
+        "statementBn": "Retake er jonno alada kono fee nei. Apnake per-credit tuition fee ar semester er fixed fees dite hobe. \n\nApnar batch jodi 253 ba tar age hoy, tobe per-credit fee 6,500 BDT. R jodi Student ID # 261 ba tar pore hoy, tobe per-credit fee 8,000 BDT. \n\nRetake er shomoy kono tuition waiver ba financial aid kaj kore na, tai sobai ke full tuition dite hoy.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
