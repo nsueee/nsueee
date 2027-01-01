@@ -2100,6 +2100,41 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-tor-nam-ki-c90733",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "My name is TIPOLI, the unofficial student helper for NSU BS-EEE students.",
+      "variants": [
+        "Tor nam ki"
+      ],
+      "keywords": [
+        "tor",
+        "nam"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "My name is TIPOLI, the unofficial student helper for NSU BS-EEE students.",
+        "statementBn": "My name is TIPOLI, the unofficial student helper for NSU BS-EEE students.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
