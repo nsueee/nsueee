@@ -2348,6 +2348,40 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-what-is-eeensu-fa511a",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "NSUEEE (https://nsueee.com) is a free, unofficial student portal specifically designed for North South University (NSU) BS-EEE students. It ",
+      "variants": [
+        "What is EEEnsu"
+      ],
+      "keywords": [
+        "eeensu"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "NSUEEE (https://nsueee.com) is a free, unofficial student portal specifically designed for North South University (NSU) BS-EEE students. It provides tools such as an interactive course roadmap, a CGPA calculator, lab report cover page generators, and access to academic FAQs and departmental notices.",
+        "statementBn": "NSUEEE (https://nsueee.com) is a free, unofficial student portal specifically designed for North South University (NSU) BS-EEE students. It provides tools such as an interactive course roadmap, a CGPA calculator, lab report cover page generators, and access to academic FAQs and departmental notices.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
