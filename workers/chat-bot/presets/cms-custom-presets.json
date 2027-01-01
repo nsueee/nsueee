@@ -1928,6 +1928,42 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-nsu-eee-temon-bhalona-shunlam-50cfc0",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Opinions on academic programs can vary among students. Nobody cares",
+      "variants": [
+        "Nsu eee temon bhalona shunlam"
+      ],
+      "keywords": [
+        "temon",
+        "bhalona",
+        "shunlam"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Opinions on academic programs can vary among students. Nobody cares",
+        "statementBn": "Opinions on academic programs can vary among students. Nobody cares",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
