@@ -2066,6 +2066,40 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-off-ja-9366f2",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "I understand. I will stop responding now.",
+      "variants": [
+        "Off ja"
+      ],
+      "keywords": [
+        "off"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "I understand. I will stop responding now.",
+        "statementBn": "I understand. I will stop responding now.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
