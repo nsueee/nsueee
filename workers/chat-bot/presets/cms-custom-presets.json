@@ -2382,6 +2382,41 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-so-i-want-to-know-about-a-thing-f30447",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Please feel free to ask your question regarding the ECE department or your BS-EEE studies. I will provide information based on official noti",
+      "variants": [
+        "So I want to know about a thing"
+      ],
+      "keywords": [
+        "want",
+        "thing"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Please feel free to ask your question regarding the ECE department or your BS-EEE studies. I will provide information based on official notices and the NSUEEE course data",
+        "statementBn": "Please feel free to ask your question regarding the ECE department or your BS-EEE studies. I will provide information based on official notices and the NSUEEE course data",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
