@@ -2172,6 +2172,41 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-tui-ki-ki-janos-8ec3b6",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "I am TIPOLI, the unofficial student helper for NSU BS-EEE students. I can provide information based on the NSUEEE site data, including cours",
+      "variants": [
+        "Tui ki ki Janos?"
+      ],
+      "keywords": [
+        "tui",
+        "janos"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "I am TIPOLI, the unofficial student helper for NSU BS-EEE students. I can provide information based on the NSUEEE site data, including course roadmaps, academic policies, CGPA and credit calculators, and lab cover page tools. I do not have access to personal student records or unofficial information.",
+        "statementBn": "I am TIPOLI, the unofficial student helper for NSU BS-EEE students. I can provide information based on the NSUEEE site data, including course roadmaps, academic policies, CGPA and credit calculators, and lab cover page tools. I do not have access to personal student records or unofficial information.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
