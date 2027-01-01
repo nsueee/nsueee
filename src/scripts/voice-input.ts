@@ -1176,13 +1176,18 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           return;
         }
         if (errCode === 'not-allowed') {
+          onlineFallBackBlocked = true;
           onlineRec = null;
           onlineActive = false;
           recording = false;
           clearSilenceTimer();
-          syncMicButton();
-          syncLangButton();
-          setStatus('Allow microphone access to speak.', 'error');
+          if (isTinyAsrSupported) {
+            void startTinyAsrRecording();
+          } else {
+            syncMicButton();
+            syncLangButton();
+            setStatus('Allow microphone access to speak.', 'error');
+          }
           return;
         }
         onlineFallbackNote = '';
