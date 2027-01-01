@@ -2243,6 +2243,42 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-neloy-tor-bap-7d2fd0",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "I am TIPOLI, the student helper for the NSUEEE portal. For details regarding the creator of this site, Md. Mahathir Jaman Neloy, please visi",
+      "variants": [
+        "Neloy tor bap?"
+      ],
+      "keywords": [
+        "neloy",
+        "tor",
+        "bap"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "I am TIPOLI, the student helper for the NSUEEE portal. For details regarding the creator of this site, Md. Mahathir Jaman Neloy, please visit his personal website at mahathirjneloy.github.io/.",
+        "statementBn": "I am TIPOLI, the student helper for the NSUEEE portal. For details regarding the creator of this site, Md. Mahathir Jaman Neloy, please visit his personal website at mahathirjneloy.github.io/.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
