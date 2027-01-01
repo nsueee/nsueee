@@ -2032,6 +2032,40 @@
           "lastVerified": "2027-01-02"
         }
       }
+    },
+    {
+      "id": "cms-auto-en-mirkhochoda-5066d2",
+      "type": "fact",
+      "topic": "general",
+      "status": "active",
+      "shortSummary": "Please remain polite and avoid using offensive language.",
+      "variants": [
+        "Mirkhochoda"
+      ],
+      "keywords": [
+        "mirkhochoda"
+      ],
+      "synonyms": [],
+      "blockerWords": [],
+      "sourceUrl": "https://ece.northsouth.edu/",
+      "lastVerified": "2027-01-02",
+      "expiry": null,
+      "followUps": [],
+      "verification": {
+        "status": "user_verified_exception",
+        "checkedAt": "2027-01-02",
+        "note": "Approved by main admin via NSUEEE Admin Dashboard."
+      },
+      "payload": {
+        "type": "fact",
+        "statementEn": "Please remain polite and avoid using offensive language.",
+        "statementBn": "Please remain polite and avoid using offensive language.",
+        "source": {
+          "label": "NSU ECE Department",
+          "url": "https://ece.northsouth.edu/",
+          "lastVerified": "2027-01-02"
+        }
+      }
     }
   ]
 }
