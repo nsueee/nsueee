@@ -11,7 +11,7 @@
 import { normalizeVoiceTranscript } from '../utils/bn-to-banglish';
 
 export type VoiceLang = 'en' | 'bn';
-export type VoiceMode = 'auto' | 'en' | 'bn';
+export type VoiceMode = 'en' | 'bn';
 
 interface TinyAsrWord {
   text: string;
@@ -90,7 +90,7 @@ export interface VoiceControllerHandle {
 function readSavedMode(): VoiceMode {
   try {
     const v = window.localStorage.getItem(MODE_STORAGE_KEY);
-    if (v === 'auto' || v === 'en' || v === 'bn') return v;
+    if (v === 'en' || v === 'bn') return v;
     const legacy = window.localStorage.getItem('tipoli_voice_lang_v1');
     if (legacy === 'bn') return 'bn';
     return 'en';
@@ -108,15 +108,11 @@ function saveMode(mode: VoiceMode): void {
 }
 
 function nextMode(mode: VoiceMode): VoiceMode {
-  if (mode === 'en') return 'bn';
-  if (mode === 'bn') return 'auto';
-  return 'en';
+  return mode === 'en' ? 'bn' : 'en';
 }
 
 function modeBadge(mode: VoiceMode): string {
-  if (mode === 'bn') return 'BN';
-  if (mode === 'auto') return 'AUTO';
-  return 'EN';
+  return mode === 'bn' ? 'BN' : 'EN';
 }
 
 function computeRms(samples: Float32Array): number {
@@ -539,14 +535,12 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
 
   function syncLangButton(): void {
     langBtn.textContent = modeBadge(mode);
-    langBtn.classList.toggle('is-auto', mode === 'auto');
+    langBtn.classList.remove('is-auto');
     langBtn.disabled = recording || starting || stopping;
     const desc =
-      mode === 'auto'
-        ? 'Voice language: Auto (EN / BN). Tap to switch to English.'
-        : mode === 'bn'
-          ? 'Voice language: Bangla & Banglish. Tap to switch to Auto.'
-          : 'Voice language: English. Tap to switch to Bangla & Banglish.';
+      mode === 'bn'
+        ? 'Voice language: Bangla & Banglish. Tap to switch to English.'
+        : 'Voice language: English. Tap to switch to Bangla & Banglish.';
     langBtn.setAttribute('aria-label', desc);
     langBtn.title = desc;
   }
@@ -1067,9 +1061,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       const label =
         mode === 'en'
           ? 'Listening (English)…'
-          : mode === 'bn'
-            ? 'Listening (Bangla / Banglish)…'
-            : 'Listening (Auto BN / EN)…';
+          : 'Listening (Bangla / Banglish)…';
 
       // If Google Voice doesn't open the mic within 2s, switch seamlessly to offline TinyASR
       clearOnlineWatchdog();
@@ -1257,7 +1249,7 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
           return s;
         });
 
-      const prepPromise = mode === 'auto' ? ensureLid() : ensureModel(MODELS[mode]);
+      const prepPromise = ensureModel(MODELS[mode]);
       let stream: MediaStream;
       try {
         [stream] = await Promise.all([streamPromise, prepPromise]);
@@ -1314,13 +1306,8 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
       syncMicButton();
       syncLangButton();
 
-      if (mode === 'auto') {
-        detectingLang = true;
-        setStatus('Listening (Auto EN / BN)…', 'recording', true);
-      } else {
-        detectingLang = false;
-        await startAsrSession(mode, []);
-      }
+      detectingLang = false;
+      await startAsrSession(mode, []);
 
       // Hands-free auto-stop after ~2.2s of silence once the user has spoken
       silenceTimer = window.setInterval(() => {
@@ -1365,11 +1352,9 @@ export function attachVoiceInput(opts: VoiceControllerOptions): VoiceControllerH
     syncLangButton();
     syncMicButton();
     const label =
-      mode === 'auto'
-        ? 'Voice set to Auto (EN / BN)'
-        : mode === 'bn'
-          ? 'Voice set to Bangla / Banglish'
-          : 'Voice set to English';
+      mode === 'bn'
+        ? 'Voice set to Bangla / Banglish'
+        : 'Voice set to English';
     setStatus(label, 'info');
     statusTimer = window.setTimeout(() => {
       if (!recording && !starting && !stopping && statusEl.dataset.tone === 'info') {
